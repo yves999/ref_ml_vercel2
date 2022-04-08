@@ -13,7 +13,7 @@ module.exports = {
       "plugin:promise/recommended",
       "prettier"
   ],
-  "parser": "@typescript-eslint/parser",
+  "parser": "@babel/parser",
   "parserOptions": {
       "project": "./tsconfig.eslint.json"
   },
