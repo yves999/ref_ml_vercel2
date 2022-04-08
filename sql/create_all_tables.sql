@@ -1,0 +1,46 @@
+CREATE TABLE IF NOT EXISTS Indicateurs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ord INT, /* TODO: Ask meaning to dad */
+    idp INT, /* TODO: Ask meaning to dad */
+    chk VARCHAR(255), /* TODO: Ask meaning to dad */
+    typ SMALLINT, /* TODO: Ask meaning to dad */
+    idRepNiv SMALLINT, /* TODO: Ask meaning to dad */
+    idMct SMALLINT, /* TODO: Ask meaning to dad */
+    libPere SMALLINT, /* TODO: Ask meaning to dad */
+    famille VARCHAR(255),
+    familleArchive VARCHAR(255),
+    societe VARCHAR(255),
+    presentationDuClient VARCHAR(255),
+    interetASuivreLeClient VARCHAR(255),
+    containtesDuClient VARCHAR(255),
+    contactsPrivililegies VARCHAR(255),
+    principaleAction VARCHAR(255),
+    alertes VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS Contacts(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    indicateurId INT,
+    nom VARCHAR(255),
+    prenom VARCHAR(255),
+    fonctionContact VARCHAR(255),
+    direction VARCHAR(255),
+    adressEmail VARCHAR(255),
+    telephoneMobile MEDIUMINT,
+    telephoneFixe MEDIUMINT,
+    probleme VARCHAR(255),
+    FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
+);
+
+CREATE TABLE IF NOT EXISTS Utilisateurs(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(255),
+    prenom VARCHAR(255),
+    motDePasseEncrypte VARCHAR(255),
+    adressEmail VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS NatureDeLaRencontre(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(255)
+);

@@ -1,0 +1,1 @@
+GRANT ALL ON refClient.* TO 'refClient'@'localhost';
