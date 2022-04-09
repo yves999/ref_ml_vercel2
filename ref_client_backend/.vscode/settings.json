@@ -1,5 +1,6 @@
 {
     "workbench.colorCustomizations": {
         "titleBar.activeBackground": "#014a27"
-    }
+    },
+    "cSpell.language": "en,fr",
 }
