@@ -2,4 +2,29 @@
   height: 100vh;
   display: grid;
   grid-template-rows: 4rem auto 4rem;
+  margin-inline: 5px auto;
+}
+
+#header {
+  border-bottom: 1px solid black;
+}
+
+#referentiel-container {
+  display: flex;
+  flex-direction: row;
+}
+
+app-arborescence {
+  width: 30%;
+  border-right: 1px solid black;
+  padding-inline: 1rem;
+}
+
+app-information-indicateurs {
+  width: 70%;
+  padding-inline: 1rem;
+}
+
+#footer {
+  border-top: 1px solid black;
 }

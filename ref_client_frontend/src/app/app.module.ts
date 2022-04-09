@@ -6,12 +6,14 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ArborescenceComponent } from './referentiel/arborescence/arborescence.component';
 import { ReferentielComponent } from './referentiel/referentiel.component';
+import { InformationIndicateursComponent } from './referentiel/information-indicateurs/information-indicateurs.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     ReferentielComponent,
     ArborescenceComponent,
+    InformationIndicateursComponent,
   ],
   imports: [
     BrowserModule,
