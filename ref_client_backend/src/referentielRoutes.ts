@@ -9,7 +9,7 @@ let router: Router = express.Router({ mergeParams: true });
 
 router.get('/allContacts', (_: Request, response: Response) => {
 
-  let query = `SELECT * FROM Contacts`
+  let query = `SELECT * FROM Contacts`;
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {

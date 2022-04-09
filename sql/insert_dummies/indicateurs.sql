@@ -1,0 +1,9 @@
+INSERT INTO indicateurs (famille, societe) VALUES ('ACROSS', 'societe1');
+INSERT INTO indicateurs (famille, societe) VALUES ('ACROSS', 'societe2');
+INSERT INTO indicateurs (famille, societe) VALUES ('ACROSS', 'societe3');
+INSERT INTO indicateurs (famille, societe) VALUES ('AFNOR', 'societe1');
+INSERT INTO indicateurs (famille, societe) VALUES ('AFNOR', 'societe2');
+INSERT INTO indicateurs (famille, societe) VALUES ('AFNOR', 'societe3');
+INSERT INTO indicateurs (famille, societe) VALUES ('AFFA', 'societe1');
+INSERT INTO indicateurs (famille, societe) VALUES ('AFFA', 'societe2');
+INSERT INTO indicateurs (famille, societe) VALUES ('AFFA', 'societe3');
