@@ -1,3 +1,4 @@
+import { debug } from 'console';
 import express, { Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from 'mysql2';
 import { database } from './databaseConnection';
@@ -12,10 +13,10 @@ router.get('/allContacts', (_: Request, response: Response) => {
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {
-      console.log(`[database]: on getting all contacts error: ${error}`);
+      console.error(`[database]: on getting all contacts error: ${error}`);
     }
     if (result.length == 0) {
-      console.log(`[database]: on getting all contacts error: no data retrieved`);
+      console.warn(`[database]: on getting all contacts warning: no data retrieved`);
     }
     response.send({
       message: 'Get all contacts',
