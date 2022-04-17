@@ -1,6 +1,8 @@
+import { FlatTreeControl } from '@angular/cdk/tree';
 import { Component, OnInit } from '@angular/core';
-import {FlatTreeControl, NestedTreeControl} from '@angular/cdk/tree';
-import {MatTreeNestedDataSource, MatTreeFlattener, MatTreeFlatDataSource} from '@angular/material/tree';
+import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree';
+import { ApiResponse } from '@sharedModels/api.models';
+import { Famille } from '@sharedModels/referentiel.models';
 import { ReferentielApiService } from '../referentiel-api.service';
 
 interface ArborescenceNode {
@@ -49,7 +51,7 @@ export class ArborescenceComponent implements OnInit {
   constructor(private apiService: ReferentielApiService) {
 
     this.apiService.getArborescenceData().subscribe(
-      (result: any) => {
+      (result: ApiResponse<Famille[]>)=> {
         this.dataSource.data = result.data;
     });
   }

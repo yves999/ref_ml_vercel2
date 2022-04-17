@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
+import { catchError, Observable, throwError } from 'rxjs';
+
+import { ApiResponse } from '@sharedModels/api.models';
+import { Famille } from '@sharedModels/referentiel.models'
 
 @Injectable({
   providedIn: 'root'
@@ -15,9 +18,9 @@ export class ReferentielApiService {
 
   }
 
-  getArborescenceData(): Observable<Object> {
+  getArborescenceData(): Observable<ApiResponse<Famille[]>> {
 
-    return this._http.get<any>(
+    return this._http.get<ApiResponse<Famille[]>>(
       `${this.baseURL}/societesParFamille`,
     )
   }
