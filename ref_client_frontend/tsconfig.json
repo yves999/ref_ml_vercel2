@@ -21,12 +21,20 @@
     "lib": [
       "es2020",
       "dom"
-    ]
+    ],
+    "paths": {
+      "@sharedModels/*": [
+        "../ref_client_backend/src/sharedModels/*"
+      ],
+      "typeorm": [
+        "node_modules/typeorm/typeorm-model-shim.js"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true
-  }
+  },
 }

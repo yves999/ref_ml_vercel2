@@ -2,23 +2,12 @@ import express, { Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from 'mysql2';
 import { database } from './databaseConnection';
 
-interface NewArborescenceStructure {
-  familleList: Famille[];
-}
+import {
+  Arborescence,
+  Famille,
+  FamilleSociete
+} from '@sharedModels/referentiel.models'
 
-interface Famille {
-  name: string,
-  children: Societe[]
-}
-
-interface Societe {
-  name: string
-}
-
-interface FamilleSociete {
-  famille: string,
-  societe: string
-}
 
 let router: Router = express.Router({ mergeParams: true });
 
@@ -65,8 +54,8 @@ router.get('/societesParFamille', (_: Request, response: Response) => {
 
 
 function reorganizeArborescenceData(
-  oldArborescenceData: RowDataPacket): NewArborescenceStructure {
-  let newArborescenceData: NewArborescenceStructure = {
+  oldArborescenceData: RowDataPacket): Arborescence {
+  let newArborescenceData: Arborescence = {
     familleList: []
   };
   oldArborescenceData.forEach((familleSociete: FamilleSociete) => {
@@ -88,7 +77,7 @@ function reorganizeArborescenceData(
       (famille: Famille) => {
         return famille.name == familleSociete.famille;
     })[0]
-    currentFamille.children.push({ name: familleSociete.societe });
+    currentFamille.children!.push({ name: familleSociete.societe });
   });
 
   return newArborescenceData;
