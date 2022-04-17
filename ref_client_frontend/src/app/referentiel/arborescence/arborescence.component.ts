@@ -51,7 +51,7 @@ export class ArborescenceComponent implements OnInit {
   constructor(private apiService: ReferentielApiService) {
 
     this.apiService.getArborescenceData().subscribe(
-      (result: ApiResponse<Famille[]>)=> {
+      (result: ApiResponse<Famille[]>) => {
         this.dataSource.data = result.data;
     });
   }
