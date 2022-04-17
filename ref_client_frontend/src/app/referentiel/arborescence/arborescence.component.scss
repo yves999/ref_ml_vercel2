@@ -1,0 +1,15 @@
+.familleName {
+  margin: 0 .5rem;
+}
+
+.societeName {
+  margin: 0 .5rem;
+}
+
+button[mat-icon-button] {
+
+
+  &:hover {
+    cursor: pointer;
+  }
+}

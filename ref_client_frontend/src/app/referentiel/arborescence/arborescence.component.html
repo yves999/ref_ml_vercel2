@@ -4,8 +4,10 @@
   <!-- This is the tree node template for leaf nodes -->
   <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
     <!-- use a disabled button to provide padding for tree leaf -->
-    <button mat-icon-button disabled></button>
-    {{node.name}}
+    <button mat-icon-button disabled>
+      <i class="fa fa-users"></i>
+    </button>
+    <p class="societeName">{{node.name}}</p>
   </mat-tree-node>
   <!-- This is the tree node template for expandable nodes -->
   <mat-tree-node *matTreeNodeDef="let node;when: hasChild" matTreeNodePadding>
@@ -15,6 +17,6 @@
         {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
       </mat-icon>
     </button>
-    {{node.name}}
+    <p class="familleName">{{node.name}}</p>
   </mat-tree-node>
 </mat-tree>
