@@ -8,8 +8,7 @@
     "test": "jest",
     "test:unit": "jest unit",
     "test:int": "jest int",
-    "test:coverage": "jest --coverage",
-    "prepare": "husky install"
+    "test:coverage": "jest --coverage"
   },
   "author": "Yves Lohier",
   "license": "ISC",
