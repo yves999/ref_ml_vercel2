@@ -23,5 +23,12 @@ export class ReferentielApiService {
     return this._http.get<ApiResponse<Famille[]>>(
       `${this.baseURL}/societesParFamille`,
     )
+      .pipe(
+        catchError((error) => {
+          console.error(error);
+          return throwError(() => error);
+        }
+      )
+    )
   }
 }
