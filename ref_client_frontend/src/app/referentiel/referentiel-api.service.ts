@@ -4,6 +4,7 @@ import { catchError, Observable, throwError } from 'rxjs';
 
 import { ApiResponse } from '@sharedModels/api.models';
 import { Famille } from '@sharedModels/referentiel.models'
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,10 @@ export class ReferentielApiService {
 
   constructor(private _http: HttpClient) {
 
-    this.baseURL = 'http://localhost:8000/referentiel';
+    let BACKEND_PORT = environment.backendConfiguration.PORT;
+    let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}/referentiel`;
 
   }
 
