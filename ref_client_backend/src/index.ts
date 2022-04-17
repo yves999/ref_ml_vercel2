@@ -1,14 +1,14 @@
 import express, { Express } from 'express';
 import dotenv from 'dotenv';
 
-import { contactRoutes} from './referentielRoutes';
+import { referentielRoutes } from './referentielRoutes';
 
 dotenv.config();
 
 const app: Express = express();
 const PORT: string | undefined = process.env.BACKEND_PORT;
 
-app.use('/referentiel', contactRoutes);
+app.use('/referentiel', referentielRoutes);
 
 app.listen(PORT, () => {
   console.log(`[server]: ref_client_backend is running on port ${PORT}`

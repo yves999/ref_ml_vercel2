@@ -1,6 +1,18 @@
 import { Component, OnInit } from '@angular/core';
-import {NestedTreeControl} from '@angular/cdk/tree';
-import {MatTreeNestedDataSource} from '@angular/material/tree';
+import {FlatTreeControl, NestedTreeControl} from '@angular/cdk/tree';
+import {MatTreeNestedDataSource, MatTreeFlattener, MatTreeFlatDataSource} from '@angular/material/tree';
+import { ReferentielApiService } from '../referentiel-api.service';
+
+interface ArborescenceNode {
+  name: string;
+  children?: ArborescenceNode[]
+}
+
+interface FlatArborescenceNode {
+  expandable: boolean;
+  name: string;
+  level: number;
+}
 
 @Component({
   selector: 'app-arborescence',
@@ -9,9 +21,44 @@ import {MatTreeNestedDataSource} from '@angular/material/tree';
 })
 export class ArborescenceComponent implements OnInit {
 
-  constructor() { }
+
+  private _transformer = (node: ArborescenceNode, level: number) => {
+    return {
+      expandable: !!node.children && node.children.length > 0,
+      name: node.name,
+      level: level,
+    };
+  };
+
+  treeControl = new FlatTreeControl<FlatArborescenceNode>(
+    node => node.level,
+    node => node.expandable,
+  );
+
+  treeFlattener = new MatTreeFlattener(
+    this._transformer,
+    node => node.level,
+    node => node.expandable,
+    node => node.children,
+  );
+
+  dataSource = new MatTreeFlatDataSource(
+    this.treeControl, this.treeFlattener
+  );
+
+  constructor(private apiService: ReferentielApiService) {
+
+    this.apiService.getArborescenceData().subscribe(
+      (result: any) => {
+        this.dataSource.data = result.data;
+    });
+  }
+
+  hasChild = (_: number, node: FlatArborescenceNode) => node.expandable;
 
   ngOnInit(): void {
+
   }
+
 
 }
