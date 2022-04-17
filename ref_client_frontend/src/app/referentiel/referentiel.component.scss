@@ -13,13 +13,13 @@
   display: flex;
 }
 
-app-arborescence {
+.arborescence-container {
   width: 13rem;
   border-right: 1px solid black;
   padding-inline: 1rem;
 }
 
-app-information-indicateurs {
+.information-indicateurs-container {
   width: auto;
   padding-inline: 1rem;
 }
