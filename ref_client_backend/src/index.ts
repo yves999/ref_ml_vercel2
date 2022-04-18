@@ -1,3 +1,4 @@
+import cors from 'cors';
 import express, { Express } from 'express';
 import dotenv from 'dotenv';
 
@@ -7,6 +8,8 @@ dotenv.config();
 
 const app: Express = express();
 const PORT: string | undefined = process.env.BACKEND_PORT;
+
+app.use(cors());
 
 app.use('/referentiel', referentielRoutes);
 
