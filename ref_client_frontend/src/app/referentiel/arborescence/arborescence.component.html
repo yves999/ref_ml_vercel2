@@ -4,7 +4,12 @@
   <!-- This is the tree node template for leaf nodes -->
   <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
     <!-- use a disabled button to provide padding for tree leaf -->
-    <button mat-icon-button disabled>
+    <!-- This node.id is the specific id of the society -->
+    <button
+      [id]="node.id"
+      mat-icon-button
+      (click)="onClickSociete($event)"
+      [ngClass]="node.id === selectedSocieteId? 'selectedSociete': ''">
       <i class="fa fa-users"></i>
     </button>
     <p class="societeName">{{node.name}}</p>

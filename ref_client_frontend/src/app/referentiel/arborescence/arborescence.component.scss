@@ -8,8 +8,19 @@
 
 button[mat-icon-button] {
 
+  &>i {
+    color: grey;
+  }
 
   &:hover {
     cursor: pointer;
+    background-color: lightgray;
+  }
+}
+
+.selectedSociete {
+  & + .societeName {
+    text-decoration: underline;
+    font-weight: bold;
   }
 }
