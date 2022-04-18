@@ -11,7 +11,7 @@
     "skipLibCheck": true, /* Skip type checking all .d.ts files. */
     "paths": {
       "@sharedModels/*": [
-        "src/sharedModels/*"
+        "src/models/*"
       ],
     }
   },

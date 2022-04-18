@@ -1,57 +1,44 @@
 import express, { Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from 'mysql2';
-import { database } from './databaseConnection';
+import { database } from '../databaseConnection';
 
 import {
   Arborescence,
   Famille,
-  FamilleSociete
-} from '@sharedModels/referentiel.models'
+  FamilleSociete,
+  SocietesParId
+} from '@sharedModels/societe.models'
+import { info } from 'console';
 
 
 let router: Router = express.Router({ mergeParams: true });
-
-router.get('/allContacts', (_: Request, response: Response) => {
-
-  let query = `SELECT * FROM Contacts`;
-
-  database.query(query, (error: QueryError, result: RowDataPacket) => {
-    if (error) {
-      console.error(`[database]: on getting all contacts error: ${error}`);
-    }
-    if (result.length == 0) {
-      console.warn(`[database]: on getting all contacts warning: no data retrieved`);
-    }
-    response.send({
-      message: 'Get all contacts',
-      data: result,
-    })
-  })
-})
 
 router.get('/societesParFamille', (_: Request, response: Response) => {
 
   console.info('[get]: societesParFamille');
 
-  let query = `SELECT famille, societe FROM Indicateurs ORDER BY famille, societe`;
+  let query = `
+    SELECT id AS societeId, societe, famille
+    FROM Indicateurs
+    ORDER BY famille, societe
+  `;
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {
-      console.error(`[database]: on getting data for arborescence error: ${error}`);
+      console.error(`[database]: on getting societesParFamille error: ${error}`);
     }
     if (result.length == 0) {
-      console.warn(`[database]: on getting for arborescence warning: no data retrieved`);
+      console.warn(`[database]: on getting societesParFamille warning: no data retrieved`);
     }
 
     let newArborescenceData = reorganizeArborescenceData(result);
 
     response.send({
-      message: 'Get data for arborescence',
+      message: 'Get societesParFamille',
       data:  newArborescenceData.familleList,
     })
   })
 })
-
 
 function reorganizeArborescenceData(
   oldArborescenceData: RowDataPacket): Arborescence {
@@ -68,6 +55,7 @@ function reorganizeArborescenceData(
     if (currentFamilles.length == 0) {
       let newFamille: Famille = {
         name: familleSociete.famille,
+        id: Infinity,
         children: [],
       }
       newArborescenceData.familleList.push(newFamille);
@@ -77,11 +65,46 @@ function reorganizeArborescenceData(
       (famille: Famille) => {
         return famille.name == familleSociete.famille;
     })[0]
-    currentFamille.children!.push({ name: familleSociete.societe });
+    currentFamille.children!.push({
+      id: familleSociete.societeId,
+      name: familleSociete.societe
+    });
   });
 
   return newArborescenceData;
 }
 
-export { router as referentielRoutes };
+router.get('/societesParId', (_: Request, response: Response) => {
 
+  console.info('[get]: societesParId');
+
+  let query = `
+    SELECT id AS societeId, societe, famille
+    FROM Indicateurs
+    ORDER BY id
+  `;
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting societesParId error: ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting societesParId warning: no data retrieved`);
+    }
+
+    let transformedResult: SocietesParId = {};
+    result.forEach((familleSociete: FamilleSociete) => {
+      transformedResult[familleSociete.societeId] = {
+        famille: familleSociete.famille,
+        name: familleSociete.societe
+      }
+    });
+
+    response.send({
+      message: 'Get societesParId',
+      data:  transformedResult,
+    })
+  })
+})
+
+export { router as societesRoutes };

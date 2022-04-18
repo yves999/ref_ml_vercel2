@@ -24,7 +24,7 @@
     ],
     "paths": {
       "@sharedModels/*": [
-        "../ref_client_backend/src/sharedModels/*"
+        "../ref_client_backend/src/models/*"
       ],
       "typeorm": [
         "node_modules/typeorm/typeorm-model-shim.js"
