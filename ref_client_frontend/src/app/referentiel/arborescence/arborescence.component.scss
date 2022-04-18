@@ -19,6 +19,9 @@ button[mat-icon-button] {
 }
 
 .selectedSociete {
+
+  background-color: lightgray;
+
   & + .societeName {
     text-decoration: underline;
     font-weight: bold;
