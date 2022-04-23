@@ -8,7 +8,6 @@ import {
   FamilleSociete,
   SocietesParId
 } from '@sharedModels/societe.models'
-import { info } from 'console';
 
 
 let router: Router = express.Router({ mergeParams: true });
