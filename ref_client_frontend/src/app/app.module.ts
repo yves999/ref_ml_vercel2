@@ -9,16 +9,15 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ArborescenceComponent } from './referentiel/arborescence/arborescence.component';
-import { InformationIndicateursComponent } from './referentiel/information-indicateurs/information-indicateurs.component';
+import { OngletsComponent } from './referentiel/onglets/onglets.component';
 import { ReferentielComponent } from './referentiel/referentiel.component';
-
 
 @NgModule({
   declarations: [
     AppComponent,
     ArborescenceComponent,
-    InformationIndicateursComponent,
     ReferentielComponent,
+    OngletsComponent,
   ],
   imports: [
     AppRoutingModule,
