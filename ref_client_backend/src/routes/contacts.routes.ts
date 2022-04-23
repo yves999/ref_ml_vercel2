@@ -30,4 +30,26 @@ router.get('/contactsOfSociete/:societeId', (request: Request, response: Respons
   })
 });
 
+router.delete('/:contactId', (request: Request, response: Response) => {
+
+  let contactId: string = request.params.contactId;
+
+  console.info(`[delete]: contact ${contactId}`);
+
+  let query = `
+    DELETE
+    FROM Contacts
+    WHERE id = ${contactId}
+  `;
+
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on deleting ${contactId} error: ${error}`);
+    }
+    response.send({
+      message: `contact ${contactId} deleted`,
+    })
+  })
+});
+
 export { router as contactsRoutes };
