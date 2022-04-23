@@ -60,25 +60,35 @@ export class ContactsPartenairesComponent implements OnInit {
 
   }
 
-  async ngOnInit(): Promise<void> {
-    this.apiService.societesByID.subscribe(
+  ngOnInit(): void {
+    this.apiService.societesById.subscribe(
       (societesParId: SocietesParId) => this.societesById = societesParId
     );
-
     this.referentielInternalService.selectedSocieteId.subscribe(
       (selectedSocieteId: number) => {
         this.selectedSocieteId = selectedSocieteId;
-        let societeInformation = this.societesById[this.selectedSocieteId];
-        if (societeInformation && 'name' in societeInformation) {
-          this.selectedSocieteName = societeInformation.name;
-          this.selectedFamilleName = societeInformation.famille;
-        }
+        this.getSocieteInformation();
+        this.getContactsInformation();
       }
     );
 
-    this.apiService.getContactsOfSociete(1).subscribe(
+  }
+  getContactsInformation(): void {
+    if (this.selectedSocieteId == Infinity) {
+      return
+    }
+    this.apiService.getContactsOfSociete(this.selectedSocieteId).subscribe(
       (contacts: Contact[]) => this.contactsData = contacts
     );
+  }
+
+  getSocieteInformation(): void {
+    let societeInformation = this.societesById[this.selectedSocieteId];
+    if (societeInformation && 'name' in societeInformation) {
+      this.selectedSocieteName = societeInformation.name;
+      this.selectedFamilleName = societeInformation.famille;
+    }
+
 
   }
 
