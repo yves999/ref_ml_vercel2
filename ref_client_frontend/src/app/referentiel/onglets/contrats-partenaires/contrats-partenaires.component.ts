@@ -1,9 +1,42 @@
 import { Component, OnInit } from '@angular/core';
 import { SocietesParId } from '@sharedModels/societe.models';
-import { firstValueFrom, lastValueFrom } from 'rxjs';
 import { ReferentielApiService } from '../../referentiel-api.service';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 
+
+export interface Contact {
+  nom: string;
+  prenom: string;
+  fonction: string;
+  direction: string;
+  email: string;
+  telephoneMobile: string;
+  telephoneFixe: string;
+  probleme: string;
+}
+
+const CONTACTS_DATA: Contact[] = [
+  {
+    nom: "Lohier",
+    prenom: "Michael",
+    fonction: "Développeur",
+    direction: "Logiciels",
+    email: "michael@boss.com",
+    telephoneMobile: "06.07.35.23.65",
+    telephoneFixe: "01.34.64.67.34",
+    probleme: "aucun"
+  },
+  {
+    nom: "Lohier",
+    prenom: "Michael",
+    fonction: "Développeur",
+    direction: "Logiciels",
+    email: "michael@boss.com",
+    telephoneMobile: "06.07.35.23.65",
+    telephoneFixe: "01.34.64.67.34",
+    probleme: "aucun"
+  },
+];
 @Component({
   selector: 'app-contrats-partenaires',
   templateUrl: './contrats-partenaires.component.html',
@@ -15,6 +48,19 @@ export class ContratsPartenairesComponent implements OnInit {
   selectedSocieteId: number = Infinity;
   selectedSocieteName: string = '';
   selectedFamilleName: string = '';
+
+  displayedColumns: string[] = [
+    'nom',
+    'prenom',
+    'fonction',
+    'direction',
+    'email',
+    'telephoneMobile',
+    'telephoneFixe',
+    'probleme',
+    'buttons',
+  ];
+  dataSource = CONTACTS_DATA;
 
   constructor(
     private apiService: ReferentielApiService,

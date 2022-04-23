@@ -1,0 +1,35 @@
+table {
+  width: 100%;
+}
+
+.buttonsForContact {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  width: 80%;
+  margin-inline: auto;
+}
+
+.deleteButton {
+  border-radius: .5rem;
+  border-color: #DC3544;
+  color: #DC3544;
+
+  &:hover {
+    cursor: pointer;
+    background-color: #DC3544;
+    color: white;
+  }
+}
+
+.editButton {
+  border-radius: .5rem;
+  border-color: #2D7BFF;
+  color: #2D7BFF;
+
+  &:hover {
+    cursor: pointer;
+    background-color: #2D7BFF;
+    color: white;
+  }
+}
