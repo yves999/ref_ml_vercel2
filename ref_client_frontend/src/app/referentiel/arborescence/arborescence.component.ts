@@ -70,7 +70,7 @@ export class ArborescenceComponent implements OnInit {
       this.loadArborescenceData(),
       this.loadSocieteById(),
     ]).then(_ => {
-      this.loadParametersFromRoute()
+      this.loadParametersFromRoute();
     })
 
     this.referentielInternalService.selectedSocieteId.subscribe(
@@ -81,23 +81,23 @@ export class ArborescenceComponent implements OnInit {
 
   async loadArborescenceData(): Promise<void> {
     const dataSource$ = this.apiService.getArborescenceData();
-    this.dataSource.data = await lastValueFrom(dataSource$)
+    this.dataSource.data = await lastValueFrom(dataSource$);
   }
 
   async loadSocieteById(): Promise<void> {
     const societeById$ = this.apiService.getSocietesParId();
-    this.societesParId = await lastValueFrom(societeById$)
+    this.societesParId = await lastValueFrom(societeById$);
   }
 
   loadParametersFromRoute(): void {
     this.route.queryParams.subscribe(
       (urlParameters: Params) => {
-        this.updateSocieteIdIfInUrlParameters(urlParameters)
+        this.updateSocieteIdIfInUrlParameters(urlParameters);
         this.selectFamilleNameWithSocieteId(this.selectedSocieteId);
         // Expand the famille (node) with the selectedFamilleName
         this.expandFamilleWithName(this.selectedFamilleName);
         // Select the right societe
-        this.addSelectedSocieteClass()
+        this.addSelectedSocieteClass();
       })
   }
 
@@ -110,7 +110,7 @@ export class ArborescenceComponent implements OnInit {
   }
 
   selectFamilleNameWithSocieteId(societeId: number): void {
-    let selectedSocieteInformation = this.societesParId[societeId]
+    let selectedSocieteInformation = this.societesParId[societeId];
     if (selectedSocieteInformation && "famille" in selectedSocieteInformation) {
       this.selectedFamilleName = selectedSocieteInformation.famille
     }
@@ -128,7 +128,7 @@ export class ArborescenceComponent implements OnInit {
   ngOnInit(): void {}
 
   onClickSociete(event: MouseEvent): void {
-    this.removeSelectedSocieteClassIfExists()
+    this.removeSelectedSocieteClassIfExists();
     let target: HTMLElement = event.target as HTMLElement;
     let clickedSocieteId: number = Number(target.parentElement?.id as string);
     // Set the value of selectedChild
