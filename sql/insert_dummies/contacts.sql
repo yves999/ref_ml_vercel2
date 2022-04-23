@@ -13,13 +13,13 @@ INSERT INTO Contacts
     VALUES
     (
         1,
-        'Michael',
         'Lohier',
+        'Michael',
         'Ingenieur',
         'Paul Employe',
         'michael@codeur.com',
-        '0641236589',
-        '0123654779',
+        '0641936589',
+        '0123354779',
         'Pas content, pas dormi'
     );
 
@@ -38,12 +38,12 @@ INSERT INTO Contacts
     VALUES
     (
         1,
-        'Yves',
         'Lohier',
+        'Yves',
         'Ingenieur',
         'Paul Pas Employe',
         'yves@codeur.com',
-        '0641236590',
+        '0641239590',
         '0123654779',
         'Pas content, pas couru'
     );
@@ -63,13 +63,13 @@ INSERT INTO Contacts
     VALUES
     (
         2,
-        'Pascal',
         'Durand',
+        'Pascal',
         'Manager',
         'Paul Emploie',
         'pascal@codeur.com',
-        '0641236589',
-        '0123654779',
+        '0647236589',
+        '0123624779',
         'Pas content, pas dormi'
     );
 
@@ -88,12 +88,12 @@ INSERT INTO Contacts
     VALUES
     (
         1,
-        'Dominique',
         'Michou',
+        'Dominique',
         'Manager',
         'Paul Empoloie pas',
         'dodo@codeur.com',
-        '0641236590',
-        '0123654779',
+        '0661236590',
+        '0123654772',
         'Pas contente'
     );
