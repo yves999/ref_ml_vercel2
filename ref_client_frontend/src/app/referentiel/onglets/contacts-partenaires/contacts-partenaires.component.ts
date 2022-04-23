@@ -1,19 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { Contact } from '@sharedModels/contact.models';
 import { SocietesParId } from '@sharedModels/societe.models';
 import { ReferentielApiService } from '../../referentiel-api.service';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 
-
-export interface Contact {
-  nom: string;
-  prenom: string;
-  fonction: string;
-  direction: string;
-  email: string;
-  telephoneMobile: string;
-  telephoneFixe: string;
-  probleme: string;
-}
 
 const CONTACTS_DATA: Contact[] = [
   {
@@ -60,7 +50,8 @@ export class ContactsPartenairesComponent implements OnInit {
     'probleme',
     'buttons',
   ];
-  dataSource = CONTACTS_DATA;
+
+  contactsData: Contact[] = [];
 
   constructor(
     private apiService: ReferentielApiService,
@@ -83,6 +74,10 @@ export class ContactsPartenairesComponent implements OnInit {
           this.selectedFamilleName = societeInformation.famille;
         }
       }
+    );
+
+    this.apiService.getContactsOfSociete(1).subscribe(
+      (contacts: Contact[]) => this.contactsData = contacts
     );
 
   }

@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ApiResponse } from '@sharedModels/api.models';
+import { Contact } from '@sharedModels/contact.models';
 import { Famille, SocietesParId } from '@sharedModels/societe.models';
 import { BehaviorSubject, catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
@@ -20,14 +21,14 @@ export class ReferentielApiService {
     let BACKEND_PORT = environment.backendConfiguration.PORT;
     let BACKEND_HOST = environment.backendConfiguration.HOST;
 
-    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}/societes`;
+    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
   }
 
   getArborescenceData(): Observable<Famille[]> {
 
     return this.http.get<ApiResponse<Famille[]>>(
-      `${this.baseURL}/societesParFamille`,
+      `${this.baseURL}/societes/societesParFamille`,
     )
     .pipe(
         map(response => response.data),
@@ -40,7 +41,7 @@ export class ReferentielApiService {
 
   getSocietesParId(): Observable<SocietesParId> {
     return this.http.get<ApiResponse<SocietesParId>>(
-      `${this.baseURL}/societesParId`,
+      `${this.baseURL}/societes/societesParId`,
     )
       .pipe(
         map(response => response.data),
@@ -53,6 +54,19 @@ export class ReferentielApiService {
 
   storeSocietesById(societesById: SocietesParId): void {
     this.societesByIdSource.next(societesById);
+  }
+
+  getContactsOfSociete(societeId: number): Observable<Contact[]> {
+    return this.http.get<ApiResponse<Contact[]>>(
+      `${this.baseURL}/contacts/contactsOfSociete/${societeId}`
+    )
+      .pipe(
+        map(response => response.data),
+        catchError((error) => {
+          console.error(error);
+          return throwError(() => error);
+        })
+      )
   }
 }
 

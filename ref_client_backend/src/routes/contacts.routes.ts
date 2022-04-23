@@ -4,19 +4,28 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
-router.get('/allContacts', (_: Request, response: Response) => {
+router.get('/contactsOfSociete/:societeId', (request: Request, response: Response) => {
 
-  let query = `SELECT * FROM Contacts`;
+  let societeId: string = request.params.societeId;
+
+  console.info(`[get]: contactsOfSociete ${societeId}`);
+
+
+  let query = `
+    SELECT *
+    FROM Contacts
+    WHERE indicateurId = ${societeId}
+  `;
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {
-      console.error(`[database]: on getting all contacts error: ${error}`);
+      console.error(`[database]: on getting contacts of societe ${societeId} error: ${error}`);
     }
     if (result.length == 0) {
-      console.warn(`[database]: on getting all contacts warning: no data retrieved`);
+      console.warn(`[database]: on getting contacts of societe ${societeId}: no data retrieved`);
     }
     response.send({
-      message: 'Get all contacts',
+      message: `contacts of societe ${societeId}`,
       data: result,
     })
   })

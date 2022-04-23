@@ -3,7 +3,7 @@
   <b>{{ selectedSocieteName }} - {{ selectedFamilleName }}</b>
 </h1>
 
-<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+<table mat-table [dataSource]="contactsData" class="mat-elevation-z8">
   <!-- "Nom" Column -->
   <ng-container matColumnDef="nom">
     <th mat-header-cell *matHeaderCellDef> Nom </th>
