@@ -10,7 +10,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ArborescenceComponent } from './referentiel/arborescence/arborescence.component';
-import { ContratsPartenairesComponent } from './referentiel/onglets/contrats-partenaires/contrats-partenaires.component';
+import { ContactsPartenairesComponent } from './referentiel/onglets/contacts-partenaires/contacts-partenaires.component';
 import { OngletsComponent } from './referentiel/onglets/onglets.component';
 import { ReferentielComponent } from './referentiel/referentiel.component';
 
@@ -20,7 +20,7 @@ import { ReferentielComponent } from './referentiel/referentiel.component';
     ArborescenceComponent,
     ReferentielComponent,
     OngletsComponent,
-    ContratsPartenairesComponent,
+    ContactsPartenairesComponent,
   ],
   imports: [
     AppRoutingModule,

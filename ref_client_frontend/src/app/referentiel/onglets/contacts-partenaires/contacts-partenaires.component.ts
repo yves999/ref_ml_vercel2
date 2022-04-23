@@ -38,11 +38,11 @@ const CONTACTS_DATA: Contact[] = [
   },
 ];
 @Component({
-  selector: 'app-contrats-partenaires',
-  templateUrl: './contrats-partenaires.component.html',
-  styleUrls: ['./contrats-partenaires.component.scss']
+  selector: 'app-contacts-partenaires',
+  templateUrl: './contacts-partenaires.component.html',
+  styleUrls: ['./contacts-partenaires.component.scss']
 })
-export class ContratsPartenairesComponent implements OnInit {
+export class ContactsPartenairesComponent implements OnInit {
 
   societesById: SocietesParId = {};
   selectedSocieteId: number = Infinity;
