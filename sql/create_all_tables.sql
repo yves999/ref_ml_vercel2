@@ -23,11 +23,11 @@ CREATE TABLE IF NOT EXISTS Contacts(
     indicateurId INT,
     nom VARCHAR(255),
     prenom VARCHAR(255),
-    fonctionContact VARCHAR(255),
+    fonction VARCHAR(255),
     direction VARCHAR(255),
-    adressEmail VARCHAR(255),
-    telephoneMobile MEDIUMINT,
-    telephoneFixe MEDIUMINT,
+    email NVARCHAR(320),
+    telephoneMobile VARCHAR(255),
+    telephoneFixe VARCHAR(255),
     probleme VARCHAR(255),
     FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
 );
@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS Utilisateurs(
     nom VARCHAR(255),
     prenom VARCHAR(255),
     motDePasseEncrypte VARCHAR(255),
-    adressEmail VARCHAR(255)
+    email VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS NatureDeLaRencontre(
