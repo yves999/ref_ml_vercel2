@@ -14,7 +14,7 @@ export class ReferentielApiService {
 
   baseURL: string;
   societesByIdSource = new BehaviorSubject<SocietesParId>({});
-  societesByID = this.societesByIdSource.asObservable();
+  societesById = this.societesByIdSource.asObservable();
 
   constructor(private http: HttpClient) {
 

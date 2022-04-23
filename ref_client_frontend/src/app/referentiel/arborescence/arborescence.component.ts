@@ -76,7 +76,7 @@ export class ArborescenceComponent implements OnInit {
       (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
     );
 
-    this.apiService.societesByID.subscribe(
+    this.apiService.societesById.subscribe(
       (societesParId: SocietesParId) => this.societesParId = societesParId
     );
   }
