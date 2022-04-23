@@ -1,12 +1,11 @@
 import { FlatTreeControl } from '@angular/cdk/tree';
 import { Component, OnInit } from '@angular/core';
 import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree';
-import { ApiResponse } from '@sharedModels/api.models';
-import { Famille, SocietesParId } from '@sharedModels/societe.models';
+import { ActivatedRoute, Params, Router } from '@angular/router';
+import { SocietesParId } from '@sharedModels/societe.models';
+import { lastValueFrom } from 'rxjs';
 import { ReferentielApiService } from '../referentiel-api.service';
 import { ReferentielInternalService } from '../referentiel-internal.service';
-import { ActivatedRoute, Params, Router } from '@angular/router';
-import { lastValueFrom, of } from 'rxjs';
 
 
 interface ArborescenceNode {
