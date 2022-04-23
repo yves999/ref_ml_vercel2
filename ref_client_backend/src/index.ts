@@ -7,14 +7,17 @@ import { societesRoutes } from './routes/societes.routes';
 dotenv.config();
 
 const app: Express = express();
-const PORT: string | undefined = process.env.BACKEND_PORT;
+const BACKEND_PORT: string | undefined = process.env.BACKEND_PORT;
+const FRONTEND_ADDRESS: string | undefined = process.env.FRONTEND_ADDRESS;
+const FRONTEND_PORT: string | undefined = process.env.FRONTEND_PORT;
 
-app.use(cors());
+// Authorize the frontend to send requests to the backend
+app.use(cors({ origin: `http://${FRONTEND_ADDRESS}:${FRONTEND_PORT}` }));
 
 app.use('/societes', societesRoutes );
 app.use('/contacts', contactsRoutes );
 
-app.listen(PORT, () => {
-  console.log(`[server]: ref_client_backend is running on port ${PORT}`
+app.listen(BACKEND_PORT, () => {
+  console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
   );
 });
