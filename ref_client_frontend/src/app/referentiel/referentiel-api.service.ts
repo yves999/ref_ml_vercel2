@@ -56,6 +56,7 @@ export class ReferentielApiService {
     this.societesByIdSource.next(societesById);
   }
 
+  // Contacts functions
   getContactsOfSociete(societeId: number): Observable<Contact[]> {
     return this.http.get<ApiResponse<Contact[]>>(
       `${this.baseURL}/contacts/contactsOfSociete/${societeId}`
@@ -67,6 +68,12 @@ export class ReferentielApiService {
           return throwError(() => error);
         })
       )
+  }
+
+  deleteContact(contactId: number): Observable<Object>  {
+    return this.http.delete(
+      `${this.baseURL}/contacts/${contactId}`
+    )
   }
 }
 

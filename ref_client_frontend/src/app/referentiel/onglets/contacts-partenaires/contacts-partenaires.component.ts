@@ -68,12 +68,12 @@ export class ContactsPartenairesComponent implements OnInit {
       (selectedSocieteId: number) => {
         this.selectedSocieteId = selectedSocieteId;
         this.getSocieteInformation();
-        this.getContactsInformation();
+        this.updateContactsInformation();
       }
     );
 
   }
-  getContactsInformation(): void {
+  updateContactsInformation(): void {
     if (this.selectedSocieteId == Infinity) {
       return
     }
@@ -88,8 +88,11 @@ export class ContactsPartenairesComponent implements OnInit {
       this.selectedSocieteName = societeInformation.name;
       this.selectedFamilleName = societeInformation.famille;
     }
+  }
 
-
+  deleteContact(contactId: number) {
+    this.apiService.deleteContact(contactId).subscribe();
+    this.updateContactsInformation();
   }
 
 }

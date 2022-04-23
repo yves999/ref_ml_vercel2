@@ -57,7 +57,10 @@
     <th mat-header-cell *matHeaderCellDef>  </th>
     <td mat-cell *matCellDef="let  contact">
       <div class="buttonsForContact">
-        <button class="deleteButton" aria-label="Delete Contact Button">
+        <button
+          class="deleteButton"
+          aria-label="Delete Contact Button"
+          (click)="deleteContact(contact.id)">
           <mat-icon>delete</mat-icon>
         </button>
         <button class="editButton" aria-label="Edit Contact Button">
