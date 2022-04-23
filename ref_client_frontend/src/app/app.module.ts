@@ -11,6 +11,7 @@ import { AppComponent } from './app.component';
 import { ArborescenceComponent } from './referentiel/arborescence/arborescence.component';
 import { OngletsComponent } from './referentiel/onglets/onglets.component';
 import { ReferentielComponent } from './referentiel/referentiel.component';
+import { ContratsPartenairesComponent } from './referentiel/onglets/contrats-partenaires/contrats-partenaires.component';
 
 @NgModule({
   declarations: [
@@ -18,6 +19,7 @@ import { ReferentielComponent } from './referentiel/referentiel.component';
     ArborescenceComponent,
     ReferentielComponent,
     OngletsComponent,
+    ContratsPartenairesComponent,
   ],
   imports: [
     AppRoutingModule,
