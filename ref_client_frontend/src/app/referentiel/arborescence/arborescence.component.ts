@@ -77,6 +77,9 @@ export class ArborescenceComponent implements OnInit {
       (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
     );
 
+    this.apiService.societesByID.subscribe(
+      (societesParId: SocietesParId) => this.societesParId = societesParId
+    );
   }
 
   async loadArborescenceData(): Promise<void> {
@@ -87,6 +90,7 @@ export class ArborescenceComponent implements OnInit {
   async loadSocieteById(): Promise<void> {
     const societeById$ = this.apiService.getSocietesParId();
     this.societesParId = await lastValueFrom(societeById$);
+    this.apiService.storeSocietesById(this.societesParId);
   }
 
   loadParametersFromRoute(): void {

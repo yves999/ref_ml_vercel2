@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ApiResponse } from '@sharedModels/api.models';
 import { Famille, SocietesParId } from '@sharedModels/societe.models';
-import { catchError, map, Observable, throwError } from 'rxjs';
+import { BehaviorSubject, catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 
@@ -12,6 +12,8 @@ import { environment } from 'src/environments/environment';
 export class ReferentielApiService {
 
   baseURL: string;
+  societesByIdSource = new BehaviorSubject<SocietesParId>({});
+  societesByID = this.societesByIdSource.asObservable();
 
   constructor(private http: HttpClient) {
 
@@ -47,6 +49,10 @@ export class ReferentielApiService {
           return throwError(() => error);
         })
       )
+  }
+
+  storeSocietesById(societesById: SocietesParId): void {
+    this.societesByIdSource.next(societesById);
   }
 }
 
