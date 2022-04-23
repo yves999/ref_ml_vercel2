@@ -10,7 +10,6 @@ router.get('/contactsOfSociete/:societeId', (request: Request, response: Respons
 
   console.info(`[get]: contactsOfSociete ${societeId}`);
 
-
   let query = `
     SELECT *
     FROM Contacts
