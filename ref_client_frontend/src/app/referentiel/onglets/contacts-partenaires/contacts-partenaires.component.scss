@@ -1,35 +1,63 @@
 table {
-  width: 100%;
+  table-layout: fixed;
+  width: 90%;
 }
 
-.buttonsForContact {
+.buttons-on-click, .buttons-on-not-click {
   display: flex;
   justify-content: center;
   gap: .5rem;
-  width: 80%;
+  width: 50%;
   margin-inline: auto;
 }
 
-.deleteButton {
+.table-button {
   border-radius: .5rem;
+  border-width: .2rem;
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.delete-button {
   border-color: #DC3544;
   color: #DC3544;
 
   &:hover {
-    cursor: pointer;
     background-color: #DC3544;
     color: white;
   }
 }
 
-.editButton {
-  border-radius: .5rem;
+.edit-button, .save-button {
   border-color: #2D7BFF;
   color: #2D7BFF;
 
   &:hover {
-    cursor: pointer;
     background-color: #2D7BFF;
     color: white;
+  }
+}
+
+.cancel-button {
+  border-color: #FAB614;
+  color: #FAB614;
+
+  &:hover {
+    background-color: #FAB614;
+    color: white;
+  }
+}
+
+.clicked-contact-cell {
+  background-color: #63AAE9;
+}
+
+
+input[type="text"] {
+  background-color: #63AAE9;
+  border: none;
+  &:focus {
+    outline: none;
   }
 }

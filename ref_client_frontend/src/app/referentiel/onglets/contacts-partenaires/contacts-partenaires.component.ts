@@ -15,6 +15,7 @@ export class ContactsPartenairesComponent implements OnInit {
   selectedSocieteId: number = Infinity;
   selectedSocieteName: string = '';
   selectedFamilleName: string = '';
+  selectedContactId: number = Infinity;
 
   displayedColumns: string[] = [
     'nom',
@@ -72,4 +73,16 @@ export class ContactsPartenairesComponent implements OnInit {
     this.updateContactsInformation();
   }
 
+  onClickEditContact(clickedContactId: number) {
+    console.log('Edit contact', clickedContactId);
+    this.selectedContactId = clickedContactId;
+  }
+
+  onClickSaveChanges(clickedContactId: number) {
+    console.log('Save contact', clickedContactId);
+  }
+
+  onClickCancelChanges() {
+    this.selectedContactId = Infinity;
+  }
 }
