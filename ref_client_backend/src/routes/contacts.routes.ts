@@ -49,7 +49,39 @@ router.delete('/:contactId', (request: Request, response: Response) => {
     response.send({
       message: `contact ${contactId} deleted`,
     })
-  })
+  });
+});
+
+router.put('/:contactId', (request: Request, response: Response) => {
+
+  let contactId: string = request.params['contactId'];
+
+  console.info(`[put]: contact ${contactId}`);
+
+  let query = `
+  UPDATE Contacts
+  SET
+    nom = '${request.body['nom']}',
+    prenom = '${request.body['prenom']}',
+    fonction = '${request.body['fonction']}',
+    direction = '${request.body['direction']}',
+    telephoneMobile = '${request.body['telephoneMobile']}',
+    telephoneFixe = '${request.body['telephoneFixe']}',
+    probleme = '${request.body['probleme']}'
+  WHERE
+    id = ${request.params['contactId']}
+  `
+
+  console.info(`[put]: contact ${contactId}`);
+
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on updating ${contactId} error: ${error}`);
+    }
+    response.send({
+      message: `contact ${contactId} updated`,
+    })
+  });
 });
 
 export { router as contactsRoutes };
