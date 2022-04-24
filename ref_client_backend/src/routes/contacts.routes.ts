@@ -84,4 +84,43 @@ router.put('/:contactId', (request: Request, response: Response) => {
   });
 });
 
+router.post('/', (request: Request, response: Response) => {
+
+  console.info(`[post]: contact`);
+
+  let query = `
+    INSERT INTO Contacts
+      (
+        nom,
+        prenom,
+        fonction,
+        direction,
+        telephoneMobile,
+        telephoneFixe,
+        probleme,
+        indicateurId
+      )
+    VALUES
+        (
+          '${request.body['nom']}',
+          '${request.body['prenom']}',
+          '${request.body['fonction']}',
+          '${request.body['direction']}',
+          '${request.body['telephoneMobile']}',
+          '${request.body['telephoneFixe']}',
+          '${request.body['probleme']}',
+          ${request.body['indicateurId']}
+        );
+  `
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on posting contact error: ${error}`);
+    }
+    response.send({
+      message: `contact posted`,
+    })
+  });
+
+});
+
 export { router as contactsRoutes };
