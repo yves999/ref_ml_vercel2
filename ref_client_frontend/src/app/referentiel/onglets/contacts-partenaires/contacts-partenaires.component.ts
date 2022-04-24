@@ -1,14 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Contact } from '@sharedModels/contact.models';
+import { Contact, ContactOfTable } from '@sharedModels/contact.models';
 import { SocietesParId } from '@sharedModels/societe.models';
 import { ReferentielApiService } from '../../referentiel-api.service';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
-
-interface ContactOfTable extends Contact {
-  isInDatabase: boolean;
-  [key: string]: any;
-}
 
 @Component({
   selector: 'app-contacts-partenaires',
