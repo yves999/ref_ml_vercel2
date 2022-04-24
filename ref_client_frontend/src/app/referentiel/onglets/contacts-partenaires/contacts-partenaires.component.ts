@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { Contact } from '@sharedModels/contact.models';
 import { SocietesParId } from '@sharedModels/societe.models';
 import { ReferentielApiService } from '../../referentiel-api.service';
@@ -6,6 +7,7 @@ import { ReferentielInternalService } from '../../referentiel-internal.service';
 
 interface ContactOfTable extends Contact {
   isInDatabase: boolean;
+  [key: string]: any;
 }
 
 @Component({
@@ -21,24 +23,41 @@ export class ContactsPartenairesComponent implements OnInit {
   selectedFamilleName: string = '';
   selectedContactId: number = Infinity;
 
-  displayedColumns: string[] = [
-    "nom",
-    "prenom",
-    "fonction",
-    "direction",
-    "email",
-    "telephoneMobile",
-    "telephoneFixe",
-    "probleme",
-    "buttons",
-  ];
-
+  contactFormAttributes: string[];
+  displayedColumns: string[];
   contactsData: ContactOfTable[] = [];
+  editingContractForm: FormGroup;
 
   constructor(
     private apiService: ReferentielApiService,
-    private referentielInternalService: ReferentielInternalService
+    private referentielInternalService: ReferentielInternalService,
+    private formBuilder: FormBuilder,
   ) {
+
+    this.contactFormAttributes = [
+      "nom",
+      "prenom",
+      "fonction",
+      "direction",
+      "email",
+      "telephoneMobile",
+      "telephoneFixe",
+      "probleme",
+    ];
+
+    this.displayedColumns = [... this.contactFormAttributes];
+    this.displayedColumns.push("buttons");
+
+    this.editingContractForm = this.formBuilder.group({
+      nom: "",
+      prenom: "",
+      fonction: "",
+      direction: "",
+      email: "",
+      telephoneMobile: "",
+      telephoneFixe: "",
+      probleme: "",
+    })
 
   }
 
@@ -54,9 +73,7 @@ export class ContactsPartenairesComponent implements OnInit {
         this.storeContactsInformation();
       }
     );
-
   }
-
 
   storeContactsInformation(): void {
     if (this.selectedSocieteId == Infinity) {
@@ -94,8 +111,17 @@ export class ContactsPartenairesComponent implements OnInit {
     }
   }
 
-  onClickEditContact(clickedContactId: number): void {
-    this.selectedContactId = clickedContactId;
+  onClickEditContact(clickedContact: ContactOfTable): void {
+    this.selectedContactId = clickedContact.id;
+    this.setValuesOfContactFormWith(clickedContact);
+
+  }
+
+  setValuesOfContactFormWith(contact: ContactOfTable): void {
+    this.contactFormAttributes.forEach((attribute: string) => {
+      this.editingContractForm.controls[attribute]
+        .setValue(contact[attribute]);
+    });
   }
 
   onClickSaveChanges(clickedContactId: number):void {
@@ -131,6 +157,7 @@ export class ContactsPartenairesComponent implements OnInit {
     }
     this.contactsData = [... this.contactsData, newEmptyContact];
     this.selectedContactId = newEmptyContact.id;
+    this.setValuesOfContactFormWith(newEmptyContact);
   }
 
 }
