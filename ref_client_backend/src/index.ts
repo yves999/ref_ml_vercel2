@@ -1,3 +1,4 @@
+import bodyParser from 'body-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import express, { Express } from 'express';
@@ -13,7 +14,12 @@ const FRONTEND_PORT: string | undefined = process.env.FRONTEND_PORT;
 
 // Authorize the frontend to send requests to the backend
 app.use(cors({ origin: `http://${FRONTEND_ADDRESS}:${FRONTEND_PORT}` }));
+// Parse application/x-www-form-urlencoded
+app.use(bodyParser.urlencoded({ extended: false }));
+// Parse application/json
+app.use(bodyParser.json());
 
+// App routes
 app.use('/societes', societesRoutes );
 app.use('/contacts', contactsRoutes );
 
