@@ -91,7 +91,7 @@ INSERT INTO Contacts
         'Michou',
         'Dominique',
         'Manager',
-        'Paul Empoloie pas',
+        'Paul Emploie pas',
         'dodo@codeur.com',
         '0661236590',
         '0123654772',
