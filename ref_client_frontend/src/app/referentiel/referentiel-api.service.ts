@@ -81,5 +81,11 @@ export class ReferentielApiService {
       `${this.baseURL}/contacts/${contactId}`, updatedContact
     )
   }
+
+  createContact(newContact: Contact): Observable<Object> {
+    return this.http.post(
+      `${this.baseURL}/contacts`, newContact
+    )
+  }
 }
 

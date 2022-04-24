@@ -130,8 +130,10 @@ export class ContactsPartenairesComponent implements OnInit {
   onClickSaveChanges(clickedContact: ContactOfTable): void {
     const newContact = this.buildContactWithForm();
     if (clickedContact.isInDatabase) {
-      console.log("Updating");
       this.apiService.updateContact(clickedContact.id, newContact).subscribe();
+    } else {
+      newContact['indicateurId'] = this.selectedSocieteId;
+      this.apiService.createContact(newContact).subscribe();
     }
   }
 
