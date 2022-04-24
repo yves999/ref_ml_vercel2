@@ -119,7 +119,20 @@ export class ContactsPartenairesComponent implements OnInit {
     });
   }
 
-  onClickSaveChanges(clickedContactId: number):void {
+  buildContactWithForm(): Contact {
+    let newContact= {} as Contact;
+    this.contactFormAttributes.forEach((attribute: string) => {
+      newContact[attribute] = this.editingContractForm.get(attribute)?.value;
+    })
+    return newContact
+  }
+
+  onClickSaveChanges(clickedContact: ContactOfTable): void {
+    const newContact = this.buildContactWithForm();
+    if (clickedContact.isInDatabase) {
+      console.log("Updating");
+      this.apiService.updateContact(clickedContact.id, newContact).subscribe();
+    }
   }
 
   onClickCancelChanges(): void {

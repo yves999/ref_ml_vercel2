@@ -9,10 +9,10 @@ export interface Contact {
   probleme: string;
   id: number;
   indicateurId: number;
+  [key: string]: any;
 }
 
 // Exclusively for the frontend
 export interface ContactOfTable extends Contact {
   isInDatabase: boolean;
-  [key: string]: any;
 }
