@@ -1,10 +1,13 @@
 <h1>
   Contacts partenaires de
-  <b>{{ selectedSocieteName }} - {{ selectedFamilleName }}</b>
+  <b>{{ selectedSocieteName }}</b>
+  -
+  <b>{{ selectedFamilleName }}</b>
 </h1>
 
 <form [formGroup]="editingContractForm">
   <table mat-table [dataSource]="contactsData" class="mat-elevation-z8">
+
     <!-- "Nom" Column -->
     <ng-container matColumnDef="nom">
       <th mat-header-cell *matHeaderCellDef> Nom </th>
@@ -170,7 +173,7 @@
             <button
               class="table-button save-button"
               aria-label="Cancel changes on contact editing button"
-              (click)="onClickSaveChanges(contact.id)">
+              (click)="onClickSaveChanges(contact)">
               <mat-icon>save</mat-icon>
             </button>
             <button
@@ -186,7 +189,7 @@
             <button
               class="table-button delete-button"
               aria-label="Delete Contact Button"
-              (click)="deleteContact(contact)">
+              (click)="onClickDeleteContact(contact)">
               <mat-icon>delete</mat-icon>
             </button>
             <button
@@ -202,11 +205,14 @@
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
   </table>
 </form>
-  <button
+
+<button
   class="table-button edit-button"
   aria-label="Edit Contact Button"
   (click)="addNewEmptyRowToTable()">
   <mat-icon>add</mat-icon>
 </button>
+
