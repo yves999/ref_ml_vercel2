@@ -94,7 +94,7 @@ export class ContactsPartenairesComponent implements OnInit {
     }
   }
 
-  deleteContact(clickedContact: ContactOfTable): void {
+  onClickDeleteContact(clickedContact: ContactOfTable): void {
     // Remove the contact from the UI
     this.contactsData = this.contactsData.filter((contact: ContactOfTable) =>
       contact.id !== clickedContact.id
@@ -136,7 +136,7 @@ export class ContactsPartenairesComponent implements OnInit {
     return maxContactId;
   }
 
-  addNewEmptyRowToTable() {
+  addNewEmptyRowToTable(): void {
     let newEmptyContact: ContactOfTable = {
       "nom": "",
       "prenom": "",
