@@ -4,6 +4,10 @@ import { SocietesParId } from '@sharedModels/societe.models';
 import { ReferentielApiService } from '../../referentiel-api.service';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 
+interface ContactOfTable extends Contact {
+  isInDatabase: boolean;
+}
+
 @Component({
   selector: 'app-contacts-partenaires',
   templateUrl: './contacts-partenaires.component.html',
@@ -18,18 +22,18 @@ export class ContactsPartenairesComponent implements OnInit {
   selectedContactId: number = Infinity;
 
   displayedColumns: string[] = [
-    'nom',
-    'prenom',
-    'fonction',
-    'direction',
-    'email',
-    'telephoneMobile',
-    'telephoneFixe',
-    'probleme',
-    'buttons',
+    "nom",
+    "prenom",
+    "fonction",
+    "direction",
+    "email",
+    "telephoneMobile",
+    "telephoneFixe",
+    "probleme",
+    "buttons",
   ];
 
-  contactsData: Contact[] = [];
+  contactsData: ContactOfTable[] = [];
 
   constructor(
     private apiService: ReferentielApiService,
@@ -40,23 +44,33 @@ export class ContactsPartenairesComponent implements OnInit {
 
   ngOnInit(): void {
     this.apiService.societesById.subscribe(
-      (societesParId: SocietesParId) => this.societesById = societesParId
-    );
+      (societesParId: SocietesParId) => {
+        this.societesById = societesParId
+      });
     this.referentielInternalService.selectedSocieteId.subscribe(
       (selectedSocieteId: number) => {
         this.selectedSocieteId = selectedSocieteId;
         this.getSocieteInformation();
-        this.updateContactsInformation();
+        this.storeContactsInformation();
       }
     );
 
   }
-  updateContactsInformation(): void {
+
+
+  storeContactsInformation(): void {
     if (this.selectedSocieteId == Infinity) {
       return
     }
     this.apiService.getContactsOfSociete(this.selectedSocieteId).subscribe(
-      (contacts: Contact[]) => this.contactsData = contacts
+      (contacts: Contact[]) => {
+        this.contactsData = contacts.map(
+          (contact: Contact): ContactOfTable => {
+            let contactTable = {} as ContactOfTable;
+            contactTable = { ...contact, isInDatabase: true }
+            return contactTable;
+        })
+      }
     );
   }
 
@@ -68,21 +82,55 @@ export class ContactsPartenairesComponent implements OnInit {
     }
   }
 
-  deleteContact(contactId: number) {
-    this.apiService.deleteContact(contactId).subscribe();
-    this.updateContactsInformation();
+  deleteContact(clickedContact: ContactOfTable): void {
+    // Remove the contact from the UI
+    this.contactsData = this.contactsData.filter((contact: ContactOfTable) =>
+      contact.id !== clickedContact.id
+      );
+
+    // If the contact has previously been stored in database, then call the API
+    if (clickedContact.isInDatabase) {
+      this.apiService.deleteContact(clickedContact.id).subscribe();
+    }
   }
 
-  onClickEditContact(clickedContactId: number) {
-    console.log('Edit contact', clickedContactId);
+  onClickEditContact(clickedContactId: number): void {
     this.selectedContactId = clickedContactId;
   }
 
-  onClickSaveChanges(clickedContactId: number) {
-    console.log('Save contact', clickedContactId);
+  onClickSaveChanges(clickedContactId: number):void {
   }
 
-  onClickCancelChanges() {
+  onClickCancelChanges(): void {
     this.selectedContactId = Infinity;
   }
+
+  getMaxContactId(): number {
+    let maxContactId: number = this.contactsData.reduce(
+      (previousContact: ContactOfTable, currentContact: ContactOfTable) => {
+        return previousContact.id < currentContact.id ?
+        currentContact : previousContact;
+      }
+    ).id
+    return maxContactId;
+  }
+
+  addNewEmptyRowToTable() {
+    let newEmptyContact: ContactOfTable = {
+      "nom": "",
+      "prenom": "",
+      "fonction": "",
+      "direction": "",
+      "email": "",
+      "telephoneMobile": "",
+      "telephoneFixe": "",
+      "probleme": "",
+      "id": this.getMaxContactId() + 1,
+      "indicateurId": Number(this.selectedSocieteId),
+      "isInDatabase": false,
+    }
+    this.contactsData = [... this.contactsData, newEmptyContact];
+    this.selectedContactId = newEmptyContact.id;
+  }
+
 }
