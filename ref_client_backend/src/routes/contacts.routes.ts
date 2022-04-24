@@ -13,7 +13,7 @@ router.get('/contactsOfSociete/:societeId', (request: Request, response: Respons
   let query = `
     SELECT *
     FROM Contacts
-    WHERE indicateurId = ${societeId}
+    WHERE indicateurId = ${societeId};
   `;
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
@@ -39,7 +39,7 @@ router.delete('/:contactId', (request: Request, response: Response) => {
   let query = `
     DELETE
     FROM Contacts
-    WHERE id = ${contactId}
+    WHERE id = ${contactId};
   `;
 
   database.query(query, (error: QueryError, _: RowDataPacket) => {
@@ -69,7 +69,7 @@ router.put('/:contactId', (request: Request, response: Response) => {
     telephoneFixe = '${request.body['telephoneFixe']}',
     probleme = '${request.body['probleme']}'
   WHERE
-    id = ${request.params['contactId']}
+    id = ${request.params['contactId']};
   `
 
   console.info(`[put]: contact ${contactId}`);

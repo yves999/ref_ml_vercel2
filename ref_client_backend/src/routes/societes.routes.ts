@@ -19,7 +19,7 @@ router.get('/societesParFamille', (_: Request, response: Response) => {
   let query = `
     SELECT id AS societeId, societe, famille
     FROM Indicateurs
-    ORDER BY famille, societe
+    ORDER BY famille, societe;
   `;
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
@@ -80,7 +80,7 @@ router.get('/societesParId', (_: Request, response: Response) => {
   let query = `
     SELECT id AS societeId, societe, famille
     FROM Indicateurs
-    ORDER BY id
+    ORDER BY id;
   `;
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
