@@ -63,22 +63,23 @@ export class ArborescenceComponent implements OnInit {
     private referentielInternalService: ReferentielInternalService,
     private router: Router,
     private route: ActivatedRoute,
-  ) {
+    ) {}
 
-    Promise.all([
-      this.loadArborescenceData(),
-      this.loadSocieteById(),
-    ]).then(_ => {
-      this.loadParametersFromRoute();
-    })
+  ngOnInit(): void {
+      Promise.all([
+        this.loadArborescenceData(),
+        this.loadSocieteById(),
+      ]).then(_ => {
+        this.loadParametersFromRoute();
+      })
 
-    this.referentielInternalService.selectedSocieteId.subscribe(
-      (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
-    );
+      this.referentielInternalService.selectedSocieteId.subscribe(
+        (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
+        );
 
-    this.apiService.societesById.subscribe(
-      (societesParId: SocietesParId) => this.societesParId = societesParId
-    );
+      this.apiService.societesById.subscribe(
+        (societesParId: SocietesParId) => this.societesParId = societesParId
+      );
   }
 
   async loadArborescenceData(): Promise<void> {
@@ -128,7 +129,6 @@ export class ArborescenceComponent implements OnInit {
 
   hasChild = (_: number, node: FlatArborescenceNode) => node.expandable;
 
-  ngOnInit(): void {}
 
   onClickSociete(event: MouseEvent): void {
     this.removeSelectedSocieteClassIfExists();
