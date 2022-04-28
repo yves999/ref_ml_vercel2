@@ -142,6 +142,9 @@ export class ContactsPartenairesComponent implements OnInit {
   }
 
   getMaxContactId(): number {
+    if (!this.contactsData.length) {
+      return 1
+    }
     let maxContactId: number = this.contactsData.reduce(
       (previousContact: ContactOfTable, currentContact: ContactOfTable) => {
         return previousContact.id < currentContact.id ?
