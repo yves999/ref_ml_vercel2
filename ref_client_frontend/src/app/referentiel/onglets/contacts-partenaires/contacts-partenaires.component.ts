@@ -129,7 +129,7 @@ export class ContactsPartenairesComponent implements OnInit {
 
   updateInterfaceContactWith(
     interfaceContactId: number,
-    newContact: ContactOfTable) {
+    newContact: ContactOfTable): void {
     this.contactsData = this.contactsData.map((contact: ContactOfTable) => {
       if (contact.id !== interfaceContactId) {
         return contact;
@@ -138,7 +138,7 @@ export class ContactsPartenairesComponent implements OnInit {
     });
   }
 
-  saveNewContact(clickedContact: ContactOfTable) {
+  saveNewContact(clickedContact: ContactOfTable): void {
     let newContact = this.buildContactWithForm();
     newContact.indicateurId = this.selectedSocieteId;
     newContact.isInDatabase = true;
@@ -149,7 +149,7 @@ export class ContactsPartenairesComponent implements OnInit {
     });
   }
 
-  saveUpdatedContact(clickedContact: ContactOfTable) {
+  saveUpdatedContact(clickedContact: ContactOfTable): void {
     let updatedContact = this.buildContactWithForm();
     updatedContact.id = clickedContact.id;
     updatedContact.isInDatabase = true;
