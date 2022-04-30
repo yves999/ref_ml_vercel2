@@ -1,30 +1,41 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
 #main-container {
-  height: 100vh;
+  height: 100%;
   display: grid;
-  grid-template-rows: 4rem auto 4rem;
-  margin-inline: 5px auto;
+  grid-template-columns: 1fr 9fr;
+  grid-template-rows: 5rem auto 5rem;
+  grid-template-areas:
+    "header       header"
+    "arborescence onglets"
+    "footer       footer";
+
+  #header {
+    grid-area: header;
+    border-bottom: 1px solid black;
+  }
+
+
+  #arborescence-container {
+    grid-area: arborescence;
+    border-right: 1px solid black;
+    padding: 1rem;
+    overflow: auto;
+    width: 15rem;
+  }
+
+  #onglets-container {
+    grid-area: onglets;
+    padding-inline: 1rem;
+  }
+
+  #footer {
+    grid-area: footer;
+    border-top: 1px solid black;
+  }
+
 }
 
-#header {
-  border-bottom: 1px solid black;
-}
-
-#referentiel-container {
-  display: flex;
-}
-
-.arborescence-container {
-  width: 13rem;
-  border-right: 1px solid black;
-  padding-inline: 1rem;
-  padding-top: 1rem;
-}
-
-.onglets-container {
-  width: auto;
-  padding-inline: 1rem;
-}
-
-#footer {
-  border-top: 1px solid black;
-}
