@@ -5,6 +5,15 @@ table {
   margin-bottom: 1rem;
 }
 
+td {
+  word-wrap: break-word;
+}
+
+td * {
+  margin-inline: auto;
+  width: 85%;
+}
+
 .buttons-on-click, .buttons-on-not-click {
   display: flex;
   justify-content: center;
