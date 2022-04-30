@@ -57,7 +57,7 @@ export class ContactsPartenairesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.apiService.societesById.subscribe(
+    this.referentielInternalService.societesById.subscribe(
       (societesParId: SocietesParId) => {
         this.societesById = societesParId
       });

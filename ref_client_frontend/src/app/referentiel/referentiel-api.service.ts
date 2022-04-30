@@ -13,8 +13,6 @@ import { environment } from 'src/environments/environment';
 export class ReferentielApiService {
 
   baseURL: string;
-  societesByIdSource = new BehaviorSubject<SocietesParId>({});
-  societesById = this.societesByIdSource.asObservable();
 
   constructor(private http: HttpClient) {
 
@@ -50,10 +48,6 @@ export class ReferentielApiService {
           return throwError(() => error);
         })
       )
-  }
-
-  storeSocietesById(societesById: SocietesParId): void {
-    this.societesByIdSource.next(societesById);
   }
 
   // Contacts functions
