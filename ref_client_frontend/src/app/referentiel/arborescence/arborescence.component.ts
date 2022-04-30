@@ -133,7 +133,7 @@ export class ArborescenceComponent implements OnInit {
   onClickSociete(event: MouseEvent): void {
     this.removeSelectedSocieteClassIfExists();
     let target: HTMLElement = event.target as HTMLElement;
-    let clickedSocieteId: number = Number(target.parentElement?.id as string);
+    let clickedSocieteId: number = Number(target.id as string);
     // Set the value of selectedChild
     this.referentielInternalService.changeSelectedSocieteId(clickedSocieteId);
     this.updateUrl(this.selectedSocieteId);

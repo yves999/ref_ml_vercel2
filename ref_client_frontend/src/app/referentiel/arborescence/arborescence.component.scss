@@ -16,6 +16,10 @@ button[mat-icon-button] {
     cursor: pointer;
     background-color: lightgray;
   }
+
+  & > * {
+    pointer-events: none;
+  }
 }
 
 .selectedSociete {
