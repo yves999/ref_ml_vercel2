@@ -127,27 +127,43 @@ export class ContactsPartenairesComponent implements OnInit {
     return newContact
   }
 
+  updateInterfaceContactWith(
+    interfaceContactId: number,
+    newContact: ContactOfTable) {
+    this.contactsData = this.contactsData.map((contact: ContactOfTable) => {
+      if (contact.id !== interfaceContactId) {
+        return contact;
+      }
+      return newContact;
+    });
+  }
+
+  saveNewContact(clickedContact: ContactOfTable) {
+    let newContact = this.buildContactWithForm();
+    newContact.indicateurId = this.selectedSocieteId;
+    newContact.isInDatabase = true;
+    this.apiService.createContact(newContact).subscribe((createdContactId: number) => {
+      newContact.id = createdContactId;
+      this.updateInterfaceContactWith(clickedContact.id, newContact);
+      this.selectedContactId = Infinity;
+    });
+  }
+
+  saveUpdatedContact(clickedContact: ContactOfTable) {
+    let updatedContact = this.buildContactWithForm();
+    updatedContact.id = clickedContact.id;
+    updatedContact.isInDatabase = true;
+    this.apiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
+      this.updateInterfaceContactWith(clickedContact.id, updatedContact);
+      this.selectedContactId = Infinity;
+    });
+  }
+
   onClickSaveChanges(clickedContact: ContactOfTable): void {
-    const newContact = this.buildContactWithForm();
     if (clickedContact.isInDatabase) {
-      this.apiService.updateContact(clickedContact.id, newContact).subscribe();
+      this.saveUpdatedContact(clickedContact);
     } else {
-      // Save the new contact in the database
-      this.apiService.createContact(newContact).subscribe((createdContactId: number) => {
-          const oldContactId = clickedContact.id;
-          this.contactsData = this.contactsData.map((contact: ContactOfTable) => {
-            if (contact.id !== oldContactId) {
-              return contact;
-            }
-            let updateContact: ContactOfTable = newContact;
-            updateContact.id = createdContactId;
-            updateContact.indicateurId = this.selectedSocieteId;
-            updateContact.isInDatabase = true;
-            return updateContact;
-          });
-          this.selectedContactId = Infinity;
-        }
-      );
+      this.saveNewContact(clickedContact);
     }
   }
 
