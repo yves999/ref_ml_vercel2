@@ -1,3 +1,4 @@
+import { CreatedContactOutput } from '@sharedModels/contact.models';
 import express, { Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from 'mysql2';
 import { database } from '../databaseConnection';
@@ -88,7 +89,7 @@ router.post('/', (request: Request, response: Response) => {
 
   console.info(`[post]: contact`);
 
-  let query = `
+  let insertQuery = `
     INSERT INTO Contacts
       (
         nom,
@@ -114,12 +115,29 @@ router.post('/', (request: Request, response: Response) => {
           ${request.body['indicateurId']}
         );
   `
-  database.query(query, (error: QueryError, _: RowDataPacket) => {
+
+  database.query(insertQuery, (error: QueryError, result: RowDataPacket) => {
     if (error) {
       console.error(`[database]: on posting contact error: ${error}`);
     }
+  });
+
+  let lastContactIdQuery = `SELECT LAST_INSERT_ID();`
+
+  database.query(lastContactIdQuery, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting lastContactId error: ${error}`);
+    }
+
+    // Transform the output
+    //  [ { 'LAST_INSERT_ID()': 56 } ] => {'createdContactId': '56' }
+    let transformedInfo: CreatedContactOutput = {
+      createdContactId: Number(result[0]['LAST_INSERT_ID()'])
+    }
+
     response.send({
-      message: `contact posted`,
+      message: `contacts ${result} created`,
+      data: transformedInfo
     })
   });
 

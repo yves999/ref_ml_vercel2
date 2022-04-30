@@ -12,6 +12,10 @@ export interface Contact {
   [key: string]: any;
 }
 
+export interface CreatedContactOutput {
+  createdContactId: number;
+}
+
 // Exclusively for the frontend
 export interface ContactOfTable extends Contact {
   isInDatabase: boolean;
