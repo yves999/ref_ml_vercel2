@@ -65,12 +65,12 @@ export class ContactsPartenairesComponent implements OnInit {
       (selectedSocieteId: number) => {
         this.selectedSocieteId = selectedSocieteId;
         this.getSocieteInformation();
-        this.storeContactsInformation();
+        this.getAllContactsInformation();
       }
     );
   }
 
-  storeContactsInformation(): void {
+  getAllContactsInformation(): void {
     if (this.selectedSocieteId == Infinity) {
       return
     }
@@ -98,7 +98,7 @@ export class ContactsPartenairesComponent implements OnInit {
     // Remove the contact from the UI
     this.contactsData = this.contactsData.filter((contact: ContactOfTable) =>
       contact.id !== clickedContact.id
-      );
+    );
 
     // If the contact has previously been stored in database, then call the API
     if (clickedContact.isInDatabase) {
@@ -108,19 +108,19 @@ export class ContactsPartenairesComponent implements OnInit {
 
   onClickEditContact(clickedContact: ContactOfTable): void {
     this.selectedContactId = clickedContact.id;
-    this.setValuesOfContactFormWith(clickedContact);
+    this.bondValuesOfContactToForm(clickedContact);
 
   }
 
-  setValuesOfContactFormWith(contact: ContactOfTable): void {
+  bondValuesOfContactToForm(contact: ContactOfTable): void {
     this.contactFormAttributes.forEach((attribute: string) => {
       this.editingContractForm.controls[attribute]
         .setValue(contact[attribute]);
     });
   }
 
-  buildContactWithForm(): Contact {
-    let newContact= {} as Contact;
+  buildContactWithForm(): ContactOfTable {
+    let newContact= {} as ContactOfTable;
     this.contactFormAttributes.forEach((attribute: string) => {
       newContact[attribute] = this.editingContractForm.get(attribute)?.value;
     })
@@ -132,8 +132,22 @@ export class ContactsPartenairesComponent implements OnInit {
     if (clickedContact.isInDatabase) {
       this.apiService.updateContact(clickedContact.id, newContact).subscribe();
     } else {
-      newContact['indicateurId'] = this.selectedSocieteId;
-      this.apiService.createContact(newContact).subscribe();
+      // Save the new contact in the database
+      this.apiService.createContact(newContact).subscribe((createdContactId: number) => {
+          const oldContactId = clickedContact.id;
+          this.contactsData = this.contactsData.map((contact: ContactOfTable) => {
+            if (contact.id !== oldContactId) {
+              return contact;
+            }
+            let updateContact: ContactOfTable = newContact;
+            updateContact.id = createdContactId;
+            updateContact.indicateurId = this.selectedSocieteId;
+            updateContact.isInDatabase = true;
+            return updateContact;
+          });
+          this.selectedContactId = Infinity;
+        }
+      );
     }
   }
 
@@ -170,7 +184,7 @@ export class ContactsPartenairesComponent implements OnInit {
     }
     this.contactsData = [... this.contactsData, newEmptyContact];
     this.selectedContactId = newEmptyContact.id;
-    this.setValuesOfContactFormWith(newEmptyContact);
+    this.bondValuesOfContactToForm(newEmptyContact);
   }
 
 }
