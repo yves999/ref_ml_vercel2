@@ -8,10 +8,10 @@ import { BehaviorSubject } from 'rxjs';
 export class ReferentielInternalService {
 
   private selectedSocieteIdSource = new BehaviorSubject<number>(Infinity);
-  selectedSocieteId = this.selectedSocieteIdSource.asObservable();
+  selectedSocieteId$ = this.selectedSocieteIdSource.asObservable();
 
   private societesByIdSource = new BehaviorSubject<SocietesParId>({});
-  societesById = this.societesByIdSource.asObservable();
+  societesById$ = this.societesByIdSource.asObservable();
 
   constructor() { }
 

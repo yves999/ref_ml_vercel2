@@ -57,11 +57,11 @@ export class ContactsPartenairesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.referentielInternalService.societesById.subscribe(
+    this.referentielInternalService.societesById$.subscribe(
       (societesParId: SocietesParId) => {
         this.societesById = societesParId
       });
-    this.referentielInternalService.selectedSocieteId.subscribe(
+    this.referentielInternalService.selectedSocieteId$.subscribe(
       (selectedSocieteId: number) => {
         this.selectedSocieteId = selectedSocieteId;
         this.getSocieteInformation();

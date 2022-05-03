@@ -73,11 +73,11 @@ export class ArborescenceComponent implements OnInit {
         this.loadParametersFromRoute();
       })
 
-      this.referentielInternalService.selectedSocieteId.subscribe(
+      this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
         );
 
-      this.referentielInternalService.societesById.subscribe(
+      this.referentielInternalService.societesById$.subscribe(
         (societesParId: SocietesParId) => this.societesParId = societesParId
       );
   }
