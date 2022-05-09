@@ -2,8 +2,8 @@ import { FlatTreeControl } from '@angular/cdk/tree';
 import { Component, OnInit } from '@angular/core';
 import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { SocietesParId } from '@sharedModels/societe.models';
-import { lastValueFrom } from 'rxjs';
+import { Famille, SocietesParId } from '@sharedModels/societe.models';
+import { combineLatest, debounceTime, filter, Observable, switchMap } from 'rxjs';
 import { ReferentielApiService } from '../referentiel-api.service';
 import { ReferentielInternalService } from '../referentiel-internal.service';
 
@@ -54,116 +54,69 @@ export class ArborescenceComponent implements OnInit {
     this.treeControl, this.treeFlattener
   );
 
-  selectedSocieteId = Infinity;
-  societesParId: SocietesParId = {};
-  selectedFamilleName: string = '';
+  selectedSocieteId$: Observable<number>;
 
   constructor(
     private apiService: ReferentielApiService,
     private referentielInternalService: ReferentielInternalService,
     private router: Router,
     private route: ActivatedRoute,
-    ) {}
+  ) {
+      this.selectedSocieteId$ = this.referentielInternalService.selectedSocieteId$;
+    }
 
   ngOnInit(): void {
-      Promise.all([
-        this.loadArborescenceData(),
-        this.loadSocieteById(),
-      ]).then(_ => {
-        this.loadParametersFromRoute();
-      })
 
-      this.referentielInternalService.selectedSocieteId$.subscribe(
-        (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
-        );
-
-      this.referentielInternalService.societesById$.subscribe(
-        (societesParId: SocietesParId) => this.societesParId = societesParId
-      );
-  }
-
-  async loadArborescenceData(): Promise<void> {
-    const dataSource$ = this.apiService.getArborescenceData();
-    this.dataSource.data = await lastValueFrom(dataSource$);
-  }
-
-  async loadSocieteById(): Promise<void> {
-    const societeById$ = this.apiService.getSocietesParId();
-    this.societesParId = await lastValueFrom(societeById$);
-    this.referentielInternalService.storeSocietesById(this.societesParId);
-  }
-
-  loadParametersFromRoute(): void {
-    this.route.queryParams.subscribe(
-      (urlParameters: Params) => {
-        this.updateSocieteIdIfInUrlParameters(urlParameters);
-        this.selectFamilleNameWithSocieteId(this.selectedSocieteId);
-        // Expand the famille (node) with the selectedFamilleName
-        this.expandFamilleWithName(this.selectedFamilleName);
-        // Select the right societe
-        this.addSelectedSocieteClass();
-      })
-  }
-
-  updateSocieteIdIfInUrlParameters(UrlParameters: Params): void {
-    if ("selectedSocieteId" in UrlParameters) {
+    this.route.queryParamMap.pipe(
+      filter((urlParameters: Params) =>
+        "selectedSocieteId" in urlParameters["params"]
+      ),
+    ).subscribe((urlParameters: Params) => {
       this.referentielInternalService.changeSelectedSocieteId(
-        UrlParameters["selectedSocieteId"]
-      );
-    }
-  }
+        urlParameters["params"]["selectedSocieteId"]
+      )
+    });
 
-  selectFamilleNameWithSocieteId(societeId: number): void {
-    let selectedSocieteInformation = this.societesParId[societeId];
-    if (selectedSocieteInformation && "famille" in selectedSocieteInformation) {
-      this.selectedFamilleName = selectedSocieteInformation.famille
-    }
-  }
 
-  expandFamilleWithName(familleName: string): void {
-    const nodeToExpand: FlatArborescenceNode = this.treeControl.dataNodes.filter(
-      node => node.name === familleName
-    )[0];
-    this.treeControl.expand(nodeToExpand);
+
+    // Store the data for the arborescence
+    this.apiService.getArborescenceData().subscribe(
+      (arborescenceData: Famille[]) =>
+        this.dataSource.data = arborescenceData
+    );
+
+ 
+    // Expand the famille that is selected
+    this.referentielInternalService.selectedFamilleName$.subscribe(
+      (selectedFamilleName: string) => {
+        const nodeToExpand: FlatArborescenceNode = this.treeControl.dataNodes.filter(
+          node => node.name === selectedFamilleName
+        )[0];
+        this.treeControl.expand(nodeToExpand);
+      }
+    )
   }
 
   hasChild = (_: number, node: FlatArborescenceNode) => node.expandable;
 
 
   onClickSociete(event: MouseEvent): void {
-    this.removeSelectedSocieteClassIfExists();
+    // Remove selected societe class if exist
+    const selectedSocieteButton: HTMLElement = document.getElementById(
+        this.referentielInternalService.getSelectedSocieteId().toString()
+      ) as HTMLElement;
+      if (selectedSocieteButton !== null) {
+        selectedSocieteButton.classList.remove('selectedSociete');
+      }
     let target: HTMLElement = event.target as HTMLElement;
     let clickedSocieteId: number = Number(target.id as string);
     // Set the value of selectedChild
     this.referentielInternalService.changeSelectedSocieteId(clickedSocieteId);
-    this.updateUrl(this.selectedSocieteId);
-  }
-
-  removeSelectedSocieteClassIfExists(): void {
-    const selectedSocieteButton: HTMLElement = document.getElementById(
-      this.selectedSocieteId.toString()
-    ) as HTMLElement;
-    if (selectedSocieteButton !== null) {
-      selectedSocieteButton.classList.remove('selectedSociete');
-    }
-  }
-
-  addSelectedSocieteClass(): void {
-    const selectedSocieteButton: HTMLElement = document.getElementById(
-      this.selectedSocieteId.toString()
-    ) as HTMLElement;
-    // Handle the case where the selectedSocieteId entered in the URL doesn't
-    // match with the existing societeIds
-    if (selectedSocieteButton !== null) {
-      selectedSocieteButton.classList.add('selectedSociete');
-    }
-  }
-
-  updateUrl(selectedSocieteId: number): void {
+    // Update URL
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
-        selectedSocieteId: selectedSocieteId
+        selectedSocieteId: this.referentielInternalService.getSelectedSocieteId()
       },
       queryParamsHandling: 'merge',
       skipLocationChange: false,

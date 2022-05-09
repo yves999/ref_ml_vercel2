@@ -23,7 +23,7 @@ interface Societe {
 
 // For Societe mapping
 
-interface SocieteInfos {
+export interface SocieteInfos {
   famille: string,
   name: string
 }

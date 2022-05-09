@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Contact, ContactOfTable } from '@sharedModels/contact.models';
 import { SocietesParId } from '@sharedModels/societe.models';
+import { debounceTime, filter, last, lastValueFrom, map, Observable, switchMap } from 'rxjs';
 import { ReferentielApiService } from '../../referentiel-api.service';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 
@@ -12,22 +13,27 @@ import { ReferentielInternalService } from '../../referentiel-internal.service';
 })
 export class ContactsPartenairesComponent implements OnInit {
 
-  societesById: SocietesParId = {};
   selectedSocieteId: number = Infinity;
-  selectedSocieteName: string = '';
-  selectedFamilleName: string = '';
+  selectedSocieteName$: Observable<string>;
+  selectedFamilleName$: Observable<string>;
   selectedContactId: number = Infinity;
 
   contactFormAttributes: string[];
   displayedColumns: string[];
-  contactsData: ContactOfTable[] = [];
+  contactsData: ContactOfTable[];
   editingContractForm: FormGroup;
 
   constructor(
-    private apiService: ReferentielApiService,
+    private referentielApiService: ReferentielApiService,
     private referentielInternalService: ReferentielInternalService,
     private formBuilder: FormBuilder,
   ) {
+
+    this.referentielInternalService.selectedSocieteId$.subscribe(
+      (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
+    )
+    this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
+    this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
 
     this.contactFormAttributes = [
       "nom",
@@ -43,6 +49,8 @@ export class ContactsPartenairesComponent implements OnInit {
     this.displayedColumns = [... this.contactFormAttributes];
     this.displayedColumns.push("buttons");
 
+    this.contactsData = [];
+
     this.editingContractForm = this.formBuilder.group({
       nom: "",
       prenom: "",
@@ -57,41 +65,26 @@ export class ContactsPartenairesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.referentielInternalService.societesById$.subscribe(
-      (societesParId: SocietesParId) => {
-        this.societesById = societesParId
-      });
-    this.referentielInternalService.selectedSocieteId$.subscribe(
-      (selectedSocieteId: number) => {
-        this.selectedSocieteId = selectedSocieteId;
-        this.getSocieteInformation();
-        this.getAllContactsInformation();
-      }
-    );
-  }
 
-  getAllContactsInformation(): void {
-    if (this.selectedSocieteId == Infinity) {
-      return
-    }
-    this.apiService.getContactsOfSociete(this.selectedSocieteId).subscribe(
-      (contacts: Contact[]) => {
-        this.contactsData = contacts.map(
-          (contact: Contact): ContactOfTable => {
-            let contactTable = {} as ContactOfTable;
-            contactTable = { ...contact, isInDatabase: true }
-            return contactTable;
-        })
-      }
-    );
-  }
+    let contactsData$ = this.referentielInternalService.selectedSocieteId$.pipe(
+      switchMap((selectedSocieteId: number) =>
+        this.referentielApiService.getContactsOfSociete(selectedSocieteId).pipe(
+          map((contacts: Contact[]) =>
+            // Add a isInDatabaseParam
+            contacts.map((contact: Contact): ContactOfTable => {
+              let contactTable = {} as ContactOfTable;
+              contactTable = { ...contact, isInDatabase: true }
+              return contactTable;
+            })
+          )
+        )
+      )
+    )
 
-  getSocieteInformation(): void {
-    let societeInformation = this.societesById[this.selectedSocieteId];
-    if (societeInformation && 'name' in societeInformation) {
-      this.selectedSocieteName = societeInformation.name;
-      this.selectedFamilleName = societeInformation.famille;
-    }
+    contactsData$.subscribe((contactsData: ContactOfTable[]) => {
+      this.contactsData = contactsData;
+    });
+
   }
 
   onClickDeleteContact(clickedContact: ContactOfTable): void {
@@ -102,7 +95,7 @@ export class ContactsPartenairesComponent implements OnInit {
 
     // If the contact has previously been stored in database, then call the API
     if (clickedContact.isInDatabase) {
-      this.apiService.deleteContact(clickedContact.id).subscribe();
+      this.referentielApiService.deleteContact(clickedContact.id).subscribe();
     }
   }
 
@@ -140,9 +133,11 @@ export class ContactsPartenairesComponent implements OnInit {
 
   saveNewContact(clickedContact: ContactOfTable): void {
     let newContact = this.buildContactWithForm();
-    newContact.indicateurId = this.selectedSocieteId;
+    this.referentielInternalService.selectedSocieteId$.subscribe(
+      (selectedSocieteId: number) => newContact.indicateurId = selectedSocieteId
+    );
     newContact.isInDatabase = true;
-    this.apiService.createContact(newContact).subscribe((createdContactId: number) => {
+    this.referentielApiService.createContact(newContact).subscribe((createdContactId: number) => {
       newContact.id = createdContactId;
       this.updateInterfaceContactWith(clickedContact.id, newContact);
       this.selectedContactId = Infinity;
@@ -153,7 +148,7 @@ export class ContactsPartenairesComponent implements OnInit {
     let updatedContact = this.buildContactWithForm();
     updatedContact.id = clickedContact.id;
     updatedContact.isInDatabase = true;
-    this.apiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
+    this.referentielApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
       this.updateInterfaceContactWith(clickedContact.id, updatedContact);
       this.selectedContactId = Infinity;
     });

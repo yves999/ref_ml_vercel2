@@ -5,11 +5,12 @@
   <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
     <!-- use a disabled button to provide padding for tree leaf -->
     <!-- This node.id is the specific id of the society -->
+    <!-- TODO: Fix node.id == (selectedSocieteId$ | async) not working -->
     <button
       [id]="node.id"
       mat-icon-button
       (click)="onClickSociete($event)"
-      [ngClass]="node.id === selectedSocieteId? 'selectedSociete': ''">
+      [ngClass]="node.id == (selectedSocieteId$ | async)? 'selectedSociete': ''">
       <i class="fa fa-users"></i>
     </button>
     <p class="societeName">{{node.name}}</p>

@@ -1,8 +1,8 @@
 <h1>
   Contacts partenaires de
-  <b>{{ selectedSocieteName }}</b>
+  <b>{{ selectedSocieteName$ | async }}</b>
   -
-  <b>{{ selectedFamilleName }}</b>
+  <b>{{ selectedFamilleName$ | async }}</b>
 </h1>
 
 <form [formGroup]="editingContractForm">

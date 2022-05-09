@@ -1,25 +1,57 @@
 import { Injectable } from '@angular/core';
-import { SocietesParId } from '@sharedModels/societe.models';
-import { BehaviorSubject } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
+import { SocieteInfos, SocietesParId } from '@sharedModels/societe.models';
+import { BehaviorSubject, combineLatest, debounceTime, map, Observable } from 'rxjs';
+import { ReferentielApiService } from './referentiel-api.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ReferentielInternalService {
 
-  private selectedSocieteIdSource = new BehaviorSubject<number>(Infinity);
+  private selectedSocieteIdSource = new BehaviorSubject<number>(1);
   selectedSocieteId$ = this.selectedSocieteIdSource.asObservable();
 
-  private societesByIdSource = new BehaviorSubject<SocietesParId>({});
-  societesById$ = this.societesByIdSource.asObservable();
+  selectedSocieteInfo$: Observable<SocieteInfos>;
+  selectedSocieteName$: Observable<string>;
+  selectedFamilleName$: Observable<string>;
 
-  constructor() { }
+  constructor(
+    private route: ActivatedRoute,
+    private referentielApiService: ReferentielApiService,
+  ) {
+
+    this.selectedSocieteInfo$ = combineLatest([
+      this.route.queryParams,
+      this.referentielApiService.getSocietesParId(),
+      this.selectedSocieteId$,
+    ]).pipe(
+      // TODO: Add type
+      map(([_, societesById, selectedSocieteId]): SocieteInfos =>
+        societesById[selectedSocieteId]),
+    );
+
+    this.selectedSocieteName$ = this.selectedSocieteInfo$.pipe(
+      map(
+        (selectedSocieteInfo: SocieteInfos): string =>
+          selectedSocieteInfo['name']
+      )
+    );
+
+    this.selectedFamilleName$ = this.selectedSocieteInfo$.pipe(
+      map(
+        (selectedSocieteInfo: SocieteInfos): string =>
+          selectedSocieteInfo['famille']
+      )
+    );
+  }
+
 
   changeSelectedSocieteId(newSelectedSocieteId: number): void {
     this.selectedSocieteIdSource.next(newSelectedSocieteId);
   }
 
-  storeSocietesById(societesById: SocietesParId): void {
-    this.societesByIdSource.next(societesById);
+  getSelectedSocieteId(): number {
+    return this.selectedSocieteIdSource.getValue();
   }
 }
