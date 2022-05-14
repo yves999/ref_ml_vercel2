@@ -1,9 +1,9 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ApiResponse } from '@sharedModels/api.models';
 import { Contact, CreatedContactOutput } from '@sharedModels/contact.models';
 import { Famille, SocietesParId } from '@sharedModels/societe.models';
-import { BehaviorSubject, catchError, debounceTime, map, Observable, repeat, throwError } from 'rxjs';
+import { catchError, debounceTime, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 

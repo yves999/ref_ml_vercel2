@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Contact, ContactOfTable } from '@sharedModels/contact.models';
-import { SocietesParId } from '@sharedModels/societe.models';
-import { debounceTime, filter, last, lastValueFrom, map, Observable, switchMap } from 'rxjs';
+import { map, Observable, switchMap } from 'rxjs';
 import { ReferentielApiService } from '../../referentiel-api.service';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 

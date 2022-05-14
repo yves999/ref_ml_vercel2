@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { SocieteInfos, SocietesParId } from '@sharedModels/societe.models';
-import { BehaviorSubject, combineLatest, debounceTime, map, Observable } from 'rxjs';
+import { SocieteInfos } from '@sharedModels/societe.models';
+import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
 import { ReferentielApiService } from './referentiel-api.service';
 
 @Injectable({

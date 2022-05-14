@@ -2,8 +2,8 @@ import { FlatTreeControl } from '@angular/cdk/tree';
 import { Component, OnInit } from '@angular/core';
 import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { Famille, SocietesParId } from '@sharedModels/societe.models';
-import { combineLatest, debounceTime, filter, Observable, switchMap } from 'rxjs';
+import { Famille } from '@sharedModels/societe.models';
+import { filter, Observable } from 'rxjs';
 import { ReferentielApiService } from '../referentiel-api.service';
 import { ReferentielInternalService } from '../referentiel-internal.service';
 
@@ -85,7 +85,7 @@ export class ArborescenceComponent implements OnInit {
         this.dataSource.data = arborescenceData
     );
 
- 
+
     // Expand the famille that is selected
     this.referentielInternalService.selectedFamilleName$.subscribe(
       (selectedFamilleName: string) => {
