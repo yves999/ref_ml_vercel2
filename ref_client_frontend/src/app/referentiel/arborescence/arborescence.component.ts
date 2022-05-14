@@ -77,14 +77,11 @@ export class ArborescenceComponent implements OnInit {
       )
     });
 
-
-
     // Store the data for the arborescence
     this.apiService.getArborescenceData().subscribe(
       (arborescenceData: Famille[]) =>
         this.dataSource.data = arborescenceData
     );
-
 
     // Expand the famille that is selected
     this.referentielInternalService.selectedFamilleName$.subscribe(
@@ -101,22 +98,26 @@ export class ArborescenceComponent implements OnInit {
 
 
   onClickSociete(event: MouseEvent): void {
-    // Remove selected societe class if exist
-    const selectedSocieteButton: HTMLElement = document.getElementById(
-        this.referentielInternalService.getSelectedSocieteId().toString()
-      ) as HTMLElement;
-      if (selectedSocieteButton !== null) {
-        selectedSocieteButton.classList.remove('selectedSociete');
-      }
+
+    const selectedSocieteButton: Element = document.
+    getElementsByClassName('selectedSociete')[0];
     let target: HTMLElement = event.target as HTMLElement;
-    let clickedSocieteId: number = Number(target.id as string);
-    // Set the value of selectedChild
-    this.referentielInternalService.changeSelectedSocieteId(clickedSocieteId);
-    // Update URL
+    let clickedSocieteId: string = target.id;
+    let selectedSocieteId: string = this.referentielInternalService
+      .getSelectedSocieteId().toString();
+
+    // If we click on the same societe that is already selected, we do nothing
+    if (clickedSocieteId === selectedSocieteId) {
+      return
+    }
+
+    // Remove selectedSociete class
+    selectedSocieteButton.classList.remove('selectedSociete');
+    // Update URL with the clickedSocieteId
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
-        selectedSocieteId: this.referentielInternalService.getSelectedSocieteId()
+        selectedSocieteId: clickedSocieteId
       },
       queryParamsHandling: 'merge',
       skipLocationChange: false,
