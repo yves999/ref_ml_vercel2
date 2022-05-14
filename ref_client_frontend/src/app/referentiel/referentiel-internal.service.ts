@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SocieteInfos } from '@sharedModels/societe.models';
-import { BehaviorSubject, combineLatest, map, Observable } from 'rxjs';
+import { BehaviorSubject, combineLatest, map, Observable, shareReplay } from 'rxjs';
 import { ReferentielApiService } from './referentiel-api.service';
 
 @Injectable({
@@ -23,7 +23,7 @@ export class ReferentielInternalService {
 
     this.selectedSocieteInfo$ = combineLatest([
       this.route.queryParams,
-      this.referentielApiService.getSocietesParId(),
+      this.referentielApiService.getSocietesParId().pipe(shareReplay()),
       this.selectedSocieteId$,
     ]).pipe(
       // TODO: Add type
