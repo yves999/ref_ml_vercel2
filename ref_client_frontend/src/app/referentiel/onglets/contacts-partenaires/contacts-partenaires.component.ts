@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Contact, ContactOfTable } from '@sharedModels/contact.models';
+import { ContactPartenaire, ContactPartenaireOfTable } from '@sharedModels/contactPartenaire.models';
 import { map, Observable, switchMap } from 'rxjs';
-import { ReferentielApiService } from '../../referentiel-api.service';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
+import { ContactsPartenairesApiService } from './contacts-partenaires-api.service';
 
 @Component({
   selector: 'app-contacts-partenaires',
@@ -19,11 +19,11 @@ export class ContactsPartenairesComponent implements OnInit {
 
   contactFormAttributes: string[];
   displayedColumns: string[];
-  contactsData: ContactOfTable[];
+  contactsData: ContactPartenaireOfTable[];
   editingContractForm: FormGroup;
 
   constructor(
-    private referentielApiService: ReferentielApiService,
+    private contactsPartenairesApiService: ContactsPartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
     private formBuilder: FormBuilder,
   ) {
@@ -67,11 +67,11 @@ export class ContactsPartenairesComponent implements OnInit {
 
     let contactsData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
-        this.referentielApiService.getContactsOfSociete(selectedSocieteId).pipe(
-          map((contacts: Contact[]) =>
+        this.contactsPartenairesApiService.getContactsOfSociete(selectedSocieteId).pipe(
+          map((contacts: ContactPartenaire[]) =>
             // Add a isInDatabaseParam
-            contacts.map((contact: Contact): ContactOfTable => {
-              let contactTable = {} as ContactOfTable;
+            contacts.map((contact: ContactPartenaire): ContactPartenaireOfTable => {
+              let contactTable = {} as ContactPartenaireOfTable;
               contactTable = { ...contact, isInDatabase: true }
               return contactTable;
             })
@@ -80,39 +80,39 @@ export class ContactsPartenairesComponent implements OnInit {
       )
     )
 
-    contactsData$.subscribe((contactsData: ContactOfTable[]) => {
+    contactsData$.subscribe((contactsData: ContactPartenaireOfTable[]) => {
       this.contactsData = contactsData;
     });
 
   }
 
-  onClickDeleteContact(clickedContact: ContactOfTable): void {
+  onClickDeleteContact(clickedContact: ContactPartenaireOfTable): void {
     // Remove the contact from the UI
-    this.contactsData = this.contactsData.filter((contact: ContactOfTable) =>
+    this.contactsData = this.contactsData.filter((contact: ContactPartenaireOfTable) =>
       contact.id !== clickedContact.id
     );
 
     // If the contact has previously been stored in database, then call the API
     if (clickedContact.isInDatabase) {
-      this.referentielApiService.deleteContact(clickedContact.id).subscribe();
+      this.contactsPartenairesApiService.deleteContact(clickedContact.id).subscribe();
     }
   }
 
-  onClickEditContact(clickedContact: ContactOfTable): void {
+  onClickEditContact(clickedContact: ContactPartenaireOfTable): void {
     this.selectedContactId = clickedContact.id;
     this.bondValuesOfContactToForm(clickedContact);
 
   }
 
-  bondValuesOfContactToForm(contact: ContactOfTable): void {
+  bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {
     this.contactFormAttributes.forEach((attribute: string) => {
       this.editingContractForm.controls[attribute]
         .setValue(contact[attribute]);
     });
   }
 
-  buildContactWithForm(): ContactOfTable {
-    let newContact= {} as ContactOfTable;
+  buildContactWithForm(): ContactPartenaireOfTable {
+    let newContact= {} as ContactPartenaireOfTable;
     this.contactFormAttributes.forEach((attribute: string) => {
       newContact[attribute] = this.editingContractForm.get(attribute)?.value;
     })
@@ -121,8 +121,8 @@ export class ContactsPartenairesComponent implements OnInit {
 
   updateInterfaceContactWith(
     interfaceContactId: number,
-    newContact: ContactOfTable): void {
-    this.contactsData = this.contactsData.map((contact: ContactOfTable) => {
+    newContact: ContactPartenaireOfTable): void {
+    this.contactsData = this.contactsData.map((contact: ContactPartenaireOfTable) => {
       if (contact.id !== interfaceContactId) {
         return contact;
       }
@@ -130,30 +130,30 @@ export class ContactsPartenairesComponent implements OnInit {
     });
   }
 
-  saveNewContact(clickedContact: ContactOfTable): void {
+  saveNewContact(clickedContact: ContactPartenaireOfTable): void {
     let newContact = this.buildContactWithForm();
     this.referentielInternalService.selectedSocieteId$.subscribe(
       (selectedSocieteId: number) => newContact.indicateurId = selectedSocieteId
     );
     newContact.isInDatabase = true;
-    this.referentielApiService.createContact(newContact).subscribe((createdContactId: number) => {
+    this.contactsPartenairesApiService.createContact(newContact).subscribe((createdContactId: number) => {
       newContact.id = createdContactId;
       this.updateInterfaceContactWith(clickedContact.id, newContact);
       this.selectedContactId = Infinity;
     });
   }
 
-  saveUpdatedContact(clickedContact: ContactOfTable): void {
+  saveUpdatedContact(clickedContact: ContactPartenaireOfTable): void {
     let updatedContact = this.buildContactWithForm();
     updatedContact.id = clickedContact.id;
     updatedContact.isInDatabase = true;
-    this.referentielApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
+    this.contactsPartenairesApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
       this.updateInterfaceContactWith(clickedContact.id, updatedContact);
       this.selectedContactId = Infinity;
     });
   }
 
-  onClickSaveChanges(clickedContact: ContactOfTable): void {
+  onClickSaveChanges(clickedContact: ContactPartenaireOfTable): void {
     if (clickedContact.isInDatabase) {
       this.saveUpdatedContact(clickedContact);
     } else {
@@ -170,7 +170,7 @@ export class ContactsPartenairesComponent implements OnInit {
       return 1
     }
     let maxContactId: number = this.contactsData.reduce(
-      (previousContact: ContactOfTable, currentContact: ContactOfTable) => {
+      (previousContact: ContactPartenaireOfTable, currentContact: ContactPartenaireOfTable) => {
         return previousContact.id < currentContact.id ?
         currentContact : previousContact;
       }
@@ -179,7 +179,7 @@ export class ContactsPartenairesComponent implements OnInit {
   }
 
   addNewEmptyRowToTable(): void {
-    let newEmptyContact: ContactOfTable = {
+    let newEmptyContact: ContactPartenaireOfTable = {
       "nom": "",
       "prenom": "",
       "fonction": "",

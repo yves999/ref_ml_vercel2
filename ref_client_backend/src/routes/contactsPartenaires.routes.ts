@@ -1,4 +1,4 @@
-import { CreatedContactOutput } from '@sharedModels/contact.models';
+import { CreatedContactPartenaireOutput } from '@sharedModels/contactPartenaire.models';
 import express, { Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from 'mysql2';
 import { database } from '../databaseConnection';
@@ -9,23 +9,23 @@ router.get('/contactsOfSociete/:societeId', (request: Request, response: Respons
 
   let societeId: string = request.params.societeId;
 
-  console.info(`[get]: contactsOfSociete ${societeId}`);
+  console.info(`[get]: contactsPartenairesOfSociete ${societeId}`);
 
   let query = `
     SELECT *
-    FROM Contacts
+    FROM ContactsPartenaires
     WHERE indicateurId = ${societeId};
   `;
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {
-      console.error(`[database]: on getting contacts of societe ${societeId} error: ${error}`);
+      console.error(`[database]: on getting contacts-partenaires of societe ${societeId} error: ${error}`);
     }
     if (result.length == 0) {
-      console.warn(`[database]: on getting contacts of societe ${societeId}: no data retrieved`);
+      console.warn(`[database]: on getting contacts-partenaires of societe ${societeId}: no data retrieved`);
     }
     response.send({
-      message: `contacts of societe ${societeId}`,
+      message: `contacts-partenaires of societe ${societeId}`,
       data: result,
     })
   })
@@ -35,11 +35,11 @@ router.delete('/:contactId', (request: Request, response: Response) => {
 
   let contactId: string = request.params.contactId;
 
-  console.info(`[delete]: contact ${contactId}`);
+  console.info(`[delete]: contact-partenaire ${contactId}`);
 
   let query = `
     DELETE
-    FROM Contacts
+    FROM ContactsPartenaires
     WHERE id = ${contactId};
   `;
 
@@ -48,7 +48,7 @@ router.delete('/:contactId', (request: Request, response: Response) => {
       console.error(`[database]: on deleting ${contactId} error: ${error}`);
     }
     response.send({
-      message: `contact ${contactId} deleted`,
+      message: `contact-partenaire ${contactId} deleted`,
     })
   });
 });
@@ -57,10 +57,10 @@ router.put('/:contactId', (request: Request, response: Response) => {
 
   let contactId: string = request.params['contactId'];
 
-  console.info(`[put]: contact ${contactId}`);
+  console.info(`[put]: contact-partenaire ${contactId}`);
 
   let query = `
-  UPDATE Contacts
+  UPDATE ContactsPartenaires
   SET
     nom = '${request.body['nom']}',
     prenom = '${request.body['prenom']}',
@@ -73,24 +73,24 @@ router.put('/:contactId', (request: Request, response: Response) => {
     id = ${request.params['contactId']};
   `
 
-  console.info(`[put]: contact ${contactId}`);
+  console.info(`[put]: contact-partenaire ${contactId}`);
 
   database.query(query, (error: QueryError, _: RowDataPacket) => {
     if (error) {
       console.error(`[database]: on updating ${contactId} error: ${error}`);
     }
     response.send({
-      message: `contact ${contactId} updated`,
+      message: `contact-partenaire ${contactId} updated`,
     })
   });
 });
 
 router.post('/', (request: Request, response: Response) => {
 
-  console.info(`[post]: contact`);
+  console.info(`[post]: contact-partenaire`);
 
   let insertQuery = `
-    INSERT INTO Contacts
+    INSERT INTO ContactsPartenaires
       (
         nom,
         prenom,
@@ -118,7 +118,7 @@ router.post('/', (request: Request, response: Response) => {
 
   database.query(insertQuery, (error: QueryError, result: RowDataPacket) => {
     if (error) {
-      console.error(`[database]: on posting contact error: ${error}`);
+      console.error(`[database]: on posting contact-partenaire error: ${error}`);
     }
   });
 
@@ -131,16 +131,16 @@ router.post('/', (request: Request, response: Response) => {
 
     // Transform the output
     //  [ { 'LAST_INSERT_ID()': 56 } ] => {'createdContactId': '56' }
-    let transformedInfo: CreatedContactOutput = {
+    let transformedInfo: CreatedContactPartenaireOutput = {
       createdContactId: Number(result[0]['LAST_INSERT_ID()'])
     }
 
     response.send({
-      message: `contacts ${result} created`,
+      message: `contacts-partenaires ${result} created`,
       data: transformedInfo
     })
   });
 
 });
 
-export { router as contactsRoutes };
+export { router as contactsPartenairesRoutes };

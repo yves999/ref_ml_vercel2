@@ -1,4 +1,4 @@
-export interface Contact {
+export interface ContactPartenaire {
   nom: string;
   prenom: string;
   fonction: string;
@@ -12,11 +12,11 @@ export interface Contact {
   [key: string]: any;
 }
 
-export interface CreatedContactOutput {
+export interface CreatedContactPartenaireOutput {
   createdContactId: number;
 }
 
 // Exclusively for the frontend
-export interface ContactOfTable extends Contact {
+export interface ContactPartenaireOfTable extends ContactPartenaire {
   isInDatabase: boolean;
 }

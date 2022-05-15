@@ -2,7 +2,7 @@
 SET FOREIGN_KEY_CHECKS = 0;
 
 
-DROP TABLE IF EXISTS Contacts;
+DROP TABLE IF EXISTS ContactsPartenaires;
 DROP TABLE IF EXISTS Indicateurs;
 DROP TABLE IF EXISTS Utilisateurs;
 DROP TABLE IF EXISTS NatureDeLaRencontre;

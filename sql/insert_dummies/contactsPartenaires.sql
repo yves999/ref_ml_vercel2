@@ -1,4 +1,4 @@
-INSERT INTO Contacts
+INSERT INTO ContactsPartenairesPartenaires
     (
         indicateurId,
         nom,
@@ -23,7 +23,7 @@ INSERT INTO Contacts
         'Pas content, pas dormi'
     );
 
-INSERT INTO Contacts
+INSERT INTO ContactsPartenaires
     (
         indicateurId,
         nom,
@@ -48,7 +48,7 @@ INSERT INTO Contacts
         'Pas content, pas couru'
     );
 
-INSERT INTO Contacts
+INSERT INTO ContactsPartenaires
     (
         indicateurId,
         nom,
@@ -73,7 +73,7 @@ INSERT INTO Contacts
         'Pas content, pas dormi'
     );
 
-INSERT INTO Contacts
+INSERT INTO ContactsPartenaires
     (
         indicateurId,
         nom,

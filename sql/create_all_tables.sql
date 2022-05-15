@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS Indicateurs (
     alertes VARCHAR(255)
 );
 
-CREATE TABLE IF NOT EXISTS Contacts(
+CREATE TABLE IF NOT EXISTS ContactsPartenaires(
     id INT AUTO_INCREMENT PRIMARY KEY,
     indicateurId INT,
     nom VARCHAR(255),
