@@ -1,4 +1,4 @@
-INSERT INTO ContactsPartenairesPartenaires
+INSERT INTO ContactsPartenaires
     (
         indicateurId,
         nom,

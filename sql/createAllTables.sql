@@ -32,6 +32,20 @@ CREATE TABLE IF NOT EXISTS ContactsPartenaires(
     FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
 );
 
+CREATE TABLE IF NOT EXISTS ContactsDsiDg(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    indicateurId INT,
+    nom VARCHAR(255),
+    prenom VARCHAR(255),
+    fonction VARCHAR(255),
+    direction VARCHAR(255),
+    email NVARCHAR(320),
+    telephoneMobile VARCHAR(255),
+    telephoneFixe VARCHAR(255),
+    probleme VARCHAR(255),
+    FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
+);
+
 CREATE TABLE IF NOT EXISTS Utilisateurs(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(255),
