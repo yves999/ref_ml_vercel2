@@ -17,6 +17,7 @@ import { ContactsPartenairesComponent } from './referentiel/onglets/contacts-par
 import { OngletsComponent } from './referentiel/onglets/onglets.component';
 import { ReferentielComponent } from './referentiel/referentiel.component';
 import { HeaderComponent } from './header/header.component';
+import { ContactsDsiDgComponent } from './referentiel/onglets/contacts-dsi-dg/contacts-dsi-dg.component';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { HeaderComponent } from './header/header.component';
     OngletsComponent,
     ContactsPartenairesComponent,
     HeaderComponent,
+    ContactsDsiDgComponent,
   ],
   imports: [
     AppRoutingModule,
