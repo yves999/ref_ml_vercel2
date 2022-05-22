@@ -87,21 +87,23 @@ export class ContactsPartenairesComponent implements OnInit {
   }
 
   onClickDeleteContact(clickedContact: ContactPartenaireOfTable): void {
-    // Remove the contact from the UI
-    this.contactsData = this.contactsData.filter((contact: ContactPartenaireOfTable) =>
-      contact.id !== clickedContact.id
-    );
+    if (confirm("Confirmez-vous la suppression ?")) {
+      // Remove the contact from the UI
+      this.contactsData = this.contactsData.filter((contact: ContactPartenaireOfTable) =>
+        contact.id !== clickedContact.id
+      );
 
-    // If the contact has previously been stored in database, then call the API
-    if (clickedContact.isInDatabase) {
-      this.contactsPartenairesApiService.deleteContact(clickedContact.id).subscribe();
+      // If the contact has previously been stored in database, then call the API
+      if (clickedContact.isInDatabase) {
+        this.contactsPartenairesApiService.deleteContact(clickedContact.id).subscribe();
+      }
     }
   }
 
   onClickEditContact(clickedContact: ContactPartenaireOfTable): void {
     this.selectedContactId = clickedContact.id;
     this.bondValuesOfContactToForm(clickedContact);
-
+    
   }
 
   bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {

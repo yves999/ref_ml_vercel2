@@ -168,16 +168,18 @@
           [class.clicked-contact-cell]="contact.id === selectedContactId">
           <div class="buttons-for-contact">
             <div
-              class="buttons-on-click"
-              *ngIf="contact.id === selectedContactId">
+             class="buttons-on-click"
+             *ngIf="contact.id === selectedContactId">
               <button
                 class="table-button save-button"
-                aria-label="Cancel changes on contact editing button">
+                aria-label="Cancel changes on contact editing button"
+                (click)="onClickSaveChanges(contact)">
                 <mat-icon>save</mat-icon>
               </button>
               <button
                 class="table-button cancel-button"
-                aria-label="Cancel changes on contact editing button">
+                aria-label="Cancel changes on contact DSI/DG editing button"
+                (click)="onClickCancelChanges()">
                 <mat-icon>cancel</mat-icon>
               </button>
             </div>
@@ -186,12 +188,14 @@
               *ngIf="contact.id !== selectedContactId">
               <button
                 class="table-button delete-button"
-                aria-label="Delete Contact Button">
+                aria-label="Delete Contact Button"
+                (click)="onClickDeleteContact(contact)">
                 <mat-icon>delete</mat-icon>
               </button>
               <button
                 class="table-button edit-button"
-                aria-label="Edit Contact Button">
+                aria-label="Edit Contact Button"
+                (click)="onClickEditContact(contact)">
                 <mat-icon>edit</mat-icon>
               </button>
             </div>
@@ -207,7 +211,8 @@
   
   <button
     class="table-button edit-button"
-    aria-label="Edit Contact Button">
+    aria-label="Edit Contact Button"
+    (click)="addNewEmptyRowToTable()">
     <mat-icon>add</mat-icon>
   </button>
   
