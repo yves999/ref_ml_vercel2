@@ -44,7 +44,6 @@ export class PartenairesComponent implements OnInit {
     );
 
     partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
-      console.log(partenaireInformation);
       this.partenaireInformation = partenaireInformation;
       this.partenaireForm.controls['presentationDuClient'].setValue(
         this.partenaireInformation.presentationDuClient
