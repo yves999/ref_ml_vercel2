@@ -5,6 +5,7 @@ import express, { Express } from 'express';
 import {  contactsDsiDgRoutes } from './routes/contactsDsiDg.routes';
 import { contactsPartenairesRoutes } from './routes/contactsPartenaires.routes';
 import { societesRoutes } from './routes/societes.routes';
+import { partenairesRoutes } from './routes/partenaires.routes';
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.use(bodyParser.json());
 
 // App routes
 app.use('/societes', societesRoutes );
+app.use('/partenaires', partenairesRoutes );
 app.use('/contactsPartenaires', contactsPartenairesRoutes );
 app.use('/contactsDsiDg', contactsDsiDgRoutes );
 
