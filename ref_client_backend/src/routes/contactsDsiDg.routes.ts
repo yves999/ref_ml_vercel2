@@ -1,3 +1,4 @@
+import { CreatedContactPartenaireOutput } from '@sharedModels/contactPartenaire.models';
 import express, { Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from "mysql2";
 import { database } from "../databaseConnection";
@@ -12,7 +13,7 @@ router.get('/contactsOfSociete/:societeId', (request: Request, response: Respons
   
     let query = `
       SELECT *
-      FROM contactsDsiDg
+      FROM ContactsDsiDg
       WHERE indicateurId = ${societeId};
     `;
 
@@ -28,6 +29,124 @@ router.get('/contactsOfSociete/:societeId', (request: Request, response: Respons
         data: result,
       })
     })
+})
+
+
+router.delete('/:contactId', (request: Request, response: Response) => {
+
+  let contactId: string = request.params.contactId;
+
+  console.info(`[delete]: contact-dsi-dg ${contactId}`);
+
+  let query = `
+    DELETE
+    FROM ContactsDsiDg
+    WHERE id = ${contactId};
+  `;
+
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on deleting ${contactId} error: ${error}`);
+    }
+    response.send({
+      message: `contact-dsi-dg ${contactId} deleted`,
+    })
+  });
+})
+
+router.put('/:contactId', (request: Request, response: Response) => {
+
+  let contactId: string = request.params['contactId'];
+
+  console.info(`[put]: contact-dsi-dg ${contactId}`);
+
+  let query = `
+  UPDATE ContactsDsiDg
+  SET
+    nom = '${request.body['nom']}',
+    prenom = '${request.body['prenom']}',
+    fonction = '${request.body['fonction']}',
+    direction = '${request.body['direction']}',
+    telephoneMobile = '${request.body['telephoneMobile']}',
+    telephoneFixe = '${request.body['telephoneFixe']}',
+    probleme = '${request.body['probleme']}'
+  WHERE
+    id = ${request.params['contactId']};
+  `
+  console.log (" query: ", query);
+
+  console.info(`[put]: contact-dsi-dg ${contactId}`);
+
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on updating ${contactId} error: ${error}`);
+    }
+    response.send({
+      message: `contact-dsi-dg ${contactId} updated`,
+    })
+  });
 });
 
-export { router as contactsDsiDg };
+router.post('/', (request: Request, response: Response) => {
+
+  console.info(`[post]: contact-dsi-dg`);
+
+  let insertQuery = `
+    INSERT INTO ContactsDsiDg
+      (
+        nom,
+        prenom,
+        fonction,
+        direction,
+        email,
+        telephoneMobile,
+        telephoneFixe,
+        probleme,
+        indicateurId
+      )
+    VALUES
+        (
+          '${request.body['nom']}',
+          '${request.body['prenom']}',
+          '${request.body['fonction']}',
+          '${request.body['email']}',
+          '${request.body['direction']}',
+          '${request.body['telephoneMobile']}',
+          '${request.body['telephoneFixe']}',
+          '${request.body['probleme']}',
+          ${request.body['indicateurId']}
+        );
+  `
+
+  database.query(insertQuery, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on posting contact-dsi-dg error: ${error}`);
+    }
+  });
+
+  let lastContactIdQuery = `SELECT LAST_INSERT_ID();`
+
+  database.query(lastContactIdQuery, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting lastContactId error: ${error}`);
+    }
+
+    // Transform the output
+    //  [ { 'LAST_INSERT_ID()': 56 } ] => {'createdContactId': '56' }
+    let transformedInfo: CreatedContactPartenaireOutput = {
+      createdContactId: Number(result[0]['LAST_INSERT_ID()'])
+    }
+
+    response.send({
+      message: ` contact-dsi-dg ${result} created`,
+      data: transformedInfo
+    })
+  });
+
+});
+
+
+
+
+
+export { router as contactsDsiDgRoutes };

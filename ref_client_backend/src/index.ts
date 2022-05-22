@@ -2,7 +2,7 @@ import bodyParser from 'body-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import express, { Express } from 'express';
-import { contactsDsiDg } from './routes/contactsDsiDg.routes';
+import {  contactsDsiDgRoutes } from './routes/contactsDsiDg.routes';
 import { contactsPartenairesRoutes } from './routes/contactsPartenaires.routes';
 import { societesRoutes } from './routes/societes.routes';
 
@@ -23,7 +23,7 @@ app.use(bodyParser.json());
 // App routes
 app.use('/societes', societesRoutes );
 app.use('/contactsPartenaires', contactsPartenairesRoutes );
-app.use('/contactsDsiDg', contactsDsiDg );
+app.use('/contactsDsiDg', contactsDsiDgRoutes );
 
 app.listen(BACKEND_PORT, () => {
   console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
