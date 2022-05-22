@@ -136,7 +136,7 @@ router.post('/', (request: Request, response: Response) => {
     }
 
     response.send({
-      message: `contacts-partenaires ${result} created`,
+      message: `contact-partenaire ${result} created`,
       data: transformedInfo
     })
   });
