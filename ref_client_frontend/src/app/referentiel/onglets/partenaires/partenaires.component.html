@@ -1,0 +1,17 @@
+<h1>
+    Partenaire de
+    <b>{{ selectedSocieteName$ | async }}</b>
+    -
+    <b>{{ selectedFamilleName$ | async }}</b>
+    </h1>
+<form [formGroup]="partenaireForm">
+    <div>  
+        <h3>Présentation du partenaire</h3>
+        <textarea
+         class="form-control"
+         formControlName="presentationDuClient"
+         placeholder="Présentation du client" rows=4 cols=120>
+        </textarea>
+    </div>
+</form>
+           
