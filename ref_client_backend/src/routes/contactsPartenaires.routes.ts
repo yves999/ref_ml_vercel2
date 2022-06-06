@@ -73,8 +73,6 @@ router.put('/:contactId', (request: Request, response: Response) => {
     id = ${request.params['contactId']};
   `
 
-  console.info(`[put]: contact-partenaire ${contactId}`);
-
   database.query(query, (error: QueryError, _: RowDataPacket) => {
     if (error) {
       console.error(`[database]: on updating ${contactId} error: ${error}`);
@@ -112,7 +110,7 @@ router.post('/', (request: Request, response: Response) => {
           '${request.body['telephoneMobile']}',
           '${request.body['telephoneFixe']}',
           '${request.body['probleme']}',
-          ${request.body['indicateurId']}
+           ${request.body['indicateurId']}
         );
   `
 

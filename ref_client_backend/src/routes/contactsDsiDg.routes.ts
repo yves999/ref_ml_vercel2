@@ -73,10 +73,6 @@ router.put('/:contactId', (request: Request, response: Response) => {
   WHERE
     id = ${request.params['contactId']};
   `
-  console.log (" query: ", query);
-
-  console.info(`[put]: contact-dsi-dg ${contactId}`);
-
   database.query(query, (error: QueryError, _: RowDataPacket) => {
     if (error) {
       console.error(`[database]: on updating ${contactId} error: ${error}`);
