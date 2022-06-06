@@ -36,4 +36,13 @@ export class PartenairesApiService {
         })
       )
   }
+
+  updatePartenaireInfomation(
+    partenaireInformation: PartenaireInfomation,
+    societeId : number): Observable<Object> {
+    return this.http.put(
+      `${this.baseURL}/partenaires/fieldsOfPartenaire/${societeId}`, partenaireInformation
+    )
+  }
+
 }

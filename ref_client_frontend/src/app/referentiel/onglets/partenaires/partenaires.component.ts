@@ -19,21 +19,34 @@ export class PartenairesComponent implements OnInit {
   selectedSocieteName$!: Observable<string>;
   selectedFamilleName$!: Observable<string>;
 
-
+ 
   partenaireForm = new FormGroup({
+    'societe': new FormControl('', Validators.required),
     'presentationDuClient': new FormControl('', Validators.required),
+    'presentationContratService': new FormControl('', Validators.required),
+    'contraintes': new FormControl('', Validators.required),
+    'contactsPrivilegies': new FormControl('', Validators.required),
+    'principaleAction': new FormControl('', Validators.required),
+    'principalesAlertes': new FormControl('', Validators.required),
   });
 
   constructor(
     private service: PartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
   ) {
-
-    this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
-    this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
-    this.partenaireInformation = {
-      presentationDuClient: ''
-    };
+      this.referentielInternalService.selectedSocieteId$.subscribe(
+        (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
+      )
+      this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
+      this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
+      this.partenaireInformation = {
+        presentationDuClient: '',
+        interetASuivreLeClient: '',
+        contraintesDuClient: '',
+        contactsPrivilegies: '',
+        principaleAction: '', 
+        alertes: ''
+      };
   }
 
   ngOnInit(): void {
@@ -48,6 +61,32 @@ export class PartenairesComponent implements OnInit {
       this.partenaireForm.controls['presentationDuClient'].setValue(
         this.partenaireInformation.presentationDuClient
       );
+      this.partenaireForm.controls['presentationContratService'].setValue(
+        this.partenaireInformation.interetASuivreLeClient
+      );
+      this.partenaireForm.controls['contraintes'].setValue(
+        this.partenaireInformation.contraintesDuClient
+      );
+      this.partenaireForm.controls['contactsPrivilegies'].setValue(
+        this.partenaireInformation.contactsPrivilegies
+      );
+      this.partenaireForm.controls['principaleAction'].setValue(
+        this.partenaireInformation.principaleAction
+      );
+      this.partenaireForm.controls['principalesAlertes'].setValue(
+        this.partenaireInformation.alertes
+      );
     });
   }
+
+
+  onClickSavePartenaire() {
+    console.log('Click')
+    this.service.updatePartenaireInfomation(
+      this.partenaireForm.value,
+      this.selectedSocieteId).subscribe(() => { 
+        alert ("La fiche 'Client/Partenaire' est modifiée")
+    })
+  }
+
 }
