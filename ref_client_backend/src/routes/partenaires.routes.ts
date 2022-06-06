@@ -10,9 +10,11 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
 
     console.info(`[get]: allFieldsOfPartenaire ${societeId}`);
 
-    
+
   let query = `
-    SELECT presentationDuClient
+    SELECT
+      presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
+      principaleAction, alertes
     FROM Indicateurs
     WHERE id = ${societeId};
   `;
@@ -30,8 +32,37 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
       data: result[0],
       
     })
-
   })
+});
+
+
+router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
+    
+  let societeId = request.params['societeId'];
+
+  console.info(`[put]: fieldsOfPartenaire ${societeId}`);
+
+  let query = `
+  UPDATE indicateurs
+  SET 
+    presentationDuClient = '${request.body['presentationDuClient']}',
+    interetASuivreLeClient = '${request.body['presentationContratService']}',
+    contraintesDuClient = '${request.body['contraintes']}',
+    contactsPrivilegies = '${request.body['contactsPrivilegies']}',
+    principaleAction = '${request.body['principaleAction']}',
+    alertes = '${request.body['principalesAlertes']}'
+  WHERE 
+    id = ${request.params['societeId']};
+  `
+
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+   if (error) {
+    console.error(`[database]: on updating fields of partenaire ${societeId} error: ${error}`);
+   }
+   response.send({
+    message: `fields of partenaire ${societeId} updated`,
+   })
+ });
 
 });
 
