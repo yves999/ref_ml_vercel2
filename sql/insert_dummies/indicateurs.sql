@@ -2,12 +2,22 @@ INSERT INTO Indicateurs
     (
         famille,
         societe,
-        presentationDuClient
+        presentationDuClient,
+        interetASuivreLeClient,
+        contraintesDuClient,
+        contactsPrivilegies,
+        principaleAction,
+        alertes
     )
     VALUES (
         'ACOSS',
         'societe1',
-        'L’association AFNOR et ses filiales constituent un groupe international au service de l’intérêt général et du développement économique des organisations. Normalisation, Edition, Formation, Certification'
+        'L’association AFNOR et ses filiales constituent un groupe international au service de l’intérêt général et du développement économique des organisations. Normalisation, Edition, Formation, Certification',
+        'Je suis le client gentil',
+        'Je suis contraint de te dire que ca va',
+        'Auncun contacts privilegies',
+        'Faire dodo',
+        'La soupe est sur le feu'  
     );
 
 INSERT INTO Indicateurs (famille, societe) VALUES ('ACOSS', 'societe2');

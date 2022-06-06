@@ -12,8 +12,8 @@ CREATE TABLE IF NOT EXISTS Indicateurs (
     societe VARCHAR(255),
     presentationDuClient VARCHAR(255),
     interetASuivreLeClient VARCHAR(255),
-    containtesDuClient VARCHAR(255),
-    contactsPrivililegies VARCHAR(255),
+    contraintesDuClient VARCHAR(255),
+    contactsPrivilegies VARCHAR(255),
     principaleAction VARCHAR(255),
     alertes VARCHAR(255)
 );
