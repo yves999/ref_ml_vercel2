@@ -19,6 +19,8 @@ import { ReferentielComponent } from './referentiel/referentiel.component';
 import { HeaderComponent } from './header/header.component';
 import { ContactsDsiDgComponent } from './referentiel/onglets/contacts-dsi-dg/contacts-dsi-dg.component';
 import { PartenairesComponent } from './referentiel/onglets/partenaires/partenaires.component';
+import { IdentificationComponent } from './identification/identification.component';
+import { MenuComponent } from './menu/menu.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +32,8 @@ import { PartenairesComponent } from './referentiel/onglets/partenaires/partenai
     HeaderComponent,
     ContactsDsiDgComponent,
     PartenairesComponent,
+    IdentificationComponent,
+    MenuComponent,
   ],
   imports: [
     AppRoutingModule,
