@@ -4,14 +4,63 @@
     -
     <b>{{ selectedFamilleName$ | async }}</b>
     </h1>
-<form [formGroup]="partenaireForm">
-    <div>  
-        <h3>Présentation du partenaire</h3>
-        <textarea
-         class="form-control"
-         formControlName="presentationDuClient"
-         placeholder="Présentation du client" rows=4 cols=120>
-        </textarea>
-    </div>
-</form>
+
+    <form [formGroup]="partenaireForm">
+        <div>  
+            <h3><font color="0000FF">Présentation du partenaire </font></h3>
+            <textarea
+             class="form-control"
+             formControlName="presentationDuClient"
+             placeholder="Présentation du client" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>  
+            <h3><font color="0000FF">Présentation du contrat de service </font></h3>
+            <textarea
+             class="form-control"
+             formControlName="presentationContratService"
+             placeholder="Présentation du contrat de service" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>  
+            <h3><font color="0000FF">Contraintes</font></h3>
+            <textarea
+             class="form-control"
+             formControlName="contraintes"
+             placeholder="Contraintes" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>  
+            <h3><font color="0000FF">Contacts priviligiés</font></h3>
+            <textarea
+             class="form-control"
+             formControlName="contactsPriviligies"
+             placeholder="Contacts priviligiés" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>  
+            <h3><font color="0000FF">Principale Action</font></h3>
+            <textarea
+             class="form-control"
+             formControlName="principaleAction"
+             placeholder="Principale Action" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>  
+            <h3><font color="0000FF">Principales alertes</font></h3>
+            <textarea
+             class="form-control"
+             formControlName="principalesAlertes"
+             placeholder="Principales alertes" rows=4 cols=120>
+            </textarea>
+        </div>
+
+        <BR>
+
+        <!-- <button type="submit" class="btn btn-primary" (click)="Enregistrer_fiche()" >Enregistrer la fiche</button>   -->
+        <div class="text-center" >
+          <button type="submit" class="bouton" (click)="Enregistrer_fiche()" >Enregistrer la fiche</button>  
+        </div> 
+
+    </form>
            

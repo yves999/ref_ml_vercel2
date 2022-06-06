@@ -14,6 +14,7 @@ export class PartenairesApiService {
 
   service: any;
   baseURL: string;
+  updateData_Indicateur_2: any;
 
   constructor(private http: HttpClient) {
   
@@ -36,4 +37,22 @@ export class PartenairesApiService {
         })
       )
   }
+
+  updateDataIndicateur(data: any, societeId : number): Observable<Object> {
+
+    console.log ('societeId: ', societeId);
+
+
+    console.log ('data: ', data);
+
+
+    return this.http.put(
+      `${this.baseURL}/partenaires/${societeId}`, data
+    )
+  }
+
+
+
 }
+
+
