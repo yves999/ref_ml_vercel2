@@ -2,10 +2,11 @@ import bodyParser from 'body-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import express, { Express } from 'express';
-import {  contactsDsiDgRoutes } from './routes/contactsDsiDg.routes';
+import { contactsDsiDgRoutes } from './routes/contactsDsiDg.routes';
 import { contactsPartenairesRoutes } from './routes/contactsPartenaires.routes';
 import { societesRoutes } from './routes/societes.routes';
 import { partenairesRoutes } from './routes/partenaires.routes';
+import { identifiantsRoutes } from './routes/identifiants.routes';
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
 // App routes
+app.use('/identifiants', identifiantsRoutes );
 app.use('/societes', societesRoutes );
 app.use('/partenaires', partenairesRoutes );
 app.use('/contactsPartenaires', contactsPartenairesRoutes );

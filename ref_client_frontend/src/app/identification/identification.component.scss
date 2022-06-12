@@ -1,0 +1,41 @@
+.identification-container {
+  width: 50%;
+  margin-inline: auto;
+  margin-top: 30%;
+  padding: 3rem;
+}
+
+.utilisateur-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+
+  & > input {
+    bottom: .1rem solid grey;
+    padding: .3rem;
+  }
+
+  & > h1 {
+    color: #0000FF;
+  }
+}
+
+.bouton {
+  background-color: #0000FF;
+  border: .1rem solid #0000FF;
+  color: white;
+  padding: .5rem;
+  margin: .5rem;
+  font-size: 14px;
+  height: 2rem;
+  width: 5rem;
+
+  &:hover {
+    background-color: white;
+    color:  #0000FF;
+    cursor: pointer;
+    border: .13rem solid #0000FF;
+  }
+}
