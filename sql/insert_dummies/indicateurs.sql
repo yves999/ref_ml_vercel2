@@ -12,12 +12,12 @@ INSERT INTO Indicateurs
     VALUES (
         'ACOSS',
         'societe1',
-        'L’association AFNOR et ses filiales constituent un groupe international au service de l’intérêt général et du développement économique des organisations. Normalisation, Edition, Formation, Certification',
-        'Je suis le client gentil',
-        'Je suis contraint de te dire que ca va',
-        'Auncun contacts privilegies',
-        'Faire dodo',
-        'La soupe est sur le feu'  
+        'L''association AFNOR et ses filiales constituent un groupe international au service de l''intérêt général et du développement économique des organisations. Normalisation, Edition, Formation, Certification',
+        'Des échanges sont actuellement en cours afin de prendre en compte un thésaurus ayant pour but d''alimenter au ROME des ressources supplémentaires',
+        'répondre dans les meilleurs délais aux demandes de formations des demandeurs d''emploi (et autres),',
+        'Corinne Lafitte : corinne.lafitte@cap-metiers.pro',
+        'REPRENDRE LE Contrat de Service qui n''est pas signé à ce jour (01/10/2020)',
+        'Les échanges fonctionnent mais pas de contrat de service signé avec le partenaire (01/10/2020)'  
     );
 
 INSERT INTO Indicateurs (famille, societe) VALUES ('ACOSS', 'societe2');

@@ -20,7 +20,7 @@ INSERT INTO ContactsDsiDg
         'michael@codeur.com',
         '0641936589',
         '0123354779',
-        'Pas content, pas dormi'
+        'Pas content'
     );
 
 INSERT INTO ContactsDsiDg
@@ -45,7 +45,7 @@ INSERT INTO ContactsDsiDg
         'yves@codeur.com',
         '0641239590',
         '0123654779',
-        'Pas content, pas couru'
+        'Pas content'
     );
 
 INSERT INTO ContactsDsiDg
@@ -70,6 +70,6 @@ INSERT INTO ContactsDsiDg
         'pascal@codeur.com',
         '0647236589',
         '0123624779',
-        'Pas content, pas dormi'
+        'Pas content'
     );
 
