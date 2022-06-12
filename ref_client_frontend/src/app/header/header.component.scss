@@ -1,0 +1,42 @@
+.header-main-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height:fit-content;
+}
+
+.return-bouton {
+    background-color: #0000FF;
+    border:none;
+    color: white;
+    padding-right: 1rem;
+    margin: 1rem;
+    font-size: .8rem;
+    height: 3rem;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .1rem;
+
+    & .mat-icon {
+      transform: scale(.7);
+    }
+  }
+
+  .return-bouton:hover {
+    background-color: white;
+    color:  #0000FF;
+    cursor: pointer;
+    border: .13rem solid #0000FF;
+
+  }
+
+  #pole-emploi-img {
+    height: 4rem;
+    width: auto;
+  }
+
+  #pole-emploi-link {
+    margin-left: 1rem;
+  }
