@@ -30,28 +30,28 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
     response.send({
       message: `all fields of partenaire ${societeId}`,
       data: result[0],
-      
+
     })
   })
 });
 
 
 router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
-    
+
   let societeId = request.params['societeId'];
 
   console.info(`[put]: fieldsOfPartenaire ${societeId}`);
 
   let query = `
   UPDATE indicateurs
-  SET 
+  SET
     presentationDuClient = '${request.body['presentationDuClient']}',
     interetASuivreLeClient = '${request.body['presentationContratService']}',
     contraintesDuClient = '${request.body['contraintes']}',
     contactsPrivilegies = '${request.body['contactsPrivilegies']}',
     principaleAction = '${request.body['principaleAction']}',
     alertes = '${request.body['principalesAlertes']}'
-  WHERE 
+  WHERE
     id = ${request.params['societeId']};
   `
 
