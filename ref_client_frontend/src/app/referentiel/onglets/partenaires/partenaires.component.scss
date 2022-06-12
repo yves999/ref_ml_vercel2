@@ -1,26 +1,20 @@
-  .text-left {
-    text-align: left;
-    
-  }
-  
-  .text-right {
-    text-align: right;
-    
-  }
-  
-  .text-center {
-    text-align: center;
-    
-  } 
+
 
   .bouton {
       background-color: #0000FF;
       border:none;
       color: white;
-      padding: 4px;
-      margin: 4px;
-      font-size:14px;
+      margin: 1rem;
+      font-size: .8rem;
       height: 30px;
+      width:200px;
+
+      &:hover {
+        background-color: white;
+        color:  #0000FF;
+        cursor: pointer;
+        border: .13rem solid #0000FF;
+      }
   }
 
   h3 {

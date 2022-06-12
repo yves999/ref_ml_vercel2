@@ -5,7 +5,7 @@
     <b>{{ selectedFamilleName$ | async }}</b>
     </h1>
     <form [formGroup]="partenaireForm">
-        <div>  
+        <div>
             <h3>Présentation du partenaire</h3>
             <textarea
              class="form-control"
@@ -13,7 +13,7 @@
              placeholder="Présentation du client" rows=4 cols=120>
             </textarea>
         </div>
-        <div>  
+        <div>
             <h3>Présentation du contrat de service</h3>
             <textarea
              class="form-control"
@@ -21,7 +21,7 @@
              placeholder="Présentation du contrat de service" rows=4 cols=120>
             </textarea>
         </div>
-        <div>  
+        <div>
             <h3>Contraintes</h3>
             <textarea
              class="form-control"
@@ -29,7 +29,7 @@
              placeholder="Contraintes" rows=4 cols=120>
             </textarea>
         </div>
-        <div>  
+        <div>
             <h3>Contacts priviligiés</h3>
             <textarea
              class="form-control"
@@ -37,7 +37,7 @@
              placeholder="Contacts priviligiés" rows=4 cols=120>
             </textarea>
         </div>
-        <div>  
+        <div>
             <h3>Principale Action</h3>
             <textarea
              class="form-control"
@@ -45,7 +45,7 @@
              placeholder="Principale Action" rows=4 cols=120>
             </textarea>
         </div>
-        <div>  
+        <div>
             <h3>Principales alertes</h3>
             <textarea
              class="form-control"
@@ -54,12 +54,11 @@
             </textarea>
         </div>
 
-        <BR>
+        <br>
 
         <div class="text-center" >
           <button type="submit" class="bouton" (click)="onClickSavePartenaire()">
               Enregistrer la fiche
-          </button>  
+          </button>
         </div>
     </form>
-           
