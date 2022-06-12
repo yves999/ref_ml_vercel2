@@ -50,8 +50,12 @@ CREATE TABLE IF NOT EXISTS Utilisateurs(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(255),
     prenom VARCHAR(255),
-    motDePasseEncrypte VARCHAR(255),
-    email VARCHAR(255)
+    identifiant VARCHAR(255),
+    motDePasse VARCHAR(255),
+    email VARCHAR(255),
+    statut VARCHAR(255),
+    rEmail VARCHAR(255)
+
 );
 
 CREATE TABLE IF NOT EXISTS NatureDeLaRencontre(
