@@ -10,12 +10,12 @@ CREATE TABLE IF NOT EXISTS Indicateurs (
     famille VARCHAR(255),
     familleArchive VARCHAR(255),
     societe VARCHAR(255),
-    presentationDuClient VARCHAR(255),
-    interetASuivreLeClient VARCHAR(255),
-    contraintesDuClient VARCHAR(255),
-    contactsPrivilegies VARCHAR(255),
-    principaleAction VARCHAR(255),
-    alertes VARCHAR(255)
+    presentationDuClient VARCHAR(1000),
+    interetASuivreLeClient VARCHAR(1000),
+    contraintesDuClient VARCHAR(1000),
+    contactsPrivilegies VARCHAR(1000),
+    principaleAction VARCHAR(1000),
+    alertes VARCHAR(1000)
 );
 
 CREATE TABLE IF NOT EXISTS ContactsPartenaires(
