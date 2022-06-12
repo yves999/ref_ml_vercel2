@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { PartenaireInfomation } from '@sharedModels/partenaire.model';
+import { PartenaireInfomation } from '@sharedModels/partenaire.models';
 import { Observable, switchMap } from 'rxjs';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 import { PartenairesApiService } from './partenaires-api.service';
@@ -47,7 +47,7 @@ export class PartenairesComponent implements OnInit {
         principaleAction: '', 
         alertes: ''
       };
-  }
+    }
 
   ngOnInit(): void {
     let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(

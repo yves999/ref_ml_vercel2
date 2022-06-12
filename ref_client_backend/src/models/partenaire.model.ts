@@ -1,8 +1,0 @@
-export interface PartenaireInfomation {
-    presentationDuClient: string
-    interetASuivreLeClient: string
-    contraintesDuClient: string 
-    contactsPrivilegies: string 
-    principaleAction: string  
-    alertes: string 
-}
