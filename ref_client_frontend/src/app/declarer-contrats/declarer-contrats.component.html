@@ -1,0 +1,216 @@
+
+<div class="container">
+   
+
+
+    <!-- errormsg -->
+
+
+  <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
+
+     
+      <strong>{{errormsg}}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+ 
+
+
+  <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+      <strong>{{successmsg}}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  
+  
+  <form [formGroup]="indicateurForm">
+
+    <h1 class=center-text>Gestion du contenu des fiches 'Clients/Partenaires'</h1>
+      
+    <BR>
+    
+
+      <div class="col-lg-5 mt-2"> 
+
+        <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <label class="input-group-text" for="inputGroupSelect01">Choisir un Partenaire </label>
+              </div>
+        
+              <select class="custom-select" formControlName="familleSelect" id="familleSelect" (change)="getSelectedFamille($event)"  >
+           
+                  <option  selected disabled value="" >Faites votre sélection</option> 
+              
+                  <option *ngFor="let Famille of familleBackendData" [value]="Famille.famille">{{Famille.famille}}</option>
+                               
+             </select>
+  
+        </div>
+  
+      </div> 
+
+    <!-- <BR> -->
+          
+    <div class="col-lg-5 mt-2"  > 
+
+      <div >
+            <div>
+              <label  for="inputGroupSelect02">Choisir une fiche Client/Partenaire</label>
+            </div>
+      
+            <select formControlName="indicateurSelect" id="indicateurSelect" (change)="getSelectedIndicateur($event) ">
+
+            <!-- <select formControlName="indicateurSelect" id="indicateurSelect" >   -->
+
+              <option  selected disabled value="" >Faites votre sélection</option> 
+           
+              <option *ngFor="let indicateur of indicateurBackendData" [value]="indicateur.societe">{{indicateur.societe}}</option>
+
+           </select>
+
+      </div>
+
+    </div>
+
+    <BR>
+
+      <div class="col-lg-30 mt-8"  > 
+       <table>
+        <tr>
+           <td style=" width:300px">
+              <input type="text" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche Client/Partenaire" > 
+           </td> 
+           <td>
+               &nbsp;&nbsp;&nbsp;
+              <!-- <button type="submit" class="btn btn-primary"  >Recherche</button> -->
+                        
+               <button type="submit" class="btn btn-primary" (click)="onRecherche()" >Recherche</button>  
+          </td> 
+          <td>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          </td>
+          <td>
+             <h6>(*): Champ obligatoire</h6>
+          </td>
+        </tr>    
+      </table>  
+     </div>
+
+     <BR>
+
+    <h4 class=center-text>Description du 'Client/Partenaire'</h4>
+
+    <BR>
+
+    <div class="col-lg-4 mt-2"  >  
+          <input type="text" class="form-control" formControlName="selectedFamille" placeholder="Partenaire (*)" >
+    </div>
+  
+
+    <BR>
+
+    <div class="col-lg-4 mt-2"  >  
+      <input type="text" class="form-control" formControlName="selectedIndicateur" placeholder="Intitulé du contrat de service  (*)" >
+    </div>
+
+    
+    <BR>
+
+    <div class="col-lg-30 mt-8"  >  
+
+       <textarea class="form-control" formControlName="selectedPresentationPartenaire" placeholder="Présentation du partenaire"  >
+       </textarea>
+
+    </div>
+  
+    <BR>
+
+    <div class="col-lg-30 mt-8"  > 
+      
+        <textarea class="form-control" formControlName="selectedPresentationContrat" placeholder="Présentation du contrat de service" >
+        </textarea>
+       
+    </div>
+    
+    <BR>
+
+    <div class="col-lg-30 mt-8"  > 
+      
+        <textarea class="form-control" formControlName="selectedContraintes" placeholder="Contraintes" hidden >
+        </textarea>
+         
+     </div>
+
+      <div class="col-lg-30 mt-8"  > 
+          
+        <textarea class="form-control" formControlName="selectedContacts" placeholder="Contacts"  hidden>
+        </textarea>
+             
+      </div>
+
+      <div class="col-lg-30 mt-8"  > 
+          
+        <textarea class="form-control" formControlName="selectedPrincipale" placeholder="Principale Action" hidden>
+        </textarea>
+             
+      </div>
+
+      <div class="col-lg-30 mt-8"  > 
+          
+        <textarea class="form-control" formControlName="selectedAlertes" placeholder="Principales alertes" hidden>
+        </textarea>
+             
+      </div>
+          
+    <div class=center-text> 
+
+      <button type="submit" class="btn btn-primary" (click)="onDuplicate()">Duplication </button>  
+  
+      &nbsp;
+
+      <button type="submit" class="btn btn-success" (click)="onRestore()" >Rétablissement </button> 
+
+      &nbsp;
+
+      <button type="submit" class="btn btn-primary" (click)="onDelete()">Suppression </button>  
+      
+      &nbsp;
+
+      <button type="submit" class="btn btn-success" (click)="onUpdate()" >Modification </button> 
+
+      &nbsp;
+   
+      <button type="submit" class="btn btn-primary" (click)="onCreate()" >Création </button>  
+      
+      &nbsp;
+
+      <button type="submit" class="btn btn-success" (click)="onAnnuler()">Annuler</button> 
+
+      &nbsp;
+
+      <button routerLink="/menu" class="btn btn-primary" >Retour</button>   
+                  
+    </div>
+
+    <BR>
+
+    
+  </form>
+     
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- <p>declarer-contrat works!</p> -->
+
+
+
+
+
+<!-- <p>declarer-contrats works!</p> -->

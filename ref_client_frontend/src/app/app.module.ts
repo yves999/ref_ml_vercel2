@@ -20,11 +20,17 @@ import { HeaderComponent } from './header/header.component';
 import { ContactsDsiDgComponent } from './referentiel/onglets/contacts-dsi-dg/contacts-dsi-dg.component';
 import { PartenairesComponent } from './referentiel/onglets/partenaires/partenaires.component';
 import { MenuComponent } from './menu/menu.component';
+import { IdentificationApiService } from './identification/identification-api.service';
+import { IdentificationComponent } from './identification/identification.component';
+import { GererActivitesComponent } from './gerer-activites/gerer-activites.component';
+import { DeclarerContratsComponent } from './declarer-contrats/declarer-contrats.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     ArborescenceComponent,
+    GererActivitesComponent,
+    IdentificationComponent,
     ReferentielComponent,
     OngletsComponent,
     ContactsPartenairesComponent,
@@ -32,6 +38,7 @@ import { MenuComponent } from './menu/menu.component';
     ContactsDsiDgComponent,
     PartenairesComponent,
     MenuComponent,
+    DeclarerContratsComponent,
   ],
   imports: [
     AppRoutingModule,

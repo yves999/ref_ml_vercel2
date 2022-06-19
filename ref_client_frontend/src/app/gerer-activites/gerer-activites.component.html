@@ -1,0 +1,109 @@
+
+ <div class="container">
+   
+ 
+  <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
+
+    
+      <strong>{{errormsg}}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  
+
+
+  <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+      <strong>{{successmsg}}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  
+  
+  <form [formGroup]="activityForm">
+
+    <h1 class=center-text>Description d'une activité </h1>
+      
+    <BR>
+    <BR>
+
+          
+    <div class="col-lg-4 mt-2"  > 
+
+      <div class="input-group mb-3">
+            <div class="input-group-prepend">
+              <label class="input-group-text" for="inputGroupSelect01">Choisir une activité</label>
+            </div> 
+
+          
+
+            <select class="custom-select" formControlName="activitySelect"   id="activitySelect" (change)="getSelectedActivity($event) ">
+
+            <!-- <select class="custom-select" formControlName="activitySelect"   id="activitySelect" > -->
+    
+
+              <option  selected disabled value="" >Faites votre sélection</option> 
+              
+            
+
+              <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option>
+
+              
+
+            </select>
+
+
+      </div>
+
+    </div>
+
+    
+    <div class=text-center>  
+         <h6>(*): Champ obligatoire</h6>
+    </div>
+  
+
+    <BR>
+    <BR>
+
+    <div class="col-lg-4 mt-2"  >  
+      <input type="text" class="form-control" formControlName="selectedActivity" placeholder="Activité (*)" >
+    </div>
+
+    <BR>
+    <BR>
+
+    <div class=center-text> 
+
+
+      <button type="submit" class="btn btn-primary" (click)="onDelete()" >Suppression d'une activité</button>  
+        
+      &nbsp;
+
+      <button type="submit" class="btn btn-success" (click)="onUpdate()">Modification d'une activité</button> 
+
+      &nbsp;
+
+      <button type="submit" class="btn btn-primary" (click)=" onCreate()" >Création d'une activité</button>  
+        
+      &nbsp;
+
+      <button type="submit" class="btn btn-success" (click)="onAnnuler()">Annuler</button> 
+
+      &nbsp;
+
+      <button routerLink="/menu" class="btn btn-primary" >Retour au menu</button>      
+  
+     
+      
+    </div>
+
+    
+
+  </form>
+
+</div>
+
+
+
+
+
+ <!-- <p>gerer-activites works!</p> --> 

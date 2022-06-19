@@ -34,4 +34,8 @@ router.get('/utilisateurExists', (request: Request, response: Response) => {
   });
 });
 
+
+
+
+
 export { router as identifiantsRoutes };

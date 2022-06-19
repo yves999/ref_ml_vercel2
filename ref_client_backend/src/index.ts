@@ -7,6 +7,8 @@ import { contactsPartenairesRoutes } from './routes/contactsPartenaires.routes';
 import { societesRoutes } from './routes/societes.routes';
 import { partenairesRoutes } from './routes/partenaires.routes';
 import { identifiantsRoutes } from './routes/identifiants.routes';
+import { natureDeLaRencontreRoutes } from './routes/natureDeLaRencontre.routes';
+import { identicateursRoutes } from './routes/identicateurs.routes';
 
 dotenv.config();
 
@@ -23,11 +25,13 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
 // App routes
-app.use('/identifiants', identifiantsRoutes );
-app.use('/societes', societesRoutes );
-app.use('/partenaires', partenairesRoutes );
 app.use('/contactsPartenaires', contactsPartenairesRoutes );
 app.use('/contactsDsiDg', contactsDsiDgRoutes );
+app.use('/natureDeLaRencontre', natureDeLaRencontreRoutes);
+app.use('/identicateurs', identicateursRoutes );
+app.use('/identifiants', identifiantsRoutes );
+app.use('/partenaires', partenairesRoutes );
+app.use('/societes', societesRoutes );
 
 app.listen(BACKEND_PORT, () => {
   console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
