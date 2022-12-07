@@ -1,0 +1,45 @@
+INSERT INTO utilisateurs
+    (
+        id,
+        nom,
+        prenom,
+        identifiant,
+        motDePasse,
+        email,
+        statut,
+        rEmail
+    )
+    VALUES
+    (
+        1,
+        'Lohier',
+        'Michael',
+        'lm',
+        'lm',
+        'michael@codeur.com',
+        '2',
+        '1'
+    );
+
+INSERT INTO utilisateurs
+    (
+        id,
+        nom,
+        prenom,
+        identifiant,
+        motDePasse,
+        email,
+        statut,
+        rEmail
+    )
+    VALUES
+    (
+        2,
+        'a',
+        'a',     
+        'a',
+        'a',
+        'a@a.com',
+        'a',
+        'a'
+    );

@@ -1,0 +1,75 @@
+INSERT INTO contactsDsiDg
+    (
+        indicateurId,
+        nom,
+        prenom,
+        fonction,
+        direction,
+        email,
+        telephoneMobile,
+        telephoneFixe,
+        probleme
+    )
+    VALUES
+    (
+        1,
+        'Lohier',
+        'Michael',
+        'Ingenieur',
+        'Paul Employe',
+        'michael@codeur.com',
+        '0641936589',
+        '0123354779',
+        'Pas content'
+    );
+
+INSERT INTO ContactsDsiDg
+    (
+        indicateurId,
+        nom,
+        prenom,
+        fonction,
+        direction,
+        email,
+        telephoneMobile,
+        telephoneFixe,
+        probleme
+    )
+    VALUES
+    (
+        1,
+        'Lohier',
+        'Yves',
+        'Ingenieur',
+        'Paul Pas Employe',
+        'yves@codeur.com',
+        '0641239590',
+        '0123654779',
+        'Pas content'
+    );
+
+INSERT INTO ContactsDsiDg
+    (
+        indicateurId,
+        nom,
+        prenom,
+        fonction,
+        direction,
+        email,
+        telephoneMobile,
+        telephoneFixe,
+        probleme
+    )
+    VALUES
+    (
+        2,
+        'Durand',
+        'Pascal',
+        'Manager',
+        'Paul Emploie',
+        'pascal@codeur.com',
+        '0647236589',
+        '0123624779',
+        'Pas content'
+    );
+

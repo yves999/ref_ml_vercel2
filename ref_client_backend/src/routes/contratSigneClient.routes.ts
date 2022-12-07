@@ -1,0 +1,175 @@
+import { CreatedContratSigneClientOutput } from '@sharedModels/contratSigneClient.models';
+import express, { Request, Response, Router } from 'express';
+import { QueryError, RowDataPacket } from 'mysql2';
+import { database } from '../databaseConnection';
+
+let router: Router = express.Router({ mergeParams: true });
+
+router.get('/allFieldsOfContratSigneClient/:societeId', (request: Request, response: Response) => {
+
+    let societeId: string = request.params.societeId;
+
+    console.info(`[get]: allFieldsOfContratSigneClient ${societeId}`);
+;
+
+
+// `${this.baseURL}/contratSigneClient/allFieldsOfContratSigneClient/${societeId}`
+
+//   let query = `
+//   SELECT
+//    id, indicateurId, typeEngagement, conclu, echeance, documentContractuel
+//   FROM contratsigneclient
+//   WHERE indicateurId = ${societeId};
+// `;
+
+let query = `
+  SELECT
+   *
+  FROM contratsigneclient
+  WHERE indicateurId = ${societeId};
+`;
+
+
+
+
+console.log( 'query: ',query )
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
+    }
+
+    response.send({
+      message: `all fields of contratsigneclient ${societeId}`,
+      data: result,
+    })
+    console.log(`data: `, result);
+
+  })
+
+});
+
+
+router.delete('/:contratSigneClientId', (request: Request, response: Response) => {
+
+  let contratSigneClientId: string = request.params.contratSigneClientId;
+
+  console.info(`[delete]: contratSigneClient ${contratSigneClientId}`);
+
+  let query = `
+    DELETE
+    FROM contratsigneclient
+    WHERE id = ${contratSigneClientId};
+  `;
+
+  console.log(`query: `, query);
+
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on deleting ${contratSigneClientId} error: ${error}`);
+    }
+    response.send({
+      message: `contratSigneClientId ${contratSigneClientId} deleted`,
+    })
+  });
+});
+
+
+
+
+router.put('/:contratSigneClientId', (request: Request, response: Response) => {
+
+  let contratSigneClientId: string = request.params['contratSigneClientId'];
+
+  console.info(`[put]: contratSigneClient ${contratSigneClientId}`);
+
+  let query = `
+  UPDATE contratsigneclient
+  SET
+    typeEngagement = '${request.body['typeEngagement']}',
+    conclu = '${request.body['conclu']}',
+    echeance = '${request.body['echeance']}',
+    documentContractuel = '${request.body['documentContractuel']}'
+  WHERE
+    id = ${request.params['contratSigneClientId']};
+  `
+  console.log(`query: `, query);
+
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on updating ${contratSigneClientId} error: ${error}`);
+    }
+    response.send({
+      message: `contratSigneClientId ${contratSigneClientId} updated`,
+    })
+  });
+});
+
+
+
+
+router.post('/', (request: Request, response: Response) => {
+
+  console.info(`[post]: contratSigneClient`);
+
+  let query = `
+    INSERT INTO contratsigneclient
+      (
+        typeEngagement,
+        conclu,
+        echeance,
+        documentContractuel,
+        indicateurId
+      )
+    VALUES
+        (
+          '${request.body['typeEngagement']}',
+          '${request.body['conclu']}',
+          '${request.body['echeance']}',
+          '${request.body['documentContractuel']}',
+           ${request.body['indicateurId']}
+        );
+   `
+
+   console.log(`query: `, query);
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on posting contact-partenaire error: ${error}`);
+    }
+  });
+
+  let lastSuiviIdQuery = `SELECT LAST_INSERT_ID();`
+
+  database.query(lastSuiviIdQuery, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting lastSuiviId error: ${error}`);
+    }
+
+    // Transform the output
+    //  [ { 'LAST_INSERT_ID()': 56 } ] => {'createdContratSigneClientId': '56' }
+    let transformedInfo: CreatedContratSigneClientOutput = {
+      createdContratSigneClientId: Number(result[0]['LAST_INSERT_ID()'])
+    }
+
+    console.log('data: ', result);
+
+    response.send({
+      message: `contratSigneClientId ${result} created`,
+      data: transformedInfo
+    })
+  });
+
+});
+
+
+
+
+
+
+
+
+  export { router as contratSigneClientRoutes };

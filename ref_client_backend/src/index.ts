@@ -1,0 +1,53 @@
+import bodyParser from 'body-parser';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import express, { Express } from 'express';
+import { contactsDsiDgRoutes } from './routes/contactsDsiDg.routes';
+import { contactsPartenairesRoutes } from './routes/contactsPartenaires.routes';
+import { societesRoutes } from './routes/societes.routes';
+import { partenairesRoutes } from './routes/partenaires.routes';
+import { identifiantsRoutes } from './routes/identifiants.routes';
+import { natureDeLaRencontreRoutes } from './routes/natureDeLaRencontre.routes';
+import { identicateursRoutes } from './routes/identicateurs.routes';
+import { suiviRoutes } from './routes/suivi.routes';
+import { contratSigneClientRoutes } from './routes/contratSigneClient.routes';
+import { suiviActionsRoutes } from './routes/suiviActions.routes';
+import { suiviActions2Routes } from './routes/suiviActions2.routes';
+import { syntheseServicesRoutes } from './routes/syntheseServices.routes';
+import { rechercheRoutes } from './routes/recherche.routes';
+
+
+dotenv.config();
+
+const app: Express = express();
+const BACKEND_PORT: string | undefined = process.env.BACKEND_PORT;
+const FRONTEND_ADDRESS: string | undefined = process.env.FRONTEND_ADDRESS;
+const FRONTEND_PORT: string | undefined = process.env.FRONTEND_PORT;
+
+// Authorize the frontend to send requests to the backend
+app.use(cors({ origin: `http://${FRONTEND_ADDRESS}:${FRONTEND_PORT}` }));
+// Parse application/x-www-form-urlencoded
+app.use(bodyParser.urlencoded({ extended: false }));
+// Parse application/json
+app.use(bodyParser.json());
+
+// App routes
+app.use('/contactsPartenaires', contactsPartenairesRoutes );
+app.use('/contactsDsiDg', contactsDsiDgRoutes );
+app.use('/natureDeLaRencontre', natureDeLaRencontreRoutes);
+app.use('/identicateurs', identicateursRoutes );
+app.use('/identifiants', identifiantsRoutes );
+app.use('/partenaires', partenairesRoutes );
+app.use('/societes', societesRoutes );
+app.use('/recherche',rechercheRoutes );
+app.use('/suivi', suiviRoutes );
+app.use('/contratSigneClient', contratSigneClientRoutes );
+app.use('/suiviActions', suiviActionsRoutes );
+app.use('/suiviActions2', suiviActions2Routes );
+app.use('/syntheseServices', syntheseServicesRoutes );
+
+
+app.listen(BACKEND_PORT, () => {
+  console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
+  );
+});
