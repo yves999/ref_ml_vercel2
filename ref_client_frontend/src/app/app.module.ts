@@ -24,6 +24,24 @@ import { IdentificationApiService } from './identification/identification-api.se
 import { IdentificationComponent } from './identification/identification.component';
 import { GererActivitesComponent } from './gerer-activites/gerer-activites.component';
 import { DeclarerContratsComponent } from './declarer-contrats/declarer-contrats.component';
+import { SuiviComponent } from './referentiel/onglets/suivi/suivi.component';
+import { ContratSigneClientComponent } from './referentiel/onglets/contrat-signe-client/contrat-signe-client.component';
+import { SuiviActionsComponent } from './referentiel/onglets/suivi-actions/suivi-actions.component';
+import { SyntheseServicesComponent } from './referentiel/onglets/synthese-services/synthese-services.component';
+import { SuiviActions2Component } from './referentiel/onglets/suivi-actions2/suivi-actions2.component';
+
+// import {MatFormFieldModule} from '@angular/material/form-field';
+
+// import {MatButtonModule, MatCheckboxModule} from '@angular/material';
+
+// import { MyFormComponent } from './my-form/my-form.component';
+
+import {MatSelectModule} from '@angular/material/select';
+import { RechercheComponent } from './header/recherche/recherche.component';
+
+
+
+
 
 @NgModule({
   declarations: [
@@ -39,6 +57,13 @@ import { DeclarerContratsComponent } from './declarer-contrats/declarer-contrats
     PartenairesComponent,
     MenuComponent,
     DeclarerContratsComponent,
+    SuiviComponent,
+    ContratSigneClientComponent,
+    SuiviActionsComponent,
+    SyntheseServicesComponent,
+    SuiviActions2Component,
+    RechercheComponent,
+    
   ],
   imports: [
     AppRoutingModule,
@@ -54,6 +79,10 @@ import { DeclarerContratsComponent } from './declarer-contrats/declarer-contrats
     MatTreeModule,
     MatTableModule,
     ReactiveFormsModule,
+    MatSelectModule,
+  
+    
+    
   ],
   providers: [],
   bootstrap: [AppComponent]

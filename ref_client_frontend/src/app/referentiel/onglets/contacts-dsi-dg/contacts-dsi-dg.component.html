@@ -1,8 +1,8 @@
 <h1>
     Contacts DSI/DG de
-    <b>{{ selectedSocieteName$ | async }}</b>
-    -
     <b>{{ selectedFamilleName$ | async }}</b>
+     -
+    <b>{{ selectedSocieteName$ | async }}</b>
   </h1>
   
   <form [formGroup]="editingContractForm">
@@ -150,12 +150,24 @@
           <p *ngIf="contact.id !== selectedContactId">
             {{ contact.probleme}}
           </p>
+<!-- 
           <mat-form-field  *ngIf="contact.id === selectedContactId">
             <input
               type="text"
               matInput
               formControlName="probleme">
-          </mat-form-field>
+          </mat-form-field> -->
+
+          <mat-form-field style="width:200px;" *ngIf="contact.id === selectedContactId">
+            <textarea 
+                formControlName="probleme" 
+                rows = "8"   
+                type="text"
+                matInput>
+            </textarea>  
+
+           </mat-form-field>
+
         </td>
       </ng-container>
   

@@ -48,7 +48,7 @@ router.get('/allFieldsNatureDeLaRencontre_2/:ActivityCreate', (req, res) => {
 
   let qr = `SELECT COUNT(*) AS Compteur FROM naturedelarencontre WHERE nom = '${ActivityCreate}'`
   
-  console.log(qr, 'qr')
+  console.log( 'qr: ',qr)
 
   database.query(qr, (err, result) => {
     
@@ -56,6 +56,8 @@ router.get('/allFieldsNatureDeLaRencontre_2/:ActivityCreate', (req, res) => {
           console.log(err, 'dberr');
       }
                  
+      console.log( 'data: ',result)
+
       // if (result.length > 0) {
      
           res.send({
@@ -105,6 +107,8 @@ router.post('/', (request: Request, response: Response) => {
     if (error) {
       console.error(`[database]: on getting lastContactId error: ${error}`);
     }
+
+    console.log( 'data: ',result)
 
     // Transform the output
     //  [ { 'LAST_INSERT_ID()': 56 } ] => {'createdContactId': '56' }
@@ -191,7 +195,35 @@ router.put('/allFieldsNatureDeLaRencontre_4/:oldName', (req, res) => {
 });
 
 
+router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Response) => {
 
+  console.info(`[get]: allNatureDeLaRencontre `);
+
+
+  let query = ` SELECT DISTINCT nom FROM naturedelarencontre order by nom`;
+
+  //  console.log ('query: ', query);
+
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting all fields of naturedelarencontre  : ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of naturedelarencontre: no data retrieved`);
+    }
+
+
+    // console.log('data: ', result)
+
+    response.send({
+      message: `all fields of naturedelarencontre ${result} created`,
+      data: result
+    })
+
+  })
+
+});
 
 
 

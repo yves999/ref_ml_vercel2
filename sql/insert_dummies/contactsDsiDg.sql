@@ -1,4 +1,4 @@
-INSERT INTO ContactsDsiDg
+INSERT INTO contactsDsiDg
     (
         indicateurId,
         nom,

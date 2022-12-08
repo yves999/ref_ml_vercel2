@@ -1,4 +1,4 @@
-import express, { Request, Response, Router } from 'express';
+import express, { query, Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from 'mysql2';
 import { database } from '../databaseConnection';
 
@@ -6,35 +6,55 @@ let router: Router = express.Router({ mergeParams: true });
 
 router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
 
-    let societeId: string = request.params.societeId;
+     let societeId: string = request.params.societeId;
+
+   // let societeId: number = request.params.societeId;
 
     console.info(`[get]: allFieldsOfPartenaire ${societeId}`);
 
+ 
+  // let query = `
+  //     SELECT
+  //       presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
+  //       principaleAction, alertes
+  //     FROM Indicateurs
+  //     WHERE id = ${societeId};
+  //   `;
 
-  let query = `
-    SELECT
-      presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
-      principaleAction, alertes
-    FROM Indicateurs
-    WHERE id = ${societeId};
-  `;
 
-  database.query(query, (error: QueryError, result: RowDataPacket) => {
-    if (error) {
-      console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
-    }
-    if (result.length == 0) {
-      console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
-    }
 
-    response.send({
-      message: `all fields of partenaire ${societeId}`,
-      data: result[0],
+      // if  isNaN(societeId) {
+          let query = `
+            SELECT
+              presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
+              principaleAction, alertes
+            FROM Indicateurs
+            WHERE id = ${societeId};
+          `;
+        
+      
 
-    })
-  })
-});
+          console.log( 'query: ',query )
 
+          database.query(query, (error: QueryError, result: RowDataPacket) => {
+
+                if (error) {
+                  console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
+                }
+
+                if (result.length == 0) {
+                  console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
+                }
+
+                response.send({
+                  message: `all fields of partenaire ${societeId}`,
+                  data: result[0],
+                })
+           })
+        // }
+
+     });
+      
 
 router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
 
@@ -55,6 +75,12 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
     id = ${request.params['societeId']};
   `
 
+  console.log( 'query: ',query )
+  
+
+
+
+  
   database.query(query, (error: QueryError, _: RowDataPacket) => {
    if (error) {
     console.error(`[database]: on updating fields of partenaire ${societeId} error: ${error}`);

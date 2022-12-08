@@ -1,8 +1,8 @@
 .identification-container {
   width: 50%;
   margin-inline: auto;
-  margin-top: 10%;
-  padding: 3rem;
+  // margin-top: 2%;
+  // padding: 3rem;
 }
 
 .utilisateur-form {
@@ -17,7 +17,7 @@
     padding: .3rem;
   }
 
-  & > h1 {
+  & > h1,h2 {
     color: #0000FF;
   }
 }
@@ -38,4 +38,9 @@
     cursor: pointer;
     border: .13rem solid #0000FF;
   }
+}
+
+#pole-emploi-img {
+  height: 4rem;
+  width: auto;
 }

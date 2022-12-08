@@ -31,8 +31,6 @@ export class DeclarerContratsApiService {
     // get all data indicateur_Famille
 
     getAllDataIndicateurFamille(): Observable<any> {
-
-
       return this.http.get(`${this.baseURL}/identicateurs/indicateurFamille`)
     }
 
@@ -42,7 +40,7 @@ export class DeclarerContratsApiService {
 
     getSociete(familleCible: any): Observable<any> {
   
-       // //console.log ('familleCible: ', familleCible );
+      console.log ('familleCible: ', familleCible );
 
       return this.http.get(`${this.baseURL}/identicateurs/indicateur/${familleCible}`);
      }
@@ -98,11 +96,84 @@ export class DeclarerContratsApiService {
 
     // delete Data Indicateur
 
-    deleteData_Indicateur( societe: any): Observable<any> {
+    deleteData_Indicateur( idCible: any): Observable<any> {
 
-      return this.http.delete(`${this.baseURL}/identicateurs/indicateur/${societe}`);
+      console.log("idCible_deleteData_Indicateur: ",idCible);
 
-    }
+      return this.http.delete(`${this.baseURL}/identicateurs/indicateur/${idCible}`);
+
+   }
+    
+
+    // deleteData_Indicateur( societe: any): Observable<any> {
+
+    //   return this.http.delete(`${this.baseURL}/identicateurs/indicateur/${societe}`);
+
+    // }
+
+
+     // delete Data contactsPartenaires
+
+     deleteData_IndicateurContactsPartenaires( idCible: any): Observable<any> {
+
+      console.log("idCible_deleteData_IndicateurContactsPartenaires: ",idCible);
+
+      return this.http.delete(`${this.baseURL}/identicateurs/contactsPartenaires/${idCible}`);
+
+   }
+
+ // delete Data contactsDsiDg
+
+ deleteData_IndicateurContactsDsiDg( idCible: any): Observable<any> {
+
+  console.log("idCible_deleteData_IndicateurContactsDsiDg: ",idCible);
+
+  return this.http.delete(`${this.baseURL}/identicateurs/contactsDsiDg/${idCible}`);
+
+}
+
+
+ // delete Data suivi
+
+ deleteData_IndicateurSuivi( idCible: any): Observable<any> {
+
+  console.log("idCible_deleteData_Suivi: ",idCible);
+
+  return this.http.delete(`${this.baseURL}/identicateurs/suivi/${idCible}`);
+
+}
+
+ 
+ // delete Data contratSigneClient
+
+ deleteData_IndicateurContratSigneClient( idCible: any): Observable<any> {
+
+  console.log("idCible_deleteData_IndicateurContratSigneClient: ",idCible);
+
+  return this.http.delete(`${this.baseURL}/identicateurs/contratSigneClient/${idCible}`);
+
+}
+
+ // delete Data suiviActions
+
+ deleteData_IndicateurSuiviActions( idCible: any): Observable<any> {
+
+  console.log("idCible_deleteData_IndicateurSuiviActions: ",idCible);
+
+  return this.http.delete(`${this.baseURL}/identicateurs/suiviActions/${idCible}`);
+
+}
+
+// delete Data syntheseServices
+
+deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
+
+  console.log("idCible_deleteData_IndicateurSyntheseServices: ",idCible);
+
+  return this.http.delete(`${this.baseURL}/identicateurs/syntheseServices/${idCible}`);
+
+}
+
 
 
     // delete Data Indicateur_2
@@ -143,10 +214,114 @@ export class DeclarerContratsApiService {
 
     duplicaData_Indicateur(data: any): Observable<any> {
 
+        console.log ('data: ', data );
+
       return this.http.post(`${this.baseURL}/identicateurs/indicateur_2`, data);
 
     } 
 
+    // get indicateurs Id
+   
+    getIndicateursId(societeCible: any): Observable<any> {
+  
+      console.log ('societeCible_getIndicateursId: ', societeCible);
+    
+      return this.http.get(`${this.baseURL}/identicateurs/indicateursId/${societeCible}`);
+    }
+    
+    // get All DataContact
+
+    getAllDataContact(idCible: any): Observable<any> {
+  
+      // console.log ('idCibleGetAllDataContact: ', idCible);
+    
+      return this.http.get(`${this.baseURL}/identicateurs/indicateurAllDataContact/${idCible}`);
+    
+    }
+
+
+ // create contactsPartenaires (duplicata)
+
+  createAllDataContactsPartenaires(data: any,idCible: any,idCibleDup :any): Observable<any> {
+
+    console.log ("idCibleCreateAllDataContactsPartenaires: ",idCible)
+
+    console.log ("idCibleDupCreateAllDataContactsPartenaires: ",idCibleDup )
+
+    return this.http.post(`${this.baseURL}/identicateurs/ContactsPartenaires/${idCible},${idCibleDup}`,data);
+ 
+  } 
+
+
+// create contactsDsiDg (duplicata)
+
+createAllDataContactsDsiDg(data: any,idCible: any,idCibleDup :any): Observable<any> {
+
+  // console.log ("idCibleCreateAllDataContactsDsiDg: ",idCible)
+
+  // console.log ("idCibleDupCreateAllDataContactsDsiDg: ",idCibleDup )
+
+  return this.http.post(`${this.baseURL}/identicateurs/ContactsDsiDg/${idCible},${idCibleDup}`,data);
+
+} 
+
+
+
+// create suivi (duplicata)
+
+createAllDataSuivi(data: any,idCible: any,idCibleDup :any): Observable<any> {
+
+  return this.http.post(`${this.baseURL}/identicateurs/suivi/${idCible},${idCibleDup}`,data);
+
+} 
+
+// create contratSigneClient (duplicata)
+
+createAllDataContratSigneClient(data: any,idCible: any,idCibleDup :any): Observable<any> {
+
+  return this.http.post(`${this.baseURL}/identicateurs/contratSigneClient/${idCible},${idCibleDup}`,data);
+
+} 
+
+
+// create suiviActions (duplicata)
+
+createAllDataSuiviActions(data: any,idCible: any,idCibleDup :any): Observable<any> {
+
+
+  console.log ("idCibleCreateAllDataSuiviActions: ",idCible)
+
+  console.log ("idCibleDupCreateAllDataSuiviActions: ",idCibleDup )
+
+  return this.http.post(`${this.baseURL}/identicateurs/suiviActions/${idCible},${idCibleDup}`,data);
+
+} 
+
+
+
+// create syntheseServices (duplicata)
+
+createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observable<any> {
+
+  return this.http.post(`${this.baseURL}/identicateurs/syntheseServices/${idCible},${idCibleDup}`,data);
+
+} 
+
+
+
+ // select contactsPartenaires (duplicata)
+
+
+    selectContactsPartenaires(indCible: any): Observable<any> {
+
+           
+        console.log ('indCibleSelectContactsPartenaires: ', indCible);
+      
+         return this.http.get(`${this.baseURL}/identicateurs/contactsPartenaires/${indCible}`);
+      
+        // return this.http.get(`${this.baseURL}/identicateurs/contactsPartenaires/${indCible}`);
+      
+      }   
 
   //  compteur Societe
 
@@ -184,11 +359,47 @@ export class DeclarerContratsApiService {
 
     getInteret_a_suivre_le_client(indicateurCible: any): Observable<any> {
       
-      // //console.log ('indicateurCible_2: ', indicateurCible );
+      console.log ('indicateurCible_getInteret_a_suivre_le_client: ', indicateurCible );
 
       return this.http.get(`${this.baseURL}/identicateurs/indicateur_Interet/${indicateurCible}`);
     }
 
+  // getContraintes
+
+  getContraintes(indicateurCible: any): Observable<any> {
+      
+      // console.log ('indicateurCible_getContraintes: ', indicateurCible );
+
+    return this.http.get(`${this.baseURL}/identicateurs/indicateurContraintes/${indicateurCible}`);
+  }
+
+
+   // getContraintes
+
+   getContacts(indicateurCible: any): Observable<any> {
+      
+    // console.log ('indicateurCible_getContraintes: ', indicateurCible );
+
+      return this.http.get(`${this.baseURL}/identicateurs/indicateurContacts/${indicateurCible}`);
+   }
+
+    // getPrincipale
+
+    getPrincipale(indicateurCible: any): Observable<any> {
+      
+      // console.log ('indicateurCible_getContraintes: ', indicateurCible );
+  
+        return this.http.get(`${this.baseURL}/identicateurs/indicateurPrincipale/${indicateurCible}`);
+     }
+
+      // getAlertes
+
+    getAlertes(indicateurCible: any): Observable<any> {
+      
+      // console.log ('indicateurCible_getContraintes: ', indicateurCible );
+  
+        return this.http.get(`${this.baseURL}/identicateurs/indicateurAlertes/${indicateurCible}`);
+     }
 
 }
 

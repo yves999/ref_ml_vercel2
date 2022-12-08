@@ -1,6 +1,6 @@
 
 <div class="container">
-   
+
 
 
     <!-- errormsg -->
@@ -8,194 +8,304 @@
 
   <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
 
-     
+
       <strong>{{errormsg}}</strong>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
 
- 
+
 
 
   <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
       <strong>{{successmsg}}</strong>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
-  
-  
+
+  <a routerLink="/menu" id="pole-emploi-link">
+    <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+  </a> 
+
+
+
   <form [formGroup]="indicateurForm">
 
-    <h1 class=center-text>Gestion du contenu des fiches 'Clients/Partenaires'</h1>
-      
     <BR>
-    
 
-      <div class="col-lg-5 mt-2"> 
+    <div class=text-center>
+       <h1 >Gestion du contenu des fiches 'Clients/Partenaires'</h1>
+   </div>
 
-        <div class="input-group mb-3">
-              <div class="input-group-prepend">
-                <label class="input-group-text" for="inputGroupSelect01">Choisir un Partenaire </label>
-              </div>
-        
-              <select class="custom-select" formControlName="familleSelect" id="familleSelect" (change)="getSelectedFamille($event)"  >
-           
-                  <option  selected disabled value="" >Faites votre sélection</option> 
-              
+
+    <BR>
+    <BR>
+
+
+      <div class=text-center>
+
+               <label >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choisir un Partenaire </label>
+
+                &nbsp;
+
+               <select  formControlName="familleSelect" id="familleSelect"  (change)="getSelectedFamille($event)"  >
+
+                  <option  selected disabled value="" >Faites votre sélection</option>
+
                   <option *ngFor="let Famille of familleBackendData" [value]="Famille.famille">{{Famille.famille}}</option>
-                               
-             </select>
-  
-        </div>
-  
-      </div> 
 
-    <!-- <BR> -->
-          
-    <div class="col-lg-5 mt-2"  > 
+               </select>
 
-      <div >
-            <div>
-              <label  for="inputGroupSelect02">Choisir une fiche Client/Partenaire</label>
-            </div>
-      
+      </div>
+
+     <BR>
+
+    <div class=text-center>
+            <label>Choisir une fiche Client/Partenaire</label>
+
+             &nbsp;
+
             <select formControlName="indicateurSelect" id="indicateurSelect" (change)="getSelectedIndicateur($event) ">
 
             <!-- <select formControlName="indicateurSelect" id="indicateurSelect" >   -->
 
-              <option  selected disabled value="" >Faites votre sélection</option> 
-           
+              <option  selected disabled value="" >Faites votre sélection</option>
+
+              <!-- <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option> -->
+      
+
               <option *ngFor="let indicateur of indicateurBackendData" [value]="indicateur.societe">{{indicateur.societe}}</option>
 
            </select>
+     </div>
 
-      </div>
 
-    </div>
+  
+
+     <!-- <div class=text-center> 
+           
+          <label>Choisir une activité (*)</label>
+          
+          &nbsp;
+          <select formControlName="activitySelect"   id="activitySelect" (change)="getSelectedActivity($event) ">
+
+          
+             <option  selected disabled value="" >Faites votre sélection</option> 
+  
+             <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option>
+      
+
+          </select>
+
+     </div> -->
+
+
+
 
     <BR>
 
-      <div class="col-lg-30 mt-8"  > 
-       <table>
-        <tr>
-           <td style=" width:300px">
-              <input type="text" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche Client/Partenaire" > 
-           </td> 
-           <td>
-               &nbsp;&nbsp;&nbsp;
-              <!-- <button type="submit" class="btn btn-primary"  >Recherche</button> -->
-                        
-               <button type="submit" class="btn btn-primary" (click)="onRecherche()" >Recherche</button>  
-          </td> 
-          <td>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-          </td>
-          <td>
-             <h6>(*): Champ obligatoire</h6>
-          </td>
-        </tr>    
-      </table>  
-     </div>
+
+       <table  border = 0 width= '1600'>
+          <tr>
+              <td width= '800' >&nbsp;</td>
+              <td  width='240'>
+                <label>Saisir une fiche Client/Partenaire</label>
+              </td>
+              &nbsp;
+              <td width= '40'>
+                  <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche Client/Partenaire" >
+              </td>
+              <td  width= '100'>
+                  &nbsp;&nbsp;&nbsp;
+                  <!-- <button type="submit" class="btn btn-primary"  >Recherche</button> -->
+
+                  <button type="submit" class="btn btn-primary" (click)="onRecherche()" >Recherche</button>
+              </td>
+              <td width= '100'>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              </td>
+              <td width= '300'>
+                <h6>(*): Champ obligatoire</h6>
+              </td>
+          </tr>
+      </table>
+
 
      <BR>
+     <BR>
 
-    <h4 class=center-text>Description du 'Client/Partenaire'</h4>
+
+       <table  border = 0 width= '800'>
+        <tr>
+            <td width= '400' >&nbsp;</td>
+            <td  width='300'> <h2>Description du 'Client/Partenaire'</h2></td>
+        </tr>
+       </table>
+
 
     <BR>
 
-    <div class="col-lg-4 mt-2"  >  
+    <!-- <div class="col-lg-4 mt-2"  >
           <input type="text" class="form-control" formControlName="selectedFamille" placeholder="Partenaire (*)" >
     </div>
-  
+   -->
 
-    <BR>
+    <!-- <div class=text-center>
+      &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;
+      <label >Partenaire (*)</label>
 
-    <div class="col-lg-4 mt-2"  >  
+      &nbsp;
+      <input type="text" formControlName="selectedFamille" placeholder="Partenaire (*)" >
+    </div> -->
+
+
+    <table  border = 0 width= '1600'>
+        <tr>
+            <td width= '400' >&nbsp;</td>
+            <td  width='200'> <label >Partenaire (*)</label></td>
+            <td  width='200'>  <input type="text" size="100" formControlName="selectedFamille" placeholder="Partenaire (*)" ></td>
+        </tr>
+        <tr>
+            <td width= '400' >&nbsp;</td>
+        </tr>
+        <tr>
+            <td width= '400' >&nbsp;</td>
+            <td  width='200'> <label >Intitulé du contrat de service (*)</label></td>
+            <td  width='200'>  <input type="text" size="100" formControlName="selectedIndicateur" placeholder="Intitulé du contrat de service  (*)" ></td>
+        </tr>
+        <tr>
+          <td width= '400' >&nbsp;</td>
+        </tr>
+        <tr>
+          <td width= '400' >&nbsp;</td>
+          <td  width='200'> <label >Présentation du partenaire</label></td>
+          <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationPartenaire"   placeholder="Présentation du partenaire"> </textarea></td>
+        </tr>
+
+        <tr>
+          <td width= '400' >&nbsp;</td>
+        </tr>
+        <tr>
+          <td width= '400' >&nbsp;</td>
+          <td  width='200'> <label >Présentation du contrat de service</label></td>
+          <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationContrat"   placeholder="Présentation du contrat de service"> </textarea></td>
+        </tr>
+   
+        <tr>
+          <td  width='200'>  <input type="hidden" size="100" formControlName="selectedContraintes" placeholder="Contraintes" ></td>
+        </tr>
+       
+        <tr>
+          <td  width='200'>  <input type="hidden" size="100" formControlName="selectedContacts" placeholder="Contacts priviligiés" ></td>
+        </tr>
+
+        <tr>
+          <td  width='200'>  <input type="hidden" size="100" formControlName="selectedPrincipale" placeholder="Principale Action" ></td>
+        </tr>
+
+        <tr>
+            <td  width='200'>  <input type="hidden" size="100" formControlName="selectedAlertes" placeholder="Principales alertes" ></td>
+        </tr>
+
+     </table>
+
+     <BR>
+     <BR>
+     <BR>
+
+
+
+
+    <!-- <BR> -->
+
+    <!-- <div class="col-lg-4 mt-2"  >
       <input type="text" class="form-control" formControlName="selectedIndicateur" placeholder="Intitulé du contrat de service  (*)" >
-    </div>
+    </div> -->
 
-    
-    <BR>
 
-    <div class="col-lg-30 mt-8"  >  
+    <!-- <BR> -->
 
-       <textarea class="form-control" formControlName="selectedPresentationPartenaire" placeholder="Présentation du partenaire"  >
+    <!-- <div class="col-lg-30 mt-8"  >
+
+       <textarea formControlName="selectedPresentationPartenaire" placeholder="Présentation du partenaire">
        </textarea>
 
-    </div>
-  
-    <BR>
+    </div> -->
 
-    <div class="col-lg-30 mt-8"  > 
-      
+    <!-- <BR>
+
+    <div class="col-lg-30 mt-8"  >
+
         <textarea class="form-control" formControlName="selectedPresentationContrat" placeholder="Présentation du contrat de service" >
         </textarea>
-       
-    </div>
-    
-    <BR>
 
-    <div class="col-lg-30 mt-8"  > 
-      
+    </div>
+
+    <BR> -->
+<!--
+    <div class="col-lg-30 mt-8"  >
+
         <textarea class="form-control" formControlName="selectedContraintes" placeholder="Contraintes" hidden >
         </textarea>
-         
+
      </div>
 
-      <div class="col-lg-30 mt-8"  > 
-          
+      <div class="col-lg-30 mt-8"  >
+
         <textarea class="form-control" formControlName="selectedContacts" placeholder="Contacts"  hidden>
         </textarea>
-             
+
       </div>
 
-      <div class="col-lg-30 mt-8"  > 
-          
+      <div class="col-lg-30 mt-8"  >
+
         <textarea class="form-control" formControlName="selectedPrincipale" placeholder="Principale Action" hidden>
         </textarea>
-             
+
       </div>
 
-      <div class="col-lg-30 mt-8"  > 
-          
+      <div class="col-lg-30 mt-8"  >
+
         <textarea class="form-control" formControlName="selectedAlertes" placeholder="Principales alertes" hidden>
         </textarea>
-             
-      </div>
-          
-    <div class=center-text> 
 
-      <button type="submit" class="btn btn-primary" (click)="onDuplicate()">Duplication </button>  
-  
-      &nbsp;
+      </div> -->
 
-      <button type="submit" class="btn btn-success" (click)="onRestore()" >Rétablissement </button> 
+
+
+    <div class=text-center>
+
+      <button type="submit" class="bouton" (click)="onDuplicate()">Duplication </button>
 
       &nbsp;
 
-      <button type="submit" class="btn btn-primary" (click)="onDelete()">Suppression </button>  
-      
-      &nbsp;
-
-      <button type="submit" class="btn btn-success" (click)="onUpdate()" >Modification </button> 
-
-      &nbsp;
-   
-      <button type="submit" class="btn btn-primary" (click)="onCreate()" >Création </button>  
-      
-      &nbsp;
-
-      <button type="submit" class="btn btn-success" (click)="onAnnuler()">Annuler</button> 
+      <button type="submit" class="bouton" (click)="onRestore()" >Rétablissement </button>
 
       &nbsp;
 
-      <button routerLink="/menu" class="btn btn-primary" >Retour</button>   
-                  
+      <button type="submit" class="bouton" (click)="onDelete()">Suppression </button>
+
+      &nbsp;
+
+      <button type="submit" class="bouton" (click)="onUpdate()" >Modification </button>
+
+      &nbsp;
+
+      <button type="submit" class="bouton" (click)="onCreate()" >Création </button>
+
+      &nbsp;
+
+      <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+
+      &nbsp;
+
+      <button routerLink="/menu" class="bouton" >Retour</button>
+
     </div>
 
     <BR>
 
-    
+
   </form>
-     
+
 </div>
 
 

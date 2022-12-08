@@ -40,3 +40,29 @@
   #pole-emploi-link {
     margin-left: 1rem;
   }
+
+
+
+  
+ .bouton {
+  background-color: #0000FF;
+  border: .1rem solid #0000FF;
+  color: white;
+  padding: .2rem;
+  margin: .5rem;
+  font-size: 12px;
+  height: 1.5rem;
+  width: 2rem;
+
+
+  &:hover {
+    background-color: white;
+    color:  #0000FF;
+    cursor: pointer;
+    border: .13rem solid #0000FF;
+  }
+}
+h1,h4 {
+  color: #0000FF;
+}
+

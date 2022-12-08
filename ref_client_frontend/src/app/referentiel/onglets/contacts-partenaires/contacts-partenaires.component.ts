@@ -12,6 +12,14 @@ import { ContactsPartenairesApiService } from './contacts-partenaires-api.servic
 })
 export class ContactsPartenairesComponent implements OnInit {
 
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
+
+  I: number = 0;
+  J: number = 0;
+
+
+
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
   selectedFamilleName$: Observable<string>;
@@ -21,6 +29,7 @@ export class ContactsPartenairesComponent implements OnInit {
   displayedColumns: string[];
   contactsData: ContactPartenaireOfTable[];
   editingContractForm: FormGroup;
+  contactsPartenairesService: any
 
   constructor(
     private contactsPartenairesApiService: ContactsPartenairesApiService,
@@ -73,6 +82,8 @@ export class ContactsPartenairesComponent implements OnInit {
             contacts.map((contact: ContactPartenaire): ContactPartenaireOfTable => {
               let contactTable = {} as ContactPartenaireOfTable;
               contactTable = { ...contact, isInDatabase: true }
+              console.log(`contactTable: `, contactTable);
+              
               return contactTable;
             })
           )
@@ -84,17 +95,28 @@ export class ContactsPartenairesComponent implements OnInit {
       this.contactsData = contactsData;
     });
 
+  
+
+
+
   }
 
   onClickDeleteContact(clickedContact: ContactPartenaireOfTable): void {
     if (confirm("Confirmez-vous la suppression ?")) {
       // Remove the contact from the UI
+
+      console.log(`clickedContact: `, clickedContact);
+
+
       this.contactsData = this.contactsData.filter((contact: ContactPartenaireOfTable) =>
         contact.id !== clickedContact.id
       );
 
       // If the contact has previously been stored in database, then call the API
       if (clickedContact.isInDatabase) {
+
+        console.log(`clickedContact.id: `, clickedContact.id);
+
         this.contactsPartenairesApiService.deleteContact(clickedContact.id).subscribe();
       }
     }
@@ -133,10 +155,48 @@ export class ContactsPartenairesComponent implements OnInit {
   }
 
   saveNewContact(clickedContact: ContactPartenaireOfTable): void {
+
+
+    // "nom": "",
+    // "prenom": "",
+    // "fonction": "",
+    // "direction": "",
+    // "email": "",
+    // "telephoneMobile": "",
+    // "telephoneFixe": "",
+    // "probleme": "",
+
+
+
     let newContact = this.buildContactWithForm();
     this.referentielInternalService.selectedSocieteId$.subscribe(
       (selectedSocieteId: number) => newContact.indicateurId = selectedSocieteId
     );
+
+    this.Apostrophe(newContact.nom);
+    newContact.nom  = this.Chaine_T;
+
+    this.Apostrophe(newContact.prenom);
+    newContact.prenom  = this.Chaine_T;
+
+    this.Apostrophe(newContact.fonction);
+    newContact.fonction  = this.Chaine_T;
+
+    this.Apostrophe(newContact.direction);
+    newContact.direction  = this.Chaine_T;
+    
+    this.Apostrophe(newContact.email);
+    newContact.email  = this.Chaine_T;
+
+    this.Apostrophe(newContact.telephoneMobile);
+    newContact.telephoneMobile  = this.Chaine_T;
+
+    this.Apostrophe(newContact.telephoneFixe);
+    newContact.telephoneFixe  = this.Chaine_T;
+
+    this.Apostrophe(newContact.probleme);
+    newContact.probleme  = this.Chaine_T;
+
     newContact.isInDatabase = true;
     this.contactsPartenairesApiService.createContact(newContact).subscribe((createdContactId: number) => {
       newContact.id = createdContactId;
@@ -148,6 +208,36 @@ export class ContactsPartenairesComponent implements OnInit {
   saveUpdatedContact(clickedContact: ContactPartenaireOfTable): void {
     let updatedContact = this.buildContactWithForm();
     updatedContact.id = clickedContact.id;
+
+    this.Apostrophe(updatedContact.nom);
+    updatedContact.nom  = this.Chaine_T;
+    
+    this.Apostrophe(updatedContact.prenom);
+    updatedContact.prenom  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.fonction);
+    updatedContact.fonction  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.direction);
+    updatedContact.direction  = this.Chaine_T;
+    
+    this.Apostrophe(updatedContact.email);
+    updatedContact.email  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.telephoneMobile);
+    updatedContact.telephoneMobile  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.telephoneFixe);
+    updatedContact.telephoneFixe  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.probleme);
+    updatedContact.probleme  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.nom);
+    updatedContact.nom  = this.Chaine_T;
+
+
+
     updatedContact.isInDatabase = true;
     this.contactsPartenairesApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
       this.updateInterfaceContactWith(clickedContact.id, updatedContact);
@@ -199,4 +289,36 @@ export class ContactsPartenairesComponent implements OnInit {
     this.bondValuesOfContactToForm(newEmptyContact);
   }
 
+  Apostrophe(Chaine_T: any) {
+
+    console.log (' Chaine_T: ', Chaine_T);
+
+    this.Chaine_T2 = " ";
+    this.I = 0;
+    this.J = 0;
+
+    this.J = Chaine_T.length;
+
+
+
+    while (this.I < (this.J + 1)) {
+        if (Chaine_T.substr(this.I, 1) ===  "'") {
+              this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+        }
+        else {
+              this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+        }
+        this.I++
+    }
+
+    this.Chaine_T = this.Chaine_T2.trim()
+
+    // console.log (' Chaine_T: ', Chaine_T);
+
+   
+  }
+
+
+
+  
 }

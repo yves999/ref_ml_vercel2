@@ -23,6 +23,7 @@ export class ReferentielApiService {
   }
 
   getArborescenceData(): Observable<Famille[]> {
+    console.log('get arborescence data');
 
     return this.http.get<ApiResponse<Famille[]>>(
       `${this.baseURL}/societes/societesParFamille`,

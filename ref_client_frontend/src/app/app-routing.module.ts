@@ -5,6 +5,7 @@ import { GererActivitesComponent } from './gerer-activites/gerer-activites.compo
 import { IdentificationComponent } from './identification/identification.component';
 import { MenuComponent } from './menu/menu.component';
 import { ReferentielComponent } from './referentiel/referentiel.component';
+import { RechercheComponent } from './header/recherche/recherche.component';
 
 const routes: Routes = [
   { path: 'identification', component:  IdentificationComponent },
@@ -12,6 +13,8 @@ const routes: Routes = [
   { path: 'gerer-activites', component:  GererActivitesComponent },
   { path: 'referentiel', component: ReferentielComponent },
   { path: 'menu', component: MenuComponent },
+  { path: 'recherche', component: RechercheComponent },
+
 ];
 
 @NgModule({

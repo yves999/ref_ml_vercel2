@@ -66,12 +66,15 @@ router.put('/:contactId', (request: Request, response: Response) => {
     prenom = '${request.body['prenom']}',
     fonction = '${request.body['fonction']}',
     direction = '${request.body['direction']}',
+    email = '${request.body['email']}',
     telephoneMobile = '${request.body['telephoneMobile']}',
     telephoneFixe = '${request.body['telephoneFixe']}',
     probleme = '${request.body['probleme']}'
   WHERE
     id = ${request.params['contactId']};
   `
+
+  console.log(`query: `, query);
 
   database.query(query, (error: QueryError, _: RowDataPacket) => {
     if (error) {
@@ -100,18 +103,18 @@ router.post('/', (request: Request, response: Response) => {
         probleme,
         indicateurId
       )
-    VALUES
-        (
-          '${request.body['nom']}',
-          '${request.body['prenom']}',
-          '${request.body['fonction']}',
-          '${request.body['email']}',
-          '${request.body['direction']}',
-          '${request.body['telephoneMobile']}',
-          '${request.body['telephoneFixe']}',
-          '${request.body['probleme']}',
-           ${request.body['indicateurId']}
-        );
+      VALUES
+      (
+        '${request.body['nom']}',
+        '${request.body['prenom']}',
+        '${request.body['fonction']}',
+        '${request.body['direction']}',
+        '${request.body['email']}',
+        '${request.body['telephoneMobile']}',
+        '${request.body['telephoneFixe']}',
+        '${request.body['probleme']}',
+         ${request.body['indicateurId']}
+      );
   `
 
   database.query(insertQuery, (error: QueryError, result: RowDataPacket) => {

@@ -46,12 +46,14 @@ export class GererActivitesComponent implements OnInit {
   I: number = 0;
   J: number = 0;
 
- 
+  
 
   activityForm = new FormGroup({
     'activitySelect': new FormControl('', Validators.required),
     'selectedActivity': new FormControl('', Validators.required),
   });
+
+  
   indicateurForm: any;
   activity: any;
   readData: any;
@@ -87,12 +89,19 @@ getSelectedActivity(event:any){
 
   
 onAnnuler() {
-  this.activityForm.reset();
-  this.service.getAllDataNatureDeLaRencontre().subscribe((res: ResultAllActivities) => {
-    this.activitiesBackendData = res.data;
-    this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});   
-  });
+ 
+
+    // this.activityForm.reset();
+    // this.activityForm.controls['activitySelect'].setValue("");
+    this.activityForm.reset();
+    this.service.getAllDataNatureDeLaRencontre().subscribe((res: ResultAllActivities) => {
+      this.activitiesBackendData = res.data;
+      this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});    // this.activityForm.controls['selectedActivity'].setValue("", {onlySelf: true});   
+    });
+   
+  
 }
+
 
 onUpdate() {
  

@@ -36,6 +36,7 @@ export class ArborescenceComponent implements OnInit {
       id: node.id,
       level: level,
     };
+
   };
 
   treeControl = new FlatTreeControl<FlatArborescenceNode>(
@@ -63,9 +64,11 @@ export class ArborescenceComponent implements OnInit {
     private route: ActivatedRoute,
   ) {
       this.selectedSocieteId$ = this.referentielInternalService.selectedSocieteId$;
+
     }
 
   ngOnInit(): void {
+
 
     this.route.queryParamMap.pipe(
       filter((urlParameters: Params) =>
@@ -77,7 +80,7 @@ export class ArborescenceComponent implements OnInit {
       )
     });
 
-    // Store the data for the arborescence
+    console.log('inside init');
     this.apiService.getArborescenceData().subscribe(
       (arborescenceData: Famille[]) =>
         this.dataSource.data = arborescenceData
@@ -86,33 +89,23 @@ export class ArborescenceComponent implements OnInit {
     // Expand the famille that is selected
     this.referentielInternalService.selectedFamilleName$.subscribe(
       (selectedFamilleName: string) => {
+        this.treeControl.collapseAll();
         const nodeToExpand: FlatArborescenceNode = this.treeControl.dataNodes.filter(
           node => node.name === selectedFamilleName
         )[0];
         this.treeControl.expand(nodeToExpand);
-      }
+       }
     )
+
   }
 
   hasChild = (_: number, node: FlatArborescenceNode) => node.expandable;
 
-
   onClickSociete(event: MouseEvent): void {
 
-    const selectedSocieteButton: Element = document.
-    getElementsByClassName('selectedSociete')[0];
     let target: HTMLElement = event.target as HTMLElement;
     let clickedSocieteId: string = target.id;
-    let selectedSocieteId: string = this.referentielInternalService
-      .getSelectedSocieteId().toString();
 
-    // If we click on the same societe that is already selected, we do nothing
-    if (clickedSocieteId === selectedSocieteId) {
-      return
-    }
-
-    // Remove selectedSociete class
-    selectedSocieteButton.classList.remove('selectedSociete');
     // Update URL with the clickedSocieteId
     this.router.navigate([], {
       relativeTo: this.route,

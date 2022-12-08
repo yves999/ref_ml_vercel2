@@ -1,5 +1,5 @@
 <div class="container mt-5">
-  <mat-tab-group>
+  <mat-tab-group [selectedIndex]=edit>
     <mat-tab label="Partenaire">
       <div class="tab-content">
         <app-partenaires></app-partenaires>
@@ -16,16 +16,30 @@
       </div>
     </mat-tab>
     <mat-tab label="Suivi des contacts">
-      <div class="tab-content">Suivi des contacts</div>
+      <div class="tab-content">
+        <app-suivi></app-suivi>
+      </div>
     </mat-tab>
-    <mat-tab label="Contrats signes">
-      <div class="tab-content">Contrats signés</div>
+    <mat-tab label="Contrats signés">
+      <div class="tab-content">
+        <app-contrat-signe-client></app-contrat-signe-client>
+      </div>
     </mat-tab>
+
     <mat-tab label="Suivi des actions">
-      <div class="tab-content">Suivi des actions</div>
+      <app-suivi-actions></app-suivi-actions>
     </mat-tab>
-    <mat-tab label="Suivi des services">
-      <div class="tab-content">Suivi des services</div>
+
+    <mat-tab label="Synthèse des services">
+      <app-suivi-actions2></app-suivi-actions2>
     </mat-tab>
+
+      <!-- <mat-tab label="Synthèse des services2">
+        <app-synthese-services></app-synthese-services> -->
+        <!-- <div class="tab-content">Synthèse des services2</div>  -->
+      <!-- </mat-tab> -->
+
+   
+    
   </mat-tab-group>
 </div>

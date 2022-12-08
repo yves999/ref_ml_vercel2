@@ -12,6 +12,12 @@ import { ContactsDsiDgApiService } from './contacts-dsi-dg-api.service';
 })
 export class ContactsDsiDgComponent implements OnInit {
 
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
+
+  I: number = 0;
+  J: number = 0;
+
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
   selectedFamilleName$: Observable<string>;
@@ -21,7 +27,7 @@ export class ContactsDsiDgComponent implements OnInit {
   displayedColumns: string[];
   contactsData: ContactPartenaireOfTable[];
   editingContractForm: FormGroup;
-  contactsPartenairesApiService: any;
+  contactsDsiDgService: any;
 
   constructor(
     private contactsDsiDgApiService: ContactsDsiDgApiService,
@@ -112,6 +118,34 @@ export class ContactsDsiDgComponent implements OnInit {
   saveUpdatedContact(clickedContact: ContactPartenaireOfTable): void {
     let updatedContact = this.buildContactWithForm();
     updatedContact.id = clickedContact.id;
+
+    this.Apostrophe(updatedContact.nom);
+    updatedContact.nom  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.prenom);
+    updatedContact.prenom  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.fonction);
+    updatedContact.fonction  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.direction);
+    updatedContact.direction  = this.Chaine_T;
+    
+    this.Apostrophe(updatedContact.email);
+    updatedContact.email  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.telephoneMobile);
+    updatedContact.telephoneMobile  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.telephoneFixe);
+    updatedContact.telephoneFixe  = this.Chaine_T;
+
+    this.Apostrophe(updatedContact.probleme);
+    updatedContact.probleme  = this.Chaine_T;
+
+  
+
+
     updatedContact.isInDatabase = true;
     this.contactsDsiDgApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
       this.updateInterfaceContactWith(clickedContact.id, updatedContact);
@@ -124,6 +158,32 @@ export class ContactsDsiDgComponent implements OnInit {
     this.referentielInternalService.selectedSocieteId$.subscribe(
       (selectedSocieteId: number) => newContact.indicateurId = selectedSocieteId
     );
+
+    this.Apostrophe(newContact.nom);
+    newContact.nom  = this.Chaine_T;
+
+    this.Apostrophe(newContact.prenom);
+    newContact.prenom  = this.Chaine_T;
+
+    this.Apostrophe(newContact.fonction);
+    newContact.fonction  = this.Chaine_T;
+
+    this.Apostrophe(newContact.direction);
+    newContact.direction  = this.Chaine_T;
+    
+    this.Apostrophe(newContact.email);
+    newContact.email  = this.Chaine_T;
+
+    this.Apostrophe(newContact.telephoneMobile);
+    newContact.telephoneMobile  = this.Chaine_T;
+
+    this.Apostrophe(newContact.telephoneFixe);
+    newContact.telephoneFixe  = this.Chaine_T;
+
+    this.Apostrophe(newContact.probleme);
+    newContact.probleme  = this.Chaine_T;
+
+
     newContact.isInDatabase = true;
     this.contactsDsiDgApiService.createContact(newContact).subscribe((createdContactId: number) => {
       newContact.id = createdContactId;
@@ -198,6 +258,42 @@ export class ContactsDsiDgComponent implements OnInit {
     ).id
     return maxContactId;
   }
+
+
+
+  Apostrophe(Chaine_T: any) {
+
+    console.log (' Chaine_T: ', Chaine_T);
+
+    this.Chaine_T2 = " ";
+    this.I = 0;
+    this.J = 0;
+
+    this.J = Chaine_T.length;
+
+
+
+    while (this.I < (this.J + 1)) {
+        if (Chaine_T.substr(this.I, 1) ===  "'") {
+              this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+        }
+        else {
+              this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+        }
+        this.I++
+    }
+
+    this.Chaine_T = this.Chaine_T2.trim()
+
+    // console.log (' Chaine_T: ', Chaine_T);
+
+    // console.log (' J: ', this.Chaine_T);
+  }
+
+
+
+
+
 }
 
 

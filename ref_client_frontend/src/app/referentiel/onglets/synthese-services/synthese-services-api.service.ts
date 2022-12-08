@@ -1,0 +1,187 @@
+
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { catchError, map, Observable, throwError } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { SyntheseServicesInfomation, CreatedSyntheseServicesOutput } from '@sharedModels/syntheseServices.models';
+import { ApiResponse } from '@sharedModels/api.models';
+
+
+
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SyntheseServicesApiService {
+ 
+
+  service: any;
+  baseURL: string;
+
+  constructor(private http: HttpClient) {
+  
+    let BACKEND_PORT = environment.backendConfiguration.PORT;
+    let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+  }
+
+
+
+
+
+  getSyntheseServicesInfomation(societeId: number): Observable<SyntheseServicesInfomation[]> {
+
+      console.log ("societeId: ", societeId)
+
+       return this.http.get<ApiResponse<SyntheseServicesInfomation[]>>(
+        `${this.baseURL}/syntheseServices/allFieldsOfSyntheseServices/${societeId}`
+      )
+        .pipe(
+          map(response => response.data),
+          catchError((error) => {
+            console.error(error);
+            return throwError(() => error);
+          })
+        )
+   }
+ 
+
+   deleteSyntheseServices(syntheseServicesId: number): Observable<Object>  {
+
+    console.log ("syntheseServicesId: ", syntheseServicesId)
+
+    // return this.http.delete(
+    //   `${this.baseURL}/syntheseServices/${syntheseServicesId}`
+    // );
+
+    return this.http.delete(
+      `${this.baseURL}/syntheseServices/${syntheseServicesId}}`
+    )
+    
+  }
+
+
+  // deleteSuiviActions(suiviActionsId: number): Observable<Object>  {
+
+  //   console.log ("suiviActionsId: ", suiviActionsId)
+
+  //   return this.http.delete(
+  //     `${this.baseURL}/suiviActions/${suiviActionsId}`
+  //   )
+  // }
+
+
+
+  
+  createSyntheseServices(newSyntheseServices: SyntheseServicesInfomation): Observable<number> {
+
+    return this.http.post<ApiResponse<CreatedSyntheseServicesOutput>>(
+      `${this.baseURL}/syntheseServices`, newSyntheseServices
+    )
+      .pipe(
+        map(response => response.data.createdSyntheseServicesId),
+        catchError((error) => {
+          console.error(error);
+          return throwError(() => error);
+        })
+      )
+  }
+
+
+  updateSyntheseServices(syntheseServicesId: number, updatedSyntheseServices: SyntheseServicesInfomation): Observable<Object> {
+
+    console.log ("syntheseServicesId_Update_2: ", syntheseServicesId);
+
+    return this.http.put(
+      `${this.baseURL}/syntheseServices/${syntheseServicesId}`, updatedSyntheseServices
+    )
+  }
+
+
+
+  getAllDataFrequence(): Observable<any> {
+
+    return this.http.get(`${this.baseURL}/syntheseServices/allFieldsFrequence`)
+
+  }
+
+
+
+}
+
+
+  
+
+
+
+
+// import { Injectable } from '@angular/core';
+
+// @Injectable({
+//   providedIn: 'root'
+// })
+// export class SyntheseServicesApiService {
+
+//   constructor() { }
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { Injectable } from '@angular/core';
+
+// @Injectable({
+//   providedIn: 'root'
+// })
+// export class SyntheseServicesApiService {
+
+//   constructor() { }
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { Injectable } from '@angular/core';
+
+// @Injectable({
+//   providedIn: 'root'
+// })
+// export class SyntheseServicesApiService {
+
+//   constructor() { }
+// }

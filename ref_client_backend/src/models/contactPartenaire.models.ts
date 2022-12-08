@@ -20,3 +20,5 @@ export interface CreatedContactPartenaireOutput {
 export interface ContactPartenaireOfTable extends ContactPartenaire {
   isInDatabase: boolean;
 }
+
+

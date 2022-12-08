@@ -67,12 +67,15 @@ router.put('/:contactId', (request: Request, response: Response) => {
     prenom = '${request.body['prenom']}',
     fonction = '${request.body['fonction']}',
     direction = '${request.body['direction']}',
+    email = '${request.body['email']}',
     telephoneMobile = '${request.body['telephoneMobile']}',
     telephoneFixe = '${request.body['telephoneFixe']}',
     probleme = '${request.body['probleme']}'
   WHERE
     id = ${request.params['contactId']};
   `
+  console.log(`query: `, query);
+
   database.query(query, (error: QueryError, _: RowDataPacket) => {
     if (error) {
       console.error(`[database]: on updating ${contactId} error: ${error}`);

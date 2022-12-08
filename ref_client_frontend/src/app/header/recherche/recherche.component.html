@@ -1,0 +1,118 @@
+<!-- <mat-tab label="recherche">  -->
+                             
+
+  <a routerLink="/menu" id="pole-emploi-link">
+    <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+  </a>
+
+ <div class=text-center>
+ 
+   <h1>Résultats de la recherche des contrats de service à l'aide du mot-clé : <b> {{editRechercheSelected}} </b> </h1>
+   <!-- <app-table-basic-example></app-table-basic-example>  -->
+   <BR>
+   <BR>  
+   <BR>
+   <BR>  
+   <BR>
+   <BR>  
+   
+   
+
+   <!-- <app-contact-partenaires></app-contact-partenaires>  -->
+
+    <!-- <mat-tab label="Contacts Partenaires">    -->
+
+      <form [formGroup]="activityForm"> 
+
+         <TABLE BORDER=1 align="center"   >  
+                           <TR >
+                     
+                              <TH>Partenaire                           </TH>
+                              <TH>Intitulé du contrat de service       </TH>
+                              <TH>Onglet                               </TH>
+                              <TH>Action                             </TH>
+                             
+                           </TR>  
+                         
+                         
+                           <tr *ngFor="let us of rechercheBackendData">
+                                     
+                                    
+                                    <td hidden>{{us.id}}</td>
+                                    <td (click)="onGo(us.id,us.Onglet)"><u>{{us.famille}}</u></td>
+                                    <td (click)="onGo(us.id,us.Onglet)">{{us.societe}}</td>
+                                    <td (click)="onGo(us.id,us.Onglet)">{{us.Onglet}}</td>
+                                    <td>    
+                                         <button class="bouton2" (click)="onGo(us.id,us.Onglet)"> Go </button> 
+                                    </td>                                   
+                            </tr>                                                                         
+            </TABLE>
+
+             <br>
+<!-- 
+            <table  mat-table [dataSource]="rechercheBackendData" class="col-sm-8 offset-sm-2">
+
+               <ng-container matColumnDef="Partenaire">
+       
+                   <th mat-header-cell *matHeaderCellDef class="mat-table-titres">Partenaire</th>
+       
+                   <td (click)="onGo(us.id,us.Onglet)" mat-cell *matCellDef="let us" class="Partenaire"><u>{{us.famille}}</u></td>
+       
+               </ng-container>
+       
+               <ng-container matColumnDef="Intitulé du contrat de service">
+       
+                   <th mat-header-cell *matHeaderCellDef class="mat-table-titres">Intitulé du contrat de service</th>
+       
+                   <td (click)="onGo(us.id,us.Onglet)" mat-cell *matCellDef="let us" class="Intitule"><u>{{us.societe}}</u></td>
+       
+               </ng-container>
+       
+               <ng-container matColumnDef="Onglet">
+       
+                   <th mat-header-cell *matHeaderCellDef class="mat-table-titres">Onglet</th>
+       
+                   <td (click)="onGo(us.id,us.Onglet)" mat-cell *matCellDef="let us" class="Onglet"><u>{{us.Onglet}}</u></td>
+       
+               </ng-container>
+
+               <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+
+               <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="mat-table-item"></tr>
+       
+          </table>   -->
+       
+
+
+
+          <br>
+
+         <button routerLink="/referentiel" class="bouton" >Annuler</button>
+
+
+     
+ 
+   </form> 
+  <!-- </mat-tab>  -->
+
+</div>         
+
+
+
+
+
+
+
+
+
+
+ <!-- <div class=text-center>
+    <h1>Résultats de la recherche des contrats de service </h1>
+ </div>   -->
+
+<!-- <p>recherche works!</p> -->
+
+
+<!-- <p>Capital  : {{capital}} </p> -->
+  
+

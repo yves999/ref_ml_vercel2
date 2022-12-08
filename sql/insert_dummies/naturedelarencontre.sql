@@ -1,4 +1,4 @@
-INSERT INTO naturedelarencontre
+INSERT INTO natureDeLarencontre
     (
         nom
     )

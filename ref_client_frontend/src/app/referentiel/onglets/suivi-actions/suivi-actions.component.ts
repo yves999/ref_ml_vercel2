@@ -1,0 +1,434 @@
+
+
+
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { SuiviActionsInfomation, SuiviActionsOfTable } from '@sharedModels/suiviActions.models';
+import { map, Observable, switchMap } from 'rxjs';
+import { ReferentielInternalService } from '../../referentiel-internal.service';
+import { SuiviActionsApiService } from './suivi-actions-api.service';
+
+@Component({
+  selector: 'app-suivi-actions',
+  templateUrl: './suivi-actions.component.html',
+  styleUrls: ['./suivi-actions.component.scss']
+})
+export class SuiviActionsComponent implements OnInit {
+
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
+
+  I: number = 0;
+  J: number = 0;
+
+
+
+  selectedSocieteId: number = Infinity;
+  selectedSocieteName$: Observable<string>;
+  selectedFamilleName$: Observable<string>;
+  selectedSuiviActionsId: number = Infinity;
+
+  suiviActionsFormAttributes: string[];
+  displayedColumns: string[];
+  suiviActionsData: SuiviActionsOfTable[];
+  editingSuiviActionsForm: FormGroup   ;
+  suiviactionsService: any;
+  suiviActions: any;
+  activitiesBackendData: any;
+
+  constructor(private suiviActionsApiService: SuiviActionsApiService,
+    private referentielInternalService: ReferentielInternalService,
+    private formBuilder: FormBuilder,) {
+
+      this.referentielInternalService.selectedSocieteId$.subscribe(
+        (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
+      )
+      this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
+      this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
+
+      this.suiviActionsFormAttributes = [
+        "origine",
+        "descriptionPhenomene",
+        "actionProposee",
+        "responsable",
+        "etat",
+        "avancement",
+        "suiviAction",
+        "closLe",
+        "datePriseAction",
+        "echeanceInitiale",
+        "echeanceActualisee",
+        "porteSur",
+        "verificationEfficacite",
+      ];
+
+      this.displayedColumns = [... this.suiviActionsFormAttributes];
+      this.displayedColumns.push("buttons");
+
+      this.suiviActionsData = [];
+
+      // this.contratSigneClientData = [];
+
+
+      this.editingSuiviActionsForm = this.formBuilder.group({
+        origine: "",
+        descriptionPhenomene: "",
+        actionProposee: "",
+        responsable: "",
+        etat: "",
+        avancement: "",
+        suiviAction: "",
+        closLe: "",
+        datePriseAction: "",
+        echeanceInitiale: "",
+        echeanceActualisee: "",
+        porteSur: "",
+        verificationEfficacite: "",
+      })
+  }
+
+
+  ngOnInit(): void {
+  
+    let suiviActionsData$ = this.referentielInternalService.selectedSocieteId$.pipe(
+      switchMap((selectedSocieteId: number) =>
+        this.suiviActionsApiService.getSuiviActionsInfomation(selectedSocieteId).pipe(
+          map((suiviActions: SuiviActionsInfomation[]) =>
+            // Add a isInDatabaseParam
+            suiviActions.map((suiviActions: SuiviActionsInfomation): SuiviActionsOfTable => {
+              let suiviActionsTable = {} as SuiviActionsOfTable;
+              suiviActionsTable = { ...suiviActions, isInDatabase: true }
+               
+               console.log ("suiviActions: ", suiviActionsTable)
+
+              return suiviActionsTable;
+             })
+          )
+        )
+      )
+    )
+
+    suiviActionsData$.subscribe((suiviActionsData: SuiviActionsOfTable[]) => {
+      this.suiviActionsData = suiviActionsData;      
+
+       console.log ("suiviActionsData$: ", suiviActionsData$)
+    });
+
+    this.suiviActionsApiService.getAllDataEtat().subscribe((res: any) => {
+      this.activitiesBackendData = res.data;
+      //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
+})
+
+  }
+
+
+  getSelectedActivity(event:any){
+    this.editingSuiviActionsForm.controls['etat'].setValue(event.target.value);
+  }
+
+    addNewEmptyRowToTable(): void {
+ 
+
+
+      // origine: "",
+      // descriptionPhenomene: "",
+      // actionProposee: "",
+      // responsable: "",
+      // etat: "",
+      // avancement: "",
+      // suiviAction: "",
+      // closLe: "",
+      // datePriseAction: "",
+      // echeanceInitiale: "",
+      // echeanceActualisee: "",
+      // porteSur: "",
+      // verificationEfficacite: "",
+
+      let newEmptySuiviActions: SuiviActionsOfTable = {
+        "origine": "",
+        "descriptionPhenomene": "",
+        "actionProposee": "",
+        "responsable": "",
+        "etat": "",
+        "avancement": "",
+        "suiviAction": "",
+        "closLe": "",
+        "datePriseAction": "",
+        "echeanceInitiale": "",
+        "echeanceActualisee": "",
+        "porteSur": "",
+        "verificationEfficacite": "",
+        "id": this.getMaxSuiviActionsId() + 1,
+        "indicateurId": Number(this.selectedSocieteId),
+        "isInDatabase": false,
+       }
+
+
+
+      // let newEmptySuiviActions: SuiviActionsOfTable = {
+      //   "descriptionPhenomene": "",
+      //   "actionProposee": "",
+      //   "responsable": "",
+      //   "etat": "",
+      //   "avancement": "",
+      //   "suiviAction": "",
+      //   "datePriseAction": "",
+      //   "echeanceInitiale": "",
+      //   "echeanceActualisee": "",
+      //   "porteSur": "",
+      //   "verificationEfficacite": "",
+      //   "id": this.getMaxSuiviActionsId() + 1,
+      //   "indicateurId": Number(this.selectedSocieteId),
+      //   "isInDatabase": false,
+      //   origine: '',
+      //   closLe: ''
+      // }
+    
+      this.suiviActionsData = [... this.suiviActionsData, newEmptySuiviActions];
+      this.selectedSuiviActionsId = newEmptySuiviActions.id;
+      this.bondValuesOfSuiviActionsToForm(newEmptySuiviActions);
+    
+      // console.log(`newEmptySuiviActions.id: `, newEmptySuiviActions.id);
+    
+    }  
+
+    
+
+    bondValuesOfSuiviActionsToForm(suiviActions: SuiviActionsOfTable): void {
+      this.suiviActionsFormAttributes.forEach((attribute: string) => {
+        this.editingSuiviActionsForm.controls[attribute]
+          .setValue(suiviActions[attribute]);
+      });
+    }
+
+
+
+
+
+
+    getMaxSuiviActionsId(): number {
+      if (!this.suiviActionsData.length) {
+        return 1
+      }
+      let maxSuiviActionsId: number = this.suiviActionsData.reduce(
+        (previousSuiviActions: SuiviActionsOfTable, currentSuiviActions: SuiviActionsOfTable) => {
+          return previousSuiviActions.id < currentSuiviActions.id ?
+          currentSuiviActions : previousSuiviActions;
+        }
+      ).id
+      return maxSuiviActionsId;
+    }
+
+
+
+   
+
+    onClickDeleteSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
+
+   
+      if (confirm("Confirmez-vous la suppression ?")) {
+  
+  
+        console.log("clickedSuiviActions: ", clickedSuiviActions);
+        // Remove the suiviActions from the UI
+        this.suiviActionsData = this.suiviActionsData.filter((suiviActions: SuiviActionsOfTable) =>
+          suiviActions.id !== clickedSuiviActions.id
+        );
+  
+  
+        // If the suiviActions has previously been stored in database, then call the API
+        if (clickedSuiviActions.isInDatabase) {
+  
+          console.log(`clickedSuiviActions.id: `, clickedSuiviActions.id);
+  
+          this.suiviActionsApiService.deleteSuiviActions(clickedSuiviActions.id).subscribe();
+        }
+      }
+    }
+
+
+    onClickCancelChanges(): void {
+      this.selectedSuiviActionsId = Infinity;
+    }
+    
+  
+    onClickEditSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
+      this.selectedSuiviActionsId = clickedSuiviActions.id;
+      this.bondValuesOfSuiviActionsToForm(clickedSuiviActions);  
+    }
+
+
+  
+    onClickSaveChanges(clickedSuiviActions: SuiviActionsOfTable): void {
+      if (clickedSuiviActions.isInDatabase) {
+        this.saveUpdatedSuiviActions(clickedSuiviActions);
+      } else {
+        this.saveNewSuiviActions(clickedSuiviActions);
+      }
+    }
+
+
+    saveUpdatedSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
+      let updatedSuiviActions = this.buildSuiviActionsWithForm();
+      updatedSuiviActions.id = clickedSuiviActions.id;
+
+      this.Apostrophe(updatedSuiviActions.origine);  
+      updatedSuiviActions.origine  = this.Chaine_T;
+
+      this.Apostrophe(updatedSuiviActions.descriptionPhenomene);  
+      updatedSuiviActions.descriptionPhenomene  = this.Chaine_T;
+
+      this.Apostrophe(updatedSuiviActions.actionProposee);  
+      updatedSuiviActions.actionProposee  = this.Chaine_T;
+      
+      this.Apostrophe(updatedSuiviActions.responsable);  
+      updatedSuiviActions.responsable  = this.Chaine_T;
+
+      this.Apostrophe(updatedSuiviActions.avancement);  
+      updatedSuiviActions.avancement  = this.Chaine_T;
+          
+      this.Apostrophe(updatedSuiviActions.suiviAction);  
+      updatedSuiviActions.suiviAction  = this.Chaine_T;
+   
+      this.Apostrophe(updatedSuiviActions.porteSur);  
+      updatedSuiviActions.porteSur  = this.Chaine_T;
+
+      this.Apostrophe(updatedSuiviActions.verificationEfficacite);  
+      updatedSuiviActions.verificationEfficacite  = this.Chaine_T;
+
+      updatedSuiviActions.isInDatabase = true;
+      this.suiviActionsApiService.updateSuiviActions(clickedSuiviActions.id, updatedSuiviActions).subscribe(() => {
+        this.updateInterfaceSuiviActionsWith(clickedSuiviActions.id, updatedSuiviActions);
+        this.selectedSuiviActionsId = Infinity;
+      });
+    }
+  
+    buildSuiviActionsWithForm(): SuiviActionsOfTable {
+      let newSuiviActions= {} as SuiviActionsOfTable;
+      this.suiviActionsFormAttributes.forEach((attribute: string) => {
+        newSuiviActions[attribute] = this.editingSuiviActionsForm.get(attribute)?.value;
+      })
+      return newSuiviActions
+    }
+    
+
+
+    updateInterfaceSuiviActionsWith(
+      interfaceSuiviActionsId: number,
+      newSuiviActions: SuiviActionsOfTable): void {
+      this.suiviActionsData = this.suiviActionsData.map((suiviActions: SuiviActionsOfTable) => {
+        if (suiviActions.id !== interfaceSuiviActionsId) {
+          return suiviActions;
+        }
+        return newSuiviActions;
+      });
+    }
+  
+      
+    saveNewSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
+      let newSuiviActions = this.buildSuiviActionsWithForm();
+      this.referentielInternalService.selectedSocieteId$.subscribe(
+        (selectedSocieteId: number) => newSuiviActions.indicateurId = selectedSocieteId
+      );
+
+      this.Apostrophe(newSuiviActions.origine);  
+      newSuiviActions.origine  = this.Chaine_T;
+
+      this.Apostrophe(newSuiviActions.descriptionPhenomene);  
+      newSuiviActions.descriptionPhenomene  = this.Chaine_T;
+
+      this.Apostrophe(newSuiviActions.actionProposee);  
+      newSuiviActions.actionProposee  = this.Chaine_T;
+
+      this.Apostrophe(newSuiviActions.responsable);  
+      newSuiviActions.responsable  = this.Chaine_T;
+
+      this.Apostrophe(newSuiviActions.avancement);  
+      newSuiviActions.avancement  = this.Chaine_T;
+     
+      this.Apostrophe(newSuiviActions.suiviAction);  
+      newSuiviActions.suiviAction  = this.Chaine_T;
+   
+      this.Apostrophe(newSuiviActions.porteSur);  
+      newSuiviActions.porteSur  = this.Chaine_T;
+
+      this.Apostrophe(newSuiviActions.verificationEfficacite);  
+      newSuiviActions.verificationEfficacite  = this.Chaine_T;
+
+
+      newSuiviActions.isInDatabase = true;
+      this.suiviActionsApiService.createSuiviActions(newSuiviActions).subscribe((createdSuiviId: number) => {
+        newSuiviActions.id = createdSuiviId;
+        this.updateInterfaceSuiviActionsWith(clickedSuiviActions.id, newSuiviActions);
+        this.selectedSuiviActionsId = Infinity;
+      });
+    }
+  
+
+    Apostrophe(Chaine_T: any) {
+
+      console.log (' Chaine_T: ', Chaine_T);
+  
+      this.Chaine_T2 = " ";
+      this.I = 0;
+      this.J = 0;
+  
+      this.J = Chaine_T.length;
+  
+  
+  
+      while (this.I < (this.J + 1)) {
+          if (Chaine_T.substr(this.I, 1) ===  "'") {
+                this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+          }
+          else {
+                this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+          }
+          this.I++
+      }
+  
+      this.Chaine_T = this.Chaine_T2.trim()
+  
+      // console.log (' Chaine_T: ', Chaine_T);
+  
+      // console.log (' J: ', this.Chaine_T);
+    }
+  
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { Component, OnInit } from '@angular/core';
+
+// @Component({
+//   selector: 'app-suivi-actions',
+//   templateUrl: './suivi-actions.component.html',
+//   styleUrls: ['./suivi-actions.component.scss']
+// })
+// export class SuiviActionsComponent implements OnInit {
+
+//   constructor() { }
+
+//   ngOnInit(): void {
+//   }
+
+// }

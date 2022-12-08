@@ -1,4 +1,4 @@
-INSERT INTO ContactsPartenaires
+INSERT INTO contactsPartenaires
     (
         indicateurId,
         nom,
@@ -88,11 +88,11 @@ INSERT INTO ContactsPartenaires
     VALUES
     (
         1,
-        'Michou',
+        'Michoux',
         'Dominique',
         'Manager',
         'Paul Emploie pas',
-        'dodo@codeur.com',
+        'dom@codeur.com',
         '0661236590',
         '0123654772',
         'Pas contente'

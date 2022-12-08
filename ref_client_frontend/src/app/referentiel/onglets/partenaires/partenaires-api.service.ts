@@ -7,6 +7,14 @@ import { PartenaireInfomation } from '@sharedModels/partenaire.models';
 import { ApiResponse } from '@sharedModels/api.models';
 
 
+
+// import { HttpClient } from '@angular/common/http';
+// import { Injectable } from '@angular/core';
+// import { ApiResponse } from '@sharedModels/api.models';
+// import { ContactPartenaire, CreatedContactPartenaireOutput } from '@sharedModels/contactPartenaire.models';
+// import { catchError, map, Observable, throwError } from 'rxjs';
+// import { environment } from 'src/environments/environment';
+
 @Injectable({
   providedIn: 'root'
 })

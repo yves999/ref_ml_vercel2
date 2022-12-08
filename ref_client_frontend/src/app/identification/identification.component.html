@@ -1,6 +1,9 @@
 
 <div class="identification-container">
-    <!-- TODO: Add Bootstrap -->
+
+    <div align="right"> <h2> Identification </h2> </div> 
+    
+      <!-- TODO: Add Bootstrap -->
     <div
       *ngIf="errorMessage"
       class="alert alert-warning alert-dismissible fade show"
@@ -12,12 +15,22 @@
         data-bs-dismiss="alert"
         aria-label="Close">
       </button>
-    </div>
+    </div> 
 
     <form
       class="utilisateur-form"
       [formGroup]="utilisateurForm">
+      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+
       <h1>Référentiel 'Partenaires'</h1>
+
+      <hr   width="500px;"   >
+   
+      <!-- <hr   width="500px;"  color="black;"  size="1"> -->
+
+      <br>
+      <br>
+
       <p>Entrez votre identifiant et votre mot de passe</p>
 
       <input

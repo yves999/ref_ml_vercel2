@@ -1,9 +1,29 @@
 <h1>
   Contacts partenaires de
-  <b>{{ selectedSocieteName$ | async }}</b>
-  -
   <b>{{ selectedFamilleName$ | async }}</b>
+  -
+  <b>{{ selectedSocieteName$ | async }}</b>
 </h1>
+
+
+<!-- export interface ContactPartenaire {
+  nom: string;
+  prenom: string;
+  fonction: string;
+  direction: string;
+  email: string;
+  telephoneMobile: string;
+  telephoneFixe: string;
+  probleme: string;
+  id: number;
+  indicateurId: number;
+  [key: string]: any;
+} -->
+
+
+
+
+
 
 <form [formGroup]="editingContractForm">
   <table mat-table [dataSource]="contactsData" class="mat-elevation-z8">
@@ -150,12 +170,25 @@
         <p *ngIf="contact.id !== selectedContactId">
           {{ contact.probleme}}
         </p>
-        <mat-form-field  *ngIf="contact.id === selectedContactId">
+
+        <!-- <mat-form-field  *ngIf="contact.id === selectedContactId">
           <input
             type="text"
             matInput
             formControlName="probleme">
-        </mat-form-field>
+        </mat-form-field> -->
+
+        <mat-form-field style="width:200px;" *ngIf="contact.id === selectedContactId">
+          <textarea 
+              formControlName="probleme" 
+              rows = "8"   
+              type="text"
+              matInput>
+          </textarea>  
+         </mat-form-field>
+
+
+
       </td>
     </ng-container>
 
@@ -172,7 +205,7 @@
             *ngIf="contact.id === selectedContactId">
             <button
               class="table-button save-button"
-              aria-label="Cancel changes on contact editing button"
+              aria-label="Save changes on contact editing button"
               (click)="onClickSaveChanges(contact)">
               <mat-icon>save</mat-icon>
             </button>

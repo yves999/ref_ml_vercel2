@@ -1,9 +1,12 @@
-<h1>
-    Partenaire de
-    <b>{{ selectedSocieteName$ | async }}</b>
-    -
+
+
+ <h1>
+  
+        Partenaire de
     <b>{{ selectedFamilleName$ | async }}</b>
-    </h1>
+     -
+    <b>{{ selectedSocieteName$ | async }}</b>
+ </h1>
     <form [formGroup]="partenaireForm">
         <div>
             <h3>Présentation du partenaire</h3>

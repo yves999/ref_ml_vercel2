@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS Indicateurs (
+CREATE TABLE IF NOT EXISTS indicateurs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     ord INT, /* TODO: Ask meaning to dad */
     idp INT, /* TODO: Ask meaning to dad */
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS Indicateurs (
     alertes VARCHAR(1000)
 );
 
-CREATE TABLE IF NOT EXISTS ContactsPartenaires(
+CREATE TABLE IF NOT EXISTS contactsPartenaires(
     id INT AUTO_INCREMENT PRIMARY KEY,
     indicateurId INT,
     nom VARCHAR(255),
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS ContactsPartenaires(
     FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
 );
 
-CREATE TABLE IF NOT EXISTS ContactsDsiDg(
+CREATE TABLE IF NOT EXISTS contactsDsiDg(
     id INT AUTO_INCREMENT PRIMARY KEY,
     indicateurId INT,
     nom VARCHAR(255),
@@ -46,7 +46,115 @@ CREATE TABLE IF NOT EXISTS ContactsDsiDg(
     FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
 );
 
-CREATE TABLE IF NOT EXISTS Utilisateurs(
+
+-- CREATE TABLE IF NOT EXISTS suivi(
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     indicateurId INT,
+--     dateRencontre DATE,
+--     natureRencontre VARCHAR(255),
+--     participants VARCHAR(1000),
+--     participantsDgaSi VARCHAR(1000),
+--     ordreJour VARCHAR(1000),
+--     supportCompteRendu VARCHAR(1000),
+--     prochaineRencontre VARCHAR(1000),
+--     commentaires VARCHAR(1000),
+--     dateDeb DATE,
+--     dateFin DATE,
+--     FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
+-- );
+
+
+
+CREATE TABLE IF NOT EXISTS suivi(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    indicateurId INT,
+    date DATE,
+    nature VARCHAR(255),
+    participants VARCHAR(1000),
+    participantsDSI VARCHAR(1000),
+    nColibri VARCHAR(1000),
+    commentaires VARCHAR(1000),
+    FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
+);
+
+
+
+
+CREATE TABLE IF NOT EXISTS contratSigneClient(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    indicateurId INT,
+    typeEngagement VARCHAR(255),
+    conclu DATE,
+    echeance DATE,
+    documentContractuel VARCHAR(1000),
+    FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
+);
+
+CREATE TABLE IF NOT EXISTS suiviActions(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    indicateurId INT,
+    origine VARCHAR(255),
+    descriptionPhenomene VARCHAR(255),
+    actionProposee VARCHAR(255),
+    responsable VARCHAR(255),
+    etat VARCHAR(255),
+    avancement VARCHAR(255),
+    suiviAction VARCHAR(255),
+    closLe DATE,
+    datePriseAction DATE,
+    echeanceInitiale DATE,
+    echeanceActualisee DATE,
+    porteSur VARCHAR(255),
+    verificationEfficacite VARCHAR(255),
+    FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
+);
+
+
+CREATE TABLE IF NOT EXISTS syntheseServices(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    indicateurId INT,
+    flux VARCHAR(255),
+    descriptionFlux VARCHAR(1000),
+    typeEchange VARCHAR(255),
+    frequenceEchange VARCHAR(255),
+    aPreciser VARCHAR(255),
+    sensEchange VARCHAR(255),
+    communicationDISI VARCHAR(255),
+    nColibri VARCHAR(255),
+    FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)
+);
+
+CREATE TABLE IF NOT EXISTS etat(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(255)
+);
+
+
+CREATE TABLE IF NOT EXISTS frequence(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(255)
+);
+
+
+CREATE TABLE IF NOT EXISTS typeEchange(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(255)
+);
+
+
+CREATE TABLE IF NOT EXISTS sensEchanges(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(255)
+);
+
+
+CREATE TABLE IF NOT EXISTS communicationDISI(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(255)
+);
+
+
+CREATE TABLE IF NOT EXISTS utilisateurs(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(255),
     prenom VARCHAR(255),
@@ -58,7 +166,7 @@ CREATE TABLE IF NOT EXISTS Utilisateurs(
 
 );
 
-CREATE TABLE IF NOT EXISTS NatureDeLaRencontre(
+CREATE TABLE IF NOT EXISTS natureDeLaRencontre(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(255)
 );
