@@ -1,0 +1,56 @@
+#pole-emploi-img {
+  height: 4rem;
+  width: auto;
+}
+
+
+#pole-emploi-link {
+  margin-left: 1rem;
+}
+
+
+
+
+
+h1 {
+    color: #0000FF
+ }
+
+ h2 {
+    color: #000000
+  }
+  
+
+ .text-left {
+    text-align: left;
+  }
+  
+  .text-right {
+    text-align: right;
+  }
+  
+  .text-center {
+    text-align: center;
+ } 
+
+ .bouton {
+  background-color: #0000FF;
+  border: .1rem solid #0000FF;
+  color: white;
+  padding: .5rem;
+  margin: .5rem;
+  font-size: 12px;
+  height: 2rem;
+  width: 10rem;
+
+
+  &:hover {
+    background-color: white;
+    color:  #0000FF;
+    cursor: pointer;
+    border: .13rem solid #0000FF;
+  }
+
+
+
+} 

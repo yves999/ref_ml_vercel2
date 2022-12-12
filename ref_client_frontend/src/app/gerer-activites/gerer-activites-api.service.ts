@@ -1,0 +1,119 @@
+
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { catchError, map, Observable, throwError } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { NatureDeLaRencontreInfomation } from '@sharedModels/natureDeLaRencontre.models';
+import { ApiResponse } from '@sharedModels/api.models';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class GererActivitesApiService {
+
+  service: any;
+  baseURL: string;
+
+  constructor(private http: HttpClient) {
+  
+    let BACKEND_PORT = environment.backendConfiguration.PORT;
+    let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+  }
+
+
+ // get all data NatureDeLaRencontre
+
+//  getAllDataNatureDeLaRencontre(): Observable<NatureDeLaRencontreInfomation> {
+
+
+//   console.log('a2: ');
+  
+
+//   // return this.http.get<ApiResponse<NatureDeLaRencontreInfomation>>(
+//   //   `${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre`
+//   // )
+//   // .pipe(
+//   //       map(response => response.data),
+//   //       catchError((error) => {
+//   //         console.error(error);
+//   //         return throwError(() => error);
+//   //       })
+//   //      )
+
+
+
+    
+    
+       
+
+//  }
+
+    getAllDataNatureDeLaRencontre(): Observable<any> {
+
+        return this.http.get(`${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre`)
+      
+
+    }
+
+
+    compteurActivityCreate(ActivityCreate: any): Observable<any> {
+      
+      //console.log ('ActivityCreate: ', ActivityCreate );
+
+      return this.http.get(`${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre_2/${ActivityCreate}`);
+    }
+
+
+    
+    // create data  Nature_de_la_rencontre
+
+    createData(data: any): Observable<any> {
+
+      return this.http.post(`${this.baseURL}/natureDeLaRencontre`, data);
+
+    } 
+
+
+    // delete Data Nature_de_la_rencontre
+
+    deleteData( activite: any): Observable<any> {
+
+      console.log ('activite: ', activite );
+
+      return this.http.delete(`${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre_3/${activite}`);
+
+    }
+
+
+
+      // update data  Nature_de_la_rencontre
+      
+      updateData(data: any, oldName : string): Observable<any> {
+
+        return this.http.put(`${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre_4/${oldName}`, data);
+
+      }
+
+
+   
+
+}
+
+
+
+
+
+// import { Injectable } from '@angular/core';
+
+// @Injectable({
+//   providedIn: 'root'
+// })
+// export class GererActivitesApiService {
+
+//   constructor() { }
+// }
+//

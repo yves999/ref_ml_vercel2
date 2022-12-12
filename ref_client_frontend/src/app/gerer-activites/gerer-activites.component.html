@@ -1,0 +1,144 @@
+
+ <div class="container">
+   
+ 
+  <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
+
+    
+      <strong>{{errormsg}}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  
+
+
+  <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+      <strong>{{successmsg}}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  
+
+  <a routerLink="/menu" id="pole-emploi-link">
+    <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+  </a> 
+
+  <form [formGroup]="activityForm">
+
+    
+      <BR>
+      <BR>
+      <!-- <BR>
+      <BR> 
+      <BR>
+      <BR>  -->
+
+          
+
+    <div class=text-center>
+
+       <!-- <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" > -->
+      
+       <h1>Description d'une activité </h1>
+       <hr   width="500px;"   >
+   
+       <!-- <hr   width="500px;"  color="black;"  size="1"> -->
+ 
+       <br>
+       <br>
+
+    </div>  
+      
+    <BR>
+    <BR>
+
+          
+    <div class=text-center> 
+
+             <!-- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  -->
+              
+            <label>Choisir une activité (*)</label>
+           
+            &nbsp;
+            <select formControlName="activitySelect"   id="activitySelect" (change)="getSelectedActivity($event) ">
+
+                   <!-- <select class="custom-select" formControlName="activitySelect"   id="activitySelect" > -->
+    
+              <option  selected disabled value="" >Faites votre sélection</option> 
+         
+              <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option>
+             
+
+            </select>
+
+            <!-- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (*): Champ obligatoire -->
+          
+
+     </div>
+
+
+
+    <BR>
+    <BR>
+
+    <div class=text-center>  
+      &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;
+      <label >Activité (*)</label>
+           
+      &nbsp;
+      <input type="text" formControlName="selectedActivity" placeholder="Activité (*)" >
+    </div>
+
+    <BR>
+    <BR>
+
+
+  
+
+    <table border = 0 width= '1600'>
+          <tr>
+             <td width= '1400' >&nbsp;</td>
+             <td width= '200'>  <h6>(*): Champ obligatoire</h6>  </td>
+          </tr>    
+    </table>
+  
+    <BR>
+    <BR>
+
+
+    <div class=text-center> 
+
+
+      <button type="submit" class="bouton" (click)="onDelete()" >Suppression d'une activité</button>  
+        
+      &nbsp;
+
+      <button type="submit" class="bouton" (click)="onUpdate()">Modification d'une activité</button> 
+
+      &nbsp;
+
+      <button type="submit" class="bouton" (click)=" onCreate()" >Création d'une activité</button>  
+        
+      &nbsp;
+
+      <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button> 
+
+      &nbsp;
+
+      <button routerLink="/menu" class="bouton" >Retour au menu</button>      
+
+      
+  
+           
+    </div>
+
+    
+
+  </form>
+
+</div>
+
+
+
+
+
+ <!-- <p>gerer-activites works!</p> --> 

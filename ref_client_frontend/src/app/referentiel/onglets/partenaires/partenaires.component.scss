@@ -1,0 +1,26 @@
+
+
+  .bouton {
+      background-color: #0000FF;
+      border:none;
+      color: white;
+      margin: 1rem;
+      font-size: .8rem;
+      height: 30px;
+      width:200px;
+
+      &:hover {
+        background-color: white;
+        color:  #0000FF;
+        cursor: pointer;
+        border: .13rem solid #0000FF;
+      }
+  }
+
+  h2,h3 {
+    color: #0000FF;
+  }
+
+  b {
+    color: #0000FF;
+  }

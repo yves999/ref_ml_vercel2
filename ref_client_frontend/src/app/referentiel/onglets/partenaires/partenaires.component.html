@@ -1,0 +1,67 @@
+
+
+ <h1>
+  
+        Partenaire de
+    <b>{{ selectedFamilleName$ | async }}</b>
+     -
+    <b>{{ selectedSocieteName$ | async }}</b>
+ </h1>
+    <form [formGroup]="partenaireForm">
+        <div>
+            <h3>Présentation du partenaire</h3>
+            <textarea
+             class="form-control"
+             formControlName="presentationDuClient"
+             placeholder="Présentation du client" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>
+            <h3>Présentation du contrat de service</h3>
+            <textarea
+             class="form-control"
+             formControlName="presentationContratService"
+             placeholder="Présentation du contrat de service" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>
+            <h3>Contraintes</h3>
+            <textarea
+             class="form-control"
+             formControlName="contraintes"
+             placeholder="Contraintes" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>
+            <h3>Contacts priviligiés</h3>
+            <textarea
+             class="form-control"
+             formControlName="contactsPrivilegies"
+             placeholder="Contacts priviligiés" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>
+            <h3>Principale Action</h3>
+            <textarea
+             class="form-control"
+             formControlName="principaleAction"
+             placeholder="Principale Action" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div>
+            <h3>Principales alertes</h3>
+            <textarea
+             class="form-control"
+             formControlName="principalesAlertes"
+             placeholder="Principales alertes" rows=4 cols=120>
+            </textarea>
+        </div>
+
+        <br>
+
+        <div class="text-center" >
+          <button type="submit" class="bouton" (click)="onClickSavePartenaire()">
+              Enregistrer la fiche
+          </button>
+        </div>
+    </form>

@@ -1,0 +1,338 @@
+
+
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ContratSigneClientInfomation, ContratSigneClientOfTable } from '@sharedModels/contratSigneClient.models';
+import { map, Observable, switchMap } from 'rxjs';
+import { ReferentielInternalService } from '../../referentiel-internal.service';
+import { ContratSigneClientApiService } from './contrat-signe-client-api.service';
+
+
+@Component({
+  selector: 'app-contrat-signe-client',
+  templateUrl: './contrat-signe-client.component.html',
+  styleUrls: ['./contrat-signe-client.component.scss']
+})
+export class ContratSigneClientComponent implements OnInit {
+  [x: string]: any;
+
+
+  selectedSocieteId: number = Infinity;
+  selectedSocieteName$: Observable<string>;
+  selectedFamilleName$: Observable<string>;
+  selectedContratSigneClientId: number = Infinity;
+
+  contratSigneClientFormAttributes: string[];
+  displayedColumns: string[];
+  contratSigneClientData: ContratSigneClientOfTable[];
+  editingContratSigneClientForm: FormGroup  ;
+  contratsigneclientService: any;
+  contratSigneClient: any;
+
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
+
+  I: number = 0;
+  J: number = 0;
+
+  constructor(private contratSigneClientApiService: ContratSigneClientApiService,
+    private referentielInternalService: ReferentielInternalService,
+    private formBuilder: FormBuilder,private router: Router) {
+
+      this.referentielInternalService.selectedSocieteId$.subscribe(
+        (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
+      )
+      this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
+      this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
+
+      this.contratSigneClientFormAttributes = [
+        "typeEngagement",
+        "conclu",
+        "echeance",
+        "documentContractuel",
+        "documentContractuel_2",
+      ];
+
+      this.displayedColumns = [... this.contratSigneClientFormAttributes];
+      this.displayedColumns.push("buttons");
+
+      this.contratSigneClientData = [];
+
+      this.editingContratSigneClientForm = this.formBuilder.group({
+        typeEngagement: "",
+        conclu: "",
+        echeance: "",
+        documentContractuel: "",
+        documentContractuel_2: "",
+      })
+  }
+
+
+
+  ngOnInit(): void {
+  
+    let contratSigneClientData$ = this.referentielInternalService.selectedSocieteId$.pipe(
+      switchMap((selectedSocieteId: number) =>
+        this.contratSigneClientApiService.getContratSigneClientInfomation(selectedSocieteId).pipe(
+          map((contratSigneClient: ContratSigneClientInfomation[]) =>
+            // Add a isInDatabaseParam
+            contratSigneClient.map((contratSigneClient: ContratSigneClientInfomation): ContratSigneClientOfTable => {
+              let contratSigneClientTable = {} as ContratSigneClientOfTable;
+              contratSigneClientTable = { ...contratSigneClient, isInDatabase: true }
+               
+               console.log ("contratSigneClientTable: ", contratSigneClientTable)
+
+              return contratSigneClientTable;
+             })
+          )
+        )
+      )
+    )
+
+    contratSigneClientData$.subscribe((contratSigneClientData: ContratSigneClientOfTable[]) => {
+      this.contratSigneClientData = contratSigneClientData;      
+
+       console.log ("contratSigneClientData$: ", contratSigneClientData$)
+    });
+
+ }
+
+
+
+ addNewEmptyRowToTable(): void {
+ 
+
+  let newEmptyContratSigneClient: ContratSigneClientOfTable = {
+    "typeEngagement": "",
+    // "typeEngagement": this.Apos(),
+    "conclu": "",
+    "echeance": "",
+    "documentContractuel": "",
+    "id": this.getMaxContratSigneClientId() + 1,
+    "indicateurId": Number(this.selectedSocieteId),
+    "isInDatabase": false,
+  }
+
+  // this.T_principaleAction = this.partenaireForm.controls['principaleAction'].value;
+
+  // this.Apostrophe(this.partenaireForm.controls['principaleAction'].value);
+  // this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_T);
+
+  // "typeEngagement": this.Apostrophe(typeEngagement)
+
+
+  this.contratSigneClientData = [... this.contratSigneClientData, newEmptyContratSigneClient];
+  this.selectedContratSigneClientId = newEmptyContratSigneClient.id;
+  this.bondValuesOfContratSigneClientToForm(newEmptyContratSigneClient);
+
+  // console.log(`newEmptyContratSigneClient.id: `, newEmptyContratSigneClient.id);
+
+}  
+
+// editingContratSigneClientForm
+
+  // Apos(): string {
+
+  //   this.Apostrophe(this.editingContratSigneClientForm.controls['typeEngagement'].value);
+
+  //   console.log("this.Chaine_T: ",this.Chaine_T)
+
+  //   return ( this.Chaine_T );
+  //   // throw new Error('Method not implemented.');
+  // }
+
+
+
+    getMaxContratSigneClientId(): number {
+      if (!this.contratSigneClientData.length) {
+        return 1
+      }
+      let maxContratSigneClientId: number = this.contratSigneClientData.reduce(
+        (previousContratSigneClient: ContratSigneClientOfTable, currentContratSigneClient: ContratSigneClientOfTable) => {
+          return previousContratSigneClient.id < currentContratSigneClient.id ?
+          currentContratSigneClient : previousContratSigneClient;
+        }
+      ).id
+      return maxContratSigneClientId;
+    }
+
+
+    bondValuesOfContratSigneClientToForm(contratSigneClient: ContratSigneClientOfTable): void {
+      this.contratSigneClientFormAttributes.forEach((attribute: string) => {
+
+        this.editingContratSigneClientForm.controls[attribute]
+        .setValue(contratSigneClient[attribute]);
+
+        // console.log("attribute: ",this.editingContratSigneClientForm.controls[attribute].value)
+
+
+
+        // if (this.editingContratSigneClientForm.controls[attribute].value === this.editingContratSigneClientForm.controls['typeEngagement'].value) {
+
+        //   this.Apostrophe(this.editingContratSigneClientForm.controls['typeEngagement'].value);
+
+        //   this.editingContratSigneClientForm.controls[attribute]
+        //   .setValue(contratSigneClient[this.Chaine_T]);
+
+        //   console.log("this.Chaine_T2: ",this.Chaine_T)
+
+        // }  
+        // else {
+        //   this.editingContratSigneClientForm.controls[attribute]
+        //     .setValue(contratSigneClient[attribute]);
+        // }    
+        
+
+
+      });
+    }
+
+   
+  onClickEditContratSigneClient(clickedContratSigneClient: ContratSigneClientOfTable): void {
+    this.selectedContratSigneClientId = clickedContratSigneClient.id;
+    this.bondValuesOfContratSigneClientToForm(clickedContratSigneClient);  
+  }
+
+
+
+  
+
+  onClickDeleteContratSigneClient(clickedContratSigneClient: ContratSigneClientOfTable): void {
+
+   
+    if (confirm("Confirmez-vous la suppression ?")) {
+
+
+      console.log("clickedContratSigneClient: ", clickedContratSigneClient);
+      // Remove the contratSigneClient from the UI
+      this.contratSigneClientData = this.contratSigneClientData.filter((contratSigneClient: ContratSigneClientOfTable) =>
+        contratSigneClient.id !== clickedContratSigneClient.id
+      );
+
+
+      // If the contratSigneClient has previously been stored in database, then call the API
+      if (clickedContratSigneClient.isInDatabase) {
+
+        console.log(`clickedContratSigneClient.id: `, clickedContratSigneClient.id);
+
+        this.contratSigneClientApiService.deleteContratSigneClient(clickedContratSigneClient.id).subscribe();
+      }
+    }
+  }
+
+
+  saveUpdatedContratSigneClient(clickedContratSigneClient: ContratSigneClientOfTable): void {
+    let updatedContratSigneClient = this.buildContratSigneClientWithForm();
+    updatedContratSigneClient.id = clickedContratSigneClient.id;
+
+    this.Apostrophe(updatedContratSigneClient.typeEngagement);
+
+    console.log("this.Chaine_T24: ",this.Chaine_T)
+
+    updatedContratSigneClient.typeEngagement  = this.Chaine_T;
+
+    
+    updatedContratSigneClient.isInDatabase = true;
+    this.contratSigneClientApiService.updateContratSigneClient(clickedContratSigneClient.id, updatedContratSigneClient).subscribe(() => {
+      this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, updatedContratSigneClient);
+      this.selectedContratSigneClientId = Infinity;
+    });
+
+    // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
+  }
+
+
+  updateInterfaceContratSigneClientWith(
+    interfaceContratSigneClientId: number,
+    newContratSigneClient: ContratSigneClientOfTable): void {
+    this.contratSigneClientData = this.contratSigneClientData.map((contratSigneClient: ContratSigneClientOfTable) => {
+      if (contratSigneClient.id !== interfaceContratSigneClientId) {
+        return contratSigneClient;
+      }
+      return newContratSigneClient;
+    });
+  }
+  
+  
+ buildContratSigneClientWithForm(): ContratSigneClientOfTable {
+  let newContratSigneClient= {} as ContratSigneClientOfTable;
+  this.contratSigneClientFormAttributes.forEach((attribute: string) => {
+    newContratSigneClient[attribute] = this.editingContratSigneClientForm.get(attribute)?.value;
+  })
+  return newContratSigneClient
+}
+
+
+  onClickSaveChanges(clickedContratSigneClient: ContratSigneClientOfTable): void {
+    if (clickedContratSigneClient.isInDatabase) {
+      this.saveUpdatedContratSigneClient(clickedContratSigneClient);
+    } else {
+      this.saveNewContratSigneClient(clickedContratSigneClient);
+    }
+  }
+
+
+  onClickCancelChanges(): void {
+    this.selectedContratSigneClientId = Infinity;
+  }
+
+
+
+
+  
+  saveNewContratSigneClient(clickedContratSigneClient: ContratSigneClientOfTable): void {
+    let newContratSigneClient = this.buildContratSigneClientWithForm();
+    this.referentielInternalService.selectedSocieteId$.subscribe(
+      (selectedSocieteId: number) => newContratSigneClient.indicateurId = selectedSocieteId
+    );
+
+    this.Apostrophe(newContratSigneClient.typeEngagement);
+
+    console.log("this.Chaine_T23: ",this.Chaine_T)
+
+    newContratSigneClient.typeEngagement  = this.Chaine_T;
+
+    newContratSigneClient.isInDatabase = true;
+    this.contratSigneClientApiService.createContratSigneClient(newContratSigneClient).subscribe((createdSuiviId: number) => {
+      newContratSigneClient.id = createdSuiviId;
+      this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, newContratSigneClient);
+      this.selectedContratSigneClientId = Infinity;
+    });
+
+    // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
+  }
+
+
+  Apostrophe(Chaine_T: any) {
+
+    console.log (' Chaine_T: ', Chaine_T);
+
+    this.Chaine_T2 = " ";
+    this.I = 0;
+    this.J = 0;
+
+    this.J = Chaine_T.length;
+
+
+
+    while (this.I < (this.J + 1)) {
+        if (Chaine_T.substr(this.I, 1) ===  "'") {
+              this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+        }
+        else {
+              this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+        }
+        this.I++
+    }
+
+    this.Chaine_T = this.Chaine_T2.trim()
+
+    // console.log (' Chaine_T: ', Chaine_T);
+
+    // console.log (' J: ', this.Chaine_T);
+  }
+
+}
+
+

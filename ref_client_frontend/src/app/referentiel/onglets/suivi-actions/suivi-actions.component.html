@@ -1,0 +1,433 @@
+
+<h1>
+    Suivi des actions
+    <b>{{ selectedFamilleName$ | async }}</b>
+    -
+    <b>{{ selectedSocieteName$ | async }}</b>
+</h1>
+ 
+
+ <form [formGroup]="editingSuiviActionsForm">
+
+    <table mat-table [dataSource]="suiviActionsData" class="mat-elevation-z8">
+  
+        
+      <!-- <mat-form-field style="width:400px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+        <textarea 
+            formControlName="descriptionFlux" 
+            rows = "8"   
+            type="text"
+            matInput>
+        </textarea>  
+      </mat-form-field> -->
+
+
+     
+      <ng-container matColumnDef="origine">
+        <th  mat-header-cell *matHeaderCellDef> Origine </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.origine}}
+          </p>
+          
+          <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="origine">
+          </mat-form-field>
+
+          <!-- <mat-form-field style="width:400px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <textarea 
+                formControlName="origine" 
+                rows = "4"   
+                type="text"
+                matInput>
+            </textarea>  
+          </mat-form-field> -->
+
+
+        </td>
+      </ng-container>
+  
+     
+    
+     
+      <ng-container   matColumnDef="descriptionPhenomene">
+        <th style="width:100px;" mat-header-cell *matHeaderCellDef> Description du phénomène </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{suiviactions.descriptionPhenomene}}
+          </p>
+
+          <!-- <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="descriptionPhenomene">
+          </mat-form-field>
+           -->
+
+          <mat-form-field style="width:100px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <textarea 
+                formControlName="descriptionPhenomene" 
+                rows = "4"   
+                type="text"
+                matInput>
+            </textarea>  
+           </mat-form-field>
+        </td>
+      </ng-container>
+  
+   
+     
+      <ng-container matColumnDef="actionProposee">
+        <th style="width:100px;" mat-header-cell *matHeaderCellDef> Action proposée </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.actionProposee}}
+          </p>
+
+          <!-- <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="actionProposee">
+          </mat-form-field> -->
+
+          <mat-form-field style="width:100px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <textarea 
+                formControlName="actionProposee" 
+                rows = "4"   
+                type="text"
+                matInput>
+            </textarea>  
+           </mat-form-field>
+        </td>
+      </ng-container>
+  
+    
+
+      <ng-container matColumnDef="responsable">
+        <th mat-header-cell *matHeaderCellDef> Responsable </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.responsable}}
+          </p>
+          <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="responsable">
+          </mat-form-field>
+        </td>
+      </ng-container>
+
+
+
+
+
+      <ng-container matColumnDef="etat">
+        <th mat-header-cell *matHeaderCellDef> Etat </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.etat}}
+          </p>
+          <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+           
+                   <mat-select formControlName="etat"  id="nomSelected" (change)="getSelectedActivity($event)">
+                              
+                                  <mat-option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}
+
+                                  </mat-option>
+
+                  </mat-select>
+
+          </mat-form-field>
+        </td>
+      </ng-container>
+
+
+
+      <ng-container matColumnDef="avancement">
+        <th style="width:100px;" mat-header-cell *matHeaderCellDef> Avancement </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.avancement}}
+          </p>
+
+          <!-- <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="avancement">
+          </mat-form-field> -->
+
+          <mat-form-field style="width:100px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <textarea 
+                formControlName="avancement" 
+                rows = "4"   
+                type="text"
+                matInput>
+            </textarea>  
+           </mat-form-field>
+        </td>
+      </ng-container>
+
+
+
+      <ng-container matColumnDef="suiviAction">
+        <th style="width:100px;" mat-header-cell *matHeaderCellDef> Suivi Action </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.suiviAction}}
+          </p>
+
+          <!-- <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="suiviAction">
+          </mat-form-field> -->
+
+          <mat-form-field style="width:100px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <textarea 
+                formControlName="suiviAction" 
+                rows = "4"   
+                type="text"
+                matInput>
+            </textarea>  
+           </mat-form-field>
+        </td>
+      </ng-container>
+
+     
+
+     <ng-container matColumnDef="closLe">
+        <th mat-header-cell *matHeaderCellDef> Clos le </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.closLe | date: "dd/MM/yyyy"}}
+
+            <!-- {{ suiviactions.closLe | date: "yyyy-MM-dd"}} -->
+          </p>
+
+          <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="date"
+              matInput
+              formControlName="closLe">
+          </mat-form-field>
+        </td>
+
+
+        <!-- <mat-form-field  *ngIf="contratsigneclient.id === selectedContratSigneClientId">
+          <input
+            type="date"
+            matInput
+            formControlName="conclu">
+        </mat-form-field> -->
+
+
+
+
+      </ng-container>
+
+      <ng-container matColumnDef="datePriseAction">
+        <th mat-header-cell *matHeaderCellDef> Date de prise d'action </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.datePriseAction | date: "dd/MM/yyyy"}}
+          </p>
+          <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="date"
+              matInput
+              formControlName="datePriseAction">
+          </mat-form-field>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="echeanceInitiale">
+        <th mat-header-cell *matHeaderCellDef> Echéance initiale </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.echeanceInitiale | date: "dd/MM/yyyy"}}
+          </p>
+          <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="date"
+              matInput
+              formControlName="echeanceInitiale">
+          </mat-form-field>
+        </td>
+      </ng-container>
+
+
+      <ng-container matColumnDef="echeanceActualisee">
+        <th mat-header-cell *matHeaderCellDef> Echéance actualisée </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.echeanceActualisee | date: "dd/MM/yyyy"}}
+          </p>
+          <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="date"
+              matInput
+              formControlName="echeanceActualisee">
+          </mat-form-field>
+        </td>
+      </ng-container>
+
+  
+     <ng-container matColumnDef="porteSur">
+        <th mat-header-cell *matHeaderCellDef> Valeur ajoutée attribuée </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.porteSur}}
+          </p>
+
+          <!-- <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="porteSur">
+          </mat-form-field> -->
+
+          <mat-form-field style="width:100px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <textarea 
+                formControlName="porteSur" 
+                rows = "4"   
+                type="text"
+                matInput>
+            </textarea>  
+           </mat-form-field>
+        </td>
+      </ng-container>
+
+
+     <ng-container matColumnDef="verificationEfficacite">
+        <th mat-header-cell *matHeaderCellDef> Vérification efficacité </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.verificationEfficacite}}
+          </p>
+
+          <!-- <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="verificationEfficacite">
+          </mat-form-field> -->
+
+          <mat-form-field style="width:100px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <textarea 
+                formControlName="verificationEfficacite" 
+                rows = "4"   
+                type="text"
+                matInput>
+            </textarea>  
+           </mat-form-field>
+        </td>
+      </ng-container>
+
+
+       <ng-container matColumnDef="buttons">
+        <th mat-header-cell *matHeaderCellDef>  </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+           <div class="buttons-for-SuiviActions">
+              <div
+                class="buttons-on-click"
+                *ngIf="suiviactions.id===selectedSuiviActionsId">
+                <button
+                  class="table-button save-button"
+                  aria-label="Save changes on SuiviActions editing button"
+                  (click)="onClickSaveChanges(suiviactions)">
+                  <mat-icon>save</mat-icon> 
+                </button> 
+                <button
+                  class="table-button cancel-button"
+                  aria-label="Cancel changes on SuiviActions editing button"
+                  (click)="onClickCancelChanges()">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </div>
+              <div
+                class="buttons-on-not-click"
+                *ngIf="suiviactions.id!==selectedSuiviActionsId">
+                <button
+                  class="table-button delete-button"
+                  aria-label="Delete SuiviActions Button"
+                  (click)="onClickDeleteSuiviActions(suiviactions)">
+                  <mat-icon>delete</mat-icon> 
+                </button>
+                <button
+                  class="table-button edit-button"
+                  aria-label="Edit SuiviActions Button"
+                  (click)="onClickEditSuiviActions(suiviactions)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </div> 
+           </div>  
+        </td>
+      </ng-container>
+  
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  
+    </table>
+  
+  </form>
+
+
+  <button
+        class="table-button edit-button"
+        aria-label="Edit SuiviActions Button"
+        (click)="addNewEmptyRowToTable()">
+        <mat-icon>add</mat-icon>
+  </button>
+
+
+

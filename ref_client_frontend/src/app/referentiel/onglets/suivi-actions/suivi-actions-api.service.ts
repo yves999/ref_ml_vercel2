@@ -1,0 +1,87 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { catchError, map, Observable, throwError } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { SuiviActionsInfomation, CreatedSuiviActionsOutput } from '@sharedModels/suiviActions.models';
+import { ApiResponse } from '@sharedModels/api.models';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SuiviActionsApiService {
+
+  service: any;
+  baseURL: string;
+
+  constructor(private http: HttpClient) {
+  
+    let BACKEND_PORT = environment.backendConfiguration.PORT;
+    let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+  }
+
+
+
+
+
+  getSuiviActionsInfomation(societeId: number): Observable<SuiviActionsInfomation[]> {
+
+      console.log ("societeId: ", societeId)
+
+       return this.http.get<ApiResponse<SuiviActionsInfomation[]>>(
+        `${this.baseURL}/suiviActions/allFieldsOfSuiviActions/${societeId}`
+      )
+        .pipe(
+          map(response => response.data),
+          catchError((error) => {
+            console.error(error);
+            return throwError(() => error);
+          })
+        )
+  }
+
+
+  deleteSuiviActions(suiviActionsId: number): Observable<Object>  {
+
+    console.log ("suiviActionsId: ", suiviActionsId)
+
+    return this.http.delete(
+      `${this.baseURL}/suiviActions/${suiviActionsId}`
+    )
+  }
+
+  
+  createSuiviActions(newSuiviActions: SuiviActionsInfomation): Observable<number> {
+
+    return this.http.post<ApiResponse<CreatedSuiviActionsOutput>>(
+      `${this.baseURL}/suiviActions`, newSuiviActions
+    )
+      .pipe(
+        map(response => response.data.createdSuiviActionsId),
+        catchError((error) => {
+          console.error(error);
+          return throwError(() => error);
+        })
+      )
+  }
+
+  updateSuiviActions(suiviActionsId: number, updatedSuiviActions: SuiviActionsInfomation): Observable<Object> {
+    return this.http.put(
+      `${this.baseURL}/suiviActions/${suiviActionsId}`, updatedSuiviActions
+    )
+  }
+
+  getAllDataEtat(): Observable<any> {
+
+    return this.http.get(`${this.baseURL}/suiviActions/allFieldsEtat`)
+
+  }
+
+
+}
+
+
+

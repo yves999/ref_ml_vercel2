@@ -1,0 +1,38 @@
+.familleName {
+  margin: 0 .5rem;
+}
+
+.societeName {
+  margin: 0 .5rem;
+}
+
+button[mat-icon-button] {
+
+  &>i {
+    color: grey;
+  }
+
+  &:hover {
+    cursor: pointer;
+    background-color: lightgray;
+  }
+
+  & > * {
+    pointer-events: none;
+  }
+}
+
+.selectedSociete {
+
+  background-color: lightgray;
+
+  & + .societeName {
+    text-decoration: underline;
+    font-weight: bold;
+    color: #673AB7;
+  }
+}
+
+h2 {
+  color: #0000FF
+}

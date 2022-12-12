@@ -1,0 +1,260 @@
+
+<h1>
+    Synthèse des services
+    <b>{{ selectedFamilleName$ | async }}</b>
+     -
+    <b>{{ selectedSocieteName$ | async }}</b>
+</h1>
+
+<form [formGroup]="editingSyntheseServicesForm">
+
+    <table mat-table [dataSource]="syntheseServicesData" class="mat-elevation-z8">
+  
+        
+                
+                <ng-container matColumnDef="flux">
+                    <th mat-header-cell *matHeaderCellDef> Services délivrés </th>
+                    <td
+                    mat-cell
+                    *matCellDef="let syntheseservices"
+                    [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                    <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                        {{ syntheseservices.flux}}
+                    </p>
+                    <mat-form-field  *ngIf="syntheseservices.id === selectedSyntheseServicesId">
+                        <input
+                        type="text"
+                        matInput
+                        formControlName="flux">
+                    </mat-form-field>
+                    </td>
+                </ng-container>
+
+
+
+                <ng-container matColumnDef="descriptionFlux">
+                    <th mat-header-cell *matHeaderCellDef> Description du service  </th>
+                    <td
+                    mat-cell
+                    *matCellDef="let syntheseservices"
+                    [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                    <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                        {{ syntheseservices.descriptionFlux}}
+                    </p>
+                    <mat-form-field  *ngIf="syntheseservices.id === selectedSyntheseServicesId">
+                        <input
+                        type="text"
+                        matInput
+                        formControlName="descriptionFlux">
+                    </mat-form-field>
+                    </td>
+                </ng-container>
+            
+                
+
+                <ng-container matColumnDef="typeEchange">
+                    <th mat-header-cell *matHeaderCellDef> Type d'échange  </th>
+                    <td
+                    mat-cell
+                    *matCellDef="let syntheseservices"
+                    [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                    <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                        {{ syntheseservices.typeEchange}}
+                    </p>
+                    <mat-form-field  *ngIf="syntheseservices.id === selectedSyntheseServicesId">
+                        <input
+                        type="text"
+                        matInput
+                        formControlName="typeEchange">
+                    </mat-form-field>
+                    </td>
+                </ng-container>
+
+
+
+
+                <ng-container matColumnDef="frequenceEchange">
+                    <th mat-header-cell *matHeaderCellDef> Fréquence des échanges  </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let syntheseservices"
+                        [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                        <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                            {{ syntheseservices.frequenceEchange}}
+                        </p>
+                        <mat-form-field  *ngIf="syntheseservices.id === selectedSyntheseServicesId">
+                           
+                               <mat-select formControlName="frequenceEchange"  id="nomSelected" (change)="getSelectedActivity($event)">
+                              
+                                  <mat-option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}
+
+                                  </mat-option>
+              
+                                </mat-select>
+
+                       </mat-form-field>
+                    </td>
+              </ng-container> 
+
+
+
+
+
+
+
+                <ng-container matColumnDef="aPreciser">
+                    <th mat-header-cell *matHeaderCellDef> à préciser  </th>
+                    <td
+                    mat-cell
+                    *matCellDef="let syntheseservices"
+                    [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                    <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                        {{ syntheseservices.aPreciser}}
+                    </p>
+                    <mat-form-field  *ngIf="syntheseservices.id === selectedSyntheseServicesId">
+                        <input
+                        type="text"
+                        matInput
+                        formControlName="aPreciser">
+                    </mat-form-field>
+                    </td>
+                </ng-container>
+
+
+
+                
+                <ng-container matColumnDef="sensEchange">
+                    <th mat-header-cell *matHeaderCellDef> Sens des échanges  </th>
+                    <td
+                    mat-cell
+                    *matCellDef="let syntheseservices"
+                    [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                    <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                        {{ syntheseservices.sensEchange}}
+                    </p>
+                    <mat-form-field  *ngIf="syntheseservices.id === selectedSyntheseServicesId">
+
+                        <input
+                        type="text"
+                        matInput
+                        formControlName="sensEchange">
+
+                        
+                    </mat-form-field>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="communicationDISI">
+                    <th mat-header-cell *matHeaderCellDef> Communication DISI    </th>
+                    <td
+                    mat-cell
+                    *matCellDef="let syntheseservices"
+                    [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                    <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                        {{ syntheseservices.communicationDISI}}
+                    </p>
+                    <mat-form-field  *ngIf="syntheseservices.id === selectedSyntheseServicesId">
+                        <input
+                        type="text"
+                        matInput
+                        formControlName="communicationDISI">
+                    </mat-form-field>
+                    </td>
+                </ng-container> 
+
+
+
+          
+
+
+                <ng-container matColumnDef="nColibri">
+                    <th mat-header-cell *matHeaderCellDef> N° Colibri  </th>
+                    <td
+                    mat-cell
+                    *matCellDef="let syntheseservices"
+                    [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                    <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                        {{ syntheseservices.nColibri}}
+                    </p>
+                    <mat-form-field  *ngIf="syntheseservices.id === selectedSyntheseServicesId">
+                        <input
+                        type="text"
+                        matInput
+                        formControlName="nColibri">
+                    </mat-form-field>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nColibri_2">
+                    <th mat-header-cell *matHeaderCellDef> Vers Colibri </th>
+                    <td
+                      mat-cell
+                      *matCellDef="let syntheseservices"
+                      [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                      <p *ngIf="syntheseservices.id !== selectedSyntheseServicesId">
+                        <a  href="https://colibri.pole-emploi.net/nuxeo/site/getDocumentPermalink?numId={{ syntheseservices.nColibri }} " target="_blank"> {{ syntheseservices.nColibri}}
+                        </a>
+                      </p>
+                    </td>
+                 </ng-container>
+            
+
+                <ng-container matColumnDef="buttons">
+                    <th mat-header-cell *matHeaderCellDef>  </th>
+                    <td
+                    mat-cell
+                    *matCellDef="let syntheseservices"
+                    [class.clicked-suivi-cell]="syntheseservices.id===selectedSyntheseServicesId">
+                     <div class="buttons-for-SyntheseServices">
+                        <div
+                            class="buttons-on-click"
+                            *ngIf="syntheseservices.id===selectedSyntheseServicesId">
+                            <button
+                                class="table-button save-button"
+                                aria-label="Save changes on SyntheseServices editing button"
+                                (click)="onClickSaveChanges(syntheseservices)">
+                                <mat-icon>save</mat-icon> 
+                            </button> 
+                            <button
+                                class="table-button cancel-button"
+                                aria-label="Cancel changes on SyntheseServices editing button"
+                                (click)="onClickCancelChanges()">
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </div>
+                        <div
+                            class="buttons-on-not-click"
+                            *ngIf="syntheseservices.id!==selectedSyntheseServicesId">
+                            <button
+                                    class="table-button delete-button"
+                                    aria-label="Delete SyntheseServices Button"
+                                    (click)="onClickDeleteSyntheseServices(syntheseservices)">
+                                    <mat-icon>delete</mat-icon> 
+                            </button>
+                            <button
+                                    class="table-button edit-button"
+                                    aria-label="Edit SyntheseServices Button"
+                                    (click)="onClickEditSyntheseService(syntheseservices)">
+                                    <mat-icon>edit</mat-icon>
+                            </button>
+                        </div> 
+                    </div>   
+                    </td>
+                </ng-container>  
+            
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr> 
+            
+    </table> 
+  
+  </form>
+
+
+  <button
+  class="table-button edit-button"
+  aria-label="Edit SyntheseServices Button"
+  (click)="addNewEmptyRowToTable()">
+  <mat-icon>add</mat-icon>
+</button>
+
+<!-- <p>synthese-services works!</p> -->

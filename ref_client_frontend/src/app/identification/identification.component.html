@@ -1,0 +1,65 @@
+
+<div class="identification-container">
+
+    <div align="right"> <h2> Identification </h2> </div> 
+    
+      <!-- TODO: Add Bootstrap -->
+    <div
+      *ngIf="errorMessage"
+      class="alert alert-warning alert-dismissible fade show"
+      role="alert">
+      <strong>{{errorMessage}}</strong>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close">
+      </button>
+    </div> 
+
+    <form
+      class="utilisateur-form"
+      [formGroup]="utilisateurForm">
+      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+
+      <h1>Référentiel 'Partenaires'</h1>
+
+      <hr   width="500px;"   >
+   
+      <!-- <hr   width="500px;"  color="black;"  size="1"> -->
+
+      <br>
+      <br>
+
+      <p>Entrez votre identifiant et votre mot de passe</p>
+
+      <input
+        type="text"
+        class="form-control"
+        formControlName="identifiant"
+        placeholder="Entrez votre identifiant">
+
+      <input
+        type="password"
+        class="form-control"
+        formControlName="motDePasse"
+        placeholder="Entrer votre mot de passe">
+
+      <a routerLink="/menu" id="oublie">Mot de passe oublié</a>
+
+      <div class="buttons">
+        <button
+          type="submit"
+          class="bouton"
+          (click)="onAnnuler()">
+            Annuler
+        </button>
+        <button
+          type="button"
+          class="bouton"
+          (click)="onValider()">
+            Valider
+        </button>
+      </div>
+    </form>
+  </div>
