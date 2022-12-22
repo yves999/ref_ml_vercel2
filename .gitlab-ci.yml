@@ -23,6 +23,7 @@ build-code-main:
     - chmod 400 /tmp/ed25519
     - apk update
     - apk add bash curl
+    - eval "$GITLAB_CI_RECETTE"
     script:
     - |
       SCRIPT=`cat << END_TEXT
