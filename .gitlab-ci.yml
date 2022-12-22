@@ -1,0 +1,34 @@
+
+stages:
+    - build
+
+.global: &global-all
+   stage: build
+   image: lgatica/openssh-client
+
+.global: &global-develop
+    <<: *global-all
+    only:
+    - develop
+
+.global: &global-main
+    <<: *global-all
+    only:
+    - main
+
+build-code-main:
+    <<: *global-develop
+    before_script:
+    - echo "$SSH_PRIVKEY_RECETTE" >/tmp/ed25519
+    - chmod 400 /tmp/ed25519
+    - apk update
+    - apk add bash curl
+    script:
+    - |
+      SCRIPT=`cat << END_TEXT
+        cd /home/docker/ref-client;
+        docker-compose restart;
+      END_TEXT
+      `
+    # - echo "$SCRIPT"
+    - ssh -C -tt -i /tmp/ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null livraison@$IP "$SCRIPT"
