@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
-  backendConfiguration: {
-    "HOST": "localhost",
-    "PORT": 8000
-  }
+  // backendConfiguration: {
+  //   "HOST": "localhost",
+  //   "PORT": 8000
+  // }
 };
