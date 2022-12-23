@@ -8,8 +8,8 @@ export const environment = {
     "HOST": "partenaires-habilitations.beta.pole-emploi.fr",
     // "PORT": 8000
     "PORT": 443,
-  },
-  ssl: true
+    "ssl": true
+  }
 };
 
 /*
