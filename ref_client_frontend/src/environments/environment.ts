@@ -7,7 +7,7 @@ export const environment = {
   backendConfiguration: {
     "HOST": "partenaires-habilitations.beta.pole-emploi.fr",
     // "PORT": 8000
-    "PORT": 80
+    "PORT": 443
   }
 };
 
