@@ -5,10 +5,11 @@
 export const environment = {
   production: false,
   backendConfiguration: {
-    "HOST": "https://partenaires-habilitations.beta.pole-emploi.fr",
+    "HOST": "partenaires-habilitations.beta.pole-emploi.fr",
     // "PORT": 8000
-    "PORT": 443
-  }
+    "PORT": 443,
+  },
+  ssl: true
 };
 
 /*
