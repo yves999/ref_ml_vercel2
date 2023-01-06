@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import mysql, { Connection } from 'mysql2';
 
+
 dotenv.config();
 
 // Database configuration
