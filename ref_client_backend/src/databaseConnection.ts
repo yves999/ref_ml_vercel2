@@ -11,7 +11,7 @@ const databaseConnection: Connection = mysql.createConnection({
   password: process.env.DATABASE_PASSWORD,
   database: process.env.DATABASE_DEV_NAME,
   port: +process.env.DATABASE_PORT!,
-  connectTimeout:400000;
+  connectTimeout:400000,
 })
 
 // Database connection
