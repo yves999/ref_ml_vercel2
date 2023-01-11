@@ -6,13 +6,13 @@ dotenv.config();
 
 // Database configuration
 const databaseConnection: Connection = mysql.createConnection({
-  
+
   host: process.env.DATABASE_HOST,
   user: process.env.DATABASE_USER,
   password: process.env.DATABASE_PASSWORD,
   database: process.env.DATABASE_DEV_NAME,
   port: +process.env.DATABASE_PORT!,
-  connectTimeout:400000,
+  connectTimeout:40000,
 
 })
 
