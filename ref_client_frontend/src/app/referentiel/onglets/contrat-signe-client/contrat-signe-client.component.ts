@@ -236,12 +236,22 @@ export class ContratSigneClientComponent implements OnInit {
 
     console.log("clickedContratSigneClient.id: ",clickedContratSigneClient.id)
 
+
+    console.log("this.Chaine_T262: ",this.Chaine_T)
     
     updatedContratSigneClient.isInDatabase = true;
     this.contratSigneClientApiService.updateContratSigneClient(clickedContratSigneClient.id, updatedContratSigneClient).subscribe(() => {
       this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, updatedContratSigneClient);
       this.selectedContratSigneClientId = Infinity;
     });
+
+
+    
+  //   updatedContact.isInDatabase = true;
+  //   this.contactsPartenairesApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
+  //     this.updateInterfaceContactWith(clickedContact.id, updatedContact);
+  //     this.selectedContactId = Infinity;
+  //   });
 
     // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
   }
