@@ -227,10 +227,14 @@ export class ContratSigneClientComponent implements OnInit {
     updatedContratSigneClient.id = clickedContratSigneClient.id;
 
     this.Apostrophe(updatedContratSigneClient.typeEngagement);
+    updatedContratSigneClient.typeEngagement  = this.Chaine_T;
 
     console.log("this.Chaine_T24: ",this.Chaine_T)
 
-    updatedContratSigneClient.typeEngagement  = this.Chaine_T;
+    console.log("this.Chaine_T26: ",this.Chaine_T)
+
+
+    console.log("clickedContratSigneClient.id: ",clickedContratSigneClient.id)
 
     
     updatedContratSigneClient.isInDatabase = true;
@@ -243,6 +247,61 @@ export class ContratSigneClientComponent implements OnInit {
   }
 
 
+
+  // saveUpdatedContact(clickedContact: ContactPartenaireOfTable): void {
+  //   let updatedContact = this.buildContactWithForm();
+  //   updatedContact.id = clickedContact.id;
+
+  //   this.Apostrophe(updatedContact.nom);
+  //   updatedContact.nom  = this.Chaine_T;
+    
+  //   this.Apostrophe(updatedContact.prenom);
+  //   updatedContact.prenom  = this.Chaine_T;
+
+  //   this.Apostrophe(updatedContact.fonction);
+  //   updatedContact.fonction  = this.Chaine_T;
+
+  //   this.Apostrophe(updatedContact.direction);
+  //   updatedContact.direction  = this.Chaine_T;
+    
+  //   this.Apostrophe(updatedContact.email);
+  //   updatedContact.email  = this.Chaine_T;
+
+  //   this.Apostrophe(updatedContact.telephoneMobile);
+  //   updatedContact.telephoneMobile  = this.Chaine_T;
+
+  //   this.Apostrophe(updatedContact.telephoneFixe);
+  //   updatedContact.telephoneFixe  = this.Chaine_T;
+
+  //   this.Apostrophe(updatedContact.probleme);
+  //   updatedContact.probleme  = this.Chaine_T;
+
+  //   this.Apostrophe(updatedContact.nom);
+  //   updatedContact.nom  = this.Chaine_T;
+
+
+
+  //   updatedContact.isInDatabase = true;
+  //   this.contactsPartenairesApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
+  //     this.updateInterfaceContactWith(clickedContact.id, updatedContact);
+  //     this.selectedContactId = Infinity;
+  //   });
+  // }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   updateInterfaceContratSigneClientWith(
     interfaceContratSigneClientId: number,
     newContratSigneClient: ContratSigneClientOfTable): void {
@@ -252,8 +311,29 @@ export class ContratSigneClientComponent implements OnInit {
       }
       return newContratSigneClient;
     });
+
+    console.log("T28: ")
+
   }
   
+
+  // updateInterfaceContactWith(
+  //   interfaceContactId: number,
+  //   newContact: ContactPartenaireOfTable): void {
+  //   this.contactsData = this.contactsData.map((contact: ContactPartenaireOfTable) => {
+  //     if (contact.id !== interfaceContactId) {
+  //       return contact;
+  //     }
+  //     return newContact;
+  //   });
+  // }
+
+
+
+
+
+
+
   
  buildContratSigneClientWithForm(): ContratSigneClientOfTable {
   let newContratSigneClient= {} as ContratSigneClientOfTable;
@@ -262,6 +342,20 @@ export class ContratSigneClientComponent implements OnInit {
   })
   return newContratSigneClient
 }
+
+
+// buildContactWithForm(): ContactPartenaireOfTable {
+//   let newContact= {} as ContactPartenaireOfTable;
+//   this.contactFormAttributes.forEach((attribute: string) => {
+//     newContact[attribute] = this.editingContractForm.get(attribute)?.value;
+//   })
+//   return newContact
+// }
+
+
+
+
+
 
 
   onClickSaveChanges(clickedContratSigneClient: ContratSigneClientOfTable): void {
