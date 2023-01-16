@@ -322,7 +322,7 @@ export class ContratSigneClientComponent implements OnInit {
     interfaceContratSigneClientId: number,
     newContratSigneClient: ContratSigneClientOfTable): void {
 
-      console.log("T28: ")
+      // console.log("T28: ")
 
 
     this.contratSigneClientData = this.contratSigneClientData.map((contratSigneClient: ContratSigneClientOfTable) => {
@@ -381,10 +381,22 @@ export class ContratSigneClientComponent implements OnInit {
   onClickSaveChanges(clickedContratSigneClient: ContratSigneClientOfTable): void {
     if (clickedContratSigneClient.isInDatabase) {
       this.saveUpdatedContratSigneClient(clickedContratSigneClient);
+      console.log("T29: ");
     } else {
       this.saveNewContratSigneClient(clickedContratSigneClient);
     }
   }
+
+
+  // onClickSaveChanges(clickedContact: ContactPartenaireOfTable): void {
+  //   if (clickedContact.isInDatabase) {
+  //     this.saveUpdatedContact(clickedContact);
+  //   } else {
+  //     this.saveNewContact(clickedContact);
+  //   }
+  // }
+
+
 
 
   onClickCancelChanges(): void {
