@@ -80,6 +80,36 @@ router.delete('/:contratSigneClientId', (request: Request, response: Response) =
 
 
 
+// router.put('/:contratSigneClientId', (request: Request, response: Response) => {
+
+//   let contratSigneClientId: string = request.params['contratSigneClientId'];
+
+//   console.info(`[put]: contratSigneClient ${contratSigneClientId}`);
+
+//   let query = `
+//   UPDATE contratsigneclient
+//   SET
+//     typeEngagement = '${request.body['typeEngagement']}',
+//     conclu = '${request.body['conclu']}',
+//     echeance = '${request.body['echeance']}',
+//     documentContractuel = '${request.body['documentContractuel']}'
+//   WHERE
+//     id = ${request.params['contratSigneClientId']};
+//   `
+//   console.log(`query: `, query);
+
+//   database.query(query, (error: QueryError, _: RowDataPacket) => {
+//     if (error) {
+//       console.error(`[database]: on updating ${contratSigneClientId} error: ${error}`);
+//     }
+//     response.send({
+//       message: `contratSigneClientId ${contratSigneClientId} updated`,
+//     })
+//   });
+// });
+
+
+
 router.put('/:contratSigneClientId', (request: Request, response: Response) => {
 
   let contratSigneClientId: string = request.params['contratSigneClientId'];
@@ -107,7 +137,6 @@ router.put('/:contratSigneClientId', (request: Request, response: Response) => {
     })
   });
 });
-
 
 
 
