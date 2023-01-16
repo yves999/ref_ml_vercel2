@@ -305,6 +305,10 @@ export class ContratSigneClientComponent implements OnInit {
   updateInterfaceContratSigneClientWith(
     interfaceContratSigneClientId: number,
     newContratSigneClient: ContratSigneClientOfTable): void {
+
+      console.log("T28: ")
+
+
     this.contratSigneClientData = this.contratSigneClientData.map((contratSigneClient: ContratSigneClientOfTable) => {
       if (contratSigneClient.id !== interfaceContratSigneClientId) {
         return contratSigneClient;
@@ -312,7 +316,7 @@ export class ContratSigneClientComponent implements OnInit {
       return newContratSigneClient;
     });
 
-    console.log("T28: ")
+    
 
   }
   
