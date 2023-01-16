@@ -226,8 +226,8 @@ export class ContratSigneClientComponent implements OnInit {
     let updatedContratSigneClient = this.buildContratSigneClientWithForm();
     updatedContratSigneClient.id = clickedContratSigneClient.id;
 
-    this.Apostrophe(updatedContratSigneClient.typeEngagement);
-    updatedContratSigneClient.typeEngagement  = this.Chaine_T;
+    // this.Apostrophe(updatedContratSigneClient.typeEngagement);
+    // updatedContratSigneClient.typeEngagement  = this.Chaine_T;
 
     console.log("this.Chaine_T24: ",this.Chaine_T)
 
@@ -240,12 +240,16 @@ export class ContratSigneClientComponent implements OnInit {
     console.log("this.Chaine_T262: ",this.Chaine_T)
     
     updatedContratSigneClient.isInDatabase = true;
+
+    console.log("this.Chaine_T264: ",this.Chaine_T)
+
+
     this.contratSigneClientApiService.updateContratSigneClient(clickedContratSigneClient.id, updatedContratSigneClient).subscribe(() => {
       this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, updatedContratSigneClient);
       this.selectedContratSigneClientId = Infinity;
     });
 
-
+    console.log("this.Chaine_T266: ",this.Chaine_T)
     
   //   updatedContact.isInDatabase = true;
   //   this.contactsPartenairesApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
