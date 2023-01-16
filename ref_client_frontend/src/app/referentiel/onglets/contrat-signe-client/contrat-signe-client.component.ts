@@ -250,6 +250,8 @@ export class ContratSigneClientComponent implements OnInit {
     });
 
     console.log("this.Chaine_T266: ",this.Chaine_T)
+
+    console.log("this.Chaine_T268: ",this.Chaine_T)
     
   //   updatedContact.isInDatabase = true;
   //   this.contactsPartenairesApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
