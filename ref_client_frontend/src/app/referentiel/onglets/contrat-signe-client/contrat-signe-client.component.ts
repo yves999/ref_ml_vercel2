@@ -226,8 +226,8 @@ export class ContratSigneClientComponent implements OnInit {
     let updatedContratSigneClient = this.buildContratSigneClientWithForm();
     updatedContratSigneClient.id = clickedContratSigneClient.id;
 
-    // this.Apostrophe(updatedContratSigneClient.typeEngagement);
-    // updatedContratSigneClient.typeEngagement  = this.Chaine_T;
+    this.Apostrophe(updatedContratSigneClient.typeEngagement);
+    updatedContratSigneClient.typeEngagement  = this.Chaine_T;
 
     console.log("this.Chaine_T24: ",this.Chaine_T)
 
