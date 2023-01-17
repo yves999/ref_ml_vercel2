@@ -60,7 +60,9 @@ export class ContratSigneClientApiService {
   // }
 
   updateContratSigneClient(contratSigneClientId: number, updatedContratSigneClient: ContratSigneClientInfomation): Observable<Object> {
-    return this.http.put(
+
+      console.log("T2642: ");
+      return this.http.put(
       `${this.baseURL}/ContratSigneClient/${contratSigneClientId}`, updatedContratSigneClient
     )
   }
