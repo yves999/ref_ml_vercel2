@@ -110,8 +110,8 @@ router.delete('/:contratSigneClientId', (request: Request, response: Response) =
 
 
 
-// router.put('/:contratSigneClientId', (request: Request, response: Response) => {
-router.post('/:contratSigneClientId', (request: Request, response: Response) => {  
+router.put('/:contratSigneClientId', (request: Request, response: Response) => {
+// router.post('/:contratSigneClientId', (request: Request, response: Response) => {  
 
   let contratSigneClientId: string = request.params['contratSigneClientId'];
 
