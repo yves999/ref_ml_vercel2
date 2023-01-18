@@ -233,7 +233,7 @@ export class ContratSigneClientComponent implements OnInit {
 
     console.log("this.Chaine_T26: ",this.Chaine_T)
 
-
+   
     console.log("clickedContratSigneClient.id: ",clickedContratSigneClient.id)
 
 
