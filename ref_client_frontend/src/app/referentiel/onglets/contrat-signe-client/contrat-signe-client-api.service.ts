@@ -59,6 +59,16 @@ export class ContratSigneClientApiService {
   //   )
   // }
 
+
+
+  // updateContact(contactId: number, updatedContact: ContactPartenaire): Observable<Object> {
+  //   return this.http.put(
+  //     `${this.baseURL}/contactsPartenaires/${contactId}`, updatedContact
+  //   )
+  // }
+
+
+
   updateContratSigneClient(contratSigneClientId: number, updatedContratSigneClient: ContratSigneClientInfomation): Observable<Object> {
 
       console.log("T2642: ");
@@ -68,7 +78,7 @@ export class ContratSigneClientApiService {
     //               `${this.baseURL}/ContratSigneClient/2/${contratSigneClientId}`, updatedContratSigneClient
     // )
        return this.http.put(
-      `${this.baseURL}/ContratSigneClient/${contratSigneClientId}`, updatedContratSigneClient
+      `${this.baseURL}/contratSigneClient/${contratSigneClientId}`, updatedContratSigneClient
     )
 
   }

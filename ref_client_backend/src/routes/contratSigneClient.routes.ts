@@ -109,6 +109,12 @@ router.delete('/:contratSigneClientId', (request: Request, response: Response) =
 // });
 
 
+// router.put('/:contactId', (request: Request, response: Response) => {
+
+//   let contactId: string = request.params['contactId'];
+
+//   console.info(`[put]: contact-partenaire ${contactId}`);
+
 
  router.put('/:contratSigneClientId', (request: Request, response: Response) => {
 //  router.post('/2/:contratSigneClientId', (request: Request, response: Response) => {  
