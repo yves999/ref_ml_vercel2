@@ -67,7 +67,7 @@ export class ContratSigneClientApiService {
     //   return this.http.post(
     //               `${this.baseURL}/ContratSigneClient/2/${contratSigneClientId}`, updatedContratSigneClient
     // )
-       return this.http.put(
+       return this.http.post(
       `${this.baseURL}/ContratSigneClient/${contratSigneClientId}`, updatedContratSigneClient
     )
 
