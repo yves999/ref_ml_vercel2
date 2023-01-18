@@ -63,7 +63,7 @@ export class ContratSigneClientApiService {
 
       console.log("T2642: ");
       console.log("T2643: ");
-      console.log("T2644: ");
+      console.log("T2644: ",contratSigneClientId);
     //   return this.http.post(
     //               `${this.baseURL}/ContratSigneClient/2/${contratSigneClientId}`, updatedContratSigneClient
     // )
