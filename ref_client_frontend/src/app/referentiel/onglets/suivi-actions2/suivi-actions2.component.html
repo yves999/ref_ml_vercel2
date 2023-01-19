@@ -38,15 +38,16 @@
       <!-- td class ="larg"  style="width: 40%"" -->
      
       <ng-container matColumnDef="descriptionFlux">
-        <th mat-header-cell *matHeaderCellDef> Description du service  </th>
-        <td   class ="large"
+        <th style="width:300px;" mat-header-cell *matHeaderCellDef> Description du service  </th>
+        <!-- <td   class ="large" -->
+        <td   style="width:300px;"
           mat-cell
           *matCellDef="let suiviactions"
           [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
           <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
             {{suiviactions.descriptionFlux}}
           </p>
-          <mat-form-field style="width:400px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
+          <mat-form-field style="width:300px;" *ngIf="suiviactions.id === selectedSuiviActionsId">
               <textarea 
                   formControlName="descriptionFlux" 
                   rows = "8"   
@@ -56,6 +57,36 @@
           </mat-form-field>
         </td>
       </ng-container>
+
+      <!-- <ng-container matColumnDef="typeEngagement">
+        <th style="width:300px;" mat-header-cell *matHeaderCellDef> Contrat/Convention </th>
+        <td
+          mat-cell
+          *matCellDef="let contratsigneclient"
+          [class.clicked-suivi-cell]="contratsigneclient.id===selectedContratSigneClientId">
+          <p *ngIf="contratsigneclient.id !== selectedContratSigneClientId">
+            {{ contratsigneclient.typeEngagement}}
+          </p>
+
+          
+
+          
+          <mat-form-field style="width:300px;" *ngIf="contratsigneclient.id === selectedContratSigneClientId">
+            <textarea 
+                formControlName="typeEngagement" 
+                rows = "8"   
+                type="text"
+                matInput>
+            </textarea>  
+           </mat-form-field>
+        </td>
+       </ng-container> -->
+
+
+
+
+
+
 
 
       <!-- break-word -->

@@ -1,22 +1,29 @@
 table {
     table-layout: fixed;
-    // width: 100%;
+    width: 100%;
     min-width: 90rem;
     margin-bottom: 1rem;
   }
   
+
+  
+
   td {
     word-wrap: break-word;
   }
   
   td * {
     margin-inline: auto;
-    // width: 85% ;
+    width: 85% ;
   }
   
+  
+
+
+
   //  td.large{width: 150px; }
 
-   td.large{width: 40%; }
+  //  td.large{width: 20%; }
 
   .buttons-on-click, .buttons-on-not-click {
     display: flex;
