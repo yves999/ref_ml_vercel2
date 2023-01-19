@@ -57,7 +57,7 @@
     
      
       <ng-container   matColumnDef="descriptionPhenomene">
-        <th style="width:100px;" mat-header-cell *matHeaderCellDef> Description</th>
+        <th style="width:100px;" mat-header-cell *matHeaderCellDef> Description du phénomème</th>
         <td
           mat-cell
           *matCellDef="let suiviactions"
@@ -194,9 +194,9 @@
 
 
 
-      <ng-container matColumnDef="suiviAction">
-        <th style="width:100px;" mat-header-cell *matHeaderCellDef> Suivi Action </th>
-        <td
+      <ng-container matColumnDef="suiviAction" >
+        <th hidden style="width:100px;" mat-header-cell *matHeaderCellDef> Suivi Action </th>
+        <td hidden
           mat-cell
           *matCellDef="let suiviactions"
           [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
