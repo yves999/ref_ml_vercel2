@@ -314,8 +314,8 @@
 
   
      <ng-container matColumnDef="porteSur">
-        <th mat-header-cell *matHeaderCellDef> Valeur ajoutée attribuée </th>
-        <td
+        <th hidden mat-header-cell *matHeaderCellDef> Valeur ajoutée attribuée </th>
+        <td hidden
           mat-cell
           *matCellDef="let suiviactions"
           [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
@@ -343,8 +343,8 @@
 
 
      <ng-container matColumnDef="verificationEfficacite">
-        <th mat-header-cell *matHeaderCellDef> Vérification efficacité </th>
-        <td
+        <th hidden mat-header-cell *matHeaderCellDef> Vérification efficacité </th>
+        <td hidden
           mat-cell
           *matCellDef="let suiviactions"
           [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
