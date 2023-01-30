@@ -56,6 +56,7 @@ export class SuiviActions2Component implements OnInit {
         "flux",
         "descriptionFlux",
         "typeEchange",
+        "aPreciser2",
         "frequenceEchange",
         "aPreciser",
         "sensEchange",
@@ -76,6 +77,7 @@ export class SuiviActions2Component implements OnInit {
         flux: "",
         descriptionFlux: "",
         typeEchange: "",
+        aPreciser2: "",
         frequenceEchange: "",
         aPreciser: "",
         sensEchange: "",
@@ -162,6 +164,7 @@ export class SuiviActions2Component implements OnInit {
         "flux": "",
         "descriptionFlux": "",
         "typeEchange": "",
+        "aPreciser2": "",
         "frequenceEchange": "",
         "aPreciser": "",
         "sensEchange": "",
@@ -302,6 +305,9 @@ export class SuiviActions2Component implements OnInit {
   
       this.Apostrophe(updatedSuiviActions.descriptionFlux);  
       updatedSuiviActions.descriptionFlux  = this.Chaine_T;
+
+      this.Apostrophe(updatedSuiviActions.aPreciser2);  
+      updatedSuiviActions.aPreciser2  = this.Chaine_T;
   
       this.Apostrophe(updatedSuiviActions.aPreciser);  
       updatedSuiviActions.aPreciser  = this.Chaine_T;
@@ -357,6 +363,9 @@ export class SuiviActions2Component implements OnInit {
 
       this.Apostrophe(newSuiviActions.descriptionFlux);  
       newSuiviActions.descriptionFlux  = this.Chaine_T;
+
+      this.Apostrophe( newSuiviActions.aPreciser2);  
+      newSuiviActions.aPreciser2  = this.Chaine_T;
 
       this.Apostrophe(newSuiviActions.aPreciser);  
       newSuiviActions.aPreciser  = this.Chaine_T;

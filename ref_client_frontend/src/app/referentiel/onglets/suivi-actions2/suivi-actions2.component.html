@@ -114,6 +114,25 @@
           </mat-form-field>
         </td>
       </ng-container>
+
+
+      <ng-container matColumnDef="aPreciser2">
+        <th mat-header-cell *matHeaderCellDef> à préciser </th>
+        <td
+          mat-cell
+          *matCellDef="let suiviactions"
+          [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+          <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+            {{ suiviactions.aPreciser2}}
+          </p>
+          <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+            <input
+              type="text"
+              matInput
+              formControlName="aPreciser2">
+          </mat-form-field>
+        </td>
+      </ng-container>
     
 
 

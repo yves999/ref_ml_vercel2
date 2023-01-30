@@ -88,7 +88,8 @@ router.delete('/:suiviActionsId', (request: Request, response: Response) => {
       aPreciser = '${request.body['aPreciser']}',
       sensEchange = '${request.body['sensEchange']}',
       communicationDISI = '${request.body['communicationDISI']}',
-      nColibri = '${request.body['nColibri']}'
+      nColibri = '${request.body['nColibri']}',
+      aPreciser2 = '${request.body['aPreciser2']}'
     WHERE
       id = ${request.params['suiviActionsId']};
     `
@@ -138,6 +139,7 @@ router.post('/', (request: Request, response: Response) => {
         sensEchange,
         communicationDISI,
         nColibri,
+        aPreciser2,
         indicateurId
 
       )
@@ -151,6 +153,7 @@ router.post('/', (request: Request, response: Response) => {
           '${request.body['sensEchange']}',
           '${request.body['communicationDISI']}',
           '${request.body['nColibri']}',
+          '${request.body['aPreciser2']}',
            ${request.body['indicateurId']}
         );
    `

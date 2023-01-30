@@ -12,6 +12,7 @@ export interface SuiviActionsInfomation {
   // echeanceInitiale: string;
   // echeanceActualisee: string;
   nColibri: string;
+  aPreciser2: string;
   // verificationEfficacite: string;
   id: number;
   indicateurId: number;
