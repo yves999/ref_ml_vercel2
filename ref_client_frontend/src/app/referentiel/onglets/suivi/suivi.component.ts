@@ -18,6 +18,10 @@ export class SuiviComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
+T_participants: string = "";
+T_participantsDSI: string = "";
+T_commentaires: string = "";
+
   I: number = 0;
   J: number = 0;
 
@@ -189,6 +193,12 @@ export class SuiviComponent implements OnInit {
 
 
       console.log(`clickedSuivi: `, clickedSuivi);
+
+      console.log(`clickedSuivi.id: `, clickedSuivi.id);
+
+
+
+
       // Remove the suivi from the UI
       this.suiviData = this.suiviData.filter((suivi: SuiviOfTable) =>
         suivi.id !== clickedSuivi.id
@@ -208,19 +218,35 @@ export class SuiviComponent implements OnInit {
     let updatedSuivi = this.buildSuiviWithForm();
     updatedSuivi.id = clickedSuivi.id;
 
+    this.T_participants = updatedSuivi.participants;
+
     this.Apostrophe( updatedSuivi.participants);
     updatedSuivi.participants  = this.Chaine_T;
+
+    this.T_participantsDSI = updatedSuivi.participantsDSI;
+
 
     this.Apostrophe(updatedSuivi.participantsDSI);
     updatedSuivi.participantsDSI  = this.Chaine_T;
 
+    this.T_commentaires = updatedSuivi.commentaires;
 
     this.Apostrophe(updatedSuivi.commentaires);
     updatedSuivi.commentaires  = this.Chaine_T;
 
 
     updatedSuivi.isInDatabase = true;
+
+    console.log(`clickedSuivi.id: `, clickedSuivi.id);
+
     this.suiviApiService.updateSuivi(clickedSuivi.id, updatedSuivi).subscribe(() => {
+
+      // this.contactsPartenairesApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
+
+      updatedSuivi.participants  = this.T_participants;
+      updatedSuivi.participantsDSI  = this.T_participantsDSI;
+      updatedSuivi.commentaires  = this.T_commentaires;
+
       this.updateInterfaceSuiviWith(clickedSuivi.id, updatedSuivi);
       this.selectedSuiviId = Infinity;
     });
@@ -265,12 +291,18 @@ export class SuiviComponent implements OnInit {
       (selectedSocieteId: number) => newSuivi.indicateurId = selectedSocieteId
     );
 
+    this.T_participants =newSuivi.participants;
+
     this.Apostrophe(newSuivi.participants);
     newSuivi.participants  = this.Chaine_T;
+
+    this.T_participantsDSI = newSuivi.participantsDSI;
+
 
     this.Apostrophe(newSuivi.participantsDSI);
     newSuivi.participantsDSI  = this.Chaine_T;
 
+    this.T_commentaires = newSuivi.commentaires;
 
     this.Apostrophe(newSuivi.commentaires);
     newSuivi.commentaires  = this.Chaine_T;
@@ -279,8 +311,16 @@ export class SuiviComponent implements OnInit {
     this.suiviApiService.createSuivi(newSuivi).subscribe((createdSuiviId: number) => {
       newSuivi.id = createdSuiviId;
 
+      newSuivi.participants  = this.T_participants;
+      newSuivi.participantsDSI  = this.T_participantsDSI;
+      newSuivi.commentaires  = this.T_commentaires;
+
       this.updateInterfaceSuiviWith(clickedSuivi.id, newSuivi);
       this.selectedSuiviId = Infinity;
+
+      console.log (' clickedSuivi.id: ', clickedSuivi.id);
+
+
     });
   }
 

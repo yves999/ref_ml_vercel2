@@ -225,6 +225,61 @@
 
    </mat-form-field> -->
 
+
+
+
+
+
+
+   <ng-container matColumnDef="circuitIncident">
+    <th mat-header-cell *matHeaderCellDef> Circuit incidents </th>
+    <td
+      mat-cell
+      *matCellDef="let suiviactions"
+      [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+      <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+        {{ suiviactions.circuitIncident}}
+      </p>
+      <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+       
+        <mat-select formControlName="circuitIncident"  [(value)]="suiviactions.circuitIncident"  id="nomSelected{{suiviactions.id}}"  size=3 multiple (change)="getSelectedActivity_5($event)">
+                      
+          <mat-option  *ngFor="let activity of activitiesBackendData_5"   [value]="activity.nom"> {{activity.nom}}
+
+          
+
+          </mat-option>
+
+        </mat-select> 
+
+      </mat-form-field>
+    </td>
+  </ng-container>
+
+
+
+  <ng-container matColumnDef="aPreciser3">
+    <th mat-header-cell *matHeaderCellDef> à préciser </th>
+    <td
+      mat-cell
+      *matCellDef="let suiviactions"
+      [class.clicked-suivi-cell]="suiviactions.id===selectedSuiviActionsId">
+      <p *ngIf="suiviactions.id !== selectedSuiviActionsId">
+        {{ suiviactions.aPreciser3}}
+      </p>
+      <mat-form-field  *ngIf="suiviactions.id === selectedSuiviActionsId">
+        <input
+          type="text"
+          matInput
+          formControlName="aPreciser3">
+      </mat-form-field>
+    </td>
+  </ng-container>
+
+
+
+
+
       
 
       <ng-container matColumnDef="communicationDISI">

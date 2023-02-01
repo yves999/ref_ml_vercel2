@@ -3,16 +3,19 @@ export interface SuiviActionsInfomation {
   flux: string;
   descriptionFlux: string;
   typeEchange: string;
+  aPreciser2: string;
   frequenceEchange: string;
   aPreciser: string;
   sensEchange: string;
+  circuitIncident: string;
+  aPreciser3: string;
   communicationDISI: string;
   // closLe: string;
   // datePriseAction: string;
   // echeanceInitiale: string;
   // echeanceActualisee: string;
   nColibri: string;
-  aPreciser2: string;
+  
   // verificationEfficacite: string;
   id: number;
   indicateurId: number;

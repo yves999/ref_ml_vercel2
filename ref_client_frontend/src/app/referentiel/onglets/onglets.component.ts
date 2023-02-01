@@ -32,10 +32,19 @@ export class OngletsComponent implements OnInit {
         this.edit = 2;
         break; 
     } 
-    case "Suivi des contacts": { 
-        this.edit = 3;
-        break; 
+
+ 
+    // case "Suivi des contacts": { 
+    //     this.edit = 3;
+    //     break; 
+    // } 
+
+    case "Suivi de la relation partenariale": { 
+      this.edit = 3;
+      break; 
     } 
+
+
     case "Contrats signés": { 
         this.edit = 4;
         break; 

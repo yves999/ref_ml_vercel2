@@ -23,6 +23,17 @@ export class SuiviActionsComponent implements OnInit {
   J: number = 0;
 
 
+  
+T_origine: string = "";
+T_descriptionPhenomene: string = "";
+T_actionProposee: string = "";
+T_responsable: string = "";
+T_avancement: string = "";
+T_suiviAction: string = "";
+T_porteSur: string = "";
+T_verificationEfficacite: string = "";
+
+
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
@@ -273,35 +284,70 @@ export class SuiviActionsComponent implements OnInit {
       let updatedSuiviActions = this.buildSuiviActionsWithForm();
       updatedSuiviActions.id = clickedSuiviActions.id;
 
+      this.T_origine = updatedSuiviActions.origine;
+
       this.Apostrophe(updatedSuiviActions.origine);  
       updatedSuiviActions.origine  = this.Chaine_T;
+
+      this.T_descriptionPhenomene = updatedSuiviActions.descriptionPhenomene;
 
       this.Apostrophe(updatedSuiviActions.descriptionPhenomene);  
       updatedSuiviActions.descriptionPhenomene  = this.Chaine_T;
 
+      this.T_actionProposee = updatedSuiviActions.actionProposee;
+
       this.Apostrophe(updatedSuiviActions.actionProposee);  
       updatedSuiviActions.actionProposee  = this.Chaine_T;
+
+      this.T_responsable = updatedSuiviActions.responsable;
       
       this.Apostrophe(updatedSuiviActions.responsable);  
       updatedSuiviActions.responsable  = this.Chaine_T;
 
+      this.T_avancement = updatedSuiviActions.avancement;
+
       this.Apostrophe(updatedSuiviActions.avancement);  
       updatedSuiviActions.avancement  = this.Chaine_T;
+
+      this.T_suiviAction = updatedSuiviActions.suiviAction;
           
       this.Apostrophe(updatedSuiviActions.suiviAction);  
       updatedSuiviActions.suiviAction  = this.Chaine_T;
-   
+
+      this.T_porteSur = updatedSuiviActions.porteSur;
+             
       this.Apostrophe(updatedSuiviActions.porteSur);  
       updatedSuiviActions.porteSur  = this.Chaine_T;
+
+      this.T_verificationEfficacite = updatedSuiviActions.verificationEfficacite;
 
       this.Apostrophe(updatedSuiviActions.verificationEfficacite);  
       updatedSuiviActions.verificationEfficacite  = this.Chaine_T;
 
       updatedSuiviActions.isInDatabase = true;
       this.suiviActionsApiService.updateSuiviActions(clickedSuiviActions.id, updatedSuiviActions).subscribe(() => {
+
+        updatedSuiviActions.origine  = this.T_origine;
+        updatedSuiviActions.descriptionPhenomene = this.T_descriptionPhenomene;
+        updatedSuiviActions.actionProposee = this.T_actionProposee;
+        updatedSuiviActions.responsable = this.T_responsable;
+        updatedSuiviActions.avancement = this.T_avancement;
+        updatedSuiviActions.suiviAction = this.T_suiviAction;
+        updatedSuiviActions.porteSur = this.T_porteSur;
+        updatedSuiviActions.verificationEfficacite = this.T_verificationEfficacite;
+
+
+
+
         this.updateInterfaceSuiviActionsWith(clickedSuiviActions.id, updatedSuiviActions);
         this.selectedSuiviActionsId = Infinity;
       });
+
+
+
+
+
+
     }
   
     buildSuiviActionsWithForm(): SuiviActionsOfTable {
@@ -332,34 +378,58 @@ export class SuiviActionsComponent implements OnInit {
         (selectedSocieteId: number) => newSuiviActions.indicateurId = selectedSocieteId
       );
 
-      this.Apostrophe(newSuiviActions.origine);  
+      this.T_origine =  newSuiviActions.origine;
+
+      this.Apostrophe( newSuiviActions.origine);  
       newSuiviActions.origine  = this.Chaine_T;
 
-      this.Apostrophe(newSuiviActions.descriptionPhenomene);  
+      this.T_descriptionPhenomene =  newSuiviActions.descriptionPhenomene;
+
+      this.Apostrophe( newSuiviActions.descriptionPhenomene);  
       newSuiviActions.descriptionPhenomene  = this.Chaine_T;
 
-      this.Apostrophe(newSuiviActions.actionProposee);  
+      this.T_actionProposee =  newSuiviActions.actionProposee;
+
+      this.Apostrophe( newSuiviActions.actionProposee);  
       newSuiviActions.actionProposee  = this.Chaine_T;
 
-      this.Apostrophe(newSuiviActions.responsable);  
+      this.T_responsable =  newSuiviActions.responsable;
+      
+      this.Apostrophe( newSuiviActions.responsable);  
       newSuiviActions.responsable  = this.Chaine_T;
 
-      this.Apostrophe(newSuiviActions.avancement);  
+      this.T_avancement =  newSuiviActions.avancement;
+
+      this.Apostrophe( newSuiviActions.avancement);  
       newSuiviActions.avancement  = this.Chaine_T;
-     
-      this.Apostrophe(newSuiviActions.suiviAction);  
+
+      this.T_suiviAction =  newSuiviActions.suiviAction;
+          
+      this.Apostrophe( newSuiviActions.suiviAction);  
       newSuiviActions.suiviAction  = this.Chaine_T;
-   
-      this.Apostrophe(newSuiviActions.porteSur);  
+
+      this.T_porteSur =  newSuiviActions.porteSur;
+             
+      this.Apostrophe( newSuiviActions.porteSur);  
       newSuiviActions.porteSur  = this.Chaine_T;
 
-      this.Apostrophe(newSuiviActions.verificationEfficacite);  
-      newSuiviActions.verificationEfficacite  = this.Chaine_T;
+      this.T_verificationEfficacite =  newSuiviActions.verificationEfficacite;
 
 
       newSuiviActions.isInDatabase = true;
       this.suiviActionsApiService.createSuiviActions(newSuiviActions).subscribe((createdSuiviId: number) => {
         newSuiviActions.id = createdSuiviId;
+
+        newSuiviActions.origine  = this.T_origine;
+        newSuiviActions.descriptionPhenomene = this.T_descriptionPhenomene;
+        newSuiviActions.actionProposee = this.T_actionProposee;
+        newSuiviActions.responsable = this.T_responsable;
+        newSuiviActions.avancement = this.T_avancement;
+        newSuiviActions.suiviAction = this.T_suiviAction;
+        newSuiviActions.porteSur = this.T_porteSur;
+        newSuiviActions.verificationEfficacite = this.T_verificationEfficacite;
+
+
         this.updateInterfaceSuiviActionsWith(clickedSuiviActions.id, newSuiviActions);
         this.selectedSuiviActionsId = Infinity;
       });

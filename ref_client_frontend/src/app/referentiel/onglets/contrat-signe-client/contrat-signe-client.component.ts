@@ -30,6 +30,9 @@ export class ContratSigneClientComponent implements OnInit {
   contratsigneclientService: any;
   contratSigneClient: any;
 
+
+  T_typeEngagement: string = "";
+
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
@@ -226,6 +229,8 @@ export class ContratSigneClientComponent implements OnInit {
     let updatedContratSigneClient = this.buildContratSigneClientWithForm();
     updatedContratSigneClient.id = clickedContratSigneClient.id;
 
+    this.T_typeEngagement = updatedContratSigneClient.typeEngagement;
+
     this.Apostrophe(updatedContratSigneClient.typeEngagement);
     updatedContratSigneClient.typeEngagement  = this.Chaine_T;
 
@@ -245,8 +250,15 @@ export class ContratSigneClientComponent implements OnInit {
 
 
     this.contratSigneClientApiService.updateContratSigneClient(clickedContratSigneClient.id, updatedContratSigneClient).subscribe(() => {
+
+      updatedContratSigneClient.typeEngagement  = this.T_typeEngagement;
       this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, updatedContratSigneClient);
       this.selectedContratSigneClientId = Infinity;
+     
+      
+
+    
+
     });
 
     console.log("this.Chaine_T266: ",this.Chaine_T)
@@ -413,15 +425,23 @@ export class ContratSigneClientComponent implements OnInit {
       (selectedSocieteId: number) => newContratSigneClient.indicateurId = selectedSocieteId
     );
 
+
+    this.T_typeEngagement = newContratSigneClient.typeEngagement;
+
     this.Apostrophe(newContratSigneClient.typeEngagement);
 
     console.log("this.Chaine_T23: ",this.Chaine_T)
 
     newContratSigneClient.typeEngagement  = this.Chaine_T;
 
+
+
     newContratSigneClient.isInDatabase = true;
     this.contratSigneClientApiService.createContratSigneClient(newContratSigneClient).subscribe((createdSuiviId: number) => {
       newContratSigneClient.id = createdSuiviId;
+
+      newContratSigneClient.typeEngagement  = this.T_typeEngagement;
+
       this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, newContratSigneClient);
       this.selectedContratSigneClientId = Infinity;
     });

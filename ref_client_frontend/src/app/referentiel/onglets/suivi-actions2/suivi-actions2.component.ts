@@ -23,6 +23,12 @@ export class SuiviActions2Component implements OnInit {
   I: number = 0;
   J: number = 0;
 
+  
+T_flux: string = "";
+T_descriptionFlux: string = "";
+T_aPreciser2: string = "";
+T_aPreciser: string = "";
+T_aPreciser3: string = "";
 
 
   selectedSocieteId: number = Infinity;
@@ -41,6 +47,7 @@ export class SuiviActions2Component implements OnInit {
   activitiesBackendData_3: any;
   activitiesBackendData_4: any;
   indicateurBackendData_4: any;
+  activitiesBackendData_5: any;
 
   constructor(private suiviActionsApiService: SuiviActions2ApiService,
     private referentielInternalService: ReferentielInternalService,
@@ -60,6 +67,8 @@ export class SuiviActions2Component implements OnInit {
         "frequenceEchange",
         "aPreciser",
         "sensEchange",
+        "circuitIncident",
+        "aPreciser3",
         "communicationDISI",
         "nColibri",
         "nColibri_2",        
@@ -81,6 +90,8 @@ export class SuiviActions2Component implements OnInit {
         frequenceEchange: "",
         aPreciser: "",
         sensEchange: "",
+        circuitIncident: "",
+        aPreciser3: "",
         communicationDISI: "",
         nColibri: "",
         nColibri_2: ""
@@ -119,7 +130,7 @@ export class SuiviActions2Component implements OnInit {
 
     this.suiviActionsApiService.getAllDataFrequence().subscribe((res: any) => {
           this.activitiesBackendData = res.data;
-          //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
+            console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
      })
 
 
@@ -134,7 +145,15 @@ export class SuiviActions2Component implements OnInit {
      
      this.suiviActionsApiService.getAllDataTypeEchange().subscribe((res: any) => {
       this.activitiesBackendData_4 = res.data;
+      console.log('this.activitiesBackendData_4: ',   this.activitiesBackendData_4);
      })
+
+     this.suiviActionsApiService.getAllDataCircuitIncident().subscribe((res: any) => {
+      this.activitiesBackendData_5 = res.data;
+         console.log('this.activitiesBackendData_5: ',   this.activitiesBackendData_5);
+     })
+
+
     
     
   }
@@ -157,6 +176,10 @@ export class SuiviActions2Component implements OnInit {
     this.editingSuiviActionsForm.controls['typeEchange'].setValue(event.target.value);
   }
 
+  getSelectedActivity_5(event:any){
+    this.editingSuiviActionsForm.controls['circuitIncident'].setValue(event.target.value);
+  }
+
     addNewEmptyRowToTable(): void {
  
 
@@ -168,6 +191,8 @@ export class SuiviActions2Component implements OnInit {
         "frequenceEchange": "",
         "aPreciser": "",
         "sensEchange": "",
+        "circuitIncident": "",
+        "aPreciser3": "",
         "communicationDISI": "",
         "nColibri": "",
         "id": this.getMaxSuiviActionsId() + 1,
@@ -188,7 +213,7 @@ export class SuiviActions2Component implements OnInit {
     bondValuesOfSuiviActionsToForm(suiviActions: SuiviActionsOfTable): void {
       this.suiviActionsFormAttributes.forEach((attribute: string) => {
         let value = suiviActions[attribute];
-        if (attribute === "typeEchange" || attribute === "sensEchange" ) {
+        if (attribute === "typeEchange" || attribute === "sensEchange" || attribute === "circuitIncident" ) {
           value = suiviActions[attribute].split(",");
         }
         this.editingSuiviActionsForm.controls[attribute]
@@ -300,20 +325,43 @@ export class SuiviActions2Component implements OnInit {
       updatedSuiviActions.id = clickedSuiviActions.id;
 
 
+      this.T_flux = updatedSuiviActions.flux;
+
       this.Apostrophe(updatedSuiviActions.flux);  
       updatedSuiviActions.flux  = this.Chaine_T;
+
+      this.T_descriptionFlux = updatedSuiviActions.descriptionFlux;
   
       this.Apostrophe(updatedSuiviActions.descriptionFlux);  
       updatedSuiviActions.descriptionFlux  = this.Chaine_T;
 
+      this.T_aPreciser2 = updatedSuiviActions.aPreciser2;
+
       this.Apostrophe(updatedSuiviActions.aPreciser2);  
       updatedSuiviActions.aPreciser2  = this.Chaine_T;
+
+      this.T_aPreciser = updatedSuiviActions.aPreciser;
   
       this.Apostrophe(updatedSuiviActions.aPreciser);  
       updatedSuiviActions.aPreciser  = this.Chaine_T;
 
+
+      this.T_aPreciser3 = updatedSuiviActions.aPreciser3;
+
+
+      this.Apostrophe(updatedSuiviActions.aPreciser3);  
+      updatedSuiviActions.aPreciser3  = this.Chaine_T;
+
       updatedSuiviActions.isInDatabase = true;
       this.suiviActionsApiService.updateSuiviActions(clickedSuiviActions.id, updatedSuiviActions).subscribe(() => {
+
+
+        updatedSuiviActions.flux   = this.T_flux
+        updatedSuiviActions.descriptionFlux   = this.T_descriptionFlux
+        updatedSuiviActions.aPreciser2   = this.T_aPreciser2
+        updatedSuiviActions.aPreciser   = this.T_aPreciser
+        updatedSuiviActions.aPreciser3   = this.T_aPreciser3
+
         this.updateInterfaceSuiviActionsWith(clickedSuiviActions.id, updatedSuiviActions);
         this.selectedSuiviActionsId = Infinity;
       });
@@ -358,21 +406,42 @@ export class SuiviActions2Component implements OnInit {
       );
 
         
+      this.T_flux = newSuiviActions.flux;
+
       this.Apostrophe(newSuiviActions.flux);  
       newSuiviActions.flux  = this.Chaine_T;
 
+      this.T_descriptionFlux = newSuiviActions.descriptionFlux;
+  
       this.Apostrophe(newSuiviActions.descriptionFlux);  
       newSuiviActions.descriptionFlux  = this.Chaine_T;
 
-      this.Apostrophe( newSuiviActions.aPreciser2);  
+      this.T_aPreciser2 = newSuiviActions.aPreciser2;
+
+      this.Apostrophe(newSuiviActions.aPreciser2);  
       newSuiviActions.aPreciser2  = this.Chaine_T;
 
+      this.T_aPreciser = newSuiviActions.aPreciser;
+  
       this.Apostrophe(newSuiviActions.aPreciser);  
       newSuiviActions.aPreciser  = this.Chaine_T;
+
+
+      this.T_aPreciser3 = newSuiviActions.aPreciser3;
+
 
       newSuiviActions.isInDatabase = true;
       this.suiviActionsApiService.createSuiviActions(newSuiviActions).subscribe((createdSuiviId: number) => {
         newSuiviActions.id = createdSuiviId;
+
+
+        newSuiviActions.flux   = this.T_flux
+        newSuiviActions.descriptionFlux   = this.T_descriptionFlux
+        newSuiviActions.aPreciser2   = this.T_aPreciser2
+        newSuiviActions.aPreciser   = this.T_aPreciser
+        newSuiviActions.aPreciser3   = this.T_aPreciser3
+
+
         this.updateInterfaceSuiviActionsWith(clickedSuiviActions.id, newSuiviActions);
         this.selectedSuiviActionsId = Infinity;
       });

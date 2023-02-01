@@ -134,6 +134,8 @@ router.get('/allFieldsOfSuivi/:societeId', (request: Request, response: Response
   });
   
 
+  // `${this.baseURL}/suivi/${suiviId}`, updatedSuivi
+
   router.put('/:suiviId', (request: Request, response: Response) => {
 
     let suiviId: string = request.params['suiviId'];
@@ -153,14 +155,7 @@ router.get('/allFieldsOfSuivi/:societeId', (request: Request, response: Response
       id = ${request.params['suiviId']};
     `
 
-
-
-
-
-
-
-
-
+    console.log(`query: `, query);
 
 
     database.query(query, (error: QueryError, _: RowDataPacket) => {

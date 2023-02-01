@@ -10,6 +10,11 @@ export interface SuiviInfomation {
   [key: string]: any;
 }
 
+
+
+
+
+
 export interface CreatedSuiviOutput {
   createdSuiviId: number;
 }

@@ -64,8 +64,13 @@ export class SuiviApiService {
 
 
     updateSuivi(suiviId: number, updatedSuivi: SuiviInfomation): Observable<Object> {
+
+
+      console.log(`suiviId: `, suiviId);
+
+
       return this.http.put(
-        `${this.baseURL}/Suivi/${suiviId}`, updatedSuivi
+        `${this.baseURL}/suivi/${suiviId}`, updatedSuivi
       )
     }
   

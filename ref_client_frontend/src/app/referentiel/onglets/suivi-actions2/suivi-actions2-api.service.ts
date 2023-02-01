@@ -102,13 +102,24 @@ export class SuiviActions2ApiService {
 
   }
 
+
+  getAllDataCircuitIncident(): Observable<any> {
+
+    return this.http.get(`${this.baseURL}/suiviActions2/allFieldsCircuitIncident`)
+
+  }
+
+
+
   getSensEchange(indicateursensEchange: number): Observable<any> {
 
-    console.log ('indicateursensEchange: ', indicateursensEchange);
+    // console.log ('indicateursensEchange: ', indicateursensEchange);
 
     return this.http.get(`${this.baseURL}/suiviActions2/${indicateursensEchange}`)
 
- }
+  }
+
+
 
 
 

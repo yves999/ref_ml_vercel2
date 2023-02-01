@@ -255,6 +255,42 @@ router.get('/allFieldsSensEchanges', (request: Request, response: Response) => {
 
 });
 
+
+
+router.get('/allFieldsCircuitIncident', (request: Request, response: Response) => {
+
+  console.info(`[get]: allFieldsCircuitIncident `);
+
+
+  let query = ` SELECT DISTINCT id,nom FROM circuitincident order by nom`;
+
+  //  console.log ('query: ', query);
+
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting all fields of circuitincident  : ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of circuitincident: no data retrieved`);
+    }
+
+
+    // console.log('data: ', result)
+
+    response.send({
+      message: `all fields of circuitincident ${result} created`,
+      data: result
+    })
+
+  })
+
+});
+
+
+
+
+
 router.get('/allFieldsCommunicationDISI', (request: Request, response: Response) => {
 
   console.info(`[get]: allFieldsCommunicationDISI `);

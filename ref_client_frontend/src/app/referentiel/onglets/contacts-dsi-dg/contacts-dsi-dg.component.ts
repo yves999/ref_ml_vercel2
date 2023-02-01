@@ -15,6 +15,17 @@ export class ContactsDsiDgComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
+
+  
+T_nom: string = "";
+T_prenom: string = "";
+T_fonction: string = "";
+T_direction: string = "";
+T_email: string = "";
+T_telephoneMobile: string = "";
+T_telephoneFixe: string = "";
+T_probleme: string = "";
+
   I: number = 0;
   J: number = 0;
 
@@ -119,28 +130,45 @@ export class ContactsDsiDgComponent implements OnInit {
     let updatedContact = this.buildContactWithForm();
     updatedContact.id = clickedContact.id;
 
-    this.Apostrophe(updatedContact.nom);
+     
+    this.T_nom =  updatedContact.nom;
+
+    this.Apostrophe( updatedContact.nom);
     updatedContact.nom  = this.Chaine_T;
 
-    this.Apostrophe(updatedContact.prenom);
+    this.T_prenom =  updatedContact.prenom;
+
+    this.Apostrophe( updatedContact.prenom);
     updatedContact.prenom  = this.Chaine_T;
 
-    this.Apostrophe(updatedContact.fonction);
-    updatedContact.fonction  = this.Chaine_T;
+    this.T_fonction =  updatedContact.fonction;
 
-    this.Apostrophe(updatedContact.direction);
-    updatedContact.direction  = this.Chaine_T;
+    this.Apostrophe( updatedContact.fonction);
+    updatedContact.fonction  = this.Chaine_T;
     
-    this.Apostrophe(updatedContact.email);
+    this.T_direction =  updatedContact.direction;
+
+    this.Apostrophe( updatedContact.direction);
+    updatedContact.direction  = this.Chaine_T;
+
+    this.T_email =  updatedContact.email;
+    
+    this.Apostrophe( updatedContact.email);
     updatedContact.email  = this.Chaine_T;
 
-    this.Apostrophe(updatedContact.telephoneMobile);
+    this.T_telephoneMobile =  updatedContact.telephoneMobile;
+
+    this.Apostrophe( updatedContact.telephoneMobile);
     updatedContact.telephoneMobile  = this.Chaine_T;
 
-    this.Apostrophe(updatedContact.telephoneFixe);
+    this.T_telephoneFixe =  updatedContact.telephoneFixe;
+
+    this.Apostrophe( updatedContact.telephoneFixe);
     updatedContact.telephoneFixe  = this.Chaine_T;
 
-    this.Apostrophe(updatedContact.probleme);
+    this.T_probleme =  updatedContact.probleme;
+
+    this.Apostrophe( updatedContact.probleme);
     updatedContact.probleme  = this.Chaine_T;
 
   
@@ -149,6 +177,17 @@ export class ContactsDsiDgComponent implements OnInit {
     updatedContact.isInDatabase = true;
     this.contactsDsiDgApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
       this.updateInterfaceContactWith(clickedContact.id, updatedContact);
+
+      updatedContact.nom  = this.T_nom;
+      updatedContact.prenom  = this.T_prenom;
+      updatedContact.fonction  = this.T_fonction;
+      updatedContact.direction  = this.T_direction;
+      updatedContact.email  = this.T_email;
+      updatedContact.telephoneMobile  = this.T_telephoneMobile;
+      updatedContact.telephoneFixe  = this.T_telephoneFixe;
+      updatedContact.probleme  = this.T_probleme;
+
+
       this.selectedContactId = Infinity;
     });
   }
@@ -159,34 +198,63 @@ export class ContactsDsiDgComponent implements OnInit {
       (selectedSocieteId: number) => newContact.indicateurId = selectedSocieteId
     );
 
+    this.T_nom = newContact.nom;
+
     this.Apostrophe(newContact.nom);
     newContact.nom  = this.Chaine_T;
+
+    this.T_prenom = newContact.prenom;
 
     this.Apostrophe(newContact.prenom);
     newContact.prenom  = this.Chaine_T;
 
+    this.T_fonction = newContact.fonction;
+
     this.Apostrophe(newContact.fonction);
     newContact.fonction  = this.Chaine_T;
+    
+    this.T_direction = newContact.direction;
 
     this.Apostrophe(newContact.direction);
     newContact.direction  = this.Chaine_T;
+
+    this.T_email = newContact.email;
     
     this.Apostrophe(newContact.email);
     newContact.email  = this.Chaine_T;
 
+    this.T_telephoneMobile = newContact.telephoneMobile;
+
     this.Apostrophe(newContact.telephoneMobile);
     newContact.telephoneMobile  = this.Chaine_T;
 
+    this.T_telephoneFixe = newContact.telephoneFixe;
+
     this.Apostrophe(newContact.telephoneFixe);
     newContact.telephoneFixe  = this.Chaine_T;
+
+    this.T_probleme = newContact.probleme;
 
     this.Apostrophe(newContact.probleme);
     newContact.probleme  = this.Chaine_T;
 
 
+
     newContact.isInDatabase = true;
     this.contactsDsiDgApiService.createContact(newContact).subscribe((createdContactId: number) => {
       newContact.id = createdContactId;
+
+
+      newContact.nom  = this.T_nom;
+      newContact.prenom  = this.T_prenom;
+      newContact.fonction  = this.T_fonction;
+      newContact.direction  = this.T_direction;
+      newContact.email  = this.T_email;
+      newContact.telephoneMobile  = this.T_telephoneMobile;
+      newContact.telephoneFixe  = this.T_telephoneFixe;
+      newContact.probleme  = this.T_probleme;
+
+
       this.updateInterfaceContactWith(clickedContact.id, newContact);
       this.selectedContactId = Infinity;
     });
