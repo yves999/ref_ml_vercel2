@@ -16,10 +16,6 @@ interface ResultAllActivities{
 }
 
 
-
-
-
-
 @Component({
   selector: 'app-gerer-activites',
   templateUrl: './gerer-activites.component.html',

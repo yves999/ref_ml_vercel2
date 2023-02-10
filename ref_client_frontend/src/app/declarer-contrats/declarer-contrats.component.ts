@@ -14,8 +14,20 @@ interface IndicateurBackendData {
   presentationDuClient: any;
   contraintesDuClient: any;
   IDIndicateur : number;
+  // id : number;
   societe:string;
 }
+
+
+// interface ActivityBackendData {
+//   Compteur: number;
+//   id : number;
+//   nom:string;
+// }
+
+
+
+
 
 interface FamilleBackendData {
   IDIndicateur : number;
@@ -39,6 +51,8 @@ interface ResultAllFamille{
   templateUrl: './declarer-contrats.component.html',
   styleUrls: ['./declarer-contrats.component.scss']
 })
+
+
 export class DeclarerContratsComponent implements OnInit {
 
 
@@ -77,6 +91,7 @@ export class DeclarerContratsComponent implements OnInit {
     'selectedAlertes': new FormControl('', Validators.required),
     'selectedFiche': new FormControl('', Validators.required),
   });
+  
   selectedPresentationPartenaire_T: any;
   res: any;
   readDataContact: any;
@@ -89,9 +104,6 @@ export class DeclarerContratsComponent implements OnInit {
 
 
   ngOnInit(): void {
-
-
-
 
         let familleCible = this.indicateurForm.controls['familleSelect'].value
          console.log ('familleCible: ', familleCible )

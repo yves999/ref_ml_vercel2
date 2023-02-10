@@ -2,9 +2,7 @@
  <div class="container">
    
  
-  <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
-
-    
+  <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">  
       <strong>{{errormsg}}</strong>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
@@ -116,7 +114,7 @@
 
       &nbsp;
 
-      <button type="submit" class="bouton" (click)=" onCreate()" >Création d'une activité</button>  
+      <button type="submit" class="bouton" (click)="onCreate()" >Création d'une activité</button>  
         
       &nbsp;
 
@@ -126,8 +124,7 @@
 
       <button routerLink="/menu" class="bouton" >Retour au menu</button>      
 
-      
-  
+        
            
     </div>
 
