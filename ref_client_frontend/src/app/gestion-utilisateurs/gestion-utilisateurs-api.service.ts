@@ -1,0 +1,161 @@
+
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { catchError, map, Observable, throwError } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { NatureDeLaRencontreInfomation } from '@sharedModels/natureDeLaRencontre.models';
+import { ApiResponse } from '@sharedModels/api.models';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class GestionUtilisateursApiService {
+
+  service: any;
+  baseURL: string;
+
+  constructor(private http: HttpClient) {
+  
+    let BACKEND_PORT = environment.backendConfiguration.PORT;
+    let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+  }
+
+
+
+    // get all data prenomNom
+
+      getAllDataPrenomNom(): Observable<any> {
+        return this.http.get(`${this.baseURL}/utilisateurs/prenomNom`)
+      }
+
+
+    //    getPrenom
+
+     getPrenom(nomCible: any): Observable<any> {
+      
+        console.log ('nomCible3: ', nomCible );
+         return this.http.get(`${this.baseURL}/utilisateurs/prenom/${nomCible}`);
+
+      }
+
+      
+    // getIdentifiant
+
+    getIdentifiant(nomCible: any,prenomCible: any): Observable<any> {
+      
+       console.log ('nomCible_getIdentifiant: ', nomCible );
+
+       console.log ('prenomCible_getIdentifiant: ', prenomCible );
+
+      return this.http.get(`${this.baseURL}/utilisateurs/prenomIdentifiant/${nomCible},${prenomCible}`);
+   
+    }
+
+
+     // getMotPasse
+
+     getMotPasse(nomCible: any,prenomCible: any): Observable<any> {
+      
+          console.log ('nomCible: ', nomCible );
+
+          console.log ('prenomCible: ', prenomCible );
+
+          return this.http.get(`${this.baseURL}/utilisateurs/prenomMotPasse/${nomCible},${prenomCible}`);
+  
+    }
+
+
+
+     // getEmail
+
+     getEmail(nomCible: any,prenomCible: any): Observable<any> {
+      
+      console.log ('nomCible: ', nomCible );
+
+      console.log ('prenomCible: ', prenomCible );
+
+      return this.http.get(`${this.baseURL}/utilisateurs/prenomEmail/${nomCible},${prenomCible}`);
+
+     }
+
+
+      //  compteurNomPrenom
+
+      compteurNomPrenomCreate(nomCible: any,prenomCible: any): Observable<any> {
+          
+         console.log ('nomCible: ', nomCible );
+
+         console.log ('prenomCible: ', prenomCible );
+
+         return this.http.get(`${this.baseURL}/utilisateurs/compteurNomPrenom/${nomCible},${prenomCible}`);
+       }
+
+
+
+        // createDataUtilisateur
+
+          createDataUtilisateur(data: any): Observable<any> {
+
+            return this.http.post(`${this.baseURL}/utilisateurs/utilisateur`, data);
+
+          } 
+
+
+        // updateDataUtilisateur
+        
+        updateDataUtilisateur(data: any, nomCible: any,prenomCible: any): Observable<any> {
+
+              console.log ('nomCible: ', nomCible );
+
+              console.log ('prenomCible: ', prenomCible );
+
+              return this.http.put(`${this.baseURL}/utilisateurs/utilisateurUpdate/${nomCible},${prenomCible}`, data);
+
+        }
+
+
+      //deleteDataUtilisateur
+
+        deleteDataUtilisateur(nomCible: any,prenomCible: any): Observable<any> {
+
+          console.log ('nomCible: ', nomCible );
+
+          console.log ('prenomCible: ', prenomCible );
+
+          return this.http.delete(`${this.baseURL}/utilisateurs/utilisateurDelete/${nomCible},${prenomCible}`);
+
+        }
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { Injectable } from '@angular/core';
+
+// @Injectable({
+//   providedIn: 'root'
+// })
+// export class GestionUtilisateursApiService {
+
+//   constructor() { }
+// }

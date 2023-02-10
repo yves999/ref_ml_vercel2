@@ -1,0 +1,656 @@
+
+
+
+
+
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { GestionUtilisateursApiService } from './gestion-utilisateurs-api.service';
+
+interface PrenomBackendData {
+  Compteur: number;
+  id : number;
+  nom:string;
+  prenom:string;
+  identifiant:string;
+  motDePasse:string;
+  email:string;
+  statut:string;
+  rEmail:string;
+}
+
+interface NomBackendData {
+  id : number;
+  nom:string;
+}
+
+interface ResultAllNom{
+  data: NomBackendData[];
+  message: string;
+}
+
+interface ResultAllPrenom{
+  data: PrenomBackendData[];
+  message: string;
+}
+
+
+
+@Component({
+  selector: 'app-gestion-utilisateurs',
+  templateUrl: './gestion-utilisateurs.component.html',
+  styleUrls: ['./gestion-utilisateurs.component.scss']
+})
+
+
+export class GestionUtilisateursComponent implements OnInit {
+
+
+   a: boolean | undefined;
+
+
+    successmsg: string = "";
+    errormsg: string = "";
+
+   
+
+
+    nomBackendData: NomBackendData[] =[];
+
+    prenomBackendData: PrenomBackendData[] =[];
+
+
+  Chaine_T: string = "";
+  Chaine_T1: string = "";
+  Chaine_T2: string = "";
+  Chaine_T3: string = "";
+  Chaine_T4: string = "";
+  Chaine_T5: string = "";
+
+
+  T2: string = "";
+ 
+
+  I: number = 0;
+  J: number = 0;
+
+
+    utilisateursForm = new FormGroup({
+        'nomSelect': new FormControl('', Validators.required),
+        'prenomSelect': new FormControl('', Validators.required),
+        'selectedNom': new FormControl('', Validators.required),
+        'selectedPrenom': new FormControl('', Validators.required),
+        'selectedIdentifiant': new FormControl('', Validators.required),
+        'selectedMotPasse': new FormControl('', Validators.required),
+        'selectedEmail': new FormControl('', Validators.required),
+      });
+
+     constructor(private service: GestionUtilisateursApiService  ) {}
+
+     ngOnInit(): void {
+
+    
+      this.service.getAllDataPrenomNom().subscribe((res: ResultAllNom) => {
+          this.nomBackendData = res.data;
+          console.log ('this.nomBackendData: ', this.nomBackendData )
+      })
+
+      let nomCible = this.utilisateursForm.controls['nomSelect'].value
+      console.log ('nomCible: ', nomCible )
+
+      //  nomCible = "a";
+
+      this.Apostrophe(this.utilisateursForm.controls['nomSelect'].value);
+
+      this.Chaine_T1 = this.Chaine_T;
+
+
+      console.log ('this.Chaine_T1: ', this.Chaine_T1 );
+
+       
+
+      // this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
+      this.service.getPrenom(this.Chaine_T1).subscribe((res: ResultAllPrenom) => {  
+          this.prenomBackendData = res.data;
+          console.log ('this.prenomBackendData: ', this.prenomBackendData )
+      })
+
+
+
+        // this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
+        //   this.indicateurBackendData = res.data;
+        // })
+
+        // this.Apostrophe(nomCible)
+
+      // console.log ('prenomCible3: ', this.Chaine_T)
+
+      //  this.service.getPrenom(this.Chaine_T).subscribe((res: ResultAllPrenom) => {
+      //  this.prenomBackendData = res.data;
+        //    })
+
+
+  }
+
+      // getSelectedNom(event:any):void{}
+
+
+      
+ getSelectedNom(event:any):void{
+
+  let nomCible = this.utilisateursForm.controls['nomSelect'].value;
+
+  // this.Apostrophe(this.indicateurForm.controls['familleSelect'].value);
+  // this.indicateurForm.controls['familleSelect'].setValue(this.Chaine_T);
+
+
+  // let nomCible_2 = this.utilisateursForm.controls['nomSelect'].value
+
+  this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
+
+  //  console.log ('nomCible: ', nomCible )
+
+ 
+  // this.Apostrophe(nomCible_2)
+
+  // console.log ('nomCible_2: ', this.Chaine_T)
+
+
+  // this.service.getSociete(familleCible_2).subscribe((res: ResultAllIndicateur) => {
+  //   this.indicateurBackendData = res.data;
+  // })
+
+
+  // this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
+  //   this.indicateurBackendData = res.data;
+  //  })
+
+
+  this.Apostrophe(this.utilisateursForm.controls['nomSelect'].value);
+  this.Chaine_T1 = this.Chaine_T;
+
+  console.log ('this.Chaine_T1: ', this.Chaine_T1 );
+
+
+    // this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
+    this.service.getPrenom(this.Chaine_T1).subscribe((res: ResultAllPrenom) => {  
+        this.prenomBackendData = res.data;
+        console.log ('this.prenomBackendData: ', this.prenomBackendData )
+    })
+
+   this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
+
+
+}
+
+
+      // getSelectedPrenom(event:any):void{}
+
+      getSelectedPrenom(event:any) {
+
+
+            let nomCible = this.utilisateursForm.controls['nomSelect'].value;
+
+            let prenomCible = this.utilisateursForm.controls['prenomSelect'].value;
+
+            this.utilisateursForm.controls['selectedNom'].setValue(this.utilisateursForm.controls['nomSelect'].value);
+      
+            this.utilisateursForm.controls['selectedPrenom'].setValue(event.target.value);
+
+                console.log ('prenomCible: ', prenomCible )
+
+
+                
+               this.Apostrophe(this.utilisateursForm.controls['nomSelect'].value);
+               this.Chaine_T1 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedPrenom'].value);
+               this.Chaine_T2 = this.Chaine_T;
+
+
+               console.log (' this.Chaine_T2: ',  this.Chaine_T2 )
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedIdentifiant'].value);
+               this.Chaine_T3 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
+               this.Chaine_T4 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
+               this.Chaine_T5 = this.Chaine_T;
+            
+              // this.Apostrophe(nomCible_2)
+
+              // console.log ('nomCible_2: ', this.Chaine_T)
+
+
+              // this.service.getSociete(familleCible_2).subscribe((res: ResultAllIndicateur) => {
+              //   this.indicateurBackendData = res.data;
+              // })
+
+
+              // this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
+              //   this.indicateurBackendData = res.data;
+              //  })
+
+
+              // this.service.getIdentifiant(nomCible,prenomCible).subscribe((res: ResultAllPrenom) => {
+
+                console.log (' this.Chaine_T22: ',  this.Chaine_T2 )
+
+
+              this.service.getIdentifiant(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {  
+                  this.prenomBackendData = res.data;
+                  console.log ('this.prenomBackendData: ', this.prenomBackendData );
+
+                  console.log ('(res.data[0].identifiant: ', (res.data[0].identifiant));
+
+                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+             
+                  this.utilisateursForm.controls['selectedIdentifiant'].setValue(res.data[0].identifiant);
+
+                  // this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                  
+               })
+
+
+               this.service.getMotPasse(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                    this.prenomBackendData = res.data;
+                    console.log ('this.prenomBackendData: ', this.prenomBackendData );
+
+                    console.log ('(res.data[0].identifiant: ', (res.data[0].identifiant));
+
+                    console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+              
+                    this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
+
+                    this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                    
+                })
+
+
+                this.service.getEmail(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                  this.prenomBackendData = res.data;
+                  console.log ('this.prenomBackendData: ', this.prenomBackendData );
+
+                  console.log ('(res.data[0].identifiant: ', (res.data[0].email));
+
+                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+            
+                  this.utilisateursForm.controls['selectedEmail'].setValue(res.data[0].email);
+
+                  this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                  
+              })
+
+               
+
+
+              //  this.service.getPrincipale(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+              //   // this.indicateurBackendData = res.data;
+              //   //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+              //   this.indicateurForm.controls['selectedPrincipale'].setValue(res.data[0].principaleAction);
+              // })
+
+
+
+              //  this.utilisateursForm.controls['prenomSelect'].setValue(prenomCible);
+
+
+      }  
+
+
+
+      // onAnnuler() {
+      // }
+
+      
+ onAnnuler():void {
+
+  this.utilisateursForm.reset();
+
+  this.utilisateursForm.controls['nomSelect'].setValue("");
+  this.utilisateursForm.controls['prenomSelect'].setValue("");
+  this.utilisateursForm.controls['selectedNom'].setValue("");
+  this.utilisateursForm.controls['selectedPrenom'].setValue("");
+  this.utilisateursForm.controls['selectedIdentifiant'].setValue("");
+  this.utilisateursForm.controls['selectedMotPasse'].setValue("");
+  this.utilisateursForm.controls['selectedEmail'].setValue("");
+
+
+  this.service.getAllDataPrenomNom().subscribe((res: ResultAllNom) => {
+        this.nomBackendData = res.data;
+        console.log ('this.nomBackendData: ', this.nomBackendData )
+    })
+
+  //  this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
+  //       this.prenomBackendData = res.data;
+  //       console.log ('this.prenomBackendData: ', this.prenomBackendData )
+  //   })
+
+
+}
+
+
+      // onCreate() {
+
+      //   console.log ('a');
+      // }
+
+      onCreate() {
+
+        let nomCible = this.utilisateursForm.controls['selectedNom'].value;
+   
+        let prenomCible = this.utilisateursForm.controls['selectedPrenom'].value;
+   
+   
+               if ((this.utilisateursForm.controls['selectedNom'].value ===  null) || (this.utilisateursForm.controls['selectedNom'].value ===  '') ) {
+                 alert( " Nom manquant");
+                 return;
+               }
+          
+               if ((this.utilisateursForm.controls['selectedPrenom'].value ===  null) || (this.utilisateursForm.controls['selectedPrenom'].value ===  '') ) {
+                 alert( " Prénom manquant");
+                 return;
+               }
+                
+               if ((this.utilisateursForm.controls['selectedIdentifiant'].value ===  null) || (this.utilisateursForm.controls['selectedIdentifiant'].value ===  '') ) {
+                 alert( " Identifiant manquant");
+                 return;
+               }
+          
+               if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+                 alert( " Mot de passe manquant");
+                 return;
+               }
+          
+               if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
+                 alert( " Email manquant");
+                 return;
+               }
+
+               let emailCible = this.utilisateursForm.controls['selectedEmail'].value;     
+       
+               if (!(emailCible.includes("@"))) {
+                      alert("Adresse 'email' incorrecte ! ");
+                      return;
+               }
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedNom'].value);
+               this.Chaine_T1 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedPrenom'].value);
+               this.Chaine_T2 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedIdentifiant'].value);
+               this.Chaine_T3 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
+               this.Chaine_T4 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
+               this.Chaine_T5 = this.Chaine_T;
+    
+        
+         console.log ('nomCible: ', nomCible );
+
+         console.log ('prenomCible: ', prenomCible );
+   
+        // this.service.compteurNomPrenomCreate(nomCible,prenomCible).subscribe((res: ResultAllPrenom) => {
+        this.service.compteurNomPrenomCreate(this.Chaine_T1, this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+         this.prenomBackendData = res.data;
+         if (res.data[0].Compteur === 0 ) {
+
+              this.utilisateursForm.controls['selectedNom'].setValue(this.Chaine_T1);
+              this.utilisateursForm.controls['selectedPrenom'].setValue(this.Chaine_T2);
+              this.utilisateursForm.controls['selectedIdentifiant'].setValue(this.Chaine_T3);
+              this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T4);
+              this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T5);
+
+               this.successmsg = "L'utilisateur " + nomCible + " " + prenomCible + " " + " est  créé"
+               this.service.createDataUtilisateur(this.utilisateursForm.value).subscribe((res: ResultAllPrenom) => {
+                   this.onAnnuler();
+               })
+              //  this.onAnnuler();
+         }
+         else {  
+                this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé parce qu'il existe déjà !";
+                this.onAnnuler();
+         }
+   
+       });
+     }
+
+
+      // onUpdate(){
+
+      //   console.log ('nom: ');
+
+      // }
+
+
+
+      onUpdate() {
+
+       
+       
+
+
+        let oldNom: string = this.utilisateursForm.value.nomSelect;
+        let oldPrenom: string = this.utilisateursForm.value.prenomSelect;
+
+        this.Apostrophe(oldNom);
+        oldNom = this.Chaine_T;
+
+        this.Apostrophe(oldPrenom);
+        oldPrenom = this.Chaine_T;
+    
+        let nom_O = this.utilisateursForm.controls['selectedNom'].value;
+        let prenom_O = this.utilisateursForm.controls['selectedPrenom'].value;
+       
+        let nom = this.utilisateursForm.controls['selectedNom'].value;
+        let prenom = this.utilisateursForm.controls['selectedPrenom'].value;
+
+        this.Apostrophe(nom);
+        nom = this.Chaine_T;
+
+        this.Apostrophe(prenom);
+        prenom = this.Chaine_T;
+
+
+    
+        if ((this.utilisateursForm.controls['selectedNom'].value ===  null) || (this.utilisateursForm.controls['selectedNom'].value ===  '') ) {
+          alert( " Nom manquant");
+          return;
+        }
+   
+        if ((this.utilisateursForm.controls['selectedPrenom'].value ===  null) || (this.utilisateursForm.controls['selectedPrenom'].value ===  '') ) {
+          alert( " Prénom manquant");
+          return;
+        }
+         
+        if ((this.utilisateursForm.controls['selectedIdentifiant'].value ===  null) || (this.utilisateursForm.controls['selectedIdentifiant'].value ===  '') ) {
+          alert( " Identifiant manquant");
+          return;
+        }
+   
+        if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+          alert( " Mot de passe manquant");
+          return;
+        }
+   
+        if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
+          alert( " Email manquant");
+          return;
+        }
+    
+
+        let emailCible = this.utilisateursForm.controls['selectedEmail'].value;     
+       
+        if (!(emailCible.includes("@"))) {
+               alert("Adresse 'email' incorrecte ! ");
+               return;
+        }
+       
+        console.log ('nom: ', nom );
+        console.log ('prenomCible: ', prenom );
+
+
+        console.log ('oldNom: ', oldNom );
+        console.log ('oldPrenom: ', oldPrenom );
+
+
+
+        this.Apostrophe(this.utilisateursForm.controls['selectedNom'].value);
+        this.utilisateursForm.controls['selectedNom'].setValue(this.Chaine_T);
+
+        this.Apostrophe(this.utilisateursForm.controls['selectedPrenom'].value);
+        this.utilisateursForm.controls['selectedPrenom'].setValue(this.Chaine_T);
+
+        this.Apostrophe(this.utilisateursForm.controls['selectedIdentifiant'].value);
+        this.utilisateursForm.controls['selectedIdentifiant'].setValue(this.Chaine_T);
+
+        this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
+        this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T);
+
+        this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
+        this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T);
+
+    
+        if  (oldNom != nom  && oldPrenom != prenom)
+        {
+                this.service.compteurNomPrenomCreate(nom,prenom).subscribe((res: ResultAllPrenom) => {
+                     this.prenomBackendData = res.data;
+    
+                      if (res.data[0].Compteur === 0 ) {
+                                this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
+                                this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
+                                this.onAnnuler();
+                            });
+                      }
+                      else {
+                          this.errormsg =  "L'utilisateur " + nom_O + " " + prenom_O + " " + "ne peut pas être enregistré parce qu'il existe déjà !";
+                          this.onAnnuler();
+                      }
+    
+                 });
+        }
+        else {
+                   this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
+                       this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
+                        this.onAnnuler();
+                   })
+        }
+        
+        
+     }
+    
+
+      // onDelete(){
+      // }
+
+
+      onDelete() {
+
+
+        let nom_O = this.utilisateursForm.value.nomSelect;
+        let prenom_O = this.utilisateursForm.value.prenomSelect;  
+       
+
+        let nom: string = this.utilisateursForm.value.nomSelect;
+        let prenom: string = this.utilisateursForm.value.prenomSelect;  
+        
+        
+        this.Apostrophe(nom);
+        nom = this.Chaine_T;
+
+        this.Apostrophe(prenom);
+        prenom = this.Chaine_T;
+   
+        if ((this.utilisateursForm.controls['selectedNom'].value ===  null) || (this.utilisateursForm.controls['selectedNom'].value ===  '') ) {
+          alert( " Nom manquant");
+          return;
+        }
+   
+        if ((this.utilisateursForm.controls['selectedPrenom'].value ===  null) || (this.utilisateursForm.controls['selectedPrenom'].value ===  '') ) {
+          alert( " Prénom manquant");
+          return;
+        }
+         
+        if ((this.utilisateursForm.controls['selectedIdentifiant'].value ===  null) || (this.utilisateursForm.controls['selectedIdentifiant'].value ===  '') ) {
+          alert( " Identifiant manquant");
+          return;
+        }
+   
+        if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+          alert( " Mot de passe manquant");
+          return;
+        }
+   
+        if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
+          alert( " Email manquant");
+          return;
+        }
+
+        let emailCible = this.utilisateursForm.controls['selectedEmail'].value;     
+       
+        if (!(emailCible.includes("@"))) {
+               alert("Adresse 'email' incorrecte ! ");
+               return;
+        }
+
+
+    if (confirm("Confirmez-vous la suppression ?")) {
+       this.service.deleteDataUtilisateur(nom,prenom).subscribe((res: ResultAllPrenom) => {
+                this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " +" est supprimé"
+                this.onAnnuler();
+       });
+    }  
+  }
+
+
+
+  Apostrophe(Chaine_T: any) {
+
+    
+    this.T2 = " ";
+
+    this.I = 0;
+    this.J = 0;
+
+    // console.log ('f: ', Chaine_T);
+
+    // console.log ('g: ', Chaine_T.substr(1, 1));
+
+    // console.log ('this.Chaine_T2: ', this.Chaine_T2);
+
+    
+
+    this.J = Chaine_T.length;
+
+    // console.log(`${str} ${str.length}`);
+
+    // console.log ('Chaine_T.length: ', Chaine_T.length);
+
+    // console.log ('this.J: ', this.J);
+
+    while (this.I < (this.J + 1)) {
+        if (Chaine_T.substr(this.I, 1) ===  "'") {
+              this.T2 = this.T2 + "'" + "'"
+        }
+        else {
+              this.T2 = this.T2 + Chaine_T.substr(this.I, 1)
+        }
+        this.I++
+        // console.log ('this.Chaine_T2: ', this.Chaine_T2);
+    }
+  
+  //  console.log ('h: ',  this.Chaine_T2);
+  
+    this.Chaine_T = this.T2.trim()
+
+    console.log (' J: ', this.Chaine_T);
+} 
+
+
+}

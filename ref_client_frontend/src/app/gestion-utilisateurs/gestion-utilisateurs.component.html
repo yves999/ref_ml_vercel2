@@ -1,0 +1,177 @@
+
+<div class="container">
+
+    <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>{{errormsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  
+    <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>{{successmsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  
+    <a routerLink="/menu" id="pole-emploi-link">
+      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+    </a> 
+  
+    <form [formGroup]="utilisateursForm">
+  
+      <BR>
+  
+      <div class=text-center>
+         <h1 >Gestion du contenu des usagers</h1>
+      </div>
+  
+      <BR>
+      <BR>
+  
+       <div class=text-center>
+  
+                 <label >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choisir un Nom </label>
+  
+                  &nbsp;
+  
+                 <select  formControlName="nomSelect" id="nomSelect"  (change)="getSelectedNom($event)"  >
+  
+                    <option  selected disabled value="" >Faites votre sélection</option>
+  
+                    <option *ngFor="let Nom of nomBackendData" [value]="Nom.nom">{{Nom.nom}}</option>
+  
+                 </select>
+  
+        </div>
+  
+       <BR>
+  
+      <div class=text-center>
+              <label>Choisir un Prénom</label>
+  
+               &nbsp;
+  
+              <select formControlName="prenomSelect" id="prenomSelect" (change)="getSelectedPrenom($event) ">
+  
+                <option  selected disabled value="" >Faites votre sélection</option>
+  
+                <option *ngFor="let Prenom of prenomBackendData" [value]="Prenom.prenom">{{Prenom.prenom}}</option>      
+  
+             </select>
+       </div>
+
+       <BR>
+
+       <table border = 0 width= '1600'>
+              <tr>
+                <td width= '1400' >&nbsp;</td>
+                <td width= '200'>  <h4>(*): Champ obligatoire</h4>  </td>
+              </tr>    
+       </table>
+
+      <BR>
+      <BR>
+      <BR>
+      <!-- <BR> -->
+   
+   
+       <table    border = 0 width= '800'>
+              <tr>
+                  <td width= '400' >&nbsp;</td>
+                  <td  width='400'> <h2>Description de l'usager</h2></td>
+              </tr>
+        </table>
+      
+       <BR>
+
+        <table  border = 0 width= '1600'>
+              <tr>
+                  <td width= '600' >&nbsp;</td>
+                  <td  width='200'> <label >Nom (*)</label></td>
+                  <td  width='200'>  <input type="text" size="100" formControlName="selectedNom" placeholder="Nom (*)" ></td>
+              </tr>
+              <tr>
+                  <td width= '400' >&nbsp;</td>
+              </tr>
+              <tr>
+                  <td width= '600' >&nbsp;</td>
+                  <td  width='200'> <label >Prénom (*)</label></td>
+                  <td  width='200'>  <input type="text" size="100" formControlName="selectedPrenom" placeholder="Prénom (*)" ></td>
+              </tr>
+              <tr>
+                <td width= '400' >&nbsp;</td>
+              </tr>
+              <tr>
+                <td width= '600' >&nbsp;</td>
+                <td  width='200'> <label >Identifiant (*)</label></td>
+                <td  width='200'>  <input type="text" size="100"  formControlName="selectedIdentifiant"   placeholder="Identifiant (*)"> </td>
+              </tr>
+              <tr>
+                <td width= '400' >&nbsp;</td>
+              </tr>
+               <tr>
+                <td width= '600' >&nbsp;</td>
+                <td  width='200'> <label >Mot de passe (*)</label></td>
+                <td  width='200'>  <input type="text" size="100"  formControlName="selectedMotPasse"   placeholder="Mot de passe (*)"> </td>
+              </tr>
+              <tr>
+                <td width= '400' >&nbsp;</td>
+              </tr>
+              <tr>
+                <td width= '600' >&nbsp;</td>
+                <td  width='200'> <label >Email (*)</label></td>
+                <td  width='200'>  <input type="text" size="100"  formControlName="selectedEmail"   placeholder="Email (*)"> </td>
+              </tr>
+          </table>
+
+          <BR>
+          <BR>
+          <BR>
+          <BR>
+          <BR>
+        
+            <div class=text-center> 
+        
+        
+              <button type="submit" class="bouton" (click)="onDelete()" >Suppression </button>  
+                
+              &nbsp;
+        
+              <button type="submit" class="bouton" (click)="onUpdate()">Modification </button> 
+        
+              &nbsp;
+        
+              <button type="submit" class="bouton" (click)="onCreate()" >Création </button>  
+                
+              &nbsp;
+        
+              <button type="submit" class="bouton" (click)="onAnnuler()">Annuler </button> 
+        
+              &nbsp;
+        
+              <button routerLink="/menu" class="bouton" >Retour </button>      
+        
+                
+                   
+            </div>
+
+  
+    </form>
+  
+  </div>
+
+
+
+
+
+
+<!-- <a routerLink="/menu" id="pole-emploi-link">
+    <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+</a> 
+
+    <BR>
+        <div class=text-center>
+            <h1 >Gestion des utilisateurs</h1>
+        </div> -->
+
+
+
+        <!-- <p>gestion-utilisateurs works!</p> -->
