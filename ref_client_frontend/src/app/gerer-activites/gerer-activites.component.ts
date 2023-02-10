@@ -241,9 +241,9 @@ onUpdate() {
 
       this.activitiesBackendData = res.data;
       if (res.data[0].Compteur === 0 ) {
-                 this.successmsg = " L'activité  "   + this.activityForm.controls['selectedActivity'].value + " est  créée"
-                 this.activityForm.controls['selectedActivity'].setValue(this.Chaine_T);
-                 this.service.createData(this.activityForm.value).subscribe((res: ResultAllActivities) => {
+                   this.successmsg = " L'activité  "   + this.activityForm.controls['selectedActivity'].value + " est  créée"
+                   this.activityForm.controls['selectedActivity'].setValue(this.Chaine_T);
+                   this.service.createData(this.activityForm.value).subscribe((res: ResultAllActivities) => {
                   // this.successmsg = res.message;
                     this.onAnnuler();
                  });
@@ -264,7 +264,9 @@ onUpdate() {
 
 
   onDelete() {
+
     let activityToDelete: string = this.activityForm.value.selectedActivity;
+
     if ((this.activityForm.controls['selectedActivity'].value ===  null) || (this.activityForm.controls['selectedActivity'].value ===  '') ) { 
       alert( " Activité manquante");
       this.onAnnuler();
@@ -334,7 +336,7 @@ onUpdate() {
               }
               this.I++
               // console.log ('this.Chaine_T2: ', this.Chaine_T2);
-         }
+          }
         
         //  console.log ('h: ',  this.Chaine_T2);
         

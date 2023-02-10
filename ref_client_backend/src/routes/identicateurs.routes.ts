@@ -4,7 +4,7 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
-// get all data indicateur_Famille
+// getAllDataIndicateurFamille
 
 router.get('/indicateurFamille', (request: Request, response: Response) => {
 
@@ -68,7 +68,6 @@ router.get('/indicateur/:familleCible', (req, res) => {
 
 
 //get PresentationDuClient
-
 
     router.get('/indicateurPresentation/:indicateurCible', (req, res) => {
    

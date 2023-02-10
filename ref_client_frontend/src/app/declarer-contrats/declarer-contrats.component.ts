@@ -3,6 +3,15 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeclarerContratsApiService } from './declarer-contrats-api.service';
 
+
+
+
+
+interface FamilleBackendData {
+  IDIndicateur : number;
+  famille:string;
+}
+
 interface IndicateurBackendData {
   alertes: any;
   principaleAction: any;
@@ -18,6 +27,7 @@ interface IndicateurBackendData {
   societe:string;
 }
 
+<<<<<<< HEAD
 
 // interface ActivityBackendData {
 //   Compteur: number;
@@ -33,14 +43,17 @@ interface FamilleBackendData {
   IDIndicateur : number;
   famille:string;
 }
-
-interface ResultAllIndicateur{
-  data: IndicateurBackendData[];
-  message: string;
-}
+=======
+>>>>>>> 7f3925673ead76009e292e38e571663b6fd29cc0
 
 interface ResultAllFamille{
   data: FamilleBackendData[];
+  message: string;
+}
+
+
+interface ResultAllIndicateur{
+  data: IndicateurBackendData[];
   message: string;
 }
 
@@ -123,12 +136,17 @@ export class DeclarerContratsComponent implements OnInit {
         //   this.indicateurBackendData = res.data;
         // })
 
+        familleCible = "A";
+
         this.Apostrophe(familleCible)
 
          console.log ('familleCible3: ', this.Chaine_T)
 
         this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
           this.indicateurBackendData = res.data;
+
+          console.log ('this.indicateurBackendData: ', this.indicateurBackendData )
+
         })
 
         // console.log ('familleCible: ', familleCible )

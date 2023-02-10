@@ -28,7 +28,7 @@ export class DeclarerContratsApiService {
 
 
 
-    // get all data indicateur_Famille
+    // getAllDataIndicateurFamille
 
     getAllDataIndicateurFamille(): Observable<any> {
       return this.http.get(`${this.baseURL}/identicateurs/indicateurFamille`)
@@ -40,7 +40,7 @@ export class DeclarerContratsApiService {
 
     getSociete(familleCible: any): Observable<any> {
   
-      console.log ('familleCible: ', familleCible );
+      console.log ('familleCible4: ', familleCible );
 
       return this.http.get(`${this.baseURL}/identicateurs/indicateur/${familleCible}`);
      }
