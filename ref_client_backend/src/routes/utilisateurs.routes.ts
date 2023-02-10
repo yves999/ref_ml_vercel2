@@ -1,0 +1,436 @@
+
+import { UtilisateursInfomation } from '@sharedModels/utilisateurs.models';
+import express, { Request, Response, Router } from 'express';
+import { QueryError, RowDataPacket } from 'mysql2';
+import { database } from '../databaseConnection';
+
+let router: Router = express.Router({ mergeParams: true });
+
+// get all data prenomNom
+
+// return this.http.get(`${this.baseURL}/utilisateurs/prenomNom`)
+
+router.get('/prenomNom', (request: Request, response: Response) => {
+
+  console.info(`[get]: prenomNom `);
+
+    let query = `select DISTINCT nom from utilisateurs order by nom`;
+
+     console.log ('query: ', query);
+
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+        console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
+        }
+        if (result.length == 0) {
+        console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
+        }
+
+
+        // console.log('data: ', result)
+
+        response.send({
+            message: `all fields of utilisateurs ${result} created`,
+            data: result
+        })
+
+    })
+
+});
+
+//get Prenom
+
+router.get('/prenom/:nomCible', (req, res) => {
+  
+  console.info(`[get]: Prenom `);
+
+              let nomCible = req.params.nomCible;
+
+              let qr = `select prenom from utilisateurs where nom = '${nomCible}' order by prenom`;
+
+               console.log( 'qr: ',qr)
+
+              database.query(qr, (err, result) => {
+
+                  if (err) { console.log(err); }
+                
+                  console.log('data: ', result);
+
+                  res.send(
+                      {
+                          message: 'get Prenom',
+                          data: result
+                      }
+                  )
+
+              });
+});
+
+
+
+//get Identifiant
+
+router.get('/prenomIdentifiant/:id', (req, res) => {
+   
+    // let prenomCible = req.params.prenomCible;
+
+
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: "    + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+    console.info(`[get]: Identifiant `);
+
+    let qr = `select prenom,identifiant from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
+
+     console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        if (err) { console.log(err); }
+          
+
+         console.log('data: ', result);
+
+        res.send(
+            {
+                message: 'get Identifiant',
+                data: result
+            }
+        )
+
+    });
+});
+
+
+
+
+//get Identifiant
+
+router.get('/prenomMotPasse/:id', (req, res) => {
+   
+    // let prenomCible = req.params.prenomCible;
+
+
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: "    + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+    console.info(`[get]: Identifiant `);
+
+    let qr = `select prenom,motDePasse from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
+
+     console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        if (err) { console.log(err); }
+          
+
+         console.log('data: ', result);
+
+        res.send(
+            {
+                message: 'get Identifiant',
+                data: result
+            }
+        )
+
+    });
+});
+
+
+
+//get Identifiant
+
+router.get('/prenomEmail/:id', (req, res) => {
+   
+    // let prenomCible = req.params.prenomCible;
+
+
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: "    + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+    console.info(`[get]: Identifiant `);
+
+    let qr = `select prenom,email from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
+
+     console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        if (err) { console.log(err); }
+          
+
+         console.log('data: ', result);
+
+        res.send(
+            {
+                message: 'get Identifiant',
+                data: result
+            }
+        )
+
+    });
+});
+
+
+//  compteurNomPrenom
+
+router.get('/compteurNomPrenom/:id', (req, res) => {
+
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: " + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: " + prenomCible); 
+
+    console.info(`[get]: compteurNomPrenom `);
+
+
+    let qr = `SELECT COUNT(*) AS Compteur FROM utilisateurs where nom = '${nomCible}' and prenom = '${prenomCible}'`
+
+   
+    console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+      
+        if (err) {
+            console.log(err, 'dberr');
+        }
+                   
+        console.log('data: ', result);
+
+       
+        res.send({
+                messages: 'compteur',
+                data:  result
+                 });
+        
+    });
+
+});
+
+
+
+
+
+// createDataUtilisateur
+
+router.post('/utilisateur', (req, res) => {
+
+    console.info(`[post]: create data utilisateur `);
+  
+    let Nom = req.body['selectedNom'];
+    let Prenom = req.body['selectedPrenom']; 
+    let Identifiant = req.body['selectedIdentifiant'];
+    let MotPasse = req.body['selectedMotPasse'];
+    let Email = req.body['selectedEmail'];
+
+   
+    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email) values('${Nom}','${Prenom}','${Identifiant}','${MotPasse}','${Email}')`;
+
+
+    
+    // let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email) values('${req.body['selectedNom']}','${req.body['selectedPrenom']}',
+    //              '${req.body['selectedIdentifiant']}','${req.body['selectedMotPasse']}','${req.body['selectedEmail']}')`;
+
+    console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        // console.log('Result:', result)
+
+        console.log('data: ', result);
+
+        res.send({
+            message: 'data utilisateur created',
+            data: result
+        });
+    });
+
+});
+
+
+//  updateDataUtilisateur
+
+router.put('/utilisateurUpdate/:id', (req, res) => { 
+
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: "    + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+    console.info(`[put]: updateDataUtilisateur `);
+    
+    let newNom = req.body['selectedNom'];
+    let newPrenom = req.body['selectedPrenom'];      
+    let newIdentifiant = req.body['selectedIdentifiant'];
+    let newMotPasse = req.body['selectedMotPasse'];
+    let newEmail = req.body['selectedEmail'];
+
+  
+    let qr = `UPDATE utilisateurs SET nom = '${newNom}',prenom = '${newPrenom}',identifiant = '${newIdentifiant}',motDePasse = '${newMotPasse}',       
+                 email = '${newEmail}'  WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
+   
+      console.log ( 'qr: ' , qr)
+
+     database.query(qr, (err, result) => {
+   
+           if (err) { console.log(err); }
+
+            console.log('data: ', result);
+   
+           res.send({
+               message: 'data utilisateur updated',
+               data: result
+           });
+       });
+   
+ });
+
+
+
+
+//deleteDataUtilisateur
+
+router.delete('/utilisateurDelete/:id', (req, res) => { 
+
+
+    console.info(`[delete]: Utilisateur`);
+
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: "    + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+
+    let qr = `DELETE FROM utilisateurs WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;
+
+      console.log('qr: ',qr);
+
+      database.query(qr, (err, result) => {
+    
+            if (err) { console.log(err); }
+    
+            res.send({
+                message: 'Utilisateur deleted',
+            });
+      });
+ 
+   });
+
+
+
+
+
+
+export { router as utilisateursRoutes };
+
+
+
+
+
+
+
+
+
+
+// import { UtilisateursInfomation } from '@sharedModels/utilisateurs.models';
+// import express, { Request, Response, Router } from 'express';
+// import { QueryError, RowDataPacket } from 'mysql2';
+// import { database } from '../databaseConnection';
+
+// let router: Router = express.Router({ mergeParams: true });
+
+
+
+// export { router as utilisateursRoutes };
