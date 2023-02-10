@@ -3,6 +3,15 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeclarerContratsApiService } from './declarer-contrats-api.service';
 
+
+
+
+
+interface FamilleBackendData {
+  IDIndicateur : number;
+  famille:string;
+}
+
 interface IndicateurBackendData {
   alertes: any;
   principaleAction: any;
@@ -14,21 +23,19 @@ interface IndicateurBackendData {
   presentationDuClient: any;
   contraintesDuClient: any;
   IDIndicateur : number;
+  // id : number;
   societe:string;
 }
 
-interface FamilleBackendData {
-  IDIndicateur : number;
-  famille:string;
-}
-
-interface ResultAllIndicateur{
-  data: IndicateurBackendData[];
-  message: string;
-}
 
 interface ResultAllFamille{
   data: FamilleBackendData[];
+  message: string;
+}
+
+
+interface ResultAllIndicateur{
+  data: IndicateurBackendData[];
   message: string;
 }
 
@@ -39,6 +46,8 @@ interface ResultAllFamille{
   templateUrl: './declarer-contrats.component.html',
   styleUrls: ['./declarer-contrats.component.scss']
 })
+
+
 export class DeclarerContratsComponent implements OnInit {
 
 
@@ -77,6 +86,7 @@ export class DeclarerContratsComponent implements OnInit {
     'selectedAlertes': new FormControl('', Validators.required),
     'selectedFiche': new FormControl('', Validators.required),
   });
+  
   selectedPresentationPartenaire_T: any;
   res: any;
   readDataContact: any;
@@ -89,9 +99,6 @@ export class DeclarerContratsComponent implements OnInit {
 
 
   ngOnInit(): void {
-
-
-
 
         let familleCible = this.indicateurForm.controls['familleSelect'].value
          console.log ('familleCible: ', familleCible )
@@ -111,12 +118,17 @@ export class DeclarerContratsComponent implements OnInit {
         //   this.indicateurBackendData = res.data;
         // })
 
+        familleCible = "A";
+
         this.Apostrophe(familleCible)
 
          console.log ('familleCible3: ', this.Chaine_T)
 
         this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
           this.indicateurBackendData = res.data;
+
+          console.log ('this.indicateurBackendData: ', this.indicateurBackendData )
+
         })
 
         // console.log ('familleCible: ', familleCible )

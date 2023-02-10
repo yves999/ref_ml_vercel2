@@ -15,6 +15,7 @@ import { suiviActionsRoutes } from './routes/suiviActions.routes';
 import { suiviActions2Routes } from './routes/suiviActions2.routes';
 import { syntheseServicesRoutes } from './routes/syntheseServices.routes';
 import { rechercheRoutes } from './routes/recherche.routes';
+import { utilisateursRoutes } from './routes/utilisateurs.routes';
 
 
 dotenv.config();
@@ -45,6 +46,7 @@ app.use('/contratSigneClient', contratSigneClientRoutes );
 app.use('/suiviActions', suiviActionsRoutes );
 app.use('/suiviActions2', suiviActions2Routes );
 app.use('/syntheseServices', syntheseServicesRoutes );
+app.use('/utilisateurs', utilisateursRoutes );
 
 
 app.listen(BACKEND_PORT, () => {
