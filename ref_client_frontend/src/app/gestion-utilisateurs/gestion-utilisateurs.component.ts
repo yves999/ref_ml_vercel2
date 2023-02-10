@@ -220,7 +220,6 @@ export class GestionUtilisateursComponent implements OnInit {
                this.Chaine_T5 = this.Chaine_T;
             
               // this.Apostrophe(nomCible_2)
-
               // console.log ('nomCible_2: ', this.Chaine_T)
 
 
