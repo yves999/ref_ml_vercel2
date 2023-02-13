@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DeclarerContratsApiService } from './declarer-contrats-api.service';
@@ -27,8 +26,6 @@ interface IndicateurBackendData {
   societe:string;
 }
 
-<<<<<<< HEAD
-
 // interface ActivityBackendData {
 //   Compteur: number;
 //   id : number;
@@ -43,8 +40,6 @@ interface FamilleBackendData {
   IDIndicateur : number;
   famille:string;
 }
-=======
->>>>>>> 7f3925673ead76009e292e38e571663b6fd29cc0
 
 interface ResultAllFamille{
   data: FamilleBackendData[];
