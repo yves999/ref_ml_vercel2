@@ -26,11 +26,11 @@ interface IndicateurBackendData {
   societe:string;
 }
 
-// interface ActivityBackendData {
-//   Compteur: number;
-//   id : number;
-//   nom:string;
-// }
+interface ActivityBackendData {
+  Compteur: number;
+  id : number;
+  nom:string;
+}
 
 
 
