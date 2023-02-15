@@ -93,6 +93,9 @@ export class GestionUtilisateursApiService {
        }
 
 
+       
+
+
 
         // createDataUtilisateur
 
@@ -129,6 +132,34 @@ export class GestionUtilisateursApiService {
         }
 
 
+       
+      //  compteurIdentifiant
+
+      compteurIdentifiant(identifiantCible: any): Observable<any> {
+          
+        console.log ('identifiantCible: ', identifiantCible);    
+
+        return this.http.get(`${this.baseURL}/utilisateurs/compteurIdentifiant/${identifiantCible}`);
+       
+      }
+
+
+      
+
+      //  compteurIdentifiantModif
+
+      compteurIdentifiantModif(nomCible: any,prenomCible: any,identifiantCible: any,motPasseCible: any): Observable<any> {
+          
+        console.log ('nomCibleModif: ', nomCible );
+
+        console.log ('prenomCibleModif: ', prenomCible );
+
+        console.log ('identifiantCibleModif: ', identifiantCible );
+
+        console.log ('motPasseCibleModif: ', motPasseCible );
+
+        return this.http.get(`${this.baseURL}/utilisateurs/compteurNomPrenomModif/${nomCible},${prenomCible},${identifiantCible},${motPasseCible}`);
+    }
 
 
 
@@ -146,16 +177,3 @@ export class GestionUtilisateursApiService {
 
 
 
-
-
-
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class GestionUtilisateursApiService {
-
-//   constructor() { }
-// }

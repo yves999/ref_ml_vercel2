@@ -121,7 +121,7 @@ router.get('/prenomIdentifiant/:id', (req, res) => {
 
 
 
-//get Identifiant
+//get MotPasse
 
 router.get('/prenomMotPasse/:id', (req, res) => {
    
@@ -147,7 +147,7 @@ router.get('/prenomMotPasse/:id', (req, res) => {
 
     console.log(" prenomCible: "    + prenomCible); 
 
-    console.info(`[get]: Identifiant `);
+    console.info(`[get]: MotPasse `);
 
     let qr = `select prenom,motDePasse from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
 
@@ -172,7 +172,7 @@ router.get('/prenomMotPasse/:id', (req, res) => {
 
 
 
-//get Identifiant
+//get Email
 
 router.get('/prenomEmail/:id', (req, res) => {
    
@@ -198,7 +198,7 @@ router.get('/prenomEmail/:id', (req, res) => {
 
     console.log(" prenomCible: "    + prenomCible); 
 
-    console.info(`[get]: Identifiant `);
+    console.info(`[get]: Email `);
 
     let qr = `select prenom,email from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
 
@@ -263,7 +263,7 @@ router.get('/compteurNomPrenom/:id', (req, res) => {
 
        
         res.send({
-                messages: 'compteur',
+                messages: 'compteurNomPrenom',
                 data:  result
                  });
         
@@ -273,6 +273,40 @@ router.get('/compteurNomPrenom/:id', (req, res) => {
 
 
 
+//  compteurIdentifiant
+
+
+router.get('/compteurIdentifiant/:id', (req, res) => {
+
+    let id = req.params.id;
+    
+
+    console.info(`[get]: compteurIdentifiant`);
+
+
+    let qr = `SELECT COUNT(*) AS Compteur FROM utilisateurs where Identifiant = '${id}'`
+
+   
+    console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+      
+        if (err) {
+            console.log(err, 'dberr');
+        }
+                   
+        console.log('data: ', result);
+
+       
+        res.send({
+                messages: 'compteurIdentifiant',
+                data:  result
+        });
+        
+   });
+ 
+
+});
 
 
 // createDataUtilisateur
@@ -406,10 +440,92 @@ router.delete('/utilisateurDelete/:id', (req, res) => {
             });
       });
  
-   });
+});
 
 
 
+//  compteurIdentifiantModif
+
+router.get('/compteurNomPrenomModif/:id', (req, res) => {
+
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+    let identifiantCible ='';
+    let motPasseCible ='';
+
+
+    indicateurId =  indicateurId  + ',';
+
+    console.info(`[get]: compteurIdentifiantModif`);
+
+
+    console.log("indicateurId: " + indicateurId); 
+
+    while (indicateurId[i] !== ',') {
+        nomCible = nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCibleModif: " + nomCible); 
+
+    let j = i + 1
+
+    while (indicateurId[j] !== ',') {
+        prenomCible = prenomCible + indicateurId[j];
+        j++;
+    }
+
+    console.log(" prenomCibleModif: " + prenomCible); 
+
+     let l = j + 1
+
+     while (indicateurId[l] !== ',') {
+        identifiantCible = identifiantCible + indicateurId[l];
+        l++;
+     }
+    
+    console.log(" identifiantCibleModif: " + identifiantCible); 
+
+
+     let m = l + 1
+
+     while (indicateurId[m] !== ',') {
+        motPasseCible = motPasseCible + indicateurId[m];
+        m++;
+     }
+    
+    console.log(" motPasseCibleModif: " + motPasseCible); 
+
+   
+ 
+
+    let qr = `SELECT COUNT(*) AS Compteur FROM utilisateurs where nom <> '${nomCible}' and prenom <> '${prenomCible}'
+           and Identifiant = '${identifiantCible}' `
+    
+    console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+      
+        if (err) {
+            console.log(err, 'dberr');
+        }
+                   
+        console.log('data: ', result);
+
+       
+        res.send({
+                messages: 'compteurIdentifiantModif',
+                data:  result
+                 });
+        
+    });
+
+});
+
+
+   
 
 
 

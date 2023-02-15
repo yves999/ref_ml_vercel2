@@ -402,25 +402,34 @@ export class GestionUtilisateursComponent implements OnInit {
         this.service.compteurNomPrenomCreate(this.Chaine_T1, this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
          this.prenomBackendData = res.data;
          if (res.data[0].Compteur === 0 ) {
+                this.service.compteurIdentifiant(this.Chaine_T3).subscribe((res: ResultAllPrenom) => {
+                           this.prenomBackendData = res.data;
+                           if (res.data[0].Compteur === 0 ) {
 
-              this.utilisateursForm.controls['selectedNom'].setValue(this.Chaine_T1);
-              this.utilisateursForm.controls['selectedPrenom'].setValue(this.Chaine_T2);
-              this.utilisateursForm.controls['selectedIdentifiant'].setValue(this.Chaine_T3);
-              this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T4);
-              this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T5);
+                                this.utilisateursForm.controls['selectedNom'].setValue(this.Chaine_T1);
+                                this.utilisateursForm.controls['selectedPrenom'].setValue(this.Chaine_T2);
+                                this.utilisateursForm.controls['selectedIdentifiant'].setValue(this.Chaine_T3);
+                                this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T4);
+                                this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T5);
 
-               this.successmsg = "L'utilisateur " + nomCible + " " + prenomCible + " " + " est  créé"
-               this.service.createDataUtilisateur(this.utilisateursForm.value).subscribe((res: ResultAllPrenom) => {
-                   this.onAnnuler();
-               })
-              //  this.onAnnuler();
-         }
-         else {  
-                this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé parce qu'il existe déjà !";
+                                  this.successmsg = "L'utilisateur " + nomCible + " " + prenomCible + " " + " est  créé"
+                                  this.service.createDataUtilisateur(this.utilisateursForm.value).subscribe((res: ResultAllPrenom) => {
+                                      this.onAnnuler();
+                                  })
+                            }
+                            else {  
+                                  this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé car son identifiant existe déjà !";
+                                  this.onAnnuler();
+                            }
+                });
+          }
+          else {  
+               this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé parce qu'il existe déjà !";
                 this.onAnnuler();
-         }
-   
+          }   
        });
+
+
      }
 
 
@@ -452,6 +461,8 @@ export class GestionUtilisateursComponent implements OnInit {
        
         let nom = this.utilisateursForm.controls['selectedNom'].value;
         let prenom = this.utilisateursForm.controls['selectedPrenom'].value;
+        let identifiant = this.utilisateursForm.controls['selectedIdentifiant'].value;
+        let motPasse = this.utilisateursForm.controls['selectedMotPasse'].value;
 
         this.Apostrophe(nom);
         nom = this.Chaine_T;
@@ -519,33 +530,71 @@ export class GestionUtilisateursComponent implements OnInit {
         this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T);
 
     
-        if  (oldNom != nom  && oldPrenom != prenom)
-        {
-                this.service.compteurNomPrenomCreate(nom,prenom).subscribe((res: ResultAllPrenom) => {
-                     this.prenomBackendData = res.data;
-    
-                      if (res.data[0].Compteur === 0 ) {
-                                this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
+        // if  (oldNom != nom  && oldPrenom != prenom) {
+        //         this.service.compteurNomPrenomCreate(nom,prenom).subscribe((res: ResultAllPrenom) => {
+        //              this.prenomBackendData = res.data;
+        //              if (res.data[0].Compteur === 0 ) {
+        //                         this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
+        //                             this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
+        //                             this.onAnnuler();
+        //                         });
+        //               }
+        //               else {
+        //                   this.errormsg =  "L'utilisateur " + nom_O + " " + prenom_O + " " + "ne peut pas être enregistré parce qu'il existe déjà !";
+        //                   this.onAnnuler();
+        //               }    
+        //         });
+        // }
+        // else {
+        //            this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
+        //                 this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
+        //                 this.onAnnuler();
+        //             })
+        // }
+
+
+     if  (oldNom != nom  && oldPrenom != prenom){
+          this.service.compteurNomPrenomCreate(nom,prenom).subscribe((res: ResultAllPrenom) => {
+               this.prenomBackendData = res.data;
+               if (res.data[0].Compteur === 0 ) {
+                     this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
+                        this.prenomBackendData = res.data;
+                        if (res.data[0].Compteur === 0) {
+                             this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
                                 this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                 this.onAnnuler();
-                            });
-                      }
-                      else {
-                          this.errormsg =  "L'utilisateur " + nom_O + " " + prenom_O + " " + "ne peut pas être enregistré parce qu'il existe déjà !";
-                          this.onAnnuler();
-                      }
-    
-                 });
-        }
-        else {
-                   this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
-                       this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
+                             });
+                         }
+                         else {  
+                            this.errormsg = " L'utilisateur " + nom_O + " " + prenom_O + " " +  " ne peut pas être enregistré car son identifiant existe déjà !";
+                             this.onAnnuler();
+                         }
+                      });    
+                }
+                else {  
+                        this.errormsg =  "L'utilisateur " + nom_O + " " + prenom_O + " " + "ne peut pas être enregistré parce qu'il existe déjà !";
                         this.onAnnuler();
-                   })
-        }
-        
-        
-     }
+                }
+           });
+    }
+    else {                  
+              this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
+                        this.prenomBackendData = res.data;
+                        if (res.data[0].Compteur === 0 ) {
+                             this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
+                                this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
+                                this.onAnnuler();
+                             });
+                         }
+                         else {  
+                            this.errormsg = " L'utilisateur " + nom_O + " " + prenom_O + " " +  " ne peut pas être enregistré car son identifiant existe déjà !";
+                             this.onAnnuler();
+                         }
+               });
+    }   
+ 
+            
+  }
     
 
       // onDelete(){

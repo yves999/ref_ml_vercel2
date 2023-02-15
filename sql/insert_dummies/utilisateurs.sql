@@ -69,29 +69,7 @@ INSERT INTO utilisateurs
     );
 
 
-    INSERT INTO utilisateurs
-    (
-        id,
-        nom,
-        prenom,
-        identifiant,
-        motDePasse,
-        email,
-        statut,
-        rEmail
-    )
-    VALUES
-    (
-        4,
-        'Février-sayde',
-        'Sandrine',
-        'sfe',
-        'sfe',
-        'sandrine.fevrier-sayde@pole-emploi.fr',
-        '2',
-        '1'
-    );
-
+   
 
      INSERT INTO utilisateurs
     (
