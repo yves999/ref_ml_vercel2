@@ -8,6 +8,7 @@ import { MenuApiService } from './menu-api.service';
 })
 export class MenuComponent implements OnInit {
 
+ num = 1;
 
   identifiantEdit:  any;
 
