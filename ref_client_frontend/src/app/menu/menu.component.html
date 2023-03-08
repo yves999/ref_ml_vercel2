@@ -15,7 +15,9 @@
    
       <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
 
-      <h1  color="blue">Référentiel 'Partenaires' ({{num}})</h1>
+      <!-- <h1  color="blue">Référentiel 'Partenaires' ({{num}})</h1> -->
+
+      <h1  color="blue">Référentiel 'Partenaires'</h1>
 
       <hr   width="500px;"   >
 
@@ -55,7 +57,7 @@
         <br> -->
  
 
-    <p *ngIf="statutBackendData === 1">
+    <!-- <p *ngIf="statutBackendData === 1">
           <button type="submit" class="link-button" (click)="onDeclarer()" >
              <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
           </button>
@@ -65,7 +67,22 @@
           <button class="link-button" routerLink="/declarer-contrats">
              <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
           </button>
-    </p>             
+    </p>              -->
+
+
+
+      <p *ngIf="statutBackendData[0].statut === 1">
+        <button type="submit" class="link-button" (click)="onDeclarer()" >
+          <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
+        </button>
+      </p>          
+
+      <p *ngIf="statutBackendData[0].statut === 2">
+        <button class="link-button" routerLink="/declarer-contrats">
+          <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
+        </button>
+      </p>             
+
 
   
 
