@@ -48,18 +48,15 @@
         </button>
         -->
 
-        <button class="link-button" routerLink="/declarer-contrats">
-          <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
-       </button>
+       
 
-
-    <p *ngIf="statutBackendData[0].statut === '1'">
+    <p *ngIf="this.statutBackendData[0].statut === 1">
           <button type="submit" class="link-button" (click)="onDeclarer()" >
              <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
           </button>
     </p>          
 
-    <p *ngIf="statutBackendData[0].statut === '2'">
+    <p *ngIf="this.statutBackendData[0].statut === 2">
           <button class="link-button" routerLink="/declarer-contrats">
              <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
           </button>
