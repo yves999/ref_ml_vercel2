@@ -62,8 +62,6 @@ import { IdentificationApiService } from './identification-api.service';
 
           console.log ('identifiantEdit: ', this.identifiantEdit);
       
-
-
           this.router.navigate(['/menu']);
         } else {
           this.errorMessage = `
