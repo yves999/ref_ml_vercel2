@@ -40,7 +40,22 @@
   }
 }
 
+.lien {
+   text-decoration: underline;
+   cursor: pointer;  
+}
+
 #pole-emploi-img {
   height: 4rem;
   width: auto;
 }
+
+.consultation {
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;  
+}
+
+
+

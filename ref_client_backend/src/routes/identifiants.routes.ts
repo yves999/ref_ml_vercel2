@@ -36,6 +36,42 @@ router.get('/utilisateurExists', (request: Request, response: Response) => {
 
 
 
+//getMotPasse
+
+router.get('/utilisateurMotPasse/:id', (req, res) => {
+   
+  let identifiantCible = req.params.id;
+
+  console.info(`[get]: getMotPasse `);
+
+  let qr = `select nom,prenom,identifiant,motDePasse,email from utilisateurs where identifiant = '${identifiantCible}' `;
+
+  console.log( 'qr: ',qr)
+
+  database.query(qr, (err, result) => {
+
+      if (err) { console.log(err); }
+       
+      console.log('data: ', result);
+
+      res.send(
+          {
+              message: 'getMotPasse',
+              data: result
+          }
+      )
+
+  });
+});
+
+
+
+
+
+
+
+
+
 
 
 export { router as identifiantsRoutes };

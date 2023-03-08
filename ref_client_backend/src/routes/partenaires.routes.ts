@@ -78,8 +78,6 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
   console.log( 'query: ',query )
   
 
-
-
   
   database.query(query, (error: QueryError, _: RowDataPacket) => {
    if (error) {
@@ -91,6 +89,38 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
  });
 
 });
+
+
+
+//getStatut
+
+router.get('/statut/:identifiantCible', (req, res) => {
+  
+  console.info(`[get]: Statut `);
+
+  let identifiantCible = req.params.identifiantCible;
+
+  let qr = `select statut from utilisateurs where identifiant = '${identifiantCible}' `;
+
+   console.log( 'qr: ',qr)
+
+  database.query(qr, (err, result) => {
+
+      if (err) { console.log(err); }
+      
+      console.log('data: ', result);
+
+      res.send(
+          {
+              message: 'get Statut',
+              data: result
+          }
+      )
+
+  });
+});
+
+
 
 
 export { router as partenairesRoutes };

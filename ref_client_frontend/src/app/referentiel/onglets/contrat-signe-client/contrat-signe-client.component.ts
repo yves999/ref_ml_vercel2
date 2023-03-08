@@ -39,6 +39,10 @@ export class ContratSigneClientComponent implements OnInit {
   I: number = 0;
   J: number = 0;
 
+  identifiantEdit:  any;
+  statutBackendData: any[] =[];
+
+
   constructor(private contratSigneClientApiService: ContratSigneClientApiService,
     private referentielInternalService: ReferentielInternalService,
     private formBuilder: FormBuilder,private router: Router) {
@@ -74,6 +78,18 @@ export class ContratSigneClientComponent implements OnInit {
 
 
   ngOnInit(): void {
+
+    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+    console.log ('identifiantEdit: ', this.identifiantEdit);
+
+    this.contratSigneClientApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
+      this.statutBackendData = res.data;
+
+      console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+
+    })
   
     let contratSigneClientData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
@@ -101,9 +117,12 @@ export class ContratSigneClientComponent implements OnInit {
 
  }
 
-
-
  addNewEmptyRowToTable(): void {
+  alert( " Bouton 'Créer un enregistrement' Inactif ");
+}
+
+
+ addNewEmptyRowToTable2(): void {
  
 
   let newEmptyContratSigneClient: ContratSigneClientOfTable = {
@@ -191,19 +210,23 @@ export class ContratSigneClientComponent implements OnInit {
       });
     }
 
+  onClickEditContratSigneClient() {
+      alert( " Bouton 'Editer l'enregistrement' Inactif ");
+    }  
+  
    
-  onClickEditContratSigneClient(clickedContratSigneClient: ContratSigneClientOfTable): void {
+  onClickEditContratSigneClient2(clickedContratSigneClient: ContratSigneClientOfTable): void {
     this.selectedContratSigneClientId = clickedContratSigneClient.id;
     this.bondValuesOfContratSigneClientToForm(clickedContratSigneClient);  
   }
 
-
-
   
+ onClickDeleteContratSigneClient() {
+  alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
+} 
 
-  onClickDeleteContratSigneClient(clickedContratSigneClient: ContratSigneClientOfTable): void {
-
-   
+  onClickDeleteContratSigneClient2(clickedContratSigneClient: ContratSigneClientOfTable): void {
+  
     if (confirm("Confirmez-vous la suppression ?")) {
 
 

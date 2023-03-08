@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MenuApiService } from './menu-api.service';
 
 @Component({
   selector: 'app-menu',
@@ -7,9 +8,45 @@ import { Component, OnInit } from '@angular/core';
 })
 export class MenuComponent implements OnInit {
 
-  constructor() { }
+
+  identifiantEdit:  any;
+
+  statutBackendData: any[] =[];
+
+
+  // constructor() { }
+
+
+  constructor(private service: MenuApiService) {}
 
   ngOnInit(): void {
-  }
+
+          this.identifiantEdit = localStorage.getItem('identifiantEdit');
+          console.log ('identifiantEdit: ', this.identifiantEdit);
+
+          this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+            this.statutBackendData = res.data;
+
+            console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+            console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+              
+            // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
+
+          })
+  
+   }
+   
+
+   onDeclarer() {
+        alert( " Bouton 'Déclarer un contrat de service' Inactif ");
+        // return;
+   }
+
+  
+   onGerer() {
+    alert( " Bouton 'Gérer le référentiel des activités' Inactif  ");
+   }
+
 
 }

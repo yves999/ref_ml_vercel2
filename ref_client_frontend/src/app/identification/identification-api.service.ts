@@ -44,4 +44,36 @@ export class IdentificationApiService {
       })
     )
   }
+
+
+
+    // getMotPasse
+
+    getMotPasse(identifiantCible: any): Observable<any> {
+      
+      console.log ('identifiantCible: ', identifiantCible );
+
+      return this.http.get(`${this.baseURL}/identifiants/utilisateurMotPasse/${identifiantCible}`);
+
+    }
+
+ 
+
+    // sendMail
+
+    sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
+          
+            console.log ('expediteurCibleSendMail: ', expediteurCible );
+
+            console.log ('destinataireCibleSendMail: ', destinataireCible );
+
+            console.log ('sujetCibleSendMail: ', sujetCible);
+
+            console.log ('messageCibleSendMail: ', messageCible );
+
+            return this.http.get(`${this.baseURL}/identifiants/utilisateurSendMail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`);
+
+    }
+
+
 }

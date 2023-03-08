@@ -120,6 +120,46 @@
                 <td  width='200'> <label >Email (*)</label></td>
                 <td  width='200'>  <input type="text" size="100"  formControlName="selectedEmail"   placeholder="Email (*)"> </td>
               </tr>
+              <tr>
+                <td width= '400' >&nbsp;</td>
+              </tr>
+              <tr>
+                <td width= '400' >&nbsp;</td>
+              </tr>
+              <tr>
+                <td width= '400' >&nbsp;</td>
+              </tr>
+              <tr>
+                <td width= '400' >&nbsp;</td>
+              </tr>
+              <tr>
+
+
+                <!--      <mat-checkbox class="col-sm-12 droite" formControlName="faxInMailCheck" labelPosition="before" id="{{faxInMailCheck}}"       
+                          (change)="setUsagersView()" title="{{faxInMailTooltip}}">{{faxInMailLabel}}&nbsp;&nbsp;</mat-checkbox> -->
+
+
+
+<!-- 
+                <td width= '600' >&nbsp;</td>
+                <td width= '200' >
+                  <mat-checkbox  formControlName="selectedAdministrateur" labelPosition="before" >Administrateur</mat-checkbox>
+                </td> -->
+
+
+                <td width= '600' >&nbsp;</td>
+                <td  width='200'> <label>Catégorie d'utilisateur (*)</label></td>
+
+                <!-- <td  width='200'>  <input type="checkbox" size="100"  formControlName="selectedAdministrateur" checked> </td> -->
+
+                <td  width='200'>  <input type="number" size="4"  formControlName="selectedUtilisateur" placeholder="Catégorie d'utilisateur (*)" > 
+                  <b>&nbsp; &nbsp;  Usager : 1 ou Administrateur : 2</b> 
+                </td>
+                 
+                <!-- <td  width='200'> <b>Usager : 1 ou Administrateur : 2</b></td> -->
+
+
+              </tr>
           </table>
 
           <BR>
@@ -129,8 +169,7 @@
           <BR>
         
             <div class=text-center> 
-        
-        
+                
               <button type="submit" class="bouton" (click)="onDelete()" >Suppression </button>  
                 
               &nbsp;
@@ -148,8 +187,7 @@
               &nbsp;
         
               <button routerLink="/menu" class="bouton" >Retour </button>      
-        
-                
+                        
                    
             </div>
 

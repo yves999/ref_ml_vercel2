@@ -427,7 +427,7 @@ export class DeclarerContratsComponent implements OnInit {
 
  
 
-      this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
+               this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
 
                   console.log("indicateurCible_getindicateursId: ",indicateurCible);
 
@@ -480,7 +480,7 @@ export class DeclarerContratsComponent implements OnInit {
                     });
 
                   })
-         })
+               })
 
 
 

@@ -14,6 +14,19 @@ import { IdentificationApiService } from './identification-api.service';
 })
 
  export class IdentificationComponent implements OnInit {
+  
+   mailHost: string = 'vipsmtphub2.sip91.pole-emploi.intra';
+   mailPort: string = '25';
+
+   expediteur: string = "Ref_Client@pole-emploi.fr";
+   destinataire: string = " ";   
+   sujet: string = "Votre mot de passe oublié";
+   message: string = " ";
+
+   identifiantEdit:  any;
+
+   
+   
 
   identificationInformation: IdentificationInfomation;
   errorMessage: string;
@@ -41,6 +54,16 @@ import { IdentificationApiService } from './identification-api.service';
       this.service.checkUtilisateurExistance(this.utilisateurForm.value)
         .subscribe((utilisateurExists: Boolean) => {
         if (utilisateurExists) {
+
+          localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value);   
+
+          this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+
+          console.log ('identifiantEdit: ', this.identifiantEdit);
+      
+
+
           this.router.navigate(['/menu']);
         } else {
           this.errorMessage = `
@@ -56,5 +79,52 @@ import { IdentificationApiService } from './identification-api.service';
         this.utilisateurForm.reset();
       }
     }
+
+    onMotPasseOublie() {
+
+            this.service.getMotPasse(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => { 
+                                
+                console.log ('res.data[0].nom: ', res.data[0].nom);     
+                console.log ('res.data[0].prenom: ', res.data[0].prenom); 
+                console.log ('res.data[0].identifiant: ', res.data[0].identifiant); 
+                console.log ('res.data[0].motDePasse: ', res.data[0].motDePasse); 
+                console.log ('res.data[0].email: ', res.data[0].email);    
+                
+               
+
+                this.destinataire = res.data[0].email;
+
+                console.log ('this.destinataire: ', this.destinataire);
+
+                this.message = "Bonjour,"+ "\n" + "\n" + "\n"
+                +"Comme promis, voici votre mot de passe oublié :"+"\n" + "\n" + "\n"
+                        "                         - Mot de passe : "+  res.data[0].motDePasse+ "\n" + "\n" + 
+                        "Cordialement, "+ "\n" +
+                        "L’équipe Relation Partenaire" 
+
+                this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message).subscribe((res: any) => {})
+
+                alert ("L'usager " + res.data[0].prenom + " " + res.data[0].nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
+                        "son mot de passe oublié.")
+            })
+
+    }
+
+
+       
+    consultationRefClient() {
+
+     
+
+      localStorage.setItem('identifiantEdit', 'a');   
+
+      this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+
+      console.log ('identifiantEdit: ', this.identifiantEdit);
+
+      this.router.navigate(['/menu']);
+    }
+
 
 }

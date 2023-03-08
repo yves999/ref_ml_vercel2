@@ -87,13 +87,13 @@ router.get('/prenomIdentifiant/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: "    + nomCible); 
+    console.log(" nomCible: " + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
+    console.log(" prenomCible: " + prenomCible); 
 
     console.info(`[get]: Identifiant `);
 
@@ -172,7 +172,7 @@ router.get('/prenomMotPasse/:id', (req, res) => {
 
 
 
-//get Email
+//getEmail
 
 router.get('/prenomEmail/:id', (req, res) => {
    
@@ -220,6 +220,56 @@ router.get('/prenomEmail/:id', (req, res) => {
 
     });
 });
+
+//getAdministrateur
+
+router.get('/prenomAdministrateur/:id', (req, res) => {
+   
+    // let prenomCible = req.params.prenomCible;
+
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: " + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+    console.info(`[get]: Email `);
+
+    let qr = `select prenom,statut from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
+
+     console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        if (err) { console.log(err); }
+          
+
+         console.log('data: ', result);
+
+        res.send(
+            {
+                message: 'get Identifiant',
+                data: result
+            }
+        )
+
+    });
+});
+
+
+
 
 
 //  compteurNomPrenom
@@ -311,7 +361,7 @@ router.get('/compteurIdentifiant/:id', (req, res) => {
 
 // createDataUtilisateur
 
-router.post('/utilisateur', (req, res) => {
+router.post('/utilisateurCreate', (req, res) => {
 
     console.info(`[post]: create data utilisateur `);
   
@@ -320,9 +370,12 @@ router.post('/utilisateur', (req, res) => {
     let Identifiant = req.body['selectedIdentifiant'];
     let MotPasse = req.body['selectedMotPasse'];
     let Email = req.body['selectedEmail'];
+    let Statut = req.body['selectedUtilisateur'];
 
+    
    
-    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email) values('${Nom}','${Prenom}','${Identifiant}','${MotPasse}','${Email}')`;
+    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email,statut) values('${Nom}','${Prenom}',
+                                  '${Identifiant}','${MotPasse}','${Email}','${Statut}')`;
 
 
     
@@ -376,10 +429,11 @@ router.put('/utilisateurUpdate/:id', (req, res) => {
     let newIdentifiant = req.body['selectedIdentifiant'];
     let newMotPasse = req.body['selectedMotPasse'];
     let newEmail = req.body['selectedEmail'];
+    let newStatut = req.body['selectedUtilisateur'];
 
   
     let qr = `UPDATE utilisateurs SET nom = '${newNom}',prenom = '${newPrenom}',identifiant = '${newIdentifiant}',motDePasse = '${newMotPasse}',       
-                 email = '${newEmail}'  WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
+                 email = '${newEmail}',statut = '${newStatut}'  WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
    
       console.log ( 'qr: ' , qr)
 
@@ -526,6 +580,12 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
 
 
    
+
+
+
+
+
+
 
 
 

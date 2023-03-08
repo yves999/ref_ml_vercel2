@@ -5,6 +5,6 @@ export interface UtilisateursInfomation {
   identifiant: string;
   motDePasse: string;
   email: string;
-  statut: string;
-  rEmail: string;
+  statut: number;
+  rEmail: number;
 }

@@ -366,16 +366,32 @@
               <div
                 class="buttons-on-not-click"
                 *ngIf="suiviactions.id!==selectedSuiviActionsId">
-                <button
+                <button *ngIf="statutBackendData[0].statut === 1"
                   class="table-button delete-button"
                   aria-label="Delete SuiviActions Button"
-                  (click)="onClickDeleteSuiviActions(suiviactions)">
+                  (click)="onClickDeleteSuiviActions()">
                   <mat-icon>delete</mat-icon> 
                 </button>
-                <button
+                <button *ngIf="statutBackendData[0].statut === 1"
                   class="table-button edit-button"
                   aria-label="Edit SuiviActions Button"
-                  (click)="onClickEditSuiviActions(suiviactions)">
+                  (click)="onClickEditSuiviActions()">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </div> 
+              <div
+                class="buttons-on-not-click"
+                *ngIf="suiviactions.id!==selectedSuiviActionsId">
+                <button *ngIf="statutBackendData[0].statut === 2"
+                  class="table-button delete-button"
+                  aria-label="Delete SuiviActions Button"
+                  (click)="onClickDeleteSuiviActions2(suiviactions)">
+                  <mat-icon>delete</mat-icon> 
+                </button>
+                <button *ngIf="statutBackendData[0].statut === 2"
+                  class="table-button edit-button"
+                  aria-label="Edit SuiviActions Button"
+                  (click)="onClickEditSuiviActions2(suiviactions)">
                   <mat-icon>edit</mat-icon>
                 </button>
               </div> 
@@ -391,10 +407,17 @@
   </form>
 
 
-  <button
+  <button *ngIf="statutBackendData[0].statut === 1"
         class="table-button edit-button"
         aria-label="Edit SuiviActions Button"
         (click)="addNewEmptyRowToTable()">
+        <mat-icon>add</mat-icon>
+  </button>
+
+  <button *ngIf="statutBackendData[0].statut === 2"
+        class="table-button edit-button"
+        aria-label="Edit SuiviActions Button"
+        (click)="addNewEmptyRowToTable2()">
         <mat-icon>add</mat-icon>
   </button>
 

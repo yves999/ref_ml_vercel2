@@ -2,6 +2,13 @@
 <div class="identification-container">
 
     <div align="right"> <h2> Identification </h2> </div> 
+
+    <br>
+
+    <div align="left">
+      <span  class="consultation" (click)="consultationRefClient()"><b>Consultation du site 'Ref_Client'</b></span>
+  </div>
+  
     
       <!-- TODO: Add Bootstrap -->
     <div
@@ -28,8 +35,11 @@
    
       <!-- <hr   width="500px;"  color="black;"  size="1"> -->
 
-      <br>
-      <br>
+      <!-- <br>
+      <br> -->
+
+      
+
 
       <p>Entrez votre identifiant et votre mot de passe</p>
 
@@ -45,7 +55,9 @@
         formControlName="motDePasse"
         placeholder="Entrer votre mot de passe">
 
-      <a routerLink="/menu" id="oublie">Mot de passe oublié</a>
+      <!-- <a routerLink="/menu" id="oublie">Mot de passe oublié</a>  -->
+
+      <span class="lien" (click)="onMotPasseOublie()">Mot de passe oublié </span> 
 
       <div class="buttons">
         <button

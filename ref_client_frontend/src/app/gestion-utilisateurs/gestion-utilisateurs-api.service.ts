@@ -9,6 +9,8 @@ import { ApiResponse } from '@sharedModels/api.models';
 @Injectable({
   providedIn: 'root'
 })
+
+
 export class GestionUtilisateursApiService {
 
   service: any;
@@ -80,8 +82,20 @@ export class GestionUtilisateursApiService {
 
      }
 
+// getAdministrateur
 
-      //  compteurNomPrenom
+getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
+      
+  console.log ('nomCible: ', nomCible );
+
+  console.log ('prenomCible: ', prenomCible );
+
+  return this.http.get(`${this.baseURL}/utilisateurs/prenomAdministrateur/${nomCible},${prenomCible}`);
+
+ }
+
+
+ // compteurNomPrenom
 
       compteurNomPrenomCreate(nomCible: any,prenomCible: any): Observable<any> {
           
@@ -97,16 +111,16 @@ export class GestionUtilisateursApiService {
 
 
 
-        // createDataUtilisateur
+   // createDataUtilisateur
 
           createDataUtilisateur(data: any): Observable<any> {
 
-            return this.http.post(`${this.baseURL}/utilisateurs/utilisateur`, data);
+            return this.http.post(`${this.baseURL}/utilisateurs/utilisateurCreate`, data);
 
           } 
 
 
-        // updateDataUtilisateur
+    // updateDataUtilisateur
         
         updateDataUtilisateur(data: any, nomCible: any,prenomCible: any): Observable<any> {
 

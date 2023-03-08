@@ -48,6 +48,7 @@ export class ReferentielInternalService {
 
   private selectedSocieteIdSource = new BehaviorSubject<number>(((localStorage.getItem('positionArbo') === '0') || (localStorage.getItem('positionArbo') === '') || (localStorage.getItem('positionArbo')) === null || (localStorage.getItem('positionArbo')) === undefined)? 1 : parseInt(localStorage.getItem('positionArbo')!,10));
 
+  
 
   selectedSocieteId$ = this.selectedSocieteIdSource.asObservable();
 

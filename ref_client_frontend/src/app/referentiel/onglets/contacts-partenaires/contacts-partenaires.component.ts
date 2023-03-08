@@ -33,6 +33,10 @@ T_probleme: string = "";
   J: number = 0;
 
 
+  identifiantEdit:  any;
+
+  statutBackendData: any[] =[];
+
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
@@ -44,6 +48,7 @@ T_probleme: string = "";
   contactsData: ContactPartenaireOfTable[];
   editingContractForm: FormGroup;
   contactsPartenairesService: any
+  service: any;
 
   constructor(
     private contactsPartenairesApiService: ContactsPartenairesApiService,
@@ -88,6 +93,22 @@ T_probleme: string = "";
 
   ngOnInit(): void {
 
+
+    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+    console.log ('identifiantEdit: ', this.identifiantEdit);
+
+    this.contactsPartenairesApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
+      this.statutBackendData = res.data;
+
+      console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+
+    })
+
+
+
+
     let contactsData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
         this.contactsPartenairesApiService.getContactsOfSociete(selectedSocieteId).pipe(
@@ -110,12 +131,13 @@ T_probleme: string = "";
     });
 
   
-
-
-
   }
 
-  onClickDeleteContact(clickedContact: ContactPartenaireOfTable): void {
+  onClickDeleteContact() {
+    alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
+  }  
+
+  onClickDeleteContact2(clickedContact: ContactPartenaireOfTable): void {
     if (confirm("Confirmez-vous la suppression ?")) {
       // Remove the contact from the UI
 
@@ -136,11 +158,16 @@ T_probleme: string = "";
     }
   }
 
-  onClickEditContact(clickedContact: ContactPartenaireOfTable): void {
+  onClickEditContact() {
+    alert( " Bouton 'Editer l'enregistrement' Inactif ");
+  }  
+
+
+  onClickEditContact2(clickedContact: ContactPartenaireOfTable): void {
     this.selectedContactId = clickedContact.id;
-    this.bondValuesOfContactToForm(clickedContact);
-    
+    this.bondValuesOfContactToForm(clickedContact);    
   }
+
 
   bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {
     this.contactFormAttributes.forEach((attribute: string) => {
@@ -335,9 +362,15 @@ T_probleme: string = "";
       }
     ).id
     return maxContactId;
+    
   }
 
   addNewEmptyRowToTable(): void {
+    alert( " Bouton 'Créer un enregistrement' Inactif ");
+  }
+
+
+  addNewEmptyRowToTable2(): void {
     let newEmptyContact: ContactPartenaireOfTable = {
       "nom": "",
       "prenom": "",

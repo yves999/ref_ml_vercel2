@@ -208,16 +208,32 @@
           <div
             class="buttons-on-not-click"
             *ngIf="suivi.id !== selectedSuiviId">
-            <button
+            <button *ngIf="statutBackendData[0].statut === 1"
               class="table-button delete-button"
               aria-label="Delete Suivi Button"
-              (click)="onClickDeleteSuivi(suivi)">
+              (click)="onClickDeleteSuivi()">
               <mat-icon>delete</mat-icon> 
             </button>
-            <button
+            <button *ngIf="statutBackendData[0].statut === 1"
               class="table-button edit-button"
               aria-label="Edit Suivi Button"
-              (click)="onClickEditSuivi(suivi)">
+              (click)="onClickEditSuivi()">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </div>
+          <div
+            class="buttons-on-not-click"
+            *ngIf="suivi.id !== selectedSuiviId">
+            <button *ngIf="statutBackendData[0].statut === 1"
+              class="table-button delete-button"
+              aria-label="Delete Suivi Button"
+              (click)="onClickDeleteSuivi2(suivi)">
+              <mat-icon>delete</mat-icon> 
+            </button>
+            <button *ngIf="statutBackendData[0].statut === 1"
+              class="table-button edit-button"
+              aria-label="Edit Suivi Button"
+              (click)="onClickEditSuivi2(suivi)">
               <mat-icon>edit</mat-icon>
             </button>
           </div>
@@ -232,10 +248,16 @@
 
 </form>
 
-
-<button
+<button *ngIf="statutBackendData[0].statut === 1"
   class="table-button edit-button"
   aria-label="Edit Suivi Button"
   (click)="addNewEmptyRowToTable()">
+  <mat-icon>add</mat-icon>
+</button>
+
+<button *ngIf="statutBackendData[0].statut === 2"
+  class="table-button edit-button"
+  aria-label="Edit Suivi Button"
+  (click)="addNewEmptyRowToTable2()">
   <mat-icon>add</mat-icon>
 </button>

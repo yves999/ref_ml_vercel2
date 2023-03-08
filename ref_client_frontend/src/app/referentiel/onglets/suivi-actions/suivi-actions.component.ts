@@ -22,6 +22,10 @@ export class SuiviActionsComponent implements OnInit {
   I: number = 0;
   J: number = 0;
 
+  identifiantEdit:  any;
+  statutBackendData: any[] =[];
+
+
 
   
 T_origine: string = "";
@@ -101,6 +105,19 @@ T_verificationEfficacite: string = "";
 
 
   ngOnInit(): void {
+
+
+    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+    console.log ('identifiantEdit: ', this.identifiantEdit);
+
+    this.suiviActionsApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
+      this.statutBackendData = res.data;
+
+      console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+
+    })
   
     let suiviActionsData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
@@ -138,11 +155,13 @@ T_verificationEfficacite: string = "";
     this.editingSuiviActionsForm.controls['etat'].setValue(event.target.value);
   }
 
-    addNewEmptyRowToTable(): void {
- 
+   addNewEmptyRowToTable(): void {
+    alert( " Bouton 'Créer un enregistrement' Inactif ");
+  }
 
+    addNewEmptyRowToTable2(): void {
 
-      // origine: "",
+       // origine: "",
       // descriptionPhenomene: "",
       // actionProposee: "",
       // responsable: "",
@@ -232,14 +251,15 @@ T_verificationEfficacite: string = "";
     }
 
 
-
-   
-
-    onClickDeleteSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
-
-   
-      if (confirm("Confirmez-vous la suppression ?")) {
+    onClickDeleteSuiviActions() {
+      alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
+    } 
   
+   
+
+    onClickDeleteSuiviActions2(clickedSuiviActions: SuiviActionsOfTable): void {
+  
+      if (confirm("Confirmez-vous la suppression ?")) {  
   
         console.log("clickedSuiviActions: ", clickedSuiviActions);
         // Remove the suiviActions from the UI
@@ -263,8 +283,11 @@ T_verificationEfficacite: string = "";
       this.selectedSuiviActionsId = Infinity;
     }
     
+    onClickEditSuiviActions() {
+      alert( " Bouton 'Editer l'enregistrement' Inactif ");
+    }
   
-    onClickEditSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
+    onClickEditSuiviActions2(clickedSuiviActions: SuiviActionsOfTable): void {
       this.selectedSuiviActionsId = clickedSuiviActions.id;
       this.bondValuesOfSuiviActionsToForm(clickedSuiviActions);  
     }

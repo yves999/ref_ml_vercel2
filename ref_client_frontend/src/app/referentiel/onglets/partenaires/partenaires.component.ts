@@ -47,6 +47,13 @@ export class PartenairesComponent implements OnInit {
   });
   router: any;
 
+
+  
+  identifiantEdit:  any;
+
+  statutBackendData: any[] =[];
+
+
   constructor(
     private service: PartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
@@ -67,14 +74,36 @@ export class PartenairesComponent implements OnInit {
     }
 
   ngOnInit(): void {
+
+
+    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+    console.log ('identifiantEdit: ', this.identifiantEdit);
+
+    this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+      this.statutBackendData = res.data;
+
+      console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+        
+      // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
+
+    })
+
+
+
+
     
-
-
+    
     let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
             this.service.getPartenaireInfomation(selectedSocieteId)       
       )
+    
     );
+
+
+
 
 
     // console.log ("ngoninit_selectedSocieteId:", selectedSocieteId)
@@ -104,10 +133,12 @@ export class PartenairesComponent implements OnInit {
 
 
   onClickSavePartenaire() {
-     console.log('Click')
+    alert( " Bouton 'Enregistrer la fiche' Inactif ");
+  }  
 
- 
 
+  onClickSavePartenaire2() {
+    
      console.log('presentationDuClient: ', this.partenaireForm.controls['presentationDuClient'].value) 
 
      this.T_presentationDuClient = this.partenaireForm.controls['presentationDuClient'].value;

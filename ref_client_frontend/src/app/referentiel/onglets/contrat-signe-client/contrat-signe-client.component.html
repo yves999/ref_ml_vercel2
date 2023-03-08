@@ -144,20 +144,36 @@
             <div
               class="buttons-on-not-click"
               *ngIf="contratsigneclient.id!==selectedContratSigneClientId">
-              <button
+              <button *ngIf="statutBackendData[0].statut === 1"
                 class="table-button delete-button"
                 aria-label="Delete ContratSigneClient Button"
-                (click)="onClickDeleteContratSigneClient(contratsigneclient)">
+                (click)="onClickDeleteContratSigneClient()">
                 <mat-icon>delete</mat-icon> 
               </button>
-              <button
+              <button *ngIf="statutBackendData[0].statut === 1"
                 class="table-button edit-button"
                 aria-label="Edit ContratSigneClient Button"
-                (click)="onClickEditContratSigneClient(contratsigneclient)">
+                (click)="onClickEditContratSigneClient()">
                 <mat-icon>edit</mat-icon>
               </button>
-            </div> 
-          </div> 
+            </div>    
+            <div
+                class="buttons-on-not-click"
+                *ngIf="contratsigneclient.id!==selectedContratSigneClientId">
+                <button *ngIf="statutBackendData[0].statut === 2"
+                  class="table-button delete-button"
+                  aria-label="Delete ContratSigneClient Button"
+                  (click)="onClickDeleteContratSigneClient2(contratsigneclient)">
+                  <mat-icon>delete</mat-icon> 
+                </button>
+                <button *ngIf="statutBackendData[0].statut === 2"
+                  class="table-button edit-button"
+                  aria-label="Edit ContratSigneClient Button"
+                  (click)="onClickEditContratSigneClient2(contratsigneclient)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+             </div>
+         </div> 
         </td>
       </ng-container>
   
@@ -168,10 +184,18 @@
   
   </form>
 
- <button
+  <button *ngIf="statutBackendData[0].statut === 1"
     class="table-button edit-button"
     aria-label="Edit ContratSigneClient Button"
     (click)="addNewEmptyRowToTable()">
+    <mat-icon>add</mat-icon>
+ </button>
+
+
+ <button *ngIf="statutBackendData[0].statut === 2"
+    class="table-button edit-button"
+    aria-label="Edit ContratSigneClient Button"
+    (click)="addNewEmptyRowToTable2()">
     <mat-icon>add</mat-icon>
  </button>
 

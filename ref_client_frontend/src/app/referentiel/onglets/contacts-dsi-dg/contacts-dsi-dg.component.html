@@ -198,16 +198,32 @@
             <div
               class="buttons-on-not-click"
               *ngIf="contact.id !== selectedContactId">
-              <button
+              <button *ngIf="statutBackendData[0].statut === 1"
                 class="table-button delete-button"
                 aria-label="Delete Contact Button"
-                (click)="onClickDeleteContact(contact)">
+                (click)="onClickDeleteContact()">
                 <mat-icon>delete</mat-icon>
               </button>
-              <button
+              <button *ngIf="statutBackendData[0].statut === 1"
                 class="table-button edit-button"
                 aria-label="Edit Contact Button"
-                (click)="onClickEditContact(contact)">
+                (click)="onClickEditContact()">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+            <div
+              class="buttons-on-not-click"
+              *ngIf="contact.id !== selectedContactId">
+              <button *ngIf="statutBackendData[0].statut === 2"
+                class="table-button delete-button"
+                aria-label="Delete Contact Button"
+                (click)="onClickDeleteContact2(contact)">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button *ngIf="statutBackendData[0].statut === 2"
+                class="table-button edit-button"
+                aria-label="Edit Contact Button"
+                (click)="onClickEditContact2(contact)">
                 <mat-icon>edit</mat-icon>
               </button>
             </div>
@@ -221,11 +237,19 @@
     </table>
   </form>
   
-  <button
+  <button *ngIf="statutBackendData[0].statut === 1"
     class="table-button edit-button"
     aria-label="Edit Contact Button"
     (click)="addNewEmptyRowToTable()">
     <mat-icon>add</mat-icon>
   </button>
+
+  <button *ngIf="statutBackendData[0].statut === 2"
+    class="table-button edit-button"
+    aria-label="Edit Contact Button"
+    (click)="addNewEmptyRowToTable2()">
+    <mat-icon>add</mat-icon>
+  </button>
+  
   
   

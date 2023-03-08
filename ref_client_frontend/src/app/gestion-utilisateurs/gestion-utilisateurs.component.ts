@@ -1,8 +1,5 @@
 
 
-
-
-
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { GestionUtilisateursApiService } from './gestion-utilisateurs-api.service';
@@ -45,6 +42,10 @@ interface ResultAllPrenom{
 
 export class GestionUtilisateursComponent implements OnInit {
 
+  mailHost: string = 'vipsmtphub2.sip91.pole-emploi.intra';
+  mailPort: string = '25';
+
+  
 
    a: boolean | undefined;
 
@@ -58,6 +59,8 @@ export class GestionUtilisateursComponent implements OnInit {
     nomBackendData: NomBackendData[] =[];
 
     prenomBackendData: PrenomBackendData[] =[];
+
+    prenomBackendData2: PrenomBackendData[] =[];
 
 
   Chaine_T: string = "";
@@ -83,6 +86,7 @@ export class GestionUtilisateursComponent implements OnInit {
         'selectedIdentifiant': new FormControl('', Validators.required),
         'selectedMotPasse': new FormControl('', Validators.required),
         'selectedEmail': new FormControl('', Validators.required),
+        'selectedUtilisateur': new FormControl('', Validators.required),
       });
 
      constructor(private service: GestionUtilisateursApiService  ) {}
@@ -280,20 +284,34 @@ export class GestionUtilisateursComponent implements OnInit {
 
                   this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
                   
-              })
+                })
+
+
+
+                this.service.getAdministrateur(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                  this.prenomBackendData2 = res.data;
+                  console.log ('this.prenomBackendData: ', this.prenomBackendData2 );
+
+                  console.log ('(res.data[0].statut: ', (res.data[0].statut));
+
+                  console.log ('prenomBackendData2[0].statut: ', (this.prenomBackendData2[0].statut));
+
+                  console.log ('res.data[0].statut >=  1: ', (res.data[0].statut >=  "1"));
+
+                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+              
+                  this.utilisateursForm.controls['selectedUtilisateur'].setValue(res.data[0].statut);
+                  
+     
+                  this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+
+                  
+  })
+
 
                
 
 
-              //  this.service.getPrincipale(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-              //   // this.indicateurBackendData = res.data;
-              //   //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-              //   this.indicateurForm.controls['selectedPrincipale'].setValue(res.data[0].principaleAction);
-              // })
-
-
-
-              //  this.utilisateursForm.controls['prenomSelect'].setValue(prenomCible);
 
 
       }  
@@ -315,6 +333,9 @@ export class GestionUtilisateursComponent implements OnInit {
   this.utilisateursForm.controls['selectedIdentifiant'].setValue("");
   this.utilisateursForm.controls['selectedMotPasse'].setValue("");
   this.utilisateursForm.controls['selectedEmail'].setValue("");
+  this.utilisateursForm.controls['selectedUtilisateur'].setValue("");
+
+  //  this.utilisateursForm.reset();
 
 
   this.service.getAllDataPrenomNom().subscribe((res: ResultAllNom) => {
@@ -344,6 +365,12 @@ export class GestionUtilisateursComponent implements OnInit {
         let nomCible = this.utilisateursForm.controls['selectedNom'].value;
    
         let prenomCible = this.utilisateursForm.controls['selectedPrenom'].value;
+
+        let identifiant = this.utilisateursForm.controls['selectedIdentifiant'].value;
+   
+        let motPasse = this.utilisateursForm.controls['selectedMotPasse'].value;
+
+        let email = this.utilisateursForm.controls['selectedEmail'].value;
    
    
                if ((this.utilisateursForm.controls['selectedNom'].value ===  null) || (this.utilisateursForm.controls['selectedNom'].value ===  '') ) {
@@ -371,12 +398,22 @@ export class GestionUtilisateursComponent implements OnInit {
                  return;
                }
 
+            
                let emailCible = this.utilisateursForm.controls['selectedEmail'].value;     
        
                if (!(emailCible.includes("@"))) {
                       alert("Adresse 'email' incorrecte ! ");
                       return;
                }
+
+
+              //  console.log (' selectedUtilisateur22: ', this.utilisateursForm.controls['selectedUtilisateur'].value);
+
+              if ((this.utilisateursForm.controls['selectedUtilisateur'].value != 1) && (this.utilisateursForm.controls['selectedUtilisateur'].value != 2))  {
+                      alert( " La valeur de la catégorie d'utilisateur n'est ni 1 ni 2.");
+                      return;
+              }
+
 
                this.Apostrophe(this.utilisateursForm.controls['selectedNom'].value);
                this.Chaine_T1 = this.Chaine_T;
@@ -412,10 +449,15 @@ export class GestionUtilisateursComponent implements OnInit {
                                 this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T4);
                                 this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T5);
 
-                                  this.successmsg = "L'utilisateur " + nomCible + " " + prenomCible + " " + " est  créé"
-                                  this.service.createDataUtilisateur(this.utilisateursForm.value).subscribe((res: ResultAllPrenom) => {
+                                this.successmsg = "L'utilisateur " + nomCible + " " + prenomCible + " " + " est  créé"
+                                this.service.createDataUtilisateur(this.utilisateursForm.value).subscribe((res: ResultAllPrenom) => {
                                       this.onAnnuler();
-                                  })
+                                })
+
+                                 
+                                 alert ("L'usager " + nomCible + " " + prenomCible + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
+                                     "ses coordonnées personnelles d'identification du site 'Ref_Client '  (http://refcli.dgasi.pole-emploi.intra/Ref_client/#/PECH_).")
+
                             }
                             else {  
                                   this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé car son identifiant existe déjà !";
@@ -503,6 +545,12 @@ export class GestionUtilisateursComponent implements OnInit {
         if (!(emailCible.includes("@"))) {
                alert("Adresse 'email' incorrecte ! ");
                return;
+        }
+
+
+        if ((this.utilisateursForm.controls['selectedUtilisateur'].value != 1) && (this.utilisateursForm.controls['selectedUtilisateur'].value != 2))  {
+          alert( " La valeur de la catégorie d'utilisateur n'est ni 1 ni 2.");
+          return;
         }
        
         console.log ('nom: ', nom );
@@ -649,6 +697,12 @@ export class GestionUtilisateursComponent implements OnInit {
                alert("Adresse 'email' incorrecte ! ");
                return;
         }
+
+        if ((this.utilisateursForm.controls['selectedUtilisateur'].value != 1) && (this.utilisateursForm.controls['selectedUtilisateur'].value != 2))  {
+          alert( " La valeur de la catégorie d'utilisateur n'est ni 1 ni 2.");
+          return;
+        }
+       
 
 
     if (confirm("Confirmez-vous la suppression ?")) {

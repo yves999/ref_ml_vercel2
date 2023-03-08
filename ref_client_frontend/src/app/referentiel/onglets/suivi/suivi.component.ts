@@ -18,12 +18,17 @@ export class SuiviComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
-T_participants: string = "";
-T_participantsDSI: string = "";
-T_commentaires: string = "";
+  T_participants: string = "";
+  T_participantsDSI: string = "";
+  T_commentaires: string = "";
 
   I: number = 0;
   J: number = 0;
+
+
+  identifiantEdit:  any;
+  statutBackendData: any[] =[];
+
 
 
   selectedSocieteId: number = Infinity;
@@ -86,6 +91,20 @@ T_commentaires: string = "";
   }
 
   ngOnInit(): void {
+
+
+    
+  this.identifiantEdit = localStorage.getItem('identifiantEdit');
+  console.log ('identifiantEdit: ', this.identifiantEdit);
+
+  this.suiviApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
+    this.statutBackendData = res.data;
+
+    console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+    console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+
+  })
   
     let suiviData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
@@ -127,9 +146,15 @@ T_commentaires: string = "";
   }
 
 
-  addNewEmptyRowToTable(): void {
-    
 
+  
+ addNewEmptyRowToTable(): void {
+  alert( " Bouton 'Créer un enregistrement' Inactif ");
+ }
+
+
+  addNewEmptyRowToTable2(): void {
+    
     let newEmptySuivi: SuiviOfTable = {
       "date": "",
       "nature": "",
@@ -141,11 +166,6 @@ T_commentaires: string = "";
       "indicateurId": Number(this.selectedSocieteId),
       "isInDatabase": false,
     }
-
-
-    
-
-
     
     this.suiviData = [... this.suiviData, newEmptySuivi];
     this.selectedSuiviId = newEmptySuivi.id;
@@ -177,27 +197,31 @@ T_commentaires: string = "";
     });
   }
 
+  onClickEditSuivi() {
+    alert( " Bouton 'Editer l'enregistrement' Inactif ");
+  }  
 
-  onClickEditSuivi(clickedSuivi: SuiviOfTable): void {
+
+
+  onClickEditSuivi2(clickedSuivi: SuiviOfTable): void {
     this.selectedSuiviId = clickedSuivi.id;
     this.bondValuesOfSuiviToForm(clickedSuivi);  
   }
 
 
+  
+  onClickDeleteSuivi() {
+    alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
+  } 
 
 
-  onClickDeleteSuivi(clickedSuivi: SuiviOfTable): void {
-
-   
+  onClickDeleteSuivi2(clickedSuivi: SuiviOfTable): void {
+     
     if (confirm("Confirmez-vous la suppression ?")) {
-
 
       console.log(`clickedSuivi: `, clickedSuivi);
 
       console.log(`clickedSuivi.id: `, clickedSuivi.id);
-
-
-
 
       // Remove the suivi from the UI
       this.suiviData = this.suiviData.filter((suivi: SuiviOfTable) =>
