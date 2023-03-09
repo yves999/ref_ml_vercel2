@@ -34,21 +34,21 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
 // App routes
-app.use('/contactsPartenaires', contactsPartenairesRoutes );
-app.use('/contactsDsiDg', contactsDsiDgRoutes );
-app.use('/natureDeLaRencontre', natureDeLaRencontreRoutes);
-app.use('/identicateurs', identicateursRoutes );
-app.use('/identifiants', identifiantsRoutes );
-app.use('/partenaires', partenairesRoutes );
-app.use('/societes', societesRoutes );
-app.use('/recherche',rechercheRoutes );
-app.use('/suivi', suiviRoutes );
-app.use('/contratSigneClient', contratSigneClientRoutes );
-app.use('/suiviActions', suiviActionsRoutes );
-app.use('/suiviActions2', suiviActions2Routes );
-app.use('/syntheseServices', syntheseServicesRoutes );
-app.use('/utilisateurs', utilisateursRoutes );
-app.use('/menu', menuRoutes );
+app.use('/backend/contactsPartenaires', contactsPartenairesRoutes );
+app.use('/backend/contactsDsiDg', contactsDsiDgRoutes );
+app.use('/backend/natureDeLaRencontre', natureDeLaRencontreRoutes);
+app.use('/backend/identicateurs', identicateursRoutes );
+app.use('/backend/identifiants', identifiantsRoutes );
+app.use('/backend/partenaires', partenairesRoutes );
+app.use('/backend/societes', societesRoutes );
+app.use('/backend/recherche',rechercheRoutes );
+app.use('/backend/suivi', suiviRoutes );
+app.use('/backend/contratSigneClient', contratSigneClientRoutes );
+app.use('/backend/suiviActions', suiviActionsRoutes );
+app.use('/backend/suiviActions2', suiviActions2Routes );
+app.use('/backend/syntheseServices', syntheseServicesRoutes );
+app.use('/backend/utilisateurs', utilisateursRoutes );
+app.use('/backend/menu', menuRoutes );
 
 
 app.listen(BACKEND_PORT, () => {

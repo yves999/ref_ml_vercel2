@@ -26,7 +26,7 @@ export class ReferentielApiService {
     console.log('get arborescence data');
 
     return this.http.get<ApiResponse<Famille[]>>(
-      `${this.baseURL}/societes/societesParFamille`,
+      `${this.baseURL}/backend/societes/societesParFamille`,
     )
     .pipe(
         map(response => response.data),
@@ -39,7 +39,7 @@ export class ReferentielApiService {
 
   getSocietesParId(): Observable<SocietesParId> {
     return this.http.get<ApiResponse<SocietesParId>>(
-      `${this.baseURL}/societes/societesParId`,
+      `${this.baseURL}/backend/societes/societesParId`,
     )
       .pipe(
         map(response => response.data),

@@ -28,7 +28,7 @@ export class SuiviApiService {
 
   getSuiviInfomation(societeId: number): Observable<SuiviInfomation[]> {
        return this.http.get<ApiResponse<SuiviInfomation[]>>(
-        `${this.baseURL}/suivi/allFieldsOfSuivi/${societeId}`
+        `${this.baseURL}/backend/suivi/allFieldsOfSuivi/${societeId}`
       )
         .pipe(
           map(response => response.data),
@@ -42,7 +42,7 @@ export class SuiviApiService {
   createSuivi(newSuivi: SuiviInfomation): Observable<number> {
 
     return this.http.post<ApiResponse<CreatedSuiviOutput>>(
-      `${this.baseURL}/suivi`, newSuivi
+      `${this.baseURL}/backend/suivi`, newSuivi
     )
       .pipe(
         map(response => response.data.createdSuiviId),
@@ -57,7 +57,7 @@ export class SuiviApiService {
   
     deleteSuivi(suiviId: number): Observable<Object>  {
       return this.http.delete(
-        `${this.baseURL}/suivi/${suiviId}`
+        `${this.baseURL}/backend/suivi/${suiviId}`
       )
     }
 
@@ -70,14 +70,14 @@ export class SuiviApiService {
 
 
       return this.http.put(
-        `${this.baseURL}/suivi/${suiviId}`, updatedSuivi
+        `${this.baseURL}/backend/suivi/${suiviId}`, updatedSuivi
       )
     }
   
 
     getAllDataNatureDeLaRencontre(): Observable<any> {
 
-      return this.http.get(`${this.baseURL}/suivi/allFieldsNatureDeLaRencontre`)
+      return this.http.get(`${this.baseURL}/backend/suivi/allFieldsNatureDeLaRencontre`)
   
     }
 
@@ -88,7 +88,7 @@ export class SuiviApiService {
 
       console.log( 'identifiantgetStatut: ',identifiant)
       
-      return this.http.get(`${this.baseURL}/menu/statut/${identifiant}`)
+      return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
 
 

@@ -32,7 +32,7 @@ export class SuiviActionsApiService {
       console.log ("societeId: ", societeId)
 
        return this.http.get<ApiResponse<SuiviActionsInfomation[]>>(
-        `${this.baseURL}/suiviActions/allFieldsOfSuiviActions/${societeId}`
+        `${this.baseURL}/backend/suiviActions/allFieldsOfSuiviActions/${societeId}`
       )
         .pipe(
           map(response => response.data),
@@ -49,7 +49,7 @@ export class SuiviActionsApiService {
     console.log ("suiviActionsId: ", suiviActionsId)
 
     return this.http.delete(
-      `${this.baseURL}/suiviActions/${suiviActionsId}`
+      `${this.baseURL}/backend/suiviActions/${suiviActionsId}`
     )
   }
 
@@ -57,7 +57,7 @@ export class SuiviActionsApiService {
   createSuiviActions(newSuiviActions: SuiviActionsInfomation): Observable<number> {
 
     return this.http.post<ApiResponse<CreatedSuiviActionsOutput>>(
-      `${this.baseURL}/suiviActions`, newSuiviActions
+      `${this.baseURL}/backend/suiviActions`, newSuiviActions
     )
       .pipe(
         map(response => response.data.createdSuiviActionsId),
@@ -70,13 +70,13 @@ export class SuiviActionsApiService {
 
   updateSuiviActions(suiviActionsId: number, updatedSuiviActions: SuiviActionsInfomation): Observable<Object> {
     return this.http.put(
-      `${this.baseURL}/suiviActions/${suiviActionsId}`, updatedSuiviActions
+      `${this.baseURL}/backend/suiviActions/${suiviActionsId}`, updatedSuiviActions
     )
   }
 
   getAllDataEtat(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/suiviActions/allFieldsEtat`)
+    return this.http.get(`${this.baseURL}/backend/suiviActions/allFieldsEtat`)
 
   }
 
@@ -86,7 +86,7 @@ export class SuiviActionsApiService {
 
     console.log( 'identifiantgetStatut: ',identifiant)
     
-    return this.http.get(`${this.baseURL}/menu/statut/${identifiant}`)
+    return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
   }
 
 

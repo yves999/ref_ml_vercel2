@@ -24,7 +24,7 @@ export class ContactsDsiDgApiService {
 
    getContactsOfSociete(societeId: number): Observable<ContactPartenaire[]> {
         return this.http.get<ApiResponse<ContactPartenaire[]>>(
-          `${this.baseURL}/contactsDsiDg/contactsOfSociete/${societeId}`
+          `${this.baseURL}/backend/contactsDsiDg/contactsOfSociete/${societeId}`
         )
           .pipe(
             map(response => response.data),
@@ -37,19 +37,19 @@ export class ContactsDsiDgApiService {
 
     deleteContact(contactId: number): Observable<Object>  {
       return this.http.delete(
-        `${this.baseURL}/contactsDsiDg/${contactId}`
+        `${this.baseURL}/backend/contactsDsiDg/${contactId}`
       )
     }
 
     updateContact(contactId: number, updatedContact: ContactPartenaire): Observable<Object> {
       return this.http.put(
-        `${this.baseURL}/contactsDsiDg/${contactId}`, updatedContact
+        `${this.baseURL}/backend/contactsDsiDg/${contactId}`, updatedContact
       )
     }
   
     createContact(newContact: ContactPartenaire): Observable<number> {
       return this.http.post<ApiResponse<CreatedContactPartenaireOutput>>(
-        `${this.baseURL}/contactsDsiDg`, newContact
+        `${this.baseURL}/backend/contactsDsiDg`, newContact
       )
         .pipe(
           map(response => response.data.createdContactId),
@@ -68,7 +68,7 @@ export class ContactsDsiDgApiService {
 
       console.log( 'identifiantgetStatut: ',identifiant)
       
-      return this.http.get(`${this.baseURL}/menu/statut/${identifiant}`)
+      return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
 
 

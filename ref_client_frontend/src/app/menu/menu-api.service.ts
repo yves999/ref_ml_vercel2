@@ -28,7 +28,7 @@ export class MenuApiService {
         console.log( 'identifiantgetStatut: ',identifiant)
 
 
-        return this.http.get(`${this.baseURL}/menu/statut/${identifiant}`)
+        return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
       }
 
 

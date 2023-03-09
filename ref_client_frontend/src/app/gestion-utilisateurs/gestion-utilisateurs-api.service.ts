@@ -29,7 +29,7 @@ export class GestionUtilisateursApiService {
     // get all data prenomNom
 
       getAllDataPrenomNom(): Observable<any> {
-        return this.http.get(`${this.baseURL}/utilisateurs/prenomNom`)
+        return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomNom`)
       }
 
 
@@ -38,7 +38,7 @@ export class GestionUtilisateursApiService {
      getPrenom(nomCible: any): Observable<any> {
       
         console.log ('nomCible3: ', nomCible );
-         return this.http.get(`${this.baseURL}/utilisateurs/prenom/${nomCible}`);
+         return this.http.get(`${this.baseURL}/backend/utilisateurs/prenom/${nomCible}`);
 
       }
 
@@ -51,7 +51,7 @@ export class GestionUtilisateursApiService {
 
        console.log ('prenomCible_getIdentifiant: ', prenomCible );
 
-      return this.http.get(`${this.baseURL}/utilisateurs/prenomIdentifiant/${nomCible},${prenomCible}`);
+      return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomIdentifiant/${nomCible},${prenomCible}`);
    
     }
 
@@ -64,7 +64,7 @@ export class GestionUtilisateursApiService {
 
           console.log ('prenomCible: ', prenomCible );
 
-          return this.http.get(`${this.baseURL}/utilisateurs/prenomMotPasse/${nomCible},${prenomCible}`);
+          return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomMotPasse/${nomCible},${prenomCible}`);
   
     }
 
@@ -78,7 +78,7 @@ export class GestionUtilisateursApiService {
 
       console.log ('prenomCible: ', prenomCible );
 
-      return this.http.get(`${this.baseURL}/utilisateurs/prenomEmail/${nomCible},${prenomCible}`);
+      return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomEmail/${nomCible},${prenomCible}`);
 
      }
 
@@ -90,7 +90,7 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
 
   console.log ('prenomCible: ', prenomCible );
 
-  return this.http.get(`${this.baseURL}/utilisateurs/prenomAdministrateur/${nomCible},${prenomCible}`);
+  return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomAdministrateur/${nomCible},${prenomCible}`);
 
  }
 
@@ -103,7 +103,7 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
 
          console.log ('prenomCible: ', prenomCible );
 
-         return this.http.get(`${this.baseURL}/utilisateurs/compteurNomPrenom/${nomCible},${prenomCible}`);
+         return this.http.get(`${this.baseURL}/backend/utilisateurs/compteurNomPrenom/${nomCible},${prenomCible}`);
        }
 
 
@@ -115,7 +115,7 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
 
           createDataUtilisateur(data: any): Observable<any> {
 
-            return this.http.post(`${this.baseURL}/utilisateurs/utilisateurCreate`, data);
+            return this.http.post(`${this.baseURL}/backend/utilisateurs/utilisateurCreate`, data);
 
           } 
 
@@ -128,7 +128,7 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
 
               console.log ('prenomCible: ', prenomCible );
 
-              return this.http.put(`${this.baseURL}/utilisateurs/utilisateurUpdate/${nomCible},${prenomCible}`, data);
+              return this.http.put(`${this.baseURL}/backend/utilisateurs/utilisateurUpdate/${nomCible},${prenomCible}`, data);
 
         }
 
@@ -141,7 +141,7 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
 
           console.log ('prenomCible: ', prenomCible );
 
-          return this.http.delete(`${this.baseURL}/utilisateurs/utilisateurDelete/${nomCible},${prenomCible}`);
+          return this.http.delete(`${this.baseURL}/backend/utilisateurs/utilisateurDelete/${nomCible},${prenomCible}`);
 
         }
 
@@ -153,7 +153,7 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
           
         console.log ('identifiantCible: ', identifiantCible);    
 
-        return this.http.get(`${this.baseURL}/utilisateurs/compteurIdentifiant/${identifiantCible}`);
+        return this.http.get(`${this.baseURL}/backend/utilisateurs/compteurIdentifiant/${identifiantCible}`);
        
       }
 
@@ -172,7 +172,7 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
 
         console.log ('motPasseCibleModif: ', motPasseCible );
 
-        return this.http.get(`${this.baseURL}/utilisateurs/compteurNomPrenomModif/${nomCible},${prenomCible},${identifiantCible},${motPasseCible}`);
+        return this.http.get(`${this.baseURL}/backend/utilisateurs/compteurNomPrenomModif/${nomCible},${prenomCible},${identifiantCible},${motPasseCible}`);
     }
 
 

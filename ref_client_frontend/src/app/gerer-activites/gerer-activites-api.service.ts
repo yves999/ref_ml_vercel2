@@ -54,7 +54,7 @@ export class GererActivitesApiService {
 
     getAllDataNatureDeLaRencontre(): Observable<any> {
 
-        return this.http.get(`${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre`)
+        return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre`)
       
 
     }
@@ -64,7 +64,7 @@ export class GererActivitesApiService {
       
       //console.log ('ActivityCreate: ', ActivityCreate );
 
-      return this.http.get(`${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre_2/${ActivityCreate}`);
+      return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_2/${ActivityCreate}`);
     }
 
 
@@ -73,7 +73,7 @@ export class GererActivitesApiService {
 
     createData(data: any): Observable<any> {
 
-      return this.http.post(`${this.baseURL}/natureDeLaRencontre`, data);
+      return this.http.post(`${this.baseURL}/backend/natureDeLaRencontre`, data);
 
     } 
 
@@ -84,7 +84,7 @@ export class GererActivitesApiService {
 
       console.log ('activite: ', activite );
 
-      return this.http.delete(`${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre_3/${activite}`);
+      return this.http.delete(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_3/${activite}`);
 
     }
 
@@ -94,7 +94,7 @@ export class GererActivitesApiService {
       
       updateData(data: any, oldName : string): Observable<any> {
 
-        return this.http.put(`${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre_4/${oldName}`, data);
+        return this.http.put(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_4/${oldName}`, data);
 
       }
 

@@ -34,7 +34,7 @@ export class PartenairesApiService {
 
   getPartenaireInfomation(societeId: number): Observable<PartenaireInfomation> {
     return this.http.get<ApiResponse<PartenaireInfomation>>(
-      `${this.baseURL}/partenaires/allFieldsOfPartenaire/${societeId}`
+      `${this.baseURL}/backend/partenaires/allFieldsOfPartenaire/${societeId}`
     )
       .pipe(
         map(response => response.data),
@@ -49,7 +49,7 @@ export class PartenairesApiService {
     partenaireInformation: PartenaireInfomation,
     societeId : number): Observable<Object> {
     return this.http.put(
-      `${this.baseURL}/partenaires/fieldsOfPartenaire/${societeId}`, partenaireInformation
+      `${this.baseURL}/backend/partenaires/fieldsOfPartenaire/${societeId}`, partenaireInformation
     )
   }
 
@@ -61,7 +61,7 @@ export class PartenairesApiService {
 
       console.log( 'identifiantgetStatut: ',identifiant)
       
-      return this.http.get(`${this.baseURL}/menu/statut/${identifiant}`)
+      return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
 
 

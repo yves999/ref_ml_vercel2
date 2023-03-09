@@ -224,17 +224,17 @@
           <div
             class="buttons-on-not-click"
             *ngIf="suivi.id !== selectedSuiviId">
-            <button *ngIf="statutBackendData[0].statut === 1"
+            <button *ngIf="statutBackendData[0].statut === 2"
               class="table-button delete-button"
               aria-label="Delete Suivi Button"
               (click)="onClickDeleteSuivi2(suivi)">
               <mat-icon>delete</mat-icon> 
             </button>
-            <button *ngIf="statutBackendData[0].statut === 1"
-              class="table-button edit-button"
-              aria-label="Edit Suivi Button"
-              (click)="onClickEditSuivi2(suivi)">
-              <mat-icon>edit</mat-icon>
+            <button *ngIf="statutBackendData[0].statut === 2"
+                class="table-button edit-button"
+                aria-label="Edit Suivi Button"
+                (click)="onClickEditSuivi2(suivi)">
+                <mat-icon>edit</mat-icon>
             </button>
           </div>
         </div>

@@ -29,7 +29,7 @@ export class RechercheApiService {
   
     console.log ('indCible: ', indCible);
   
-   return this.http.get(`${this.baseURL}/recherche/${indCible}`);
+   return this.http.get(`${this.baseURL}/backend/recherche/${indCible}`);
   }
   
 

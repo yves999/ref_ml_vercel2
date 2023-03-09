@@ -37,7 +37,7 @@ export class SyntheseServicesApiService {
       console.log ("societeId: ", societeId)
 
        return this.http.get<ApiResponse<SyntheseServicesInfomation[]>>(
-        `${this.baseURL}/syntheseServices/allFieldsOfSyntheseServices/${societeId}`
+        `${this.baseURL}/backend/syntheseServices/allFieldsOfSyntheseServices/${societeId}`
       )
         .pipe(
           map(response => response.data),
@@ -58,7 +58,7 @@ export class SyntheseServicesApiService {
     // );
 
     return this.http.delete(
-      `${this.baseURL}/syntheseServices/${syntheseServicesId}}`
+      `${this.baseURL}/backend/syntheseServices/${syntheseServicesId}}`
     )
     
   }
@@ -79,7 +79,7 @@ export class SyntheseServicesApiService {
   createSyntheseServices(newSyntheseServices: SyntheseServicesInfomation): Observable<number> {
 
     return this.http.post<ApiResponse<CreatedSyntheseServicesOutput>>(
-      `${this.baseURL}/syntheseServices`, newSyntheseServices
+      `${this.baseURL}/backend/syntheseServices`, newSyntheseServices
     )
       .pipe(
         map(response => response.data.createdSyntheseServicesId),
@@ -96,7 +96,7 @@ export class SyntheseServicesApiService {
     console.log ("syntheseServicesId_Update_2: ", syntheseServicesId);
 
     return this.http.put(
-      `${this.baseURL}/syntheseServices/${syntheseServicesId}`, updatedSyntheseServices
+      `${this.baseURL}/backend/syntheseServices/${syntheseServicesId}`, updatedSyntheseServices
     )
   }
 
@@ -104,7 +104,7 @@ export class SyntheseServicesApiService {
 
   getAllDataFrequence(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/syntheseServices/allFieldsFrequence`)
+    return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsFrequence`)
 
   }
 

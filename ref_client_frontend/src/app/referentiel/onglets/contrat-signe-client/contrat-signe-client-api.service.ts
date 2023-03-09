@@ -31,7 +31,7 @@ export class ContratSigneClientApiService {
       console.log ("societeId: ", societeId)
 
        return this.http.get<ApiResponse<ContratSigneClientInfomation[]>>(
-        `${this.baseURL}/contratSigneClient/allFieldsOfContratSigneClient/${societeId}`
+        `${this.baseURL}/backend/contratSigneClient/allFieldsOfContratSigneClient/${societeId}`
       )
         .pipe(
           map(response => response.data),
@@ -48,7 +48,7 @@ export class ContratSigneClientApiService {
     console.log ("contratSigneClientId: ", contratSigneClientId)
 
     return this.http.delete(
-      `${this.baseURL}/contratSigneClient/${contratSigneClientId}`
+      `${this.baseURL}/backend/contratSigneClient/${contratSigneClientId}`
     )
   }
 
@@ -63,7 +63,7 @@ export class ContratSigneClientApiService {
       console.log("T2644: ",contratSigneClientId);
     
        return this.http.put(
-      `${this.baseURL}/contratSigneClient/${contratSigneClientId}`, updatedContratSigneClient
+      `${this.baseURL}/backend/contratSigneClient/${contratSigneClientId}`, updatedContratSigneClient
     )
 
   }
@@ -73,7 +73,7 @@ export class ContratSigneClientApiService {
   createContratSigneClient(newContratSigneClient: ContratSigneClientInfomation): Observable<number> {
 
     return this.http.post<ApiResponse<CreatedContratSigneClientOutput>>(
-      `${this.baseURL}/contratSigneClient`, newContratSigneClient
+      `${this.baseURL}/backend/contratSigneClient`, newContratSigneClient
     )
       .pipe(
         map(response => response.data.createdContratSigneClientId),
@@ -90,7 +90,7 @@ export class ContratSigneClientApiService {
 
       console.log( 'identifiantgetStatut: ',identifiant)
       
-      return this.http.get(`${this.baseURL}/menu/statut/${identifiant}`)
+      return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
 
 

@@ -33,7 +33,7 @@ export class IdentificationApiService {
     params = params.append('motDePasse', data.motDePasse);
 
     return this.http.get<ApiResponse<Boolean>>(
-      `${ this.baseURL}/identifiants/utilisateurExists`,
+      `${ this.baseURL}/backend/identifiants/utilisateurExists`,
       { params: params }
     )
     .pipe(
@@ -53,7 +53,7 @@ export class IdentificationApiService {
       
       console.log ('identifiantCible: ', identifiantCible );
 
-      return this.http.get(`${this.baseURL}/identifiants/utilisateurMotPasse/${identifiantCible}`);
+      return this.http.get(`${this.baseURL}/backend/identifiants/utilisateurMotPasse/${identifiantCible}`);
 
     }
 
@@ -71,7 +71,7 @@ export class IdentificationApiService {
 
             console.log ('messageCibleSendMail: ', messageCible );
 
-            return this.http.get(`${this.baseURL}/identifiants/utilisateurSendMail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`);
+            return this.http.get(`${this.baseURL}/backend/identifiants/utilisateurSendMail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`);
 
     }
 

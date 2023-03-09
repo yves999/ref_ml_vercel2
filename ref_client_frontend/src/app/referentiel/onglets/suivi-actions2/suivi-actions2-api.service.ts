@@ -33,7 +33,7 @@ export class SuiviActions2ApiService {
       console.log ("societeId: ", societeId)
 
        return this.http.get<ApiResponse<SuiviActionsInfomation[]>>(
-        `${this.baseURL}/suiviActions2/allFieldsOfSuiviActions/${societeId}`
+        `${this.baseURL}/backend/suiviActions2/allFieldsOfSuiviActions/${societeId}`
       )
         .pipe(
           map(response => response.data),
@@ -50,7 +50,7 @@ export class SuiviActions2ApiService {
     console.log ("suiviActionsId: ", suiviActionsId)
 
     return this.http.delete(
-      `${this.baseURL}/suiviActions2/${suiviActionsId}`
+      `${this.baseURL}/backend/suiviActions2/${suiviActionsId}`
     )
   }
 
@@ -58,7 +58,7 @@ export class SuiviActions2ApiService {
   createSuiviActions(newSuiviActions: SuiviActionsInfomation): Observable<number> {
 
     return this.http.post<ApiResponse<CreatedSuiviActionsOutput>>(
-      `${this.baseURL}/suiviActions2`, newSuiviActions
+      `${this.baseURL}/backend/suiviActions2`, newSuiviActions
     )
       .pipe(
         map(response => response.data.createdSuiviActionsId),
@@ -71,7 +71,7 @@ export class SuiviActions2ApiService {
 
   updateSuiviActions(suiviActionsId: number, updatedSuiviActions: SuiviActionsInfomation): Observable<Object> {
     return this.http.put(
-      `${this.baseURL}/suiviActions2/${suiviActionsId}`, updatedSuiviActions
+      `${this.baseURL}/backend/suiviActions2/${suiviActionsId}`, updatedSuiviActions
     )
   }
 
@@ -79,33 +79,33 @@ export class SuiviActions2ApiService {
 
   getAllDataFrequence(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/suiviActions2/allFieldsFrequence`)
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsFrequence`)
 
   }
 
   getAllDataSensEchanges(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/suiviActions2/allFieldsSensEchanges`)
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsSensEchanges`)
 
   }
 
 
   getAllDataCommunicationDISI(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/suiviActions2/allFieldsCommunicationDISI`)
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsCommunicationDISI`)
 
   }
 
   getAllDataTypeEchange(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/suiviActions2/allFieldsTypeEchange`)
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsTypeEchange`)
 
   }
 
 
   getAllDataCircuitIncident(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/suiviActions2/allFieldsCircuitIncident`)
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsCircuitIncident`)
 
   }
 
@@ -115,7 +115,7 @@ export class SuiviActions2ApiService {
 
     // console.log ('indicateursensEchange: ', indicateursensEchange);
 
-    return this.http.get(`${this.baseURL}/suiviActions2/${indicateursensEchange}`)
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/${indicateursensEchange}`)
 
   }
 
@@ -126,7 +126,7 @@ export class SuiviActions2ApiService {
 
     console.log( 'identifiantgetStatut: ',identifiant)
     
-    return this.http.get(`${this.baseURL}/menu/statut/${identifiant}`)
+    return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
   }
 
 
