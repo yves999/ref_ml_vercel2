@@ -1,10 +1,11 @@
-
 stages:
     - build
 
 .global: &global-all
    stage: build
    image: lgatica/openssh-client
+   tags:
+   - docker-ubuntu-bionic
 
 .global: &global-develop
     <<: *global-all
@@ -15,6 +16,9 @@ stages:
     <<: *global-all
     only:
     - main
+
+variables:
+  GIT_STRATEGY: none
 
 build-code-main:
     <<: *global-develop
