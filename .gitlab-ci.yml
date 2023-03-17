@@ -31,7 +31,7 @@ build-code-main:
     script:
     - |
       SCRIPT=`cat << END_TEXT
-        cd /home/docker/develop/ref-client;
+        cd /home/docker/ref-client/develop;
         docker-compose restart;
       END_TEXT
       `
