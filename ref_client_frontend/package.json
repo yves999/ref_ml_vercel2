@@ -9,7 +9,6 @@
     "test": "ng test",
     "watch": "ng build --watch --configuration development --ssl true",
     "build:prod": "ng build --configuration production --build-optimizer",
-    "build:qualif": "ng build --configuration qualif --build-optimizer"
   },
   "private": true,
   "dependencies": {
