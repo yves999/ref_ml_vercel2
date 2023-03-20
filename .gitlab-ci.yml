@@ -20,7 +20,7 @@ stages:
 variables:
   GIT_STRATEGY: none
 
-build-code-main:
+build-code-develop:
     <<: *global-develop
     before_script:
     - echo "$SSH_PRIVKEY_RECETTE" >/tmp/ed25519
@@ -31,7 +31,26 @@ build-code-main:
     script:
     - |
       SCRIPT=`cat << END_TEXT
-        cd /home/docker/ref-client;
+        cd /home/docker/ref-client/develop;
+        docker-compose restart;
+      END_TEXT
+      `
+    # - echo "$SCRIPT"
+    - ssh -C -tt -i /tmp/ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null livraison@$IP "$SCRIPT"
+
+
+build-code-main:
+    <<: *global-main
+    before_script:
+    - echo "$SSH_PRIVKEY_PROD" >/tmp/ed25519
+    - chmod 400 /tmp/ed25519
+    - apk update
+    - apk add bash curl
+    - eval "$GITLAB_CI_PROD"
+    script:
+    - |
+      SCRIPT=`cat << END_TEXT
+        cd /home/docker/ref-client/main;
         docker-compose restart;
       END_TEXT
       `
