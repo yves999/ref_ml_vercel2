@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { IdentificationInfomation } from '@sharedModels/identification.models';
 import { IdentificationApiService } from './identification-api.service';
 
+//  const env = require('../../config/env.js');
 
 @Component({
   selector: 'app-identification',
@@ -21,7 +22,7 @@ import { IdentificationApiService } from './identification-api.service';
    expediteur: string = "Ref_Client@pole-emploi.fr";
    destinataire: string = " ";   
    sujet: string = "Votre mot de passe oublié";
-   message: string = " ";
+   message: string | undefined ;
 
    identifiantEdit:  any;
 
@@ -94,13 +95,22 @@ import { IdentificationApiService } from './identification-api.service';
 
                 console.log ('this.destinataire: ', this.destinataire);
 
-                this.message = "Bonjour,"+ "\n" + "\n" + "\n"
-                +"Comme promis, voici votre mot de passe oublié :"+"\n" + "\n" + "\n"
-                        "                         - Mot de passe : "+  res.data[0].motDePasse+ "\n" + "\n" + 
-                        "Cordialement, "+ "\n" +
-                        "L’équipe Relation Partenaire" 
+                // this.message = "Bonjour,"+ "\n" + "\n" + "\n"
+                // + "Comme promis, voici votre mot de passe oublié :"+"\n" + "\n" + "\n"
+                //         "                         - Mot de passe : "+  res.data[0].motDePasse+ "\n" + "\n" + 
+                //         "Cordialement, "+ "\n" +
+                //         "L’équipe Relation Partenaire" 
 
-                this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message).subscribe((res: any) => {})
+                this.message =  res.data[0].motDePasse+ "\n" + "\n" + 
+                                "Cordialement, "+ "\n" +
+                                "L’équipe Relation Partenaire" 
+
+
+                console.log ('this.message: ', this.message);
+
+              
+
+                 this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message).subscribe((res: any) => {})
 
                 alert ("L'usager " + res.data[0].prenom + " " + res.data[0].nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
                         "son mot de passe oublié.")
