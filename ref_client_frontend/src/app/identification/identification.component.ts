@@ -88,8 +88,7 @@ import { IdentificationApiService } from './identification-api.service';
                 console.log ('res.data[0].identifiant: ', res.data[0].identifiant); 
                 console.log ('res.data[0].motDePasse: ', res.data[0].motDePasse); 
                 console.log ('res.data[0].email: ', res.data[0].email);    
-                
-               
+                               
 
                 this.destinataire = res.data[0].email;
 
