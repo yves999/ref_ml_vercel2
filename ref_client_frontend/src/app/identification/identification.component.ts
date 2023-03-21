@@ -108,7 +108,7 @@ import { IdentificationApiService } from './identification-api.service';
                 this.message = "Bonjour,"+ "<BR><BR><BR>"
                 + "Comme promis, voici votre mot de passe oublié :"+"<BR><BR><BR>"
                        
-                this.message2 =  res.data[0].motDePasse+ "<BR><BR>"  + 
+                this.message2 =  "- Mot de passe : "+ res.data[0].motDePasse+ "<BR><BR>"  + 
                                 "Cordialement, "+ "<BR>" +
                                 "L’équipe Relation Partenaire" 
 
