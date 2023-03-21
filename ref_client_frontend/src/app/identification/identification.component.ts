@@ -104,8 +104,8 @@ import { IdentificationApiService } from './identification-api.service';
                 //         "Cordialement, "+ "\n" +
                 //         "L’équipe Relation Partenaire" 
 
-                this.message =  res.data[0].motDePasse+ "\n" + "\n" + 
-                                "Cordialement, "+ "\n" +
+                this.message =  res.data[0].motDePasse+ "<BR><BR>"  + 
+                                "Cordialement, "+ "<BR>" +
                                 "L’équipe Relation Partenaire" 
 
 
