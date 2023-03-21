@@ -98,15 +98,15 @@ import { IdentificationApiService } from './identification-api.service';
 
                 console.log ('this.destinataire: ', this.destinataire);
 
-                this.message = "Bonjour,"+ "\n" + "\n" + "\n"
-                + "Comme promis, voici votre mot de passe oublié :"+"\n" + "\n" + "\n"
-                        "                         - Mot de passe : "+  res.data[0].motDePasse+ "\n" + "\n" + 
-                        "Cordialement, "+ "\n" +
-                        "L’équipe Relation Partenaire" 
+                // this.message = "Bonjour,"+ "\n" + "\n" + "\n"
+                // + "Comme promis, voici votre mot de passe oublié :"+"\n" + "\n" + "\n"
+                //         "                         - Mot de passe : "+  res.data[0].motDePasse+ "\n" + "\n" + 
+                //         "Cordialement, "+ "\n" +
+                //         "L’équipe Relation Partenaire" 
 
-                // this.message =  res.data[0].motDePasse+ "<BR><BR>"  + 
-                //                 "Cordialement, "+ "<BR>" +
-                //                 "L’équipe Relation Partenaire" 
+                this.message =  res.data[0].motDePasse+ "<BR><BR>"  + 
+                                "Cordialement, "+ "<BR>" +
+                                "L’équipe Relation Partenaire" 
 
 
                 // console.log ('this.message: ', this.message);
