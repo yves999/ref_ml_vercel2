@@ -78,6 +78,13 @@ export class GestionUtilisateursComponent implements OnInit {
   J: number = 0;
 
 
+  expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+  destinataire: string = " ";   
+  sujet: string = "Vos coordonnées personnelles d'identification du site 'Ref_Client";
+  message: string | undefined ;
+  message2: string | undefined ;
+
+
     utilisateursForm = new FormGroup({
         'nomSelect': new FormControl('', Validators.required),
         'prenomSelect': new FormControl('', Validators.required),
@@ -454,9 +461,24 @@ export class GestionUtilisateursComponent implements OnInit {
                                       this.onAnnuler();
                                 })
 
+
+                                // Info ("L'usager " + Utilisateur.Prenom + " " +  Utilisateur.Nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+...
+						// "son mot de passe oublié.")
+						
+                              this.message = "Bonjour,"+ "<BR><BR><BR>"
+                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client :"+"<BR><BR><BR>"
+                                    
+                              this.message2 = "- Identifiant : "+ identifiant + "<BR>"  + 
+                                              "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
+                                              "Cordialement, "+ "<BR>" +
+                                              "L’équipe Relation Partenaire" 
+
+                                console.log ('this.message + this.message2: ', this.message + this.message2 );
+
+                                this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2).subscribe((res: any) => {})
                                  
                                  alert ("L'usager " + nomCible + " " + prenomCible + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
-                                     "ses coordonnées personnelles d'identification du site 'Ref_Client '  (http://refcli.dgasi.pole-emploi.intra/Ref_client/#/PECH_).")
+                                     "ses coordonnées personnelles d'identification du site 'Ref_Client '.")
 
                             }
                             else {  

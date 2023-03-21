@@ -103,34 +103,10 @@ export class IdentificationApiService {
 
             return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
 
-            // return this.http.put( this.mailUrl, email , httpOptions).subscribe({                
-            //   next : data => {return data;},
-            //   error : error => { console.error ('Il y a une erreur ! ' , error ); return null; }
-            //  });
-          
-          
-            // return this.http.get(`${this.baseURL}/backend/identifiants/utilisateurSendMail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`);
-
-            //  return this.http.put(this.baseURL + '/backend/mail', email);
-
-             // updateDataUtilisateur(data: any, nomCible: any,prenomCible: any): Observable<any> {
-
-            //  return this.http.put(`${this.baseURL}/backend/utilisateurs/utilisateurUpdate/${nomCible},${prenomCible}`, data);
-
+        
     }
 
-    // sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): any {
-          
-     
-
-    //   const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
-
-    //        return this.http.put(this.mailUrl,email,httpOptions).subscribe({
-    //        next: data =>  {return data;},
-    //        error: error => { console.error('Il y a une erreur ! ', error); return null; }
-    //    });
-
-    //  }
+   
 
 
 

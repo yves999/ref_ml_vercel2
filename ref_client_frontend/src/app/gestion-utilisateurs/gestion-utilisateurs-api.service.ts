@@ -176,6 +176,26 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
     }
 
 
+    
+// sendMail
+
+sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
+          
+  console.log ('expediteurCibleSendMail: ', expediteurCible );
+
+  console.log ('destinataireCibleSendMail: ', destinataireCible );
+
+  console.log ('sujetCibleSendMail: ', sujetCible);
+
+  console.log ('messageCibleSendMail: ', messageCible );
+
+  const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
+
+
+  return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
+
+
+}
 
 
 
