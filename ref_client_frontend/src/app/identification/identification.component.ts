@@ -26,6 +26,7 @@ import { IdentificationApiService } from './identification-api.service';
    destinataire: string = " ";   
    sujet: string = "Votre mot de passe oublié";
    message: string | undefined ;
+   message2: string | undefined ;
 
    identifiantEdit:  any;
 
@@ -104,7 +105,10 @@ import { IdentificationApiService } from './identification-api.service';
                 //         "Cordialement, "+ "\n" +
                 //         "L’équipe Relation Partenaire" 
 
-                this.message =  res.data[0].motDePasse+ "<BR><BR>"  + 
+                this.message = "Bonjour,"+ "<BR><BR><BR>"
+                + "Comme promis, voici votre mot de passe oublié :"+"<BR><BR><BR>"
+                       
+                this.message2 =  res.data[0].motDePasse+ "<BR><BR>"  + 
                                 "Cordialement, "+ "<BR>" +
                                 "L’équipe Relation Partenaire" 
 
@@ -113,7 +117,7 @@ import { IdentificationApiService } from './identification-api.service';
 
               
 
-                 this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message).subscribe((res: any) => {})
+                 this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
 
                 alert ("L'usager " + res.data[0].prenom + " " + res.data[0].nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
                         "son mot de passe oublié.")
