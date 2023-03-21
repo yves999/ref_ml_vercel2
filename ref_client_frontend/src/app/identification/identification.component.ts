@@ -16,10 +16,13 @@ import { IdentificationApiService } from './identification-api.service';
 
  export class IdentificationComponent implements OnInit {
   
-   mailHost: string = 'vipsmtphub2.sip91.pole-emploi.intra';
-   mailPort: string = '25';
+  //  mailHost: string = 'vipsmtphub2.sip91.pole-emploi.intra';
+  //  mailPort: string = '25';
 
-   expediteur: string = "Ref_Client@pole-emploi.fr";
+
+  //  noreply-ph@beta.pole-emploi.fr
+  //  expediteur: string = "Ref_Client@pole-emploi.fr";
+   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
    destinataire: string = " ";   
    sujet: string = "Votre mot de passe oublié";
    message: string | undefined ;
