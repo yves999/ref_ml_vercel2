@@ -52,8 +52,29 @@
               ],
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.ts"
+                  "replace": "src/environments/environment.ts",                
+                  "with": "src/environments/environment.prod.ts"                 
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "qualification": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",                
+                  "with": "src/environments/environment.qualif.ts"                 
                 }
               ],
               "outputHashing": "all"
@@ -74,6 +95,9 @@
           "configurations": {
             "production": {
               "browserTarget": "ref_client_frontend:build:production"
+            },
+            "qualification": {
+              "browserTarget": "ref_client_frontend:build:qualification"
             },
             "development": {
               "browserTarget": "ref_client_frontend:build:development"
@@ -113,3 +137,5 @@
   },
   "defaultProject": "ref_client_frontend"
 }
+
+ 

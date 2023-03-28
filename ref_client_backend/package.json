@@ -4,6 +4,8 @@
   "description": "The backend of the ref_client application",
   "main": "index.js",
   "scripts": {
+    "prod": "nodemon src/index.ts",
+    "qualif": "nodemon src/index.ts",
     "dev": "nodemon src/index.ts",
     "test": "jest",
     "test:unit": "jest unit",

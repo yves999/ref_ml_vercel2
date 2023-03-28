@@ -4,6 +4,8 @@
 
 export const environment = {
   production: false,
+  qualification: false,
+  development: true,
   backendConfiguration: {
     "HOST": "localhost",
     // "HOST": "partenaires-habilitations.beta.pole-emploi.fr",

@@ -8,5 +8,13 @@ if (environment.production) {
   enableProdMode();
 }
 
+if (environment.qualification) {
+  enableProdMode();
+}
+
+if (environment.development) {
+  enableProdMode();
+}
+
 platformBrowserDynamic().bootstrapModule(AppModule)
   .catch(err => console.error(err));
