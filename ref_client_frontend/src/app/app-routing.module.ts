@@ -7,6 +7,8 @@ import { MenuComponent } from './menu/menu.component';
 import { ReferentielComponent } from './referentiel/referentiel.component';
 import { RechercheComponent } from './header/recherche/recherche.component';
 import { GestionUtilisateursComponent } from './gestion-utilisateurs/gestion-utilisateurs.component';
+import { MenuSyntheseServicesComponent } from './menu-synthese-services/menu-synthese-services.component';
+import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
 
 const routes: Routes = [
   { path: 'identification', component:  IdentificationComponent },
@@ -16,6 +18,8 @@ const routes: Routes = [
   { path: 'menu', component: MenuComponent },
   { path: 'recherche', component: RechercheComponent },
   { path: 'gestion-utilisateurs', component:  GestionUtilisateursComponent },
+  { path: 'menu-synthese-services', component:  MenuSyntheseServicesComponent },
+  { path: 'recherche-fiche-synthese-services', component:  RechercheFicheSyntheseServicesComponent }
 ];
 
 @NgModule({

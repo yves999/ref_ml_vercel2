@@ -5,9 +5,9 @@
 
     <br>
 
-    <div align="left">
+    <div align="left" hidden>
       <span  class="consultation" (click)="consultationRefClient()"><b>Consultation du site 'Ref_Client'</b></span>
-  </div>
+    </div>
   
     
       <!-- TODO: Add Bootstrap -->
@@ -24,10 +24,12 @@
       </button>
     </div> 
 
-    <form
-      class="utilisateur-form"
-      [formGroup]="utilisateurForm">
+    <form class="utilisateur-form" [formGroup]="utilisateurForm" (ngSubmit)="onValider()">
       <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+      
+
+      <!-- <form [formGroup]="inputForm" (ngSubmit)="onSubmitForm()" class="formulaire"></form> -->
+
 
       <h1>Référentiel 'Partenaires'</h1>
 
@@ -61,13 +63,13 @@
 
       <div class="buttons">
         <button
-          type="submit"
+          type="button"
           class="bouton"
           (click)="onAnnuler()">
             Annuler
         </button>
         <button
-          type="button"
+          type="submit"
           class="bouton"
           (click)="onValider()">
             Valider
