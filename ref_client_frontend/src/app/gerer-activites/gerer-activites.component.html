@@ -51,25 +51,19 @@
 
           
     <div class=text-center> 
-
-             <!-- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  -->
               
             <label>Choisir une activité (*)</label>
            
             &nbsp;
             <select formControlName="activitySelect"   id="activitySelect" (change)="getSelectedActivity($event) ">
 
-                   <!-- <select class="custom-select" formControlName="activitySelect"   id="activitySelect" > -->
-    
+                      
               <option  selected disabled value="" >Faites votre sélection</option> 
          
               <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option>
              
 
             </select>
-
-            <!-- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (*): Champ obligatoire -->
-          
 
      </div>
 

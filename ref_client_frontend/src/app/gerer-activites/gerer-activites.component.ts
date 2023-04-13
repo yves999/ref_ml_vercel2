@@ -61,11 +61,7 @@ export class GererActivitesComponent implements OnInit {
 
 
   
-  constructor(private service: GererActivitesApiService  ) {    
-    // this.natureDeLaRencontreInformation = {
-    //   nom: ''
-    // };
-}
+  constructor(private service: GererActivitesApiService  ) { }
 
 
 

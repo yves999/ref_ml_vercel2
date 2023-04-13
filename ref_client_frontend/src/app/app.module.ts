@@ -39,6 +39,8 @@ import { SuiviActions2Component } from './referentiel/onglets/suivi-actions2/sui
 import {MatSelectModule} from '@angular/material/select';
 import { RechercheComponent } from './header/recherche/recherche.component';
 import { GestionUtilisateursComponent } from './gestion-utilisateurs/gestion-utilisateurs.component';
+import { MenuSyntheseServicesComponent } from './menu-synthese-services/menu-synthese-services.component';
+import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
 
 
 
@@ -65,6 +67,8 @@ import { GestionUtilisateursComponent } from './gestion-utilisateurs/gestion-uti
     SuiviActions2Component,
     RechercheComponent,
     GestionUtilisateursComponent,
+    MenuSyntheseServicesComponent,
+    RechercheFicheSyntheseServicesComponent,
     
   ],
   imports: [

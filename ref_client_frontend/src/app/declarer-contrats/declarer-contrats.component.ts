@@ -206,7 +206,7 @@ export class DeclarerContratsComponent implements OnInit {
 
 
     this.Apostrophe(this.indicateurForm.controls['selectedIndicateur'].value);
-    this.indicateurForm.controls['selectedIndicateur'].setValue(this.Chaine_T);
+    // this.indicateurForm.controls['selectedIndicateur'].setValue(this.Chaine_T);
 
      console.log (' Chaine_T_ getSelectedIndicateur: ', this.Chaine_T);
 
@@ -360,6 +360,16 @@ export class DeclarerContratsComponent implements OnInit {
 
     if ((this.indicateurForm.controls['selectedIndicateur'].value ===  null) || (this.indicateurForm.controls['selectedIndicateur'].value ===  '') ) {
       alert( " Intitulé du contrat de service manquant");
+      return;
+    }
+
+    if (this.indicateurForm.controls['selectedFamille'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Partenaire' ");
+      return;
+    }
+
+    if (this.indicateurForm.controls['selectedIndicateur'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Intitulé du contrat de service ' ");
       return;
     }
 
@@ -551,6 +561,16 @@ export class DeclarerContratsComponent implements OnInit {
       return;
     }
 
+    if (this.indicateurForm.controls['selectedFamille'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Partenaire' ");
+      return;
+    }
+
+    if (this.indicateurForm.controls['selectedIndicateur'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Intitulé du contrat de service ' ");
+      return;
+    }
+
     console.log (' onRestore ');
 
     this.Apostrophe(this.indicateurForm.controls['selectedFamille'].value);
@@ -655,6 +675,16 @@ export class DeclarerContratsComponent implements OnInit {
       return;
     }
 
+    if (this.indicateurForm.controls['selectedFamille'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Partenaire' ");
+      return;
+    }
+
+    if (this.indicateurForm.controls['selectedIndicateur'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Intitulé du contrat de service ' ");
+      return;
+    }
+
 
     this.Apostrophe(this.indicateurForm.controls['selectedFamille'].value);
     this.indicateurForm.controls['selectedFamille'].setValue(this.Chaine_T);
@@ -751,6 +781,15 @@ export class DeclarerContratsComponent implements OnInit {
       return;
     }
 
+    if (this.indicateurForm.controls['selectedFamille'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Partenaire' ");
+      return;
+    }
+
+    if (this.indicateurForm.controls['selectedIndicateur'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Intitulé du contrat de service ' ");
+      return;
+    }
 
 
     this.Apostrophe(this.indicateurForm.controls['selectedFamille'].value);
@@ -830,6 +869,17 @@ export class DeclarerContratsComponent implements OnInit {
       alert( " Intitulé du contrat de service manquant");
       return;
     }
+
+    if (this.indicateurForm.controls['selectedFamille'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Partenaire' ");
+      return;
+    }
+
+    if (this.indicateurForm.controls['selectedIndicateur'].value.includes(",")) {
+      alert("Présence de la virgule interdite dans la rubrique 'Intitulé du contrat de service ' ");
+      return;
+    }
+
 
     let Chaine_selectedIndicateur = this.indicateurForm.controls['selectedIndicateur'].value;
 
