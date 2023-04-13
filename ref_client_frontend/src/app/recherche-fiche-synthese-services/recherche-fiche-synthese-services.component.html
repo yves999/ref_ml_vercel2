@@ -1,0 +1,173 @@
+
+<div class="container">
+   
+ 
+    <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">  
+        <strong>{{errormsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  
+    
+  
+  
+    <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>{{successmsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    
+  
+    <a routerLink="/menu" id="pole-emploi-link">
+      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+    </a> 
+  
+    <form [formGroup]="rechercheFicheSyntheseServicesForm">
+
+
+        <div class=text-center>     
+
+            <br>
+            <br>
+           
+            <h1>Recherche personnalisée des fiches 'Synthèse des services' </h1>
+            <hr   width="500px;"   >  
+           
+      
+            <br>
+            <br>
+     
+         </div>  
+
+         <div class=text-center>               
+                     
+           
+            <label>Fréquence des échanges</label>
+           
+            &nbsp;
+
+            <select formControlName="frequenceSelect"   id="frequenceSelect" >
+                      
+              <option  selected disabled value="" >Tous</option> 
+         
+              <option *ngFor="let frequence of rechercheFicheSyntheseServicesBackendData" [value]="frequence.nom">{{frequence.nom}}</option>            
+
+            </select>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+            <label>Type d'échanges</label>
+           
+            &nbsp;
+
+            <select formControlName="typeSelect"   id="typeSelect" >
+                      
+                <option  selected disabled value="" >Tous</option> 
+           
+                <option *ngFor="let type of rechercheFicheSyntheseServicesBackendData2" [value]="type.nom">{{type.nom}}</option>            
+  
+             </select>
+
+         </div>
+
+         <br>
+         <br>
+         
+
+
+         <div class=text-center>               
+                     
+           
+            <label>Partenaires</label>
+           
+            &nbsp;
+
+            <select formControlName="familleSelect"   id="familleSelect" >
+                      
+              <option  selected disabled value="" >Tous</option> 
+         
+              <option *ngFor="let famille of rechercheFicheSyntheseServicesBackendData3" [value]="famille.famille">{{famille.famille}}</option>            
+
+            </select>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+            <label>Sens des échanges</label>
+           
+            &nbsp;
+
+            <select formControlName="sensSelect"   id="sensSelect" >
+                      
+                <option  selected disabled value="" >Tous</option> 
+           
+                <option *ngFor="let sens of rechercheFicheSyntheseServicesBackendData4" [value]="sens.nom">{{sens.nom}}</option>            
+  
+            </select>
+
+         </div>
+
+         <br>
+         <br>
+
+         <div class=text-center>
+
+
+            <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+      
+            &nbsp;    
+
+            <button type="submit" class="bouton" (click)="onRecherche()" >Rechercher</button>
+      
+            &nbsp;
+      
+            <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+      
+            &nbsp;
+      
+            <button routerLink="/menu-synthese-services" class="bouton" >Retour</button>
+      
+          </div>
+
+          <br>
+          <br>
+
+          
+       <TABLE BORDER=1 align="center">  
+        <TR >
+             
+           
+           <TH>Nom du partenaire                        </TH>
+           <TH>Contrat de service                       </TH>
+           <TH>Service délivré                          </TH>
+           <TH>Type d'échanges                          </TH>                              
+           <TH>Fréquence                                </TH>
+           <TH>Sens des échanges                        </TH>        
+
+        </TR>  
+      
+        
+        <tr *ngFor="let us of rechercheBackendData">                                    
+                                  
+                 
+                 <td>{{us.famille}}</td>
+                 <td>{{us.societe}}</td>
+                 <td>{{us.flux}}</td>
+                 <td>{{us.typeEchange}}</td>
+                 <td>{{us.frequenceEchange}}</td>
+                 <td>{{us.sensEchange}}</td>
+                                                
+        </tr>                                                                         
+</TABLE>
+
+
+  
+    </form>
+  
+  </div>
+
+
+
+
+
+
+
+
+<!-- <p>recherche-fiche-synthese-services works!</p> -->
