@@ -938,7 +938,6 @@ export class DeclarerContratsComponent implements OnInit {
     this.Apostrophe(this.indicateurForm.controls['selectedIndicateur'].value);
     this.indicateurForm.controls['selectedIndicateur'].setValue(this.Chaine_T)
 
-
     // VerifNul(Chaine_U: any)
 
     this.VerifNul(this.indicateurForm.controls['selectedPresentationPartenaire'].value);
