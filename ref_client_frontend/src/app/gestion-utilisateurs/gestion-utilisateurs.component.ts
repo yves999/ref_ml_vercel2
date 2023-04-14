@@ -467,18 +467,20 @@ export class GestionUtilisateursComponent implements OnInit {
 						// "son mot de passe oublié.")
 						
                               this.message = "Bonjour,"+ "<BR><BR><BR>"
-                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'("
+                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
 
-                              this.message2 = 
-                              '<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
-                              "<BR><BR><BR>"
-                                    
+                              // this.message2 = 
+                              // '<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
+                              // "<BR><BR><BR>"
+
+                              this.message2 = "<BR><BR><BR>"
+
                               this.message3 = "- Identifiant : "+ identifiant + "<BR>"  + 
                                               "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
                                               "Cordialement, "+ "<BR>" +
                                               "L’équipe Relation Partenaire" 
 
-                                console.log ('this.message + this.message2: ', this.message + this.message2 + this.message3 );
+                                console.log ('this.message + this.message2 + this.message3: ', this.message + this.message2 + this.message3 );
 
                                 this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2  + this.message3).subscribe((res: any) => {})
                                  
