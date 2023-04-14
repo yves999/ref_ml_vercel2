@@ -480,6 +480,7 @@ export class GestionUtilisateursComponent implements OnInit {
                                  alert ("L'usager " + nomCible + " " + prenomCible + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
                                      "ses coordonnées personnelles d'identification du site 'Ref_Client' " + 
                                      "(https://partenaires-habilitations.beta.pole-emploi.fr avec identifiant :  partenaireshabilitations et mot de passe : refclient).")
+                                     
 
                             }
                             else {  
