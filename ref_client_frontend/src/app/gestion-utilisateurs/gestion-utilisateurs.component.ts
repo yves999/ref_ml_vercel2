@@ -478,7 +478,8 @@ export class GestionUtilisateursComponent implements OnInit {
                                 this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2).subscribe((res: any) => {})
                                  
                                  alert ("L'usager " + nomCible + " " + prenomCible + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
-                                     "ses coordonnées personnelles d'identification du site 'Ref_Client'.")
+                                     "ses coordonnées personnelles d'identification du site 'Ref_Client' " + 
+                                     "(https://partenaires-habilitations.beta.pole-emploi.fr avec identifiant :  partenaireshabilitations et mot de passe : refclient).")
 
                             }
                             else {  
