@@ -469,9 +469,9 @@ export class GestionUtilisateursComponent implements OnInit {
                               this.message = "Bonjour,"+ '<BR><BR><BR>'
                               + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client': "
 
-                              this.message2 = 
-                              '(<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr/">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
-                              "<BR><BR><BR>"
+                              // this.message2 = 
+                              // '(<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr/">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
+                              // "<BR><BR><BR>"
 
                               // <a  href="https://colibri.pole-emploi.net/nuxeo/site/getDocumentPermalink?numId={{ contratsigneclient.documentContractuel}} " target="_blank"> {{ contratsigneclient.documentContractuel}}
         
@@ -480,7 +480,7 @@ export class GestionUtilisateursComponent implements OnInit {
                               // '( avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
                               // "<BR><BR><BR>"
 
-                              // this.message2 = "<BR><BR><BR>"
+                              this.message2 = "<BR><BR><BR>"
 
                               this.message3 = "- Identifiant : "+ identifiant + "<BR>"  + 
                                               "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
