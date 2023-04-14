@@ -469,8 +469,12 @@ export class GestionUtilisateursComponent implements OnInit {
                               this.message = "Bonjour,"+ '<BR><BR><BR>'
                               + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client':"
 
+                              // this.message2 = 
+                              // '(<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
+                              // "<BR><BR><BR>"
+
                               this.message2 = 
-                              '(<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
+                              '( avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
                               "<BR><BR><BR>"
 
                               // this.message2 = "<BR><BR><BR>"
