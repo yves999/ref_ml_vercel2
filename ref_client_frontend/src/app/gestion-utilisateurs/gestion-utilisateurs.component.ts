@@ -466,14 +466,14 @@ export class GestionUtilisateursComponent implements OnInit {
                                 // Info ("L'usager " + Utilisateur.Prenom + " " +  Utilisateur.Nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+...
 						// "son mot de passe oublié.")
 						
-                              this.message = "Bonjour,"+ "<BR><BR><BR>"
-                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
+                              this.message = "Bonjour,"+ '<BR><BR><BR>'
+                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client':"
 
-                              // this.message2 = 
-                              // '<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
-                              // "<BR><BR><BR>"
+                              this.message2 = 
+                              '(<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
+                              "<BR><BR><BR>"
 
-                              this.message2 = "<BR><BR><BR>"
+                              // this.message2 = "<BR><BR><BR>"
 
                               this.message3 = "- Identifiant : "+ identifiant + "<BR>"  + 
                                               "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
