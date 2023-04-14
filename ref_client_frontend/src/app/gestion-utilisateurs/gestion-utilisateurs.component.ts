@@ -466,7 +466,9 @@ export class GestionUtilisateursComponent implements OnInit {
 						// "son mot de passe oublié.")
 						
                               this.message = "Bonjour,"+ "<BR><BR><BR>"
-                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client' :"+"<BR><BR><BR>"
+                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client' :"+
+                              "(https://partenaires-habilitations.beta.pole-emploi.fr avec identifiant :  partenaireshabilitations et mot de passe : refclient)."+
+                              "<BR><BR><BR>"
                                     
                               this.message2 = "- Identifiant : "+ identifiant + "<BR>"  + 
                                               "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
@@ -478,8 +480,7 @@ export class GestionUtilisateursComponent implements OnInit {
                                 this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2).subscribe((res: any) => {})
                                  
                                  alert ("L'usager " + nomCible + " " + prenomCible + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
-                                     "ses coordonnées personnelles d'identification du site 'Ref_Client' " + 
-                                     "(https://partenaires-habilitations.beta.pole-emploi.fr avec identifiant :  partenaireshabilitations et mot de passe : refclient).")
+                                     "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
                             }
                             else {  
                                   this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé car son identifiant existe déjà !";
