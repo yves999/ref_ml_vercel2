@@ -165,13 +165,19 @@ router.put('/mail/', (req, res) => {
     // } // message
 
 
-    console.log(" req.body.html : "  + req.body.htmlbody); 
+    console.log(" req.body.from : "  + req.body.from); 
+    console.log(" req.body.to : "  + req.body.to); 
+    console.log(" req.body.subject : "  + req.body.subject); 
+    console.log(" req.body.htmlbody : "  + req.body.htmlbody); 
+
 
     const message = { from: req.body.from,
       to:  req.body.to,
       subject:  req.body.subject,
       html:  req.body.htmlbody
     } // message
+
+    console.log(" message : "  + message); 
 
       transporter.sendMail(message, (error: string, info: any) => {
           if (error) {

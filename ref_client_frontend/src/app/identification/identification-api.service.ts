@@ -100,7 +100,7 @@ export class IdentificationApiService {
 
             // const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
 
-            const email = {from: destinataireCible, to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
+            const email = {from: expediteurCible, to: destinataireCible, subject: sujetCible, htmlbody: messageCible};
 
 
 
