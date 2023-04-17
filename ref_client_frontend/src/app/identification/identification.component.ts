@@ -113,7 +113,7 @@ import { IdentificationApiService } from './identification-api.service';
                                 "L’équipe Relation Partenaire" 
 
 
-                // console.log ('this.message: ', this.message);
+                 console.log ('this.message: ', this.message);
 
               
 

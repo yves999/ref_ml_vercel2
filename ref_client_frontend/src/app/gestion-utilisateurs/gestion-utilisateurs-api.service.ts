@@ -189,10 +189,15 @@ sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCibl
 
   console.log ('messageCibleSendMail: ', messageCible );
 
-  const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
+  // const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
+
+  const email = {from: destinataireCible, to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
 
 
-  return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
+
+  // return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
+
+  return this.http.put( this.baseURL + '/backend/identifiants/mail/'  , email);
 
 
 }

@@ -80,7 +80,7 @@ export class GestionUtilisateursComponent implements OnInit {
 
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
   destinataire: string = " ";   
-  sujet: string = "Vos coordonnées personnelles d'identification du site 'Ref_Client";
+  sujet: string = "Vos coordonnées personnelles d'identification du site 'Ref_Client'";
   message: string | undefined ;
   message2: string | undefined ;
   message3: string | undefined ;
@@ -467,20 +467,27 @@ export class GestionUtilisateursComponent implements OnInit {
 						// "son mot de passe oublié.")
 						
                               this.message = "Bonjour,"+ '<BR><BR><BR>'
-                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client': "
+                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
+
+                              
+                              this.message2 = 
+                              '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient.):'+
+                              "<BR><BR><BR>"
+
 
                               // this.message2 = 
-                              // '(<A HREF="https://partenaires-habilitations.beta.pole-emploi.fr/">Ref_Client</A> avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
+                              // '\(' + "<\/A>" + 'Ref_Client avec identifiant : partenaireshabilitations et mot de passe : refclient.\)'+
                               // "<BR><BR><BR>"
+
 
                               // <a  href="https://colibri.pole-emploi.net/nuxeo/site/getDocumentPermalink?numId={{ contratsigneclient.documentContractuel}} " target="_blank"> {{ contratsigneclient.documentContractuel}}
         
 
                               // this.message2 = 
-                              // '( avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
+                              // '( <A HREF>Ref_Client</A>  avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
                               // "<BR><BR><BR>"
 
-                              this.message2 = "<BR><BR><BR>"
+                              // this.message2 = "<BR><BR><BR>"
 
                               this.message3 = "- Identifiant : "+ identifiant + "<BR>"  + 
                                               "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
@@ -489,7 +496,7 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                 console.log ('this.message + this.message2 + this.message3: ', this.message + this.message2 + this.message3 );
 
-                                this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2  + this.message3).subscribe((res: any) => {})
+                                this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2 + this.message3).subscribe((res: any) => {})
                                  
                                  alert ("L'usager " + nomCible + " " + prenomCible + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
                                      "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
