@@ -20,6 +20,8 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
 
    rechercheBackendData: any[] =[];
 
+   rechercheBackendData2: any[] =[];
+
   // activitiesBackendData: ActivityBackendData[] =[];
 
   successmsg: string = "";
@@ -137,9 +139,13 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
     console.log(" famille_T: " + famille_T); 
     console.log(" sens: " + sens); 
 
+  
+
     this.service.getRecherche(frequence,type,famille_T,sens).subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      // console.log ('res.data: ', res.data);
+      console.log ('res.data: ', res.data);
+
+      console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
 
       // Do While this.rechercheBackendData.forEach = False
 
@@ -159,7 +165,7 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
 
       
 
-     })
+
 
      // Création du workbook Excel
 
@@ -211,17 +217,25 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
 
 
             // Driver code
-          var arr = [ 1, 2, 3, 4, 5 ];
+          // var arr = [ 1, 2, 3, 4, 5 ];
             
-          // printing square of  element
-          arr.forEach(function (value) {
-              console.log(value * value);
-          });
+          // // printing square of  element
+          // arr.forEach(function (value) {
+          //     console.log(value * value);
+          // });
 
            let ligne = 2;
 
+          //  res.data
+        
+          console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
 
-          this.rechercheBackendData.forEach(function (rechercheBackendData) {          
+          // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
+
+           this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+           
+           
+            console.log ('rechercheBackendData: ', rechercheBackendData);
 
              usagers.getCell(ligne,1).value = rechercheBackendData.famille;
              usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -252,6 +266,8 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
         const blob = new Blob([data], { type: EXCEL_TYPE });
         saveAs(blob, excelFileName + EXCEL_EXTENSION);
       });
+
+    }) 
 
    }
 
