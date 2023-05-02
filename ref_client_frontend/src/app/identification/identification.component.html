@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 <div class="identification-container">
 
     <div align="right"> <h2> Identification </h2> </div> 
@@ -84,3 +85,73 @@
 
     </form>
   </div>
+=======
+
+
+<!-- <p>identification works!</p> -->
+
+
+<div class="container">
+   
+    <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">   
+        <strong>{{errormsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  
+  
+    <form [formGroup]="userForm">
+  
+      <h1 class=center-text>Référentiel 'Partenaires'</h1>
+        
+      <BR>
+      
+  
+      <!-- <div class="col-lg-4 mt-2">
+        
+        <h1> Référentiel 'Partenaires' </h1>
+        
+     </div> -->
+  
+  
+  
+      <div class="col-lg-4 mt-2"  >
+        Entrez votre identifiant et votre mot de passe
+      </div>
+  
+      <BR>
+  
+            
+      <div class="col-lg-4 mt-2"  >  
+          <input type="text" class="form-control" formControlName="identifiant" placeholder="Entrer IDENTIFIANT">
+      </div>
+  
+      <BR>
+      <BR>
+  
+      <div class="col-lg-4 mt-2"  >  
+        <input type="text" class="form-control" formControlName="motDePasse" placeholder="Entrer MOT DE PASSE">
+      </div>
+  
+      <BR>
+      <div class="col-lg-4 mt-2"  > 
+          
+  
+          <a routerLink="/referentiel">Mot de passe oublié</a>
+         
+      </div>
+  
+      <BR>
+      <BR>
+  
+      <div class=center-text>  
+        <button type="submit" class="btn btn-primary" (click)="onAnnuler()"  >Annuler</button>
+        &nbsp;
+        <button type="button" class="btn btn-success"  (click)="onValider()" >Valider</button>
+      </div>
+  
+    </form>
+       
+  </div>
+    
+  
+>>>>>>> backup
