@@ -3,17 +3,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-<<<<<<< HEAD
 import { IdentificationInfomation } from '@sharedModels/identification.models';
 import { IdentificationApiService } from './identification-api.service';
 
 //  const env = require('../../config/env.js');
-=======
-import { IdentificationInfomation } from '@sharedModels/identification.model';
-import { Observable, switchMap } from 'rxjs';
-import { IdentificationApiService } from './identification-api.service';
-
->>>>>>> backup
 
 @Component({
   selector: 'app-identification',
@@ -22,7 +15,6 @@ import { IdentificationApiService } from './identification-api.service';
 })
 
  export class IdentificationComponent implements OnInit {
-<<<<<<< HEAD
   
   //  mailHost: string = 'vipsmtphub2.sip91.pole-emploi.intra';
   //  mailPort: string = '25';
@@ -59,35 +51,10 @@ import { IdentificationApiService } from './identification-api.service';
   ngOnInit(): void { }
 
     utilisateurForm = new FormGroup({
-=======
-
-  identificationInformation: IdentificationInfomation;
-
-
-  constructor(private service: IdentificationApiService, private router:Router)  {
-        this.identificationInformation = {
-            identifiant: '',
-            motDePasse: '',
-        };
-  }
-
-
-
-
-  
-    ngOnInit(): void { }
-
-    readData: any;
-    errormsg: any;
-    data: any;
-
-    userForm = new FormGroup({
->>>>>>> backup
       'identifiant': new FormControl('', Validators.required),
       'motDePasse': new FormControl('', Validators.required),
     });
 
-<<<<<<< HEAD
     onValider() {
       this.service.checkUtilisateurExistance(this.utilisateurForm.value)
         .subscribe((utilisateurExists: Boolean) => {
@@ -146,7 +113,7 @@ import { IdentificationApiService } from './identification-api.service';
                                 "L’équipe Relation Partenaire" 
 
 
-                // console.log ('this.message: ', this.message);
+                 console.log ('this.message: ', this.message);
 
               
 
@@ -160,11 +127,14 @@ import { IdentificationApiService } from './identification-api.service';
 
 
        
-    consultationRefClient() {    
+    consultationRefClient() {
+
+     
 
       localStorage.setItem('identifiantEdit', 'a');   
 
       this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
 
       console.log ('identifiantEdit: ', this.identifiantEdit);
 
@@ -173,52 +143,3 @@ import { IdentificationApiService } from './identification-api.service';
 
 
 }
-=======
-
-    onValider() {
-        this.service.compteur(this.userForm.value).subscribe((res: { data: any; }) => {
-          this.readData = res.data;
-                
-          if (res.data[0].Compteur === 1 ) {
-              this.router.navigate(['/referentiel']);
-          }
-          else {
-            this.errormsg = 'Les informations que vous avez entrées sont erronées. Veuillez les ressaisir.';
-          }
-        });
-    }
-
-   
-
-    onAnnuler() {
-             
-      if (this.userForm.valid) {
-        console.log("Form Submitted!");
-        this.userForm.reset();
-      }
-      
-    }
-
-
-}
-
-
-
-
-
-// import { Component, OnInit } from '@angular/core';
-
-// @Component({
-//   selector: 'app-identification',
-//   templateUrl: './identification.component.html',
-//   styleUrls: ['./identification.component.scss']
-// })
-// export class IdentificationComponent implements OnInit {
-
-//   constructor() { }
-
-//   ngOnInit(): void {
-//   }
-
-// }
->>>>>>> backup
