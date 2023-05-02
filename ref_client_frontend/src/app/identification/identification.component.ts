@@ -133,7 +133,6 @@ import { IdentificationApiService } from './identification-api.service';
 
       this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
-
       console.log ('identifiantEdit: ', this.identifiantEdit);
 
       this.router.navigate(['/menu']);
