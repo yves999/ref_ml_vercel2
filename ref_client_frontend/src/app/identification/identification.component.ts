@@ -127,7 +127,11 @@ import { IdentificationApiService } from './identification-api.service';
 
 
        
+<<<<<<< HEAD
     consultationRefClient() {    
+=======
+    consultationRefClient() {
+>>>>>>> 408741bb05303d46f5820e8744cf571873f4534b
 
       localStorage.setItem('identifiantEdit', 'a');   
 

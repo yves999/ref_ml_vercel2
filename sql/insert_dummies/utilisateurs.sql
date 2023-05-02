@@ -3,22 +3,32 @@ INSERT INTO utilisateurs
         id,
         nom,
         prenom,
+<<<<<<< HEAD
         identifiant,
         motDePasse,
         email,
         statut,
         rEmail
+=======
+        motDePasseEncrypte,
+        email
+>>>>>>> backup
     )
     VALUES
     (
         1,
         'Lohier',
         'Michael',
+<<<<<<< HEAD
         'lmi',
         'lmi',
         'lohiermichael@gmail.com',
         '2',
         '1'
+=======
+        'lm',
+        'michael@codeur.com'
+>>>>>>> backup
     );
 
 INSERT INTO utilisateurs
@@ -26,6 +36,7 @@ INSERT INTO utilisateurs
         id,
         nom,
         prenom,
+<<<<<<< HEAD
         identifiant,
         motDePasse,
         email,
@@ -144,3 +155,16 @@ INSERT INTO utilisateurs
 
 
 
+=======
+        motDePasseEncrypte,
+        email
+    )
+    VALUES
+    (
+        1,
+        'a',
+        'a',
+        'a',
+        'a@a.com'
+    );
+>>>>>>> backup
