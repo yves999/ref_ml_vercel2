@@ -20,7 +20,7 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
 
    rechercheBackendData: any[] =[];
 
-   rechercheBackendData2: any[] =[];
+  
 
   // activitiesBackendData: ActivityBackendData[] =[];
 

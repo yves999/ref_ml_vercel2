@@ -1,9 +1,27 @@
+<<<<<<< HEAD
 
+=======
+  .text-left {
+    text-align: left;
+    
+  }
+  
+  .text-right {
+    text-align: right;
+    
+  }
+  
+  .text-center {
+    text-align: center;
+    
+  } 
+>>>>>>> backup
 
   .bouton {
       background-color: #0000FF;
       border:none;
       color: white;
+<<<<<<< HEAD
       margin: 1rem;
       font-size: .8rem;
       height: 30px;
@@ -23,4 +41,10 @@
 
   b {
     color: #0000FF;
+=======
+      padding: 4px;
+      margin: 4px;
+      font-size:14px;
+      height: 30px;
+>>>>>>> backup
   }
