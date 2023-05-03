@@ -63,17 +63,17 @@ export class IdentificationApiService {
     // getMotPasse
 
     getMotPasse(identifiantCible: any): Observable<any> {
-
+      
       console.log ('identifiantCible: ', identifiantCible );
 
       return this.http.get(`${this.baseURL}/backend/identifiants/utilisateurMotPasse/${identifiantCible}`);
 
     }
 
-
-
+ 
+   
   // // UPDATE Famille_Archive
-
+  
   // updateData_Famille_Archive(data: any, familleArchive : string): Observable<any> {
 
 
@@ -89,7 +89,7 @@ export class IdentificationApiService {
     // sendMail
 
     sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
-
+          
             console.log ('expediteurCibleSendMail: ', expediteurCible );
 
             console.log ('destinataireCibleSendMail: ', destinataireCible );
@@ -107,15 +107,15 @@ export class IdentificationApiService {
              // return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
 
              return this.http.put( this.baseURL + '/backend/identifiants/mail/', email);
-
+        
     }
 
+   
 
 
 
 
-
-
+    
 
 
 }

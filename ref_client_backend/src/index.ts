@@ -19,6 +19,7 @@ import { utilisateursRoutes } from './routes/utilisateurs.routes';
 import { menuRoutes } from './routes/menu.routes';
 import { rechercheFicheSyntheseServicesRoutes } from './routes/rechercheFicheSyntheseServices';
 
+
 dotenv.config();
 
 const app: Express = express();
@@ -50,6 +51,7 @@ app.use('/backend/syntheseServices', syntheseServicesRoutes );
 app.use('/backend/utilisateurs', utilisateursRoutes );
 app.use('/backend/rechercheFicheSyntheseServices',rechercheFicheSyntheseServicesRoutes );
 app.use('/backend/menu', menuRoutes );
+
 
 app.listen(BACKEND_PORT, () => {
   console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
