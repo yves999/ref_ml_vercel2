@@ -76,7 +76,9 @@ router.get('/utilisateurMotPasse/:id', (req, res) => {
 
 // return this.http.put('${this.baseURL}/backend/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`', email);
 
-router.put('/mail/:id', (req, res) => { 
+// router.put('/mail/:id', (req, res) => { 
+
+router.put('/mail/', (req, res) => { 
 
 
     const nodeMailer = require ('nodemailer');
@@ -101,67 +103,82 @@ router.put('/mail/:id', (req, res) => {
   } // config
 
 
-  let indicateurId = req.params.id;
+  // let indicateurId = req.params.id;
 
   console.info(`[put]: /mail `);
 
-  console.log("req.params.id: "  + req.params.id); 
+  // console.log("req.params.id: "  + req.params.id); 
 
-  let i = 0;
-  let j = 0;
-  let l = 0;
-  let m = 0;
+  // let i = 0;
+  // let j = 0;
+  // let l = 0;
+  // let m = 0;
 
-  let expediteurCible ='';
-  let destinataireCible ='';
-  let sujetCible ='';
-  let messageCible ='';
+  // let expediteurCible ='';
+  // let destinataireCible ='';
+  // let sujetCible ='';
+  // let messageCible ='';
 
   
-    while (indicateurId[i] !== ',') {
-        expediteurCible = expediteurCible + indicateurId[i];
-        i++;
-    }
+  //   while (indicateurId[i] !== ',') {
+  //       expediteurCible = expediteurCible + indicateurId[i];
+  //       i++;
+  //   }
 
-    console.log(" expediteurCible: "  + expediteurCible); 
+  //   console.log(" expediteurCible: "  + expediteurCible); 
 
-    j = i + 1;
+  //   j = i + 1;
 
 
-    while (indicateurId[j] !== ',') {
-      destinataireCible = destinataireCible + indicateurId[j];
-      j++;
-    }
+  //   while (indicateurId[j] !== ',') {
+  //     destinataireCible = destinataireCible + indicateurId[j];
+  //     j++;
+  //   }
 
-    console.log(" destinataireCible: " + destinataireCible); 
+  //   console.log(" destinataireCible: " + destinataireCible); 
 
     
-    l = j + 1;
+  //   l = j + 1;
 
-    while (indicateurId[l] !== ',') {
-      sujetCible = sujetCible + indicateurId[l];
-      l++;
-    }
+  //   while (indicateurId[l] !== ',') {
+  //     sujetCible = sujetCible + indicateurId[l];
+  //     l++;
+  //   }
 
-    console.log(" sujetCible: " + sujetCible); 
+  //   console.log(" sujetCible: " + sujetCible); 
 
 
-    for (let m = l + 1; m < indicateurId.length; m++ ) {
-      messageCible = messageCible + indicateurId[m];
-    }
+  //   for (let m = l + 1; m < indicateurId.length; m++ ) {
+  //     messageCible = messageCible + indicateurId[m];
+  //   }
 
-    console.log(" messageCible : "  + messageCible); 
+  //   console.log(" messageCible : "  + messageCible); 
 
     var transporter = nodeMailer.createTransport(config);
 
 
     //  Envoyer le message
 
-    const message = { from: expediteurCible,
-      to: destinataireCible,
-      subject: sujetCible,
-      html: messageCible
+    // const message = { from: expediteurCible,
+    //   to: destinataireCible,
+    //   subject: sujetCible,
+    //   html: messageCible
+    // } // message
+
+
+    console.log(" req.body.from : "  + req.body.from); 
+    console.log(" req.body.to : "  + req.body.to); 
+    console.log(" req.body.subject : "  + req.body.subject); 
+    console.log(" req.body.htmlbody : "  + req.body.htmlbody); 
+
+
+    const message = { from: req.body.from,
+      to:  req.body.to,
+      subject:  req.body.subject,
+      html:  req.body.htmlbody
     } // message
+
+    console.log(" message : "  + message); 
 
       transporter.sendMail(message, (error: string, info: any) => {
           if (error) {

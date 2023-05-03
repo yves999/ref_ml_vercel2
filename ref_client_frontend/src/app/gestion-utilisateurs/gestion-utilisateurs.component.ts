@@ -80,9 +80,10 @@ export class GestionUtilisateursComponent implements OnInit {
 
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
   destinataire: string = " ";   
-  sujet: string = "Vos coordonnées personnelles d'identification du site 'Ref_Client";
+  sujet: string = "Vos coordonnées personnelles d'identification du site 'Ref_Client'";
   message: string | undefined ;
   message2: string | undefined ;
+  message3: string | undefined ;
 
 
     utilisateursForm = new FormGroup({
@@ -465,21 +466,40 @@ export class GestionUtilisateursComponent implements OnInit {
                                 // Info ("L'usager " + Utilisateur.Prenom + " " +  Utilisateur.Nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+...
 						// "son mot de passe oublié.")
 						
-                              this.message = "Bonjour,"+ "<BR><BR><BR>"
-                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client' :"+"<BR><BR><BR>"
-                                    
-                              this.message2 = "- Identifiant : "+ identifiant + "<BR>"  + 
+                              this.message = "Bonjour,"+ '<BR><BR><BR>'
+                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
+
+                              
+                              this.message2 = 
+                              '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient.):'+
+                              "<BR><BR><BR>"
+
+
+                              // this.message2 = 
+                              // '\(' + "<\/A>" + 'Ref_Client avec identifiant : partenaireshabilitations et mot de passe : refclient.\)'+
+                              // "<BR><BR><BR>"
+
+
+                              // <a  href="https://colibri.pole-emploi.net/nuxeo/site/getDocumentPermalink?numId={{ contratsigneclient.documentContractuel}} " target="_blank"> {{ contratsigneclient.documentContractuel}}
+        
+
+                              // this.message2 = 
+                              // '( <A HREF>Ref_Client</A>  avec identifiant : partenaireshabilitations et mot de passe : refclient).'+
+                              // "<BR><BR><BR>"
+
+                              // this.message2 = "<BR><BR><BR>"
+
+                              this.message3 = "- Identifiant : "+ identifiant + "<BR>"  + 
                                               "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
                                               "Cordialement, "+ "<BR>" +
                                               "L’équipe Relation Partenaire" 
 
-                                console.log ('this.message + this.message2: ', this.message + this.message2 );
+                                console.log ('this.message + this.message2 + this.message3: ', this.message + this.message2 + this.message3 );
 
-                                this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2).subscribe((res: any) => {})
+                                this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2 + this.message3).subscribe((res: any) => {})
                                  
                                  alert ("L'usager " + nomCible + " " + prenomCible + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
-                                     "ses coordonnées personnelles d'identification du site 'Ref_Client'.")
-
+                                     "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
                             }
                             else {  
                                   this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé car son identifiant existe déjà !";
