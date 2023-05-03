@@ -55,6 +55,9 @@ import { IdentificationApiService } from './identification-api.service';
       'motDePasse': new FormControl('', Validators.required),
     });
 
+
+    
+
     onValider() {
       this.service.checkUtilisateurExistance(this.utilisateurForm.value)
         .subscribe((utilisateurExists: Boolean) => {
