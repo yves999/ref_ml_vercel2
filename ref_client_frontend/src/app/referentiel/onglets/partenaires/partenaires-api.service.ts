@@ -25,7 +25,7 @@ export class PartenairesApiService {
   updateData_Indicateur_2: any;
 
   constructor(private http: HttpClient) {
-  
+
     let BACKEND_PORT = environment.backendConfiguration.PORT;
     let BACKEND_HOST = environment.backendConfiguration.HOST;
 
@@ -46,7 +46,6 @@ export class PartenairesApiService {
       )
   }
 
-<<<<<<< HEAD
   updatePartenaireInfomation(
     partenaireInformation: PartenaireInfomation,
     societeId : number): Observable<Object> {
@@ -56,32 +55,15 @@ export class PartenairesApiService {
   }
 
 
-  
+
     //getStatut
 
     getStatut(identifiant: any): Observable<any> {
 
       console.log( 'identifiantgetStatut: ',identifiant)
-      
+
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
-
-=======
-  updateDataIndicateur(data: any, societeId : number): Observable<Object> {
-
-    console.log ('societeId: ', societeId);
-
-
-    console.log ('data: ', data);
-
-
-    return this.http.put(
-      `${this.baseURL}/partenaires/${societeId}`, data
-    )
-  }
->>>>>>> backup
-
-
 
 }
 

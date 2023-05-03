@@ -51,12 +51,6 @@ app.use('/backend/utilisateurs', utilisateursRoutes );
 app.use('/backend/rechercheFicheSyntheseServices',rechercheFicheSyntheseServicesRoutes );
 app.use('/backend/menu', menuRoutes );
 
-app.use('/identifiants', identifiantsRoutes );
-app.use('/societes', societesRoutes );
-app.use('/partenaires', partenairesRoutes );
-app.use('/contactsPartenaires', contactsPartenairesRoutes );
-app.use('/contactsDsiDg', contactsDsiDgRoutes );
-
 app.listen(BACKEND_PORT, () => {
   console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
   );

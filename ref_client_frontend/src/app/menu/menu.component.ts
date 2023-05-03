@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuApiService } from './menu-api.service';
-import { MenuApiService } from './menu-api.service';
 
 @Component({
   selector: 'app-menu',
