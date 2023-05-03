@@ -7,7 +7,6 @@ import { contactsPartenairesRoutes } from './routes/contactsPartenaires.routes';
 import { societesRoutes } from './routes/societes.routes';
 import { partenairesRoutes } from './routes/partenaires.routes';
 import { identifiantsRoutes } from './routes/identifiants.routes';
-<<<<<<< HEAD
 import { natureDeLaRencontreRoutes } from './routes/natureDeLaRencontre.routes';
 import { identicateursRoutes } from './routes/identicateurs.routes';
 import { suiviRoutes } from './routes/suivi.routes';
@@ -19,9 +18,6 @@ import { rechercheRoutes } from './routes/recherche.routes';
 import { utilisateursRoutes } from './routes/utilisateurs.routes';
 import { menuRoutes } from './routes/menu.routes';
 import { rechercheFicheSyntheseServicesRoutes } from './routes/rechercheFicheSyntheseServices';
-
-=======
->>>>>>> backup
 
 dotenv.config();
 
@@ -38,7 +34,6 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 
 // App routes
-<<<<<<< HEAD
 app.use('/backend/contactsPartenaires', contactsPartenairesRoutes );
 app.use('/backend/contactsDsiDg', contactsDsiDgRoutes );
 app.use('/backend/natureDeLaRencontre', natureDeLaRencontreRoutes);
@@ -55,14 +50,6 @@ app.use('/backend/syntheseServices', syntheseServicesRoutes );
 app.use('/backend/utilisateurs', utilisateursRoutes );
 app.use('/backend/rechercheFicheSyntheseServices',rechercheFicheSyntheseServicesRoutes );
 app.use('/backend/menu', menuRoutes );
-
-=======
-app.use('/identifiants', identifiantsRoutes );
-app.use('/societes', societesRoutes );
-app.use('/partenaires', partenairesRoutes );
-app.use('/contactsPartenaires', contactsPartenairesRoutes );
-app.use('/contactsDsiDg', contactsDsiDgRoutes );
->>>>>>> backup
 
 app.listen(BACKEND_PORT, () => {
   console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
