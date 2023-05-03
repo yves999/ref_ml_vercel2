@@ -103,7 +103,6 @@ router.post('/', (request: Request, response: Response) => {
         probleme,
         indicateurId
       )
-<<<<<<< HEAD
       VALUES
       (
         '${request.body['nom']}',
@@ -116,20 +115,6 @@ router.post('/', (request: Request, response: Response) => {
         '${request.body['probleme']}',
          ${request.body['indicateurId']}
       );
-=======
-    VALUES
-        (
-          '${request.body['nom']}',
-          '${request.body['prenom']}',
-          '${request.body['fonction']}',
-          '${request.body['email']}',
-          '${request.body['direction']}',
-          '${request.body['telephoneMobile']}',
-          '${request.body['telephoneFixe']}',
-          '${request.body['probleme']}',
-           ${request.body['indicateurId']}
-        );
->>>>>>> backup
   `
 
   database.query(insertQuery, (error: QueryError, result: RowDataPacket) => {

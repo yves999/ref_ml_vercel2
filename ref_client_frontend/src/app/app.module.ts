@@ -19,7 +19,6 @@ import { ReferentielComponent } from './referentiel/referentiel.component';
 import { HeaderComponent } from './header/header.component';
 import { ContactsDsiDgComponent } from './referentiel/onglets/contacts-dsi-dg/contacts-dsi-dg.component';
 import { PartenairesComponent } from './referentiel/onglets/partenaires/partenaires.component';
-<<<<<<< HEAD
 import { MenuComponent } from './menu/menu.component';
 import { IdentificationApiService } from './identification/identification-api.service';
 import { IdentificationComponent } from './identification/identification.component';
@@ -44,13 +43,6 @@ import { MenuSyntheseServicesComponent } from './menu-synthese-services/menu-syn
 import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
 
 
-
-
-=======
-import { IdentificationComponent } from './identification/identification.component';
-import { MenuComponent } from './menu/menu.component';
->>>>>>> backup
-
 @NgModule({
   declarations: [
     AppComponent,
@@ -63,7 +55,6 @@ import { MenuComponent } from './menu/menu.component';
     HeaderComponent,
     ContactsDsiDgComponent,
     PartenairesComponent,
-<<<<<<< HEAD
     MenuComponent,
     DeclarerContratsComponent,
     SuiviComponent,
@@ -75,11 +66,6 @@ import { MenuComponent } from './menu/menu.component';
     GestionUtilisateursComponent,
     MenuSyntheseServicesComponent,
     RechercheFicheSyntheseServicesComponent,
-    
-=======
-    IdentificationComponent,
-    MenuComponent,
->>>>>>> backup
   ],
   imports: [
     AppRoutingModule,
@@ -96,9 +82,9 @@ import { MenuComponent } from './menu/menu.component';
     MatTableModule,
     ReactiveFormsModule,
     MatSelectModule,
-  
-    
-    
+
+
+
   ],
   providers: [],
   bootstrap: [AppComponent]
