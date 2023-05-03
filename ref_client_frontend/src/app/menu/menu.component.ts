@@ -1,8 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-<<<<<<< HEAD
 import { MenuApiService } from './menu-api.service';
-=======
->>>>>>> backup
 
 @Component({
   selector: 'app-menu',
@@ -11,7 +8,6 @@ import { MenuApiService } from './menu-api.service';
 })
 export class MenuComponent implements OnInit {
 
-<<<<<<< HEAD
   num = 1
 
   identifiantEdit:  any;
@@ -64,11 +60,5 @@ export class MenuComponent implements OnInit {
     alert( " Bouton 'Gérer le référentiel des activités' Inactif  ");
    }
 
-=======
-  constructor() { }
-
-  ngOnInit(): void {
-  }
->>>>>>> backup
 
 }

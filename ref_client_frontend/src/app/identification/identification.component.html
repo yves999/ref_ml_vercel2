@@ -1,87 +1,87 @@
 
 <div class="identification-container">
 
-  <div align="right"> <h2> Identification </h2> </div> 
+    <div align="right"> <h2> Identification </h2> </div> 
 
-  <br>
+    <br>
 
-  <div align="left" hidden>
-    <span  class="consultation" (click)="consultationRefClient()"><b>Consultation du site 'Ref_Client'</b></span>
-  </div>
-
+    <div align="left" hidden>
+      <span  class="consultation" (click)="consultationRefClient()"><b>Consultation du site 'Ref_Client'</b></span>
+    </div>
   
-    <!-- TODO: Add Bootstrap -->
-  <div
-    *ngIf="errorMessage"
-    class="alert alert-warning alert-dismissible fade show"
-    role="alert">
-    <strong>{{errorMessage}}</strong>
-    <button
-      type="button"
-      class="btn-close"
-      data-bs-dismiss="alert"
-      aria-label="Close">
-    </button>
-  </div> 
-
-  <form class="utilisateur-form" [formGroup]="utilisateurForm" (ngSubmit)="onValider()">
-    <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
     
-
-    <!-- <form [formGroup]="inputForm" (ngSubmit)="onSubmitForm()" class="formulaire"></form> -->
-
-
-    <h1>Référentiel 'Partenaires'</h1>
-
-    <hr   width="500px;"   >
- 
-    <!-- <hr   width="500px;"  color="black;"  size="1"> -->
-
-    <!-- <br>
-    <br> -->
-
-    
-  
-
-    <p> Entrez votre identifiant et votre mot de passe</p>
-
-    <input
-      type="text"
-      class="form-control"
-      formControlName="identifiant"
-      placeholder="Entrez votre identifiant">
-
-    <input
-      type="password"
-      class="form-control"
-      formControlName="motDePasse"
-      placeholder="Entrer votre mot de passe">
-
-    <!-- <a routerLink="/menu" id="oublie">Mot de passe oublié</a>  -->
-
-    <span class="lien" (click)="onMotPasseOublie()">Mot de passe oublié </span> 
-
-    <div class="buttons">
+      <!-- TODO: Add Bootstrap -->
+    <div
+      *ngIf="errorMessage"
+      class="alert alert-warning alert-dismissible fade show"
+      role="alert">
+      <strong>{{errorMessage}}</strong>
       <button
         type="button"
-        class="bouton"
-        (click)="onAnnuler()">
-          Annuler
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close">
       </button>
-      <button
-        type="submit"
-        class="bouton"
-        (click)="onValider()">
-          Valider
-      </button>
-    </div>
+    </div> 
 
-    <br>
-    <br>
+    <form class="utilisateur-form" [formGroup]="utilisateurForm" (ngSubmit)="onValider()">
+      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+      
+
+      <!-- <form [formGroup]="inputForm" (ngSubmit)="onSubmitForm()" class="formulaire"></form> -->
 
 
+      <h1>Référentiel 'Partenaires'</h1>
+
+      <hr   width="500px;"   >
    
+      <!-- <hr   width="500px;"  color="black;"  size="1"> -->
+
+      <!-- <br>
+      <br> -->
+
+      
+    
+
+      <p>zz Entrez votre identifiant et votre mot de passe</p>
+
+      <input
+        type="text"
+        class="form-control"
+        formControlName="identifiant"
+        placeholder="Entrez votre identifiant">
+
+      <input
+        type="password"
+        class="form-control"
+        formControlName="motDePasse"
+        placeholder="Entrer votre mot de passe">
+
+      <!-- <a routerLink="/menu" id="oublie">Mot de passe oublié</a>  -->
+
+      <span class="lien" (click)="onMotPasseOublie()">Mot de passe oublié </span> 
+
+      <div class="buttons">
+        <button
+          type="button"
+          class="bouton"
+          (click)="onAnnuler()">
+            Annuler
+        </button>
+        <button
+          type="submit"
+          class="bouton"
+          (click)="onValider()">
+            Valider
+        </button>
+      </div>
+
+      <br>
+      <br>
 
 
-  </form>
-</div>
+     
+
+
+    </form>
+  </div>

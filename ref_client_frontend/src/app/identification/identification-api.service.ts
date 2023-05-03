@@ -1,6 +1,5 @@
 
 import { Injectable } from '@angular/core';
-<<<<<<< HEAD
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 
 
@@ -11,21 +10,10 @@ import { environment } from 'src/environments/environment';
 import { ApiResponse } from '@sharedModels/api.models';
 
 const httpOptions = { headers : new HttpHeaders({'Content-Type' : 'application/json' }) };
-=======
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { catchError, map, Observable, throwError } from 'rxjs';
-import { environment } from 'src/environments/environment';
-import { IdentificationInfomation } from '@sharedModels/identification.model';
-import { ApiResponse } from '@sharedModels/api.models';
-
-
-
->>>>>>> backup
 
 @Injectable({
   providedIn: 'root'
 })
-<<<<<<< HEAD
 
 export class IdentificationApiService {
 
@@ -41,16 +29,6 @@ export class IdentificationApiService {
 
   constructor(private http: HttpClient) {
 
-=======
-export class IdentificationApiService {
-
-
-  service: any;
-  baseURL: string;
-  
-  constructor(private http: HttpClient) {
-  
->>>>>>> backup
     let BACKEND_PORT = environment.backendConfiguration.PORT;
     let BACKEND_HOST = environment.backendConfiguration.HOST;
 
@@ -58,7 +36,6 @@ export class IdentificationApiService {
 
   }
 
-<<<<<<< HEAD
   checkUtilisateurExistance(data:any): Observable<Boolean> {
 
     // Initialize Params Object
@@ -142,27 +119,3 @@ export class IdentificationApiService {
 
 
 }
-=======
-
-
-
- //  compteur identifiant motDePasse
-
- compteur(data:any): Observable<any> {
-
-  // Initialize Params Object
-  let params = new HttpParams();
-
-  // Begin assigning parameters
-  params = params.append('identifiant', data.identifiant);
-  params = params.append('motDePasse', data.motDePasse);
-
-  // return this._http.get(`${this.apiurl}`, data)
-
-  return this.http.get(`${ this.baseURL}`,{  params: params } )
-
-}
-
-  
-}  
->>>>>>> backup

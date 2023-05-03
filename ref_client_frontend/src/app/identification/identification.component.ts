@@ -132,6 +132,8 @@ import { IdentificationApiService } from './identification-api.service';
        
     consultationRefClient() {
 
+     
+
       localStorage.setItem('identifiantEdit', 'a');   
 
       this.identifiantEdit = localStorage.getItem('identifiantEdit');

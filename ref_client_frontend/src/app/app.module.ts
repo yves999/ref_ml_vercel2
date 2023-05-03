@@ -19,7 +19,6 @@ import { ReferentielComponent } from './referentiel/referentiel.component';
 import { HeaderComponent } from './header/header.component';
 import { ContactsDsiDgComponent } from './referentiel/onglets/contacts-dsi-dg/contacts-dsi-dg.component';
 import { PartenairesComponent } from './referentiel/onglets/partenaires/partenaires.component';
-<<<<<<< HEAD
 import { MenuComponent } from './menu/menu.component';
 import { IdentificationApiService } from './identification/identification-api.service';
 import { IdentificationComponent } from './identification/identification.component';
@@ -46,10 +45,6 @@ import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synth
 
 
 
-=======
-import { IdentificationComponent } from './identification/identification.component';
-import { MenuComponent } from './menu/menu.component';
->>>>>>> backup
 
 @NgModule({
   declarations: [
@@ -63,7 +58,6 @@ import { MenuComponent } from './menu/menu.component';
     HeaderComponent,
     ContactsDsiDgComponent,
     PartenairesComponent,
-<<<<<<< HEAD
     MenuComponent,
     DeclarerContratsComponent,
     SuiviComponent,
@@ -76,10 +70,6 @@ import { MenuComponent } from './menu/menu.component';
     MenuSyntheseServicesComponent,
     RechercheFicheSyntheseServicesComponent,
     
-=======
-    IdentificationComponent,
-    MenuComponent,
->>>>>>> backup
   ],
   imports: [
     AppRoutingModule,

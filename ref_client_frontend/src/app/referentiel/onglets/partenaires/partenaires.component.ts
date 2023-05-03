@@ -41,11 +41,7 @@ export class PartenairesComponent implements OnInit {
     'presentationDuClient': new FormControl('', Validators.required),
     'presentationContratService': new FormControl('', Validators.required),
     'contraintes': new FormControl('', Validators.required),
-<<<<<<< HEAD
     'contactsPrivilegies': new FormControl('', Validators.required),
-=======
-    'contactsPriviligies': new FormControl('', Validators.required),
->>>>>>> backup
     'principaleAction': new FormControl('', Validators.required),
     'principalesAlertes': new FormControl('', Validators.required),
   });
@@ -58,7 +54,6 @@ export class PartenairesComponent implements OnInit {
   statutBackendData: any[] =[];
 
 
-
   constructor(
     private service: PartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
@@ -69,7 +64,6 @@ export class PartenairesComponent implements OnInit {
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
       this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
       this.partenaireInformation = {
-<<<<<<< HEAD
         presentationDuClient: '',
         interetASuivreLeClient: '',
         contraintesDuClient: '',
@@ -78,18 +72,6 @@ export class PartenairesComponent implements OnInit {
         alertes: ''
       };
     }
-=======
-        famille: '',
-        societe: '',
-        presentationDuClient: '',
-        interetASuivreLeClient: '',
-        containtesDuClient: '',
-        contactsPrivililegies: '',
-        principaleAction: '', 
-        alertes: ''
-      };
-  }
->>>>>>> backup
 
   ngOnInit(): void {
 
@@ -128,12 +110,6 @@ export class PartenairesComponent implements OnInit {
 
     partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
       this.partenaireInformation = partenaireInformation;
-      // this.partenaireForm.controls['famille'].setValue(
-      //   this.partenaireInformation.famille
-      // );
-      this.partenaireForm.controls['societe'].setValue(
-        this.partenaireInformation.societe
-      );
       this.partenaireForm.controls['presentationDuClient'].setValue(
         this.partenaireInformation.presentationDuClient
       );
@@ -141,17 +117,10 @@ export class PartenairesComponent implements OnInit {
         this.partenaireInformation.interetASuivreLeClient
       );
       this.partenaireForm.controls['contraintes'].setValue(
-<<<<<<< HEAD
         this.partenaireInformation.contraintesDuClient
       );
       this.partenaireForm.controls['contactsPrivilegies'].setValue(
         this.partenaireInformation.contactsPrivilegies
-=======
-        this.partenaireInformation.containtesDuClient
-      );
-      this.partenaireForm.controls['contactsPriviligies'].setValue(
-        this.partenaireInformation.contactsPrivililegies
->>>>>>> backup
       );
       this.partenaireForm.controls['principaleAction'].setValue(
         this.partenaireInformation.principaleAction
@@ -159,17 +128,10 @@ export class PartenairesComponent implements OnInit {
       this.partenaireForm.controls['principalesAlertes'].setValue(
         this.partenaireInformation.alertes
       );
-<<<<<<< HEAD
-=======
-      
->>>>>>> backup
     });
-
-    
   }
 
 
-<<<<<<< HEAD
   onClickSavePartenaire() {
     alert( " Bouton 'Enregistrer la fiche' Inactif ");
   }  
@@ -264,18 +226,5 @@ export class PartenairesComponent implements OnInit {
 
     // console.log (' J: ', this.Chaine_T);
   }
-=======
-  Enregistrer_fiche() {
-
-    // let nowSociete: string = this.partenaireForm.value.selectedSocieteName$;        
-
-    this.service.updateDataIndicateur(this.partenaireForm.value,this.selectedSocieteId).subscribe((res: any) => { 
-    
-      alert ("La fiche 'Client/Partenaire' " + this.partenaireInformation. societe + " est modifiée")
-
-    })
-}
-
->>>>>>> backup
 
 }
