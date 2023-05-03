@@ -189,6 +189,12 @@ router.put('/mail/', (req, res) => {
               res.status(200).send({success: true});
           } // if
       }); // transporter.sendMail
+
 });
+
+
+
+
+
 
 export { router as identifiantsRoutes };

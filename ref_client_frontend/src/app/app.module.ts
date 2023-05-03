@@ -43,6 +43,9 @@ import { MenuSyntheseServicesComponent } from './menu-synthese-services/menu-syn
 import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
 
 
+
+
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -66,6 +69,7 @@ import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synth
     GestionUtilisateursComponent,
     MenuSyntheseServicesComponent,
     RechercheFicheSyntheseServicesComponent,
+    
   ],
   imports: [
     AppRoutingModule,
@@ -82,9 +86,9 @@ import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synth
     MatTableModule,
     ReactiveFormsModule,
     MatSelectModule,
-
-
-
+  
+    
+    
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -12,6 +12,7 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
 
     console.info(`[get]: allFieldsOfPartenaire ${societeId}`);
 
+ 
   // let query = `
   //     SELECT
   //       presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
@@ -118,6 +119,8 @@ router.get('/statut/:identifiantCible', (req, res) => {
 
   });
 });
+
+
 
 
 export { router as partenairesRoutes };

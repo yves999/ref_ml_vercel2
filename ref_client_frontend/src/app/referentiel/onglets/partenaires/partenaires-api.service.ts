@@ -22,10 +22,9 @@ export class PartenairesApiService {
 
   service: any;
   baseURL: string;
-  updateData_Indicateur_2: any;
 
   constructor(private http: HttpClient) {
-
+  
     let BACKEND_PORT = environment.backendConfiguration.PORT;
     let BACKEND_HOST = environment.backendConfiguration.HOST;
 
@@ -55,16 +54,17 @@ export class PartenairesApiService {
   }
 
 
-
+  
     //getStatut
 
     getStatut(identifiant: any): Observable<any> {
 
       console.log( 'identifiantgetStatut: ',identifiant)
-
+      
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
 
+
+
+
 }
-
-

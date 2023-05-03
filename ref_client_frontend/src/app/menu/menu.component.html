@@ -1,4 +1,4 @@
-<!--
+<!-- 
 <div align="right"> <h2>Menu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -12,7 +12,7 @@
 
 
 <div align="center"  class="menu-header-container">
-
+   
       <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
 
       <!-- <h1  color="blue">Référentiel 'Partenaires' ({{num}})</h1> -->
@@ -36,7 +36,7 @@
   <br>
   <br>
 
-
+  
 
   <br>
   <br>
@@ -50,18 +50,18 @@
         </button>
 
         <br>
-
+      
         {{this.statutBackendData[0].statut}}
 
 
         <br> -->
-
+ 
 
     <!-- <p *ngIf="statutBackendData === 1">
           <button type="submit" class="link-button" (click)="onDeclarer()" >
              <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
           </button>
-    </p>
+    </p>          
 
     <p *ngIf="statutBackendData === 2">
           <button class="link-button" routerLink="/declarer-contrats">
@@ -75,35 +75,35 @@
         <button type="submit" class="link-button" (click)="onDeclarer()" >
           <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
         </button>
-      </p>
+      </p>          
 
       <p *ngIf="statutBackendData[0].statut === 2">
         <button class="link-button" routerLink="/declarer-contrats">
           <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
         </button>
-      </p>
+      </p>             
 
 
-
+  
 
     <p *ngIf="statutBackendData[0].statut === 1">
          <button type="submit" class="link-button" (click)="onGerer()" >
             <h4> Gérer le référentiel des activités</h4>
           </button>
-   </p>
-
-
+   </p>   
+   
+   
    <p *ngIf="statutBackendData[0].statut === 2">
         <button class="link-button" routerLink="/gerer-activites">
            <h4> Gérer le référentiel des activités</h4>
         </button>
-   </p>
+   </p>   
 
    <p *ngIf="statutBackendData[0].statut === 1"  >
         <button class="link-button" routerLink="">
           <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gérer les commentaires&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
         </button>
-   </p>
+   </p>   
 
    <p *ngIf="statutBackendData[0].statut === 2"  >
       <button class="link-button" routerLink="">
@@ -121,15 +121,15 @@
     <br>
     <br>
 
-
+     
 
   <p *ngIf="statutBackendData[0].statut === 2">
-
-      &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/gestion-utilisateurs" id="Gestion"><b>Gestion des utilisateurs</b></a>
-
-  </p>
-
-
+          
+      &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/gestion-utilisateurs" id="Gestion"><b>Gestion des utilisateurs</b></a>      
+      
+  </p>     
+        
+     
 
   </div>
 
@@ -142,7 +142,7 @@
           <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Indicateurs GRC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
         </button>
     </p>
-
+    
     <p *ngIf="statutBackendData[0].statut === 2"  >
       <button class="link-button" routerLink="">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Indicateurs GRC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
@@ -160,7 +160,7 @@
           <h4> Lister l'activité sur une période donnée</h4>
       </button>
     </p>
-
+     
     <p *ngIf="statutBackendData[0].statut === 1"  >
       <button class="link-button" routerLink="/menu-synthese-services">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Synthèse des services&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
@@ -174,6 +174,6 @@
     </p>
 
 
-
+    
 
 </div>
