@@ -73,7 +73,7 @@ T_aPreciser3: string = "";
         "aPreciser3",
         "communicationDISI",
         "nColibri",
-        "nColibri_2",        
+         "nColibri_2",        
       ];
 
       this.displayedColumns = [... this.suiviActionsFormAttributes];
@@ -230,12 +230,17 @@ T_aPreciser3: string = "";
 
     bondValuesOfSuiviActionsToForm(suiviActions: SuiviActionsOfTable): void {
       this.suiviActionsFormAttributes.forEach((attribute: string) => {
-        let value = suiviActions[attribute];
+        let value2 = suiviActions[attribute];
         if (attribute === "typeEchange" || attribute === "sensEchange" || attribute === "circuitIncident" ) {
-          value = suiviActions[attribute].split(",");
+           value2 = suiviActions[attribute].split(",");
         }
+        // if (attribute === "typeEchange"  ) {
+        //    value2 = suiviActions[attribute].split(",");
+        // }
         this.editingSuiviActionsForm.controls[attribute]
-          .setValue(value);
+           .setValue(value2);
+
+          // .setValue(suiviActions[attribute]);
           // this.editingSuiviActionsForm.controls['sensEchange'].setValue(this.suiviactions.sensEchange.value);
           
       });
@@ -387,6 +392,19 @@ T_aPreciser3: string = "";
       });
     }
   
+    // buildSuiviActionsWithForm(): SuiviActionsOfTable {
+    //   let newSuiviActions= {} as SuiviActionsOfTable;
+    //   this.suiviActionsFormAttributes.forEach((attribute: string) => {
+    //     let value = this.suiviActions[attribute];
+    //       if (attribute === "typeEchange" || attribute === "sensEchange" || attribute === "circuitIncident" ) {
+    //         value = this.suiviActions[attribute].split(",");
+    //       }
+    //      newSuiviActions[attribute] = this.editingSuiviActionsForm.get(attribute)?.value;
+    //   })
+    //   return newSuiviActions
+    // }
+
+
     buildSuiviActionsWithForm(): SuiviActionsOfTable {
       let newSuiviActions= {} as SuiviActionsOfTable;
       this.suiviActionsFormAttributes.forEach((attribute: string) => {
@@ -394,7 +412,16 @@ T_aPreciser3: string = "";
       })
       return newSuiviActions
     }
-    
+
+    // this.suiviActionsFormAttributes.forEach((attribute: string) => {
+    //   let value = suiviActions[attribute];
+    //   if (attribute === "typeEchange" || attribute === "sensEchange" || attribute === "circuitIncident" ) {
+    //     value = suiviActions[attribute].split(",");
+    //   }
+    //   this.editingSuiviActionsForm.controls[attribute]
+    //     .setValue(value);
+
+
 
 
     updateInterfaceSuiviActionsWith(

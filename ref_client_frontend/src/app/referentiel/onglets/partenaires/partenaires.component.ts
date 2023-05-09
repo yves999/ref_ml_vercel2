@@ -16,6 +16,8 @@ export class PartenairesComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
+  Chaine_U: string = "";
+
   I: number = 0;
   J: number = 0;
 
@@ -143,6 +145,8 @@ export class PartenairesComponent implements OnInit {
 
      this.T_presentationDuClient = this.partenaireForm.controls['presentationDuClient'].value;
     
+     this.VerifNul(this.partenaireForm.controls['presentationDuClient'].value);
+     this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_U);
      this.Apostrophe(this.partenaireForm.controls['presentationDuClient'].value);
      this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_T);
 
@@ -150,27 +154,37 @@ export class PartenairesComponent implements OnInit {
 
      this.T_presentationContratService = this.partenaireForm.controls['presentationContratService'].value;
 
+     this.VerifNul(this.partenaireForm.controls['presentationContratService'].value);
+     this.partenaireForm.controls['presentationContratService'].setValue(this.Chaine_U);
      this.Apostrophe(this.partenaireForm.controls['presentationContratService'].value);
      this.partenaireForm.controls['presentationContratService'].setValue(this.Chaine_T);
 
      this.T_contraintes = this.partenaireForm.controls['contraintes'].value;
 
+     this.VerifNul(this.partenaireForm.controls['contraintes'].value);
+     this.partenaireForm.controls['contraintes'].setValue(this.Chaine_U);
      this.Apostrophe(this.partenaireForm.controls['contraintes'].value);
      this.partenaireForm.controls['contraintes'].setValue(this.Chaine_T);
 
      this.T_contactsPrivilegies = this.partenaireForm.controls['contactsPrivilegies'].value;
 
+     this.VerifNul(this.partenaireForm.controls['contactsPrivilegies'].value);
+     this.partenaireForm.controls['contactsPrivilegies'].setValue(this.Chaine_U);
      this.Apostrophe(this.partenaireForm.controls['contactsPrivilegies'].value);
      this.partenaireForm.controls['contactsPrivilegies'].setValue(this.Chaine_T);
 
 
      this.T_principaleAction = this.partenaireForm.controls['principaleAction'].value;
 
+     this.VerifNul(this.partenaireForm.controls['principaleAction'].value);
+     this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_U);
      this.Apostrophe(this.partenaireForm.controls['principaleAction'].value);
      this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_T);
 
      this.T_principalesAlertes = this.partenaireForm.controls['principalesAlertes'].value;
      
+     this.VerifNul(this.partenaireForm.controls['principalesAlertes'].value);
+     this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_U);
      this.Apostrophe(this.partenaireForm.controls['principalesAlertes'].value);
      this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_T);
 
@@ -226,5 +240,38 @@ export class PartenairesComponent implements OnInit {
 
     // console.log (' J: ', this.Chaine_T);
   }
+    
+
+  VerifNul(Chaine_U: any) {
+
+    //   console.log (' Chaine_U: ', Chaine_U);
+
+    // if (Chaine_U.length === 0) {
+
+    if (Chaine_U === null) {
+
+      this.Chaine_U = " ";
+
+    }
+    else {
+
+      this.Chaine_U = Chaine_U;
+
+    }
+
+
+
+    // console.log (' this.Chaine_U: ', this.Chaine_U);
+
+ }
+
+
+
+
+
+  
 
 }
+
+
+
