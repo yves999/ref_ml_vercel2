@@ -155,7 +155,7 @@ router.post('/', (request: Request, response: Response) => {
           '${request.body['aPreciser']}',
           '${request.body['sensEchange']}',
           '${request.body['circuitIncident']}',
-          '${request.body['aPreciser3,']}',
+          '${request.body['aPreciser3']}',
           '${request.body['communicationDISI']}',
           '${request.body['nColibri']}',          
            ${request.body['indicateurId']}
