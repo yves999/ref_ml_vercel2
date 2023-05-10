@@ -186,7 +186,7 @@ export class ContratSigneClientComponent implements OnInit {
         this.editingContratSigneClientForm.controls[attribute]
         .setValue(contratSigneClient[attribute]);
 
-        // console.log("attribute: ",this.editingContratSigneClientForm.controls[attribute].value)
+         console.log("attribute2: ",this.editingContratSigneClientForm.controls[attribute].value)
 
 
 
@@ -217,6 +217,8 @@ export class ContratSigneClientComponent implements OnInit {
    
   onClickEditContratSigneClient2(clickedContratSigneClient: ContratSigneClientOfTable): void {
     this.selectedContratSigneClientId = clickedContratSigneClient.id;
+
+    console.log("this.selectedContratSigneClientId: ", this.selectedContratSigneClientId);
     this.bondValuesOfContratSigneClientToForm(clickedContratSigneClient);  
   }
 
@@ -393,7 +395,11 @@ export class ContratSigneClientComponent implements OnInit {
  buildContratSigneClientWithForm(): ContratSigneClientOfTable {
   let newContratSigneClient= {} as ContratSigneClientOfTable;
   this.contratSigneClientFormAttributes.forEach((attribute: string) => {
+
     newContratSigneClient[attribute] = this.editingContratSigneClientForm.get(attribute)?.value;
+
+    console.log("attribute24: ",this.editingContratSigneClientForm.controls[attribute].value)
+
   })
   return newContratSigneClient
 }
@@ -453,9 +459,10 @@ export class ContratSigneClientComponent implements OnInit {
 
     this.Apostrophe(newContratSigneClient.typeEngagement);
 
-    console.log("this.Chaine_T23: ",this.Chaine_T)
-
     newContratSigneClient.typeEngagement  = this.Chaine_T;
+
+
+    console.log("typeEngagement: ",this.Chaine_T)
 
 
 

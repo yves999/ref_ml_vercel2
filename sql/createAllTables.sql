@@ -116,9 +116,12 @@ CREATE TABLE IF NOT EXISTS syntheseServices(
     flux VARCHAR(255),
     descriptionFlux VARCHAR(1000),
     typeEchange VARCHAR(255),
+    aPreciser2 VARCHAR(255),
     frequenceEchange VARCHAR(255),
     aPreciser VARCHAR(255),
     sensEchange VARCHAR(255),
+    circuitIncident VARCHAR(255),
+    aPreciser3 VARCHAR(255),
     communicationDISI VARCHAR(255),
     nColibri VARCHAR(255),
     FOREIGN KEY (indicateurId) REFERENCES Indicateurs(id)

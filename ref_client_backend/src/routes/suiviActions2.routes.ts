@@ -84,18 +84,18 @@ router.delete('/:suiviActionsId', (request: Request, response: Response) => {
       flux = '${request.body['flux']}',
       descriptionFlux = '${request.body['descriptionFlux']}',
       typeEchange = '${request.body['typeEchange']}',
+      aPreciser2 = '${request.body['aPreciser2']}',
       frequenceEchange = '${request.body['frequenceEchange']}',
       aPreciser = '${request.body['aPreciser']}',
       sensEchange = '${request.body['sensEchange']}',
+      circuitIncident = '${request.body['circuitIncident']}',
+      aPreciser3 = '${request.body['aPreciser3']}',     
       communicationDISI = '${request.body['communicationDISI']}',
-      nColibri = '${request.body['nColibri']}',
-      aPreciser2 = '${request.body['aPreciser2']}'
+      nColibri = '${request.body['nColibri']}'
+      
     WHERE
       id = ${request.params['suiviActionsId']};
     `
-
-
-
 
 
 
@@ -134,12 +134,14 @@ router.post('/', (request: Request, response: Response) => {
         flux,
         descriptionFlux,
         typeEchange,
+        aPreciser2,
         frequenceEchange,
         aPreciser,
         sensEchange,
+        circuitIncident,
+        aPreciser3,
         communicationDISI,
-        nColibri,
-        aPreciser2,
+        nColibri,        
         indicateurId
 
       )
@@ -148,12 +150,14 @@ router.post('/', (request: Request, response: Response) => {
           '${request.body['flux']}',
           '${request.body['descriptionFlux']}',
           '${request.body['typeEchange']}',
+          '${request.body['aPreciser2']}',
           '${request.body['frequenceEchange']}',
           '${request.body['aPreciser']}',
           '${request.body['sensEchange']}',
+          '${request.body['circuitIncident']}',
+          '${request.body['aPreciser3,']}',
           '${request.body['communicationDISI']}',
-          '${request.body['nColibri']}',
-          '${request.body['aPreciser2']}',
+          '${request.body['nColibri']}',          
            ${request.body['indicateurId']}
         );
    `
