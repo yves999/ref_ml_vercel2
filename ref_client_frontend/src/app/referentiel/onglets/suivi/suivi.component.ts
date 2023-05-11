@@ -18,6 +18,8 @@ export class SuiviComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
+  Chaine_U: string = "";
+
   T_participants: string = "";
   T_participantsDSI: string = "";
   T_commentaires: string = "";
@@ -242,19 +244,24 @@ export class SuiviComponent implements OnInit {
     let updatedSuivi = this.buildSuiviWithForm();
     updatedSuivi.id = clickedSuivi.id;
 
-    this.T_participants = updatedSuivi.participants;
+    this.T_participants =updatedSuivi.participants;
 
-    this.Apostrophe( updatedSuivi.participants);
+    this.VerifNul(updatedSuivi.participants);
+    updatedSuivi.participants  = this.Chaine_U;
+    this.Apostrophe(updatedSuivi.participants);
     updatedSuivi.participants  = this.Chaine_T;
 
     this.T_participantsDSI = updatedSuivi.participantsDSI;
 
-
+    this.VerifNul(updatedSuivi.participantsDSI);
+    updatedSuivi.participantsDSI  = this.Chaine_U;
     this.Apostrophe(updatedSuivi.participantsDSI);
     updatedSuivi.participantsDSI  = this.Chaine_T;
 
     this.T_commentaires = updatedSuivi.commentaires;
 
+    this.VerifNul(updatedSuivi.commentaires);
+    updatedSuivi.commentaires  = this.Chaine_U;
     this.Apostrophe(updatedSuivi.commentaires);
     updatedSuivi.commentaires  = this.Chaine_T;
 
@@ -317,17 +324,22 @@ export class SuiviComponent implements OnInit {
 
     this.T_participants =newSuivi.participants;
 
+    this.VerifNul(newSuivi.participants);
+    newSuivi.participants  = this.Chaine_U;
     this.Apostrophe(newSuivi.participants);
     newSuivi.participants  = this.Chaine_T;
 
     this.T_participantsDSI = newSuivi.participantsDSI;
 
-
+    this.VerifNul(newSuivi.participantsDSI);
+    newSuivi.participantsDSI  = this.Chaine_U;
     this.Apostrophe(newSuivi.participantsDSI);
     newSuivi.participantsDSI  = this.Chaine_T;
 
     this.T_commentaires = newSuivi.commentaires;
 
+    this.VerifNul(newSuivi.commentaires);
+    newSuivi.commentaires  = this.Chaine_U;
     this.Apostrophe(newSuivi.commentaires);
     newSuivi.commentaires  = this.Chaine_T;
 
@@ -377,6 +389,21 @@ export class SuiviComponent implements OnInit {
     // console.log (' J: ', this.Chaine_T);
   }
 
+
+  VerifNul(Chaine_U: any) {
+
+    if (Chaine_U === null) {
+
+      this.Chaine_U = " ";
+
+    }
+    else {
+
+      this.Chaine_U = Chaine_U;
+
+    }
+
+ }
 
 
 }

@@ -19,6 +19,8 @@ export class SuiviActionsComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
+  Chaine_U: string = "";
+
   I: number = 0;
   J: number = 0;
 
@@ -309,41 +311,57 @@ T_verificationEfficacite: string = "";
 
       this.T_origine = updatedSuiviActions.origine;
 
+      this.VerifNul(updatedSuiviActions.origine);
+      updatedSuiviActions.origine  = this.Chaine_U;
       this.Apostrophe(updatedSuiviActions.origine);  
       updatedSuiviActions.origine  = this.Chaine_T;
 
       this.T_descriptionPhenomene = updatedSuiviActions.descriptionPhenomene;
 
+      this.VerifNul(updatedSuiviActions.descriptionPhenomene);
+      updatedSuiviActions.descriptionPhenomene  = this.Chaine_U;
       this.Apostrophe(updatedSuiviActions.descriptionPhenomene);  
       updatedSuiviActions.descriptionPhenomene  = this.Chaine_T;
 
       this.T_actionProposee = updatedSuiviActions.actionProposee;
 
+      this.VerifNul(updatedSuiviActions.actionProposee);
+      updatedSuiviActions.actionProposee  = this.Chaine_U;
       this.Apostrophe(updatedSuiviActions.actionProposee);  
       updatedSuiviActions.actionProposee  = this.Chaine_T;
 
       this.T_responsable = updatedSuiviActions.responsable;
       
+      this.VerifNul(updatedSuiviActions.responsable);
+      updatedSuiviActions.responsable  = this.Chaine_U;
       this.Apostrophe(updatedSuiviActions.responsable);  
       updatedSuiviActions.responsable  = this.Chaine_T;
 
       this.T_avancement = updatedSuiviActions.avancement;
 
+      this.VerifNul(updatedSuiviActions.avancement);
+      updatedSuiviActions.avancement  = this.Chaine_U;
       this.Apostrophe(updatedSuiviActions.avancement);  
       updatedSuiviActions.avancement  = this.Chaine_T;
 
       this.T_suiviAction = updatedSuiviActions.suiviAction;
           
+      this.VerifNul(updatedSuiviActions.suiviAction);
+      updatedSuiviActions.suiviAction  = this.Chaine_U;
       this.Apostrophe(updatedSuiviActions.suiviAction);  
       updatedSuiviActions.suiviAction  = this.Chaine_T;
 
       this.T_porteSur = updatedSuiviActions.porteSur;
-             
+
+      this.VerifNul(updatedSuiviActions.porteSur);
+      updatedSuiviActions.porteSur  = this.Chaine_U;  
       this.Apostrophe(updatedSuiviActions.porteSur);  
       updatedSuiviActions.porteSur  = this.Chaine_T;
 
       this.T_verificationEfficacite = updatedSuiviActions.verificationEfficacite;
-
+      
+      this.VerifNul(updatedSuiviActions.verificationEfficacite);
+      updatedSuiviActions.verificationEfficacite  = this.Chaine_U; 
       this.Apostrophe(updatedSuiviActions.verificationEfficacite);  
       updatedSuiviActions.verificationEfficacite  = this.Chaine_T;
 
@@ -403,46 +421,64 @@ T_verificationEfficacite: string = "";
 
       this.T_origine =  newSuiviActions.origine;
 
+      this.VerifNul( newSuiviActions.origine);
+       newSuiviActions.origine  = this.Chaine_U;
       this.Apostrophe( newSuiviActions.origine);  
-      newSuiviActions.origine  = this.Chaine_T;
+       newSuiviActions.origine  = this.Chaine_T;
 
       this.T_descriptionPhenomene =  newSuiviActions.descriptionPhenomene;
 
+      this.VerifNul( newSuiviActions.descriptionPhenomene);
+       newSuiviActions.descriptionPhenomene  = this.Chaine_U;
       this.Apostrophe( newSuiviActions.descriptionPhenomene);  
-      newSuiviActions.descriptionPhenomene  = this.Chaine_T;
+       newSuiviActions.descriptionPhenomene  = this.Chaine_T;
 
       this.T_actionProposee =  newSuiviActions.actionProposee;
 
+      this.VerifNul( newSuiviActions.actionProposee);
+      newSuiviActions.actionProposee  = this.Chaine_U;
       this.Apostrophe( newSuiviActions.actionProposee);  
       newSuiviActions.actionProposee  = this.Chaine_T;
 
       this.T_responsable =  newSuiviActions.responsable;
       
+      this.VerifNul( newSuiviActions.responsable);
+      newSuiviActions.responsable  = this.Chaine_U;
       this.Apostrophe( newSuiviActions.responsable);  
       newSuiviActions.responsable  = this.Chaine_T;
 
       this.T_avancement =  newSuiviActions.avancement;
 
+      this.VerifNul( newSuiviActions.avancement);
+      newSuiviActions.avancement  = this.Chaine_U;
       this.Apostrophe( newSuiviActions.avancement);  
       newSuiviActions.avancement  = this.Chaine_T;
 
       this.T_suiviAction =  newSuiviActions.suiviAction;
           
+      this.VerifNul( newSuiviActions.suiviAction);
+      newSuiviActions.suiviAction  = this.Chaine_U;
       this.Apostrophe( newSuiviActions.suiviAction);  
       newSuiviActions.suiviAction  = this.Chaine_T;
 
       this.T_porteSur =  newSuiviActions.porteSur;
-             
+
+      this.VerifNul( newSuiviActions.porteSur);
+      newSuiviActions.porteSur  = this.Chaine_U;  
       this.Apostrophe( newSuiviActions.porteSur);  
       newSuiviActions.porteSur  = this.Chaine_T;
 
       this.T_verificationEfficacite =  newSuiviActions.verificationEfficacite;
-
+      
+      this.VerifNul( newSuiviActions.verificationEfficacite);
+      newSuiviActions.verificationEfficacite  = this.Chaine_U; 
+      this.Apostrophe( newSuiviActions.verificationEfficacite);  
+      newSuiviActions.verificationEfficacite  = this.Chaine_T;
 
       newSuiviActions.isInDatabase = true;
       this.suiviActionsApiService.createSuiviActions(newSuiviActions).subscribe((createdSuiviId: number) => {
         newSuiviActions.id = createdSuiviId;
-
+        
         newSuiviActions.origine  = this.T_origine;
         newSuiviActions.descriptionPhenomene = this.T_descriptionPhenomene;
         newSuiviActions.actionProposee = this.T_actionProposee;
@@ -487,6 +523,24 @@ T_verificationEfficacite: string = "";
   
       // console.log (' J: ', this.Chaine_T);
     }
+
+
+
+    VerifNul(Chaine_U: any) {
+
+          if (Chaine_U === null) {
+
+            this.Chaine_U = " ";
+
+          }
+          else {
+
+            this.Chaine_U = Chaine_U;
+
+          }
+
+     }
+
   
 
 

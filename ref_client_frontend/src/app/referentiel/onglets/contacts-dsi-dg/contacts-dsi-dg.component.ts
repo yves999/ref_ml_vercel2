@@ -15,6 +15,8 @@ export class ContactsDsiDgComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
+  Chaine_U: string = "";
+
   identifiantEdit:  any;
   statutBackendData: any[] =[];
 
@@ -154,46 +156,62 @@ T_probleme: string = "";
     let updatedContact = this.buildContactWithForm();
     updatedContact.id = clickedContact.id;
 
-     
     this.T_nom =  updatedContact.nom;
 
+    this.VerifNul(updatedContact.nom);
+    updatedContact.nom  = this.Chaine_U;
     this.Apostrophe( updatedContact.nom);
     updatedContact.nom  = this.Chaine_T;
 
     this.T_prenom =  updatedContact.prenom;
 
+    this.VerifNul(updatedContact.prenom);
+    updatedContact.prenom  = this.Chaine_U;
     this.Apostrophe( updatedContact.prenom);
     updatedContact.prenom  = this.Chaine_T;
 
     this.T_fonction =  updatedContact.fonction;
 
-    this.Apostrophe( updatedContact.fonction);
+    this.VerifNul(updatedContact.fonction);
+    updatedContact.fonction  = this.Chaine_U;
+    this.Apostrophe(updatedContact.fonction);
     updatedContact.fonction  = this.Chaine_T;
     
     this.T_direction =  updatedContact.direction;
 
+    this.VerifNul(updatedContact.direction);
+    updatedContact.direction = this.Chaine_U;
     this.Apostrophe( updatedContact.direction);
     updatedContact.direction  = this.Chaine_T;
 
     this.T_email =  updatedContact.email;
     
+    this.VerifNul(updatedContact.email);
+    updatedContact.email  = this.Chaine_U;
     this.Apostrophe( updatedContact.email);
     updatedContact.email  = this.Chaine_T;
 
     this.T_telephoneMobile =  updatedContact.telephoneMobile;
 
+    this.VerifNul(updatedContact.telephoneMobile);
+    updatedContact.telephoneMobile  = this.Chaine_U;
     this.Apostrophe( updatedContact.telephoneMobile);
     updatedContact.telephoneMobile  = this.Chaine_T;
 
     this.T_telephoneFixe =  updatedContact.telephoneFixe;
 
+    this.VerifNul(updatedContact.telephoneFixe);
+    updatedContact.telephoneFixe  = this.Chaine_U;
     this.Apostrophe( updatedContact.telephoneFixe);
     updatedContact.telephoneFixe  = this.Chaine_T;
 
     this.T_probleme =  updatedContact.probleme;
 
+    this.VerifNul(updatedContact.probleme);
+    updatedContact.probleme  = this.Chaine_U;
     this.Apostrophe( updatedContact.probleme);
     updatedContact.probleme  = this.Chaine_T;
+
 
   
 
@@ -222,44 +240,61 @@ T_probleme: string = "";
       (selectedSocieteId: number) => newContact.indicateurId = selectedSocieteId
     );
 
-    this.T_nom = newContact.nom;
+    this.T_nom =  newContact.nom;
 
-    this.Apostrophe(newContact.nom);
+    
+    this.VerifNul(newContact.nom);
+    newContact.nom  = this.Chaine_U;
+    this.Apostrophe( newContact.nom);
     newContact.nom  = this.Chaine_T;
 
-    this.T_prenom = newContact.prenom;
+    this.T_prenom =  newContact.prenom;
 
-    this.Apostrophe(newContact.prenom);
+    this.VerifNul(newContact.prenom);
+    newContact.prenom  = this.Chaine_U;
+    this.Apostrophe( newContact.prenom);
     newContact.prenom  = this.Chaine_T;
 
-    this.T_fonction = newContact.fonction;
+    this.T_fonction =  newContact.fonction;
 
+    this.VerifNul(newContact.fonction);
+    newContact.fonction  = this.Chaine_U;
     this.Apostrophe(newContact.fonction);
     newContact.fonction  = this.Chaine_T;
     
-    this.T_direction = newContact.direction;
+    this.T_direction =  newContact.direction;
 
-    this.Apostrophe(newContact.direction);
+    this.VerifNul(newContact.direction);
+    newContact.direction = this.Chaine_U;
+    this.Apostrophe( newContact.direction);
     newContact.direction  = this.Chaine_T;
 
-    this.T_email = newContact.email;
+    this.T_email =  newContact.email;
     
-    this.Apostrophe(newContact.email);
+    this.VerifNul(newContact.email);
+    newContact.email  = this.Chaine_U;
+    this.Apostrophe( newContact.email);
     newContact.email  = this.Chaine_T;
 
-    this.T_telephoneMobile = newContact.telephoneMobile;
+    this.T_telephoneMobile =  newContact.telephoneMobile;
 
-    this.Apostrophe(newContact.telephoneMobile);
+    this.VerifNul(newContact.telephoneMobile);
+    newContact.telephoneMobile  = this.Chaine_U;
+    this.Apostrophe( newContact.telephoneMobile);
     newContact.telephoneMobile  = this.Chaine_T;
 
-    this.T_telephoneFixe = newContact.telephoneFixe;
+    this.T_telephoneFixe =  newContact.telephoneFixe;
 
-    this.Apostrophe(newContact.telephoneFixe);
+    this.VerifNul(newContact.telephoneFixe);
+    newContact.telephoneFixe  = this.Chaine_U;
+    this.Apostrophe( newContact.telephoneFixe);
     newContact.telephoneFixe  = this.Chaine_T;
 
-    this.T_probleme = newContact.probleme;
+    this.T_probleme =  newContact.probleme;
 
-    this.Apostrophe(newContact.probleme);
+    this.VerifNul(newContact.probleme);
+    newContact.probleme  = this.Chaine_U;
+    this.Apostrophe( newContact.probleme);
     newContact.probleme  = this.Chaine_T;
 
 
@@ -396,7 +431,21 @@ T_probleme: string = "";
   }
 
 
+  VerifNul(Chaine_U: any) {
 
+    if (Chaine_U === null) {
+
+      this.Chaine_U = " ";
+
+    }
+    else {
+
+      this.Chaine_U = Chaine_U;
+
+    }
+
+
+ }
 
 
 }

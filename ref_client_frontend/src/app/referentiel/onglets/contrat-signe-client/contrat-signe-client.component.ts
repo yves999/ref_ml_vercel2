@@ -35,6 +35,7 @@ export class ContratSigneClientComponent implements OnInit {
 
   Chaine_T: string = "";
   Chaine_T2: string = " ";
+  Chaine_U: string = "";
 
   I: number = 0;
   J: number = 0;
@@ -256,6 +257,8 @@ export class ContratSigneClientComponent implements OnInit {
 
     this.T_typeEngagement = updatedContratSigneClient.typeEngagement;
 
+    this.VerifNul(updatedContratSigneClient.typeEngagement);
+    updatedContratSigneClient.typeEngagement  = this.Chaine_U;
     this.Apostrophe(updatedContratSigneClient.typeEngagement);
     updatedContratSigneClient.typeEngagement  = this.Chaine_T;
 
@@ -340,17 +343,6 @@ export class ContratSigneClientComponent implements OnInit {
   //     this.selectedContactId = Infinity;
   //   });
   // }
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -457,8 +449,9 @@ export class ContratSigneClientComponent implements OnInit {
 
     this.T_typeEngagement = newContratSigneClient.typeEngagement;
 
+    this.VerifNul(newContratSigneClient.typeEngagement);
+    newContratSigneClient.typeEngagement  = this.Chaine_U;
     this.Apostrophe(newContratSigneClient.typeEngagement);
-
     newContratSigneClient.typeEngagement  = this.Chaine_T;
 
 
@@ -509,6 +502,19 @@ export class ContratSigneClientComponent implements OnInit {
     // console.log (' J: ', this.Chaine_T);
   }
 
-}
+      VerifNul(Chaine_U: any) {
 
+            if (Chaine_U === null) {
 
+              this.Chaine_U = " ";
+
+            }
+            else {
+
+              this.Chaine_U = Chaine_U;
+
+            }
+    
+      }
+
+  }
