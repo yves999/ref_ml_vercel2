@@ -70,7 +70,7 @@ export class GestionUtilisateursApiService {
 
 
 
-     // getEmail
+  // getEmail
 
      getEmail(nomCible: any,prenomCible: any): Observable<any> {
       
@@ -81,6 +81,35 @@ export class GestionUtilisateursApiService {
       return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomEmail/${nomCible},${prenomCible}`);
 
      }
+
+// getFonction
+
+getFonction(nomCible: any,prenomCible: any): Observable<any> {
+      
+  console.log ('nomCible: ', nomCible );
+
+  console.log ('prenomCible: ', prenomCible );
+
+  return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomFonction/${nomCible},${prenomCible}`);
+
+ }
+
+
+// getDescriptionFonction
+
+getDescriptionFonction(nomCible: any,prenomCible: any): Observable<any> {
+      
+  console.log ('nomCible: ', nomCible );
+
+  console.log ('prenomCible: ', prenomCible );
+
+  return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomDescriptionFonction/${nomCible},${prenomCible}`);
+
+ }
+
+
+
+
 
 // getAdministrateur
 

@@ -14,6 +14,8 @@ interface PrenomBackendData {
   email:string;
   statut:string;
   rEmail:string;
+  fonction:string;
+  descriptionFonction:string;
 }
 
 interface NomBackendData {
@@ -69,6 +71,10 @@ export class GestionUtilisateursComponent implements OnInit {
   Chaine_T3: string = "";
   Chaine_T4: string = "";
   Chaine_T5: string = "";
+  Chaine_T6: string = "";
+  Chaine_T7: string = "";
+
+  Chaine_U: string = "";
 
 
   T2: string = "";
@@ -94,7 +100,9 @@ export class GestionUtilisateursComponent implements OnInit {
         'selectedIdentifiant': new FormControl('', Validators.required),
         'selectedMotPasse': new FormControl('', Validators.required),
         'selectedEmail': new FormControl('', Validators.required),
-        'selectedUtilisateur': new FormControl('', Validators.required),
+        'selectedFonction': new FormControl('', Validators.required),
+        'selectedDescriptionFonction': new FormControl('', Validators.required),
+        'selectedUtilisateur': new FormControl('', Validators.required)
       });
 
      constructor(private service: GestionUtilisateursApiService  ) {}
@@ -230,6 +238,18 @@ export class GestionUtilisateursComponent implements OnInit {
 
                this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
                this.Chaine_T5 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
+               this.Chaine_T4 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
+               this.Chaine_T5 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedFonction'].value);
+               this.Chaine_T6 = this.Chaine_T;
+
+               this.Apostrophe(this.utilisateursForm.controls['selectedDescriptionFonction'].value);
+               this.Chaine_T7 = this.Chaine_T;
             
               // this.Apostrophe(nomCible_2)
               // console.log ('nomCible_2: ', this.Chaine_T)
@@ -284,11 +304,40 @@ export class GestionUtilisateursComponent implements OnInit {
                   this.prenomBackendData = res.data;
                   console.log ('this.prenomBackendData: ', this.prenomBackendData );
 
-                  console.log ('(res.data[0].identifiant: ', (res.data[0].email));
+                  console.log ('(res.data[0].email: ', (res.data[0].email));
 
                   console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
             
                   this.utilisateursForm.controls['selectedEmail'].setValue(res.data[0].email);
+
+                  this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                  
+                })
+
+                this.service.getFonction(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                  this.prenomBackendData = res.data;
+                  console.log ('this.prenomBackendData: ', this.prenomBackendData );
+
+                  console.log ('(res.data[0].fonction: ', (res.data[0].fonction));
+
+                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+            
+                  this.utilisateursForm.controls['selectedFonction'].setValue(res.data[0].fonction);
+
+                  this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                  
+                })
+
+                
+                this.service.getDescriptionFonction(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                  this.prenomBackendData = res.data;
+                  console.log ('this.prenomBackendData: ', this.prenomBackendData );
+
+                  console.log ('(res.data[0].descriptionFonction: ', (res.data[0].descriptionFonction));
+
+                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+            
+                  this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(res.data[0].descriptionFonction);
 
                   this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
                   
@@ -341,6 +390,8 @@ export class GestionUtilisateursComponent implements OnInit {
   this.utilisateursForm.controls['selectedIdentifiant'].setValue("");
   this.utilisateursForm.controls['selectedMotPasse'].setValue("");
   this.utilisateursForm.controls['selectedEmail'].setValue("");
+  this.utilisateursForm.controls['selectedFonction'].setValue("");
+  this.utilisateursForm.controls['selectedDescriptionFonction'].setValue("");
   this.utilisateursForm.controls['selectedUtilisateur'].setValue("");
 
   //  this.utilisateursForm.reset();
@@ -437,6 +488,16 @@ export class GestionUtilisateursComponent implements OnInit {
 
                this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
                this.Chaine_T5 = this.Chaine_T;
+
+               this.VerifNul(this.utilisateursForm.controls['selectedFonction'].value);
+               this.utilisateursForm.controls['selectedFonction'].setValue(this.Chaine_U);
+               this.Apostrophe(this.utilisateursForm.controls['selectedFonction'].value);
+               this.Chaine_T6 = this.Chaine_T;
+
+               this.VerifNul(this.utilisateursForm.controls['selectedDescriptionFonction'].value);
+               this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(this.Chaine_U);
+               this.Apostrophe(this.utilisateursForm.controls['selectedDescriptionFonction'].value);
+               this.Chaine_T7 = this.Chaine_T;
     
         
          console.log ('nomCible: ', nomCible );
@@ -456,6 +517,8 @@ export class GestionUtilisateursComponent implements OnInit {
                                 this.utilisateursForm.controls['selectedIdentifiant'].setValue(this.Chaine_T3);
                                 this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T4);
                                 this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T5);
+                                this.utilisateursForm.controls['selectedFonction'].setValue(this.Chaine_T6);
+                                this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(this.Chaine_T7);
 
                                 this.successmsg = "L'utilisateur " + nomCible + " " + prenomCible + " " + " est  créé"
                                 this.service.createDataUtilisateur(this.utilisateursForm.value).subscribe((res: ResultAllPrenom) => {
@@ -548,11 +611,17 @@ export class GestionUtilisateursComponent implements OnInit {
         let identifiant = this.utilisateursForm.controls['selectedIdentifiant'].value;
         let motPasse = this.utilisateursForm.controls['selectedMotPasse'].value;
 
+
+
+
         this.Apostrophe(nom);
         nom = this.Chaine_T;
 
         this.Apostrophe(prenom);
         prenom = this.Chaine_T;
+
+        this.Apostrophe(identifiant);
+        identifiant = this.Chaine_T;
 
 
     
@@ -618,6 +687,18 @@ export class GestionUtilisateursComponent implements OnInit {
 
         this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
         this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T);
+
+        this.VerifNul(this.utilisateursForm.controls['selectedFonction'].value);
+        this.utilisateursForm.controls['selectedFonction'].setValue(this.Chaine_U);
+        this.Apostrophe(this.utilisateursForm.controls['selectedFonction'].value);
+        this.utilisateursForm.controls['selectedFonction'].setValue(this.Chaine_T);
+
+        this.VerifNul(this.utilisateursForm.controls['selectedDescriptionFonction'].value);
+        this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(this.Chaine_U);
+        this.Apostrophe(this.utilisateursForm.controls['selectedDescriptionFonction'].value);
+        this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(this.Chaine_T);
+
+        
 
     
         // if  (oldNom != nom  && oldPrenom != prenom) {
@@ -794,10 +875,26 @@ export class GestionUtilisateursComponent implements OnInit {
   
   //  console.log ('h: ',  this.Chaine_T2);
   
-    this.Chaine_T = this.T2.trim()
+        this.Chaine_T = this.T2.trim()
 
-    console.log (' J: ', this.Chaine_T);
-} 
+        console.log (' J: ', this.Chaine_T);
+  } 
+
+
+  VerifNul(Chaine_U: any) {
+
+    if (Chaine_U === null) {
+
+      this.Chaine_U = " ";
+
+    }
+    else {
+
+      this.Chaine_U = Chaine_U;
+
+    }
+
+  }
 
 
 }

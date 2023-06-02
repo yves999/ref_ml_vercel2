@@ -263,7 +263,7 @@ export class PartenairesComponent implements OnInit {
 
     // console.log (' this.Chaine_U: ', this.Chaine_U);
 
- }
+  }
 
 
 

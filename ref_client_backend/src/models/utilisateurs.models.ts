@@ -7,4 +7,6 @@ export interface UtilisateursInfomation {
   email: string;
   statut: number;
   rEmail: number;
+  fonction: string;
+  descriptionFonction: string;
 }

@@ -58,7 +58,7 @@ export class SyntheseServicesApiService {
     // );
 
     return this.http.delete(
-      `${this.baseURL}/backend/syntheseServices/${syntheseServicesId}}`
+      `${this.baseURL}/backend/syntheseServices/${syntheseServicesId}`
     )
     
   }
@@ -106,6 +106,40 @@ export class SyntheseServicesApiService {
 
     return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsFrequence`)
 
+  }
+
+
+  getAllDataSensEchanges(): Observable<any> {
+
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsSensEchanges`)
+
+  }
+
+  getAllDataCircuitIncident(): Observable<any> {
+
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsCircuitIncident`)
+
+  }
+
+  getAllDataCommunicationDISI(): Observable<any> {
+
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsCommunicationDISI`)
+
+  }
+
+  getAllDataTypeEchange(): Observable<any> {
+
+    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsTypeEchange`)
+
+  }
+
+  //getStatut
+
+  getStatut(identifiant: any): Observable<any> {
+
+    console.log( 'identifiantgetStatut: ',identifiant)
+    
+    return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
   }
 
 

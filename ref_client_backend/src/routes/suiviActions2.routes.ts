@@ -21,6 +21,7 @@ let query = `
 
 
 
+
 console.log( 'query: ',query )
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {

@@ -18,10 +18,17 @@ router.get('/allFieldsOfSyntheseServices/:societeId', (request: Request, respons
    let query = `
      SELECT
      *
-     FROM syntheseservices2
+     FROM syntheseservices
      WHERE indicateurId = ${societeId};
    `;
 
+
+  // let query = `
+  //     SELECT
+  //     id,indicateurId,flux,descriptionFlux,typeEchange,frequenceEchange,aPreciser,sensEchange,communicationDISI,nColibri
+  //     FROM syntheseservices
+  //     WHERE indicateurId = ${societeId};
+  // `;
 
 
      console.log( 'query: ',query )
@@ -86,7 +93,7 @@ router.delete('/:syntheseServicesId', (request: Request, response: Response) => 
 
       let query = `
         DELETE
-        FROM syntheseservices2
+        FROM syntheseservices
         WHERE id = ${syntheseServicesId};
       `;
 
@@ -152,20 +159,42 @@ router.delete('/:syntheseServicesId', (request: Request, response: Response) => 
         
             console.info(`[put]: syntheseServices ${syntheseServicesId}`);
         
-            let query = `
-            UPDATE syntheseservices2
-            SET
-              flux = '${request.body['flux']}',
-              descriptionFlux = '${request.body['descriptionFlux']}',
-              typeEchange = '${request.body['typeEchange']}',
-              frequenceEchange = '${request.body['frequenceEchange']}',
-              aPreciser = '${request.body['aPreciser']}',
-              sensEchange = '${request.body['sensEchange']}',
-              communicationDISI = '${request.body['communicationDISI']}',
-              nColibri = '${request.body['nColibri']}'
-            WHERE
-              id = ${request.params['syntheseServicesId']};
-            `
+            // let query = `
+            // UPDATE syntheseservices
+            // SET
+            //   flux = '${request.body['flux']}',
+            //   descriptionFlux = '${request.body['descriptionFlux']}',
+            //   typeEchange = '${request.body['typeEchange']}',
+            //   frequenceEchange = '${request.body['frequenceEchange']}',
+            //   aPreciser = '${request.body['aPreciser']}',
+            //   sensEchange = '${request.body['sensEchange']}',
+            //   communicationDISI = '${request.body['communicationDISI']}',
+            //   nColibri = '${request.body['nColibri']}'
+            // WHERE
+            //   id = ${request.params['syntheseServicesId']};
+            // `
+
+
+                
+          let query = `
+          UPDATE syntheseservices
+          SET
+            flux = '${request.body['flux']}',
+            descriptionFlux = '${request.body['descriptionFlux']}',
+            typeEchange = '${request.body['typeEchange']}',
+            aPreciser2 = '${request.body['aPreciser2']}',
+            frequenceEchange = '${request.body['frequenceEchange']}',
+            aPreciser = '${request.body['aPreciser']}',
+            sensEchange = '${request.body['sensEchange']}',
+            circuitIncident = '${request.body['circuitIncident']}',
+            aPreciser3 = '${request.body['aPreciser3']}',     
+            communicationDISI = '${request.body['communicationDISI']}',
+            nColibri = '${request.body['nColibri']}'            
+          WHERE
+            id = ${request.params['syntheseServicesId']};
+          `
+
+
             console.log(`query: `, query);
         
             database.query(query, (error: QueryError, _: RowDataPacket) => {
@@ -184,32 +213,68 @@ router.delete('/:syntheseServicesId', (request: Request, response: Response) => 
 
       console.info(`[post]: syntheseServices`);
     
+      // let query = `
+      //   INSERT INTO syntheseservices
+      //     (
+      //       flux,
+      //       descriptionFlux,
+      //       typeEchange,
+      //       frequenceEchange,
+      //       aPreciser,
+      //       sensEchange,
+      //       communicationDISI,
+      //       nColibri,
+      //       indicateurId
+      //     )
+      //   VALUES
+      //       (
+      //         '${request.body['flux']}',
+      //         '${request.body['descriptionFlux']}',
+      //         '${request.body['typeEchange']}',
+      //         '${request.body['frequenceEchange']}',
+      //         '${request.body['aPreciser']}',
+      //         '${request.body['sensEchange']}',
+      //         '${request.body['communicationDISI']}',
+      //         '${request.body['nColibri']}',          
+      //          ${request.body['indicateurId']}
+      //       );
+      //  `
+
+
+
       let query = `
-        INSERT INTO syntheseservices2
+      INSERT INTO syntheseservices
+        (
+          flux,
+          descriptionFlux,
+          typeEchange,
+          aPreciser2,
+          frequenceEchange,
+          aPreciser,
+          sensEchange,
+          circuitIncident,
+          aPreciser3,
+          communicationDISI,
+          nColibri,        
+          indicateurId
+  
+        )
+      VALUES
           (
-            flux,
-            descriptionFlux,
-            typeEchange,
-            frequenceEchange,
-            aPreciser,
-            sensEchange,
-            communicationDISI,
-            nColibri,
-            indicateurId
-          )
-        VALUES
-            (
-              '${request.body['flux']}',
-              '${request.body['descriptionFlux']}',
-              '${request.body['typeEchange']}',
-              '${request.body['frequenceEchange']}',
-              '${request.body['aPreciser']}',
-              '${request.body['sensEchange']}',
-              '${request.body['communicationDISI']}',
-              '${request.body['nColibri']}',          
-               ${request.body['indicateurId']}
-            );
-       `
+            '${request.body['flux']}',
+            '${request.body['descriptionFlux']}',
+            '${request.body['typeEchange']}',
+            '${request.body['aPreciser2']}',
+            '${request.body['frequenceEchange']}',
+            '${request.body['aPreciser']}',
+            '${request.body['sensEchange']}',
+            '${request.body['circuitIncident']}',
+            '${request.body['aPreciser3']}',
+            '${request.body['communicationDISI']}',
+            '${request.body['nColibri']}',          
+             ${request.body['indicateurId']}
+          );
+     `
     
        console.log(`query: `, query);
     
@@ -272,5 +337,129 @@ router.delete('/:syntheseServicesId', (request: Request, response: Response) => 
 
 
 
-export { router as syntheseServicesRoutes };
+    router.get('/allFieldsSensEchanges', (request: Request, response: Response) => {
 
+      console.info(`[get]: allFieldsSensEchanges `);
+    
+    
+      let query = ` SELECT DISTINCT id,nom FROM sensechanges order by nom`;
+    
+      //  console.log ('query: ', query);
+    
+    
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of sensechanges  : ${error}`);
+        }
+        if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of sensechanges: no data retrieved`);
+        }
+    
+    
+        // console.log('data: ', result)
+    
+        response.send({
+          message: `all fields of sensechanges ${result} created`,
+          data: result
+        })
+    
+      })
+    
+    });
+
+
+    router.get('/allFieldsCircuitIncident', (request: Request, response: Response) => {
+
+      console.info(`[get]: allFieldsCircuitIncident `);
+    
+    
+      let query = ` SELECT DISTINCT id,nom FROM circuitincident order by nom`;
+    
+      //  console.log ('query: ', query);
+    
+    
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of circuitincident  : ${error}`);
+        }
+        if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of circuitincident: no data retrieved`);
+        }
+    
+    
+        // console.log('data: ', result)
+    
+        response.send({
+          message: `all fields of circuitincident ${result} created`,
+          data: result
+        })
+    
+      })
+
+    });
+
+
+    router.get('/allFieldsCommunicationDISI', (request: Request, response: Response) => {
+
+      console.info(`[get]: allFieldsCommunicationDISI `);
+    
+    
+      let query = ` SELECT DISTINCT nom FROM communicationdisi order by nom`;
+    
+      //  console.log ('query: ', query);
+    
+    
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of communicationdisi  : ${error}`);
+        }
+        if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of communicationdisi: no data retrieved`);
+        }
+    
+    
+        // console.log('data: ', result)
+    
+        response.send({
+          message: `all fields of communicationdisi ${result} created`,
+          data: result
+        })
+    
+      })
+
+    });
+
+
+    router.get('/allFieldsTypeEchange', (request: Request, response: Response) => {
+
+      console.info(`[get]: allFieldsTypeEchange `);
+    
+    
+      let query = ` SELECT DISTINCT nom FROM typeechange order by nom`;
+    
+      //  console.log ('query: ', query);
+    
+    
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of typeechange  : ${error}`);
+        }
+        if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of typeechange: no data retrieved`);
+        }
+    
+    
+        // console.log('data: ', result)
+    
+        response.send({
+          message: `all fields of typeechange ${result} created`,
+          data: result
+        })
+    
+      })
+    
+    });
+    
+
+
+export { router as syntheseServicesRoutes };

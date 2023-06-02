@@ -21,6 +21,25 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 
 export class SyntheseServicesComponent implements OnInit {
 
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
+  Chaine_U: string = "";
+
+  I: number = 0;
+  J: number = 0;
+
+  identifiantEdit:  any;
+  statutBackendData: any[] =[];
+
+  T_flux: string = "";
+  T_descriptionFlux: string = "";
+  T_typeEchange: string = "";
+  T_aPreciser2: string = "";
+  T_aPreciser: string = "";
+  T_aPreciser3: string = "";
+
+  editPositionOng: string | null | undefined;
+
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
   selectedFamilleName$: Observable<string>;
@@ -33,12 +52,16 @@ export class SyntheseServicesComponent implements OnInit {
   syntheseServicesService: any;
   syntheseServices: any;
   activitiesBackendData: any;
-
+  activitiesBackendData_2: any;
+  activitiesBackendData_3: any;
+  activitiesBackendData_4: any;
+  indicateurBackendData_4: any;
+  activitiesBackendData_5: any;
   
 
   constructor(private syntheseServicesApiService: SyntheseServicesApiService,
     private referentielInternalService: ReferentielInternalService,
-    private formBuilder: FormBuilder,) {
+    private formBuilder: FormBuilder,private router: Router) {
 
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
@@ -46,41 +69,89 @@ export class SyntheseServicesComponent implements OnInit {
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
       this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
 
+      // this.syntheseServicesFormAttributes = [
+      //   "flux",
+      //   "descriptionFlux",
+      //   "typeEchange",
+      //   "frequenceEchange",
+      //   "aPreciser",
+      //   "sensEchange",
+      //   "communicationDISI",
+      //   "nColibri",
+      //   "nColibri_2",
+      // ];
+
+
       this.syntheseServicesFormAttributes = [
         "flux",
         "descriptionFlux",
         "typeEchange",
+        "aPreciser2",
         "frequenceEchange",
         "aPreciser",
         "sensEchange",
+        "circuitIncident",
+        "aPreciser3",
         "communicationDISI",
         "nColibri",
-        "nColibri_2",
+        "nColibri_2"        
       ];
+
+
 
       this.displayedColumns = [... this.syntheseServicesFormAttributes];
       this.displayedColumns.push("buttons");
 
-      this.syntheseServicesData = [];
+      this.syntheseServicesData = [];  
 
-  
+      // this.editingSyntheseServicesForm = this.formBuilder.group({
+      //   flux: "",
+      //   descriptionFlux: "",
+      //   typeEchange: "",
+      //   frequenceEchange: "",
+      //   aPreciser: "",
+      //   sensEchange: "",
+      //   communicationDISI: "",
+      //   nColibri: "",
+      //   nColibri_2: "",
+      // })
+
 
       this.editingSyntheseServicesForm = this.formBuilder.group({
         flux: "",
         descriptionFlux: "",
         typeEchange: "",
+        aPreciser2: "",
         frequenceEchange: "",
         aPreciser: "",
         sensEchange: "",
+        circuitIncident: "",
+        aPreciser3: "",
         communicationDISI: "",
         nColibri: "",
-        nColibri_2: "",
+        nColibri_2: ""
       })
+
+
+
   }
 
 
 
   ngOnInit(): void {
+
+
+    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+    console.log ('identifiantEdit: ', this.identifiantEdit);
+
+    this.syntheseServicesApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
+      this.statutBackendData = res.data;
+
+      console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+
+    })
   
     let syntheseServicesData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
@@ -111,38 +182,94 @@ export class SyntheseServicesComponent implements OnInit {
           //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
         })
 
+        this.syntheseServicesApiService.getAllDataSensEchanges().subscribe((res: any) => {
+          this.activitiesBackendData_2 = res.data;
+         })
+
+         this.syntheseServicesApiService.getAllDataCommunicationDISI().subscribe((res: any) => {
+          this.activitiesBackendData_3 = res.data;
+         })
+    
+
+         this.syntheseServicesApiService.getAllDataTypeEchange().subscribe((res: any) => {
+          this.activitiesBackendData_4 = res.data;
+          console.log('this.activitiesBackendData_4: ',   this.activitiesBackendData_4);
+         })
+    
+
+
+        this.syntheseServicesApiService.getAllDataCircuitIncident().subscribe((res: any) => {
+          this.activitiesBackendData_5 = res.data;
+            console.log('this.activitiesBackendData_5: ',   this.activitiesBackendData_5);
+        })
+
+
   }
 
 
   getSelectedActivity(event:any){
-    this.editingSyntheseServicesForm.controls['frequenceEchange'].setValue(event.target.value);
-    //let activityToDelete: string = this.activityForm.value;
+    this.editingSyntheseServicesForm.controls['frequenceEchange'].setValue(event.target.value);   
   }
 
+  getSelectedActivity_2(event:any){
+    this.editingSyntheseServicesForm.controls['sensEchange'].setValue(event.target.value);
+    console.log (event.target.value)
+  }
 
+  getSelectedActivity_3(event:any){
+    this.editingSyntheseServicesForm.controls['communicationDISI'].setValue(event.target.value);
+  }
+
+  getSelectedActivity_4(event:any){
+    this.editingSyntheseServicesForm.controls['typeEchange'].setValue(event.target.value); }
+
+  getSelectedActivity_5(event:any){
+    this.editingSyntheseServicesForm.controls['circuitIncident'].setValue(event.target.value);
+  }
 
   addNewEmptyRowToTable(): void {
+    alert( " Bouton 'Créer un enregistrement' Inactif ");
+   }
+
+
+
+  addNewEmptyRowToTable2(): void {
  
+
+    // let newEmptySyntheseServices: SyntheseServicesOfTable = {
+    //   "flux": "",
+    //   "descriptionFlux": "",
+    //   "typeEchange": "",
+    //   "frequenceEchange": "",
+    //   "aPreciser": "",
+    //   "sensEchange": "",
+    //   "communicationDISI": "",
+    //   "nColibri": "",
+    //   "id": this.getMaxSyntheseServicesId() + 1,
+    //   "indicateurId": Number(this.selectedSocieteId),
+    //   "isInDatabase": false       
+    // }
 
     let newEmptySyntheseServices: SyntheseServicesOfTable = {
       "flux": "",
       "descriptionFlux": "",
       "typeEchange": "",
+      "aPreciser2": "",
       "frequenceEchange": "",
       "aPreciser": "",
       "sensEchange": "",
+      "circuitIncident": "",
+      "aPreciser3": "",
       "communicationDISI": "",
       "nColibri": "",
       "id": this.getMaxSyntheseServicesId() + 1,
       "indicateurId": Number(this.selectedSocieteId),
-      "isInDatabase": false
-     
-      // this.syntheseServicesApiService.getAllDataFrequence().subscribe((res: any) => {
-      //   this.activitiesBackendData = res.data;
-      //   //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
-      // })
-
+      "isInDatabase": false,
     }
+
+
+
+
   
     this.syntheseServicesData = [... this.syntheseServicesData, newEmptySyntheseServices];
     this.selectedSyntheseServicesId = newEmptySyntheseServices.id;
@@ -160,8 +287,30 @@ export class SyntheseServicesComponent implements OnInit {
 
   bondValuesOfSyntheseServiceToForm(syntheseServices: SyntheseServicesOfTable): void {
     this.syntheseServicesFormAttributes.forEach((attribute: string) => {
-      this.editingSyntheseServicesForm.controls[attribute]
-        .setValue(syntheseServices[attribute]);
+
+      let value2 = syntheseServices[attribute];
+
+
+      if (attribute === "typeEchange" ) {
+        value2 = syntheseServices[attribute].split(",");
+      }
+
+      if ( attribute === "sensEchange"  ) {
+        value2 = syntheseServices[attribute].split(",");
+      }
+
+      if ( attribute === "circuitIncident" ) {
+        value2 = syntheseServices[attribute].split(",");
+      }
+
+      // this.editingSyntheseServicesForm.controls[attribute]
+      //   .setValue(syntheseServices[attribute]);
+
+         this.editingSyntheseServicesForm.controls[attribute].setValue(value2);
+
+        console.log("attribute2: ",this.editingSyntheseServicesForm.controls[attribute].value)
+
+
     });
   }
 
@@ -181,9 +330,12 @@ export class SyntheseServicesComponent implements OnInit {
     return maxSyntheseServicesId;
   }
 
+  onClickDeleteSyntheseServices() {
+    alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
+  } 
 
 
-  onClickDeleteSyntheseServices(clickedSyntheseServices: SyntheseServicesOfTable): void {
+  onClickDeleteSyntheseServices2(clickedSyntheseServices: SyntheseServicesOfTable): void {
 
    
     if (confirm("Confirmez-vous la suppression ?")) {
@@ -201,7 +353,7 @@ export class SyntheseServicesComponent implements OnInit {
 
         console.log(`clickedSyntheseServices.id_Delete: `, clickedSyntheseServices.id);
 
-        this.syntheseServicesApiService.deleteSyntheseServices(clickedSyntheseServices.id).subscribe;
+        this.syntheseServicesApiService.deleteSyntheseServices(clickedSyntheseServices.id).subscribe();
       }
     }
   }
@@ -211,30 +363,104 @@ export class SyntheseServicesComponent implements OnInit {
     this.selectedSyntheseServicesId = Infinity;
   }
 
+  onClickEditSyntheseService() {
+    alert( " Bouton 'Editer l'enregistrement' Inactif ");
+  } 
 
-  onClickEditSyntheseService(clickedSyntheseService: SyntheseServicesOfTable): void {
+  onClickEditSyntheseService2(clickedSyntheseService: SyntheseServicesOfTable): void {
     this.selectedSyntheseServicesId = clickedSyntheseService.id;
     this.bondValuesOfSyntheseServiceToForm(clickedSyntheseService);  
   }
 
 
   onClickSaveChanges(clickedSyntheseService: SyntheseServicesOfTable): void {
-    if (clickedSyntheseService.isInDatabase) {
-      this.saveUpdatedSyntheseServices(clickedSyntheseService);
-    } else {
-      this.saveNewSyntheseServices(clickedSyntheseService);
-    }
+   
+   
+    // if (clickedSyntheseService.isInDatabase) {     
+    //   this.saveUpdatedSyntheseServices(clickedSyntheseService);
+    // } else {
+    //   this.saveNewSyntheseServices(clickedSyntheseService);
+    // }
+
+
+          if (clickedSyntheseService.isInDatabase) {
+                this.saveUpdatedSyntheseServices(clickedSyntheseService);
+
+                localStorage.setItem('positionOng', 'Synthèse des services');  
+                this.editPositionOng = localStorage.getItem('positionOng'); 
+                this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
+          } else {
+                this.saveNewSyntheseServices(clickedSyntheseService);
+
+                localStorage.setItem('positionOng', 'Synthèse des services');  
+                this.editPositionOng = localStorage.getItem('positionOng');        
+                this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
+          }
+
+          localStorage.setItem('positionOng', 'Synthèse des services');  
+          this.editPositionOng = localStorage.getItem('positionOng');        
+          this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
+
   }
 
 
   saveUpdatedSyntheseServices(clickedSyntheseServices: SyntheseServicesOfTable): void {
     let updatedSyntheseServices = this.buildSyntheseServicesWithForm();
     updatedSyntheseServices.id = clickedSyntheseServices.id;
-    updatedSyntheseServices.isInDatabase = true;
+  
 
+    console.log("clickedSyntheseServices: ", clickedSyntheseServices);
     console.log(`clickedSyntheseServices.id_Update: `, clickedSyntheseServices.id);
 
+    this.T_flux = updatedSyntheseServices.flux;
+
+    this.VerifNul(updatedSyntheseServices.flux);
+    updatedSyntheseServices.flux  = this.Chaine_U;
+    this.Apostrophe(updatedSyntheseServices.flux);  
+    updatedSyntheseServices.flux  = this.Chaine_T;
+
+    this.T_descriptionFlux = updatedSyntheseServices.descriptionFlux;
+  
+    this.VerifNul(updatedSyntheseServices.descriptionFlux);
+    updatedSyntheseServices.descriptionFlux  = this.Chaine_U;
+    this.Apostrophe(updatedSyntheseServices.descriptionFlux);  
+    updatedSyntheseServices.descriptionFlux  = this.Chaine_T;
+
+
+    this.T_aPreciser2 = updatedSyntheseServices.aPreciser2;
+
+    this.VerifNul(updatedSyntheseServices.aPreciser2);
+    updatedSyntheseServices.aPreciser2  = this.Chaine_U;
+    this.Apostrophe(updatedSyntheseServices.aPreciser2);  
+    updatedSyntheseServices.aPreciser2  = this.Chaine_T;
+
+    this.T_aPreciser = updatedSyntheseServices.aPreciser;
+  
+    this.VerifNul(updatedSyntheseServices.aPreciser);
+    updatedSyntheseServices.aPreciser  = this.Chaine_U;
+    this.Apostrophe(updatedSyntheseServices.aPreciser);  
+    updatedSyntheseServices.aPreciser  = this.Chaine_T;
+
+
+    this.T_aPreciser3 = updatedSyntheseServices.aPreciser3;
+
+    this.VerifNul(updatedSyntheseServices.aPreciser3);
+    updatedSyntheseServices.aPreciser3  = this.Chaine_U;
+    this.Apostrophe(updatedSyntheseServices.aPreciser3);  
+    updatedSyntheseServices.aPreciser3  = this.Chaine_T;
+
+    updatedSyntheseServices.isInDatabase = true;
     this.syntheseServicesApiService.updateSyntheseServices(clickedSyntheseServices.id, updatedSyntheseServices).subscribe(() => {
+
+
+      updatedSyntheseServices.flux   = this.T_flux
+      updatedSyntheseServices.descriptionFlux   = this.T_descriptionFlux
+      updatedSyntheseServices.aPreciser2   = this.T_aPreciser2
+      updatedSyntheseServices.aPreciser   = this.T_aPreciser
+      updatedSyntheseServices.aPreciser3   = this.T_aPreciser3
+
+
+
       this.updateInterfaceSyntheseServicesWith(clickedSyntheseServices.id, updatedSyntheseServices);
       this.selectedSyntheseServicesId = Infinity;
     });
@@ -269,6 +495,50 @@ export class SyntheseServicesComponent implements OnInit {
     this.referentielInternalService.selectedSocieteId$.subscribe(
       (selectedSocieteId: number) => newSyntheseServices.indicateurId = selectedSocieteId
     );
+
+
+    this.T_flux = newSyntheseServices.flux;
+
+    this.VerifNul(newSyntheseServices.flux);
+    newSyntheseServices.flux  = this.Chaine_U;
+    this.Apostrophe(newSyntheseServices.flux);  
+    newSyntheseServices.flux  = this.Chaine_T;
+
+    this.T_descriptionFlux = newSyntheseServices.descriptionFlux;
+
+    this.VerifNul(newSyntheseServices.descriptionFlux);
+    newSyntheseServices.descriptionFlux  = this.Chaine_U;
+    this.Apostrophe(newSyntheseServices.descriptionFlux);  
+    newSyntheseServices.descriptionFlux  = this.Chaine_T;
+
+    this.T_aPreciser2 = newSyntheseServices.aPreciser2;
+
+    this.VerifNul(newSyntheseServices.aPreciser2);
+    newSyntheseServices.aPreciser2  = this.Chaine_U;
+    this.Apostrophe(newSyntheseServices.aPreciser2);  
+    newSyntheseServices.aPreciser2  = this.Chaine_T;
+
+    this.T_aPreciser = newSyntheseServices.aPreciser;
+
+    this.VerifNul(newSyntheseServices.aPreciser);
+    newSyntheseServices.aPreciser  = this.Chaine_U;
+    this.Apostrophe(newSyntheseServices.aPreciser);  
+    newSyntheseServices.aPreciser  = this.Chaine_T;
+
+
+    this.T_aPreciser3 = newSyntheseServices.aPreciser3;
+
+    this.VerifNul(newSyntheseServices.aPreciser3);
+    newSyntheseServices.aPreciser3  = this.Chaine_U;
+    this.Apostrophe(newSyntheseServices.aPreciser3);  
+    newSyntheseServices.aPreciser3  = this.Chaine_T;
+
+
+
+
+
+
+
     newSyntheseServices.isInDatabase = true;
     this.syntheseServicesApiService.createSyntheseServices(newSyntheseServices).subscribe((createdSuiviId: number) => {
       newSyntheseServices.id = createdSuiviId;
@@ -276,6 +546,64 @@ export class SyntheseServicesComponent implements OnInit {
       this.selectedSyntheseServicesId = Infinity;
     });
   }
+
+
+        Apostrophe(Chaine_T: any) {
+
+          console.log (' Chaine_T: ', Chaine_T);
+        
+          this.Chaine_T2 = " ";
+          this.I = 0;
+          this.J = 0;
+        
+          this.J = Chaine_T.length;
+        
+        
+        
+          while (this.I < (this.J + 1)) {
+              if (Chaine_T.substr(this.I, 1) ===  "'") {
+                    this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+              }
+              else {
+                    this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+              }
+              this.I++
+          }
+        
+          this.Chaine_T = this.Chaine_T2.trim()
+        
+          // console.log (' Chaine_T: ', Chaine_T);
+        
+          // console.log (' J: ', this.Chaine_T);
+        }
+        
+  
+
+          VerifNul(Chaine_U: any) {
+
+            //   console.log (' Chaine_U: ', Chaine_U);
+        
+            // if (Chaine_U.length === 0) {
+        
+            if (Chaine_U === null) {
+        
+              this.Chaine_U = " ";
+        
+            }
+            else {
+        
+              this.Chaine_U = Chaine_U;
+        
+            }
+        
+          }
+
+
+
+
+
+
+
 
 
 

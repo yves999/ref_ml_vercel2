@@ -162,7 +162,7 @@ router.get('/prenomMotPasse/:id', (req, res) => {
 
         res.send(
             {
-                message: 'get Identifiant',
+                message: 'get MotPasse',
                 data: result
             }
         )
@@ -213,13 +213,116 @@ router.get('/prenomEmail/:id', (req, res) => {
 
         res.send(
             {
-                message: 'get Identifiant',
+                message: 'get Email',
                 data: result
             }
         )
 
     });
 });
+
+
+
+//getFonction
+
+router.get('/prenomFonction/:id', (req, res) => {
+ 
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: " + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+    console.info(`[get]: Fonction `);
+
+    let qr = `select prenom,fonction from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
+
+     console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        if (err) { console.log(err); }
+          
+
+         console.log('data: ', result);
+
+        res.send(
+            {
+                message: 'get Fonction',
+                data: result
+            }
+        )
+
+    });
+});
+
+
+
+//getDescriptionFonction
+
+router.get('/prenomDescriptionFonction/:id', (req, res) => {
+   
+    
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: " + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+    console.info(`[get]: DescriptionFonction `);
+
+    let qr = `select prenom,descriptionFonction from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
+
+     console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        if (err) { console.log(err); }
+          
+
+         console.log('data: ', result);
+
+        res.send(
+            {
+                message: 'get DescriptionFonction',
+                data: result
+            }
+        )
+
+    });
+});
+
+
+
+
+
+
 
 //getAdministrateur
 
@@ -260,7 +363,7 @@ router.get('/prenomAdministrateur/:id', (req, res) => {
 
         res.send(
             {
-                message: 'get Identifiant',
+                message: 'get Email',
                 data: result
             }
         )
@@ -370,12 +473,14 @@ router.post('/utilisateurCreate', (req, res) => {
     let Identifiant = req.body['selectedIdentifiant'];
     let MotPasse = req.body['selectedMotPasse'];
     let Email = req.body['selectedEmail'];
+    let Fonction = req.body['selectedFonction'];
+    let DescriptionFonction = req.body['selectedDescriptionFonction'];
     let Statut = req.body['selectedUtilisateur'];
 
     
    
-    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email,statut) values('${Nom}','${Prenom}',
-                                  '${Identifiant}','${MotPasse}','${Email}','${Statut}')`;
+    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email,fonction,descriptionFonction,statut) values('${Nom}','${Prenom}',
+                                  '${Identifiant}','${MotPasse}','${Email}','${Fonction}','${DescriptionFonction}','${Statut}')`;
 
 
     
@@ -429,11 +534,14 @@ router.put('/utilisateurUpdate/:id', (req, res) => {
     let newIdentifiant = req.body['selectedIdentifiant'];
     let newMotPasse = req.body['selectedMotPasse'];
     let newEmail = req.body['selectedEmail'];
+    let newFonction = req.body['selectedFonction'];
+    let newDescriptionFonction = req.body['selectedDescriptionFonction'];
     let newStatut = req.body['selectedUtilisateur'];
 
   
     let qr = `UPDATE utilisateurs SET nom = '${newNom}',prenom = '${newPrenom}',identifiant = '${newIdentifiant}',motDePasse = '${newMotPasse}',       
-                 email = '${newEmail}',statut = '${newStatut}'  WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
+                email = '${newEmail}',fonction = '${newFonction}',descriptionFonction = '${newDescriptionFonction}',statut = '${newStatut}'
+                  WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
    
       console.log ( 'qr: ' , qr)
 
