@@ -235,26 +235,26 @@ export class GestionUtilisateursComponent implements OnInit {
 
                console.log (' this.Chaine_T2: ',  this.Chaine_T2 )
 
-               this.Apostrophe(this.utilisateursForm.controls['selectedIdentifiant'].value);
-               this.Chaine_T3 = this.Chaine_T;
+              //  this.Apostrophe(this.utilisateursForm.controls['selectedIdentifiant'].value);
+              //  this.Chaine_T3 = this.Chaine_T;
 
-               this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
-               this.Chaine_T4 = this.Chaine_T;
+              //  this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
+              //  this.Chaine_T4 = this.Chaine_T;
 
-               this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
-               this.Chaine_T5 = this.Chaine_T;
+              //  this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
+              //  this.Chaine_T5 = this.Chaine_T;
 
-               this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
-               this.Chaine_T4 = this.Chaine_T;
+              //  this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
+              //  this.Chaine_T4 = this.Chaine_T;
 
-               this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
-               this.Chaine_T5 = this.Chaine_T;
+              //  this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
+              //  this.Chaine_T5 = this.Chaine_T;
 
-               this.Apostrophe(this.utilisateursForm.controls['selectedFonction'].value);
-               this.Chaine_T6 = this.Chaine_T;
+              //  this.Apostrophe(this.utilisateursForm.controls['selectedFonction'].value);
+              //  this.Chaine_T6 = this.Chaine_T;
 
-               this.Apostrophe(this.utilisateursForm.controls['selectedDescriptionFonction'].value);
-               this.Chaine_T7 = this.Chaine_T;
+              //  this.Apostrophe(this.utilisateursForm.controls['selectedDescriptionFonction'].value);
+              //  this.Chaine_T7 = this.Chaine_T;
             
               // this.Apostrophe(nomCible_2)
               // console.log ('nomCible_2: ', this.Chaine_T)
@@ -368,12 +368,7 @@ export class GestionUtilisateursComponent implements OnInit {
                   this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
 
                   
-  })
-
-
-               
-
-
+                })
 
 
       }  
