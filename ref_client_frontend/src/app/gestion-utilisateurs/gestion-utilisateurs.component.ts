@@ -276,8 +276,8 @@ export class GestionUtilisateursComponent implements OnInit {
 
 
               this.service.getIdentifiant(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {  
-                  this.prenomBackendData = res.data;
-                  console.log ('this.prenomBackendData: ', this.prenomBackendData );
+                  this.prenomBackendData2 = res.data;
+                  console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
 
                   console.log ('(res.data[0].identifiant: ', (res.data[0].identifiant));
 
@@ -291,8 +291,8 @@ export class GestionUtilisateursComponent implements OnInit {
 
 
                this.service.getMotPasse(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
-                    this.prenomBackendData = res.data;
-                    console.log ('this.prenomBackendData: ', this.prenomBackendData );
+                    this.prenomBackendData2 = res.data;
+                    console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
 
                     console.log ('(res.data[0].identifiant: ', (res.data[0].identifiant));
 
@@ -300,14 +300,14 @@ export class GestionUtilisateursComponent implements OnInit {
               
                     this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
 
-                    this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                    // this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
                     
                 })
 
 
                 this.service.getEmail(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
-                  this.prenomBackendData = res.data;
-                  console.log ('this.prenomBackendData: ', this.prenomBackendData );
+                  this.prenomBackendData2 = res.data;
+                  console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
 
                   console.log ('(res.data[0].email: ', (res.data[0].email));
 
@@ -315,13 +315,13 @@ export class GestionUtilisateursComponent implements OnInit {
             
                   this.utilisateursForm.controls['selectedEmail'].setValue(res.data[0].email);
 
-                  this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                  // this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
                   
                 })
 
                 this.service.getFonction(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
-                  this.prenomBackendData = res.data;
-                  console.log ('this.prenomBackendData: ', this.prenomBackendData );
+                  this.prenomBackendData2 = res.data;
+                  console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
 
                   console.log ('(res.data[0].fonction: ', (res.data[0].fonction));
 
@@ -329,14 +329,14 @@ export class GestionUtilisateursComponent implements OnInit {
             
                   this.utilisateursForm.controls['selectedFonction'].setValue(res.data[0].fonction);
 
-                  this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                  // this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
                   
                 })
 
                 
                 this.service.getDescriptionFonction(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
-                  this.prenomBackendData = res.data;
-                  console.log ('this.prenomBackendData: ', this.prenomBackendData );
+                  this.prenomBackendData2 = res.data;
+                  console.log ('this.prenomBackendData: ', this.prenomBackendData2 );
 
                   console.log ('(res.data[0].descriptionFonction: ', (res.data[0].descriptionFonction));
 
@@ -344,7 +344,7 @@ export class GestionUtilisateursComponent implements OnInit {
             
                   this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(res.data[0].descriptionFonction);
 
-                  this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                  // this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
                   
                 })
 
@@ -365,7 +365,7 @@ export class GestionUtilisateursComponent implements OnInit {
                   this.utilisateursForm.controls['selectedUtilisateur'].setValue(res.data[0].statut);
                   
      
-                  this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
+                  // this.utilisateursForm.controls['prenomSelect'].setValue(res.data[0].prenom);
 
                   
                 })

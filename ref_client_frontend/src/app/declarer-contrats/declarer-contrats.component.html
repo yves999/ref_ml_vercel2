@@ -63,18 +63,18 @@
 
             <select formControlName="indicateurSelect" id="indicateurSelect" (change)="getSelectedIndicateur($event) ">
 
-            <!-- <select formControlName="indicateurSelect" id="indicateurSelect" >   -->
+                <!-- <select formControlName="indicateurSelect" id="indicateurSelect" >   -->
 
-              <!-- <option  selected disabled value="" >Faites votre sélection</option> -->
+                  <!-- <option  selected disabled value="" >Faites votre sélection</option> -->
 
-              <option  selected  value="" >Faites votre sélection</option>
+                  <option  selected  value="" >Faites votre sélection</option>
 
-              <!-- <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option> -->
-      
+                  <!-- <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option> -->
+          
 
-              <option *ngFor="let indicateur of indicateurBackendData" [value]="indicateur.societe">{{indicateur.societe}}</option>
+                  <option *ngFor="let indicateur of indicateurBackendData" [value]="indicateur.societe">{{indicateur.societe}}</option>
 
-           </select>
+            </select>
      </div>
 
 
