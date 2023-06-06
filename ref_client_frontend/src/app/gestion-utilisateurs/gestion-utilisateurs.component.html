@@ -51,7 +51,9 @@
   
               <select formControlName="prenomSelect" id="prenomSelect" (change)="getSelectedPrenom($event) ">
   
-                <option  selected disabled value="" >Faites votre sélection</option>
+                <!-- <option  selected disabled value="" >Faites votre sélection</option> -->
+
+                <option  selected value="" >Faites votre sélection</option>
   
                 <option *ngFor="let Prenom of prenomBackendData" [value]="Prenom.prenom">{{Prenom.prenom}}</option>      
   

@@ -164,9 +164,14 @@ export class GestionUtilisateursComponent implements OnInit {
   // this.indicateurForm.controls['familleSelect'].setValue(this.Chaine_T);
 
 
-  // let nomCible_2 = this.utilisateursForm.controls['nomSelect'].value
+  // this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
+
+
+
+
 
   this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
+  
 
   //  console.log ('nomCible: ', nomCible )
 
@@ -185,7 +190,7 @@ export class GestionUtilisateursComponent implements OnInit {
   //   this.indicateurBackendData = res.data;
   //  })
 
-
+  
   this.Apostrophe(this.utilisateursForm.controls['nomSelect'].value);
   this.Chaine_T1 = this.Chaine_T;
 
@@ -198,7 +203,7 @@ export class GestionUtilisateursComponent implements OnInit {
         console.log ('this.prenomBackendData: ', this.prenomBackendData )
     })
 
-   this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
+    this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
 
 
 }

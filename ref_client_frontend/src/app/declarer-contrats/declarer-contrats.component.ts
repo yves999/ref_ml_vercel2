@@ -155,6 +155,8 @@ export class DeclarerContratsComponent implements OnInit {
 
     let familleCible = this.indicateurForm.controls['familleSelect'].value;
 
+    
+
     this.Apostrophe(this.indicateurForm.controls['familleSelect'].value);
     // this.indicateurForm.controls['familleSelect'].setValue(this.Chaine_T);
 
@@ -171,6 +173,8 @@ export class DeclarerContratsComponent implements OnInit {
     console.log ('familleCible_2: ', this.Chaine_T)
 
 
+    //  this.onAnnuler();
+    
     // this.service.getSociete(familleCible_2).subscribe((res: ResultAllIndicateur) => {
     //   this.indicateurBackendData = res.data;
     // })
@@ -178,9 +182,14 @@ export class DeclarerContratsComponent implements OnInit {
 
     this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
       this.indicateurBackendData = res.data;
+
+      console.log ('this.indicateurBackendData: ', this.indicateurBackendData)
+
     })
 
     this.indicateurForm.controls['familleSelect'].setValue(familleCible);
+
+ 
 
 
   }
@@ -188,7 +197,10 @@ export class DeclarerContratsComponent implements OnInit {
   getSelectedIndicateur(event:any) {
 
 
+
      this.indicateurForm.controls['selectedFamille'].setValue(this.indicateurForm.controls['familleSelect'].value);
+
+     
 
      this.indicateurForm.controls['selectedIndicateur'].setValue(event.target.value);
 
