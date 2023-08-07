@@ -34,8 +34,8 @@ export class SyntheseServicesComponent implements OnInit {
   T_flux: string = "";
   T_descriptionFlux: string = "";
   T_typeEchange: string = "";
-  T_aPreciser2: string = "";
   T_aPreciser: string = "";
+  T_aPreciser2: string = "";
   T_aPreciser3: string = "";
 
   editPositionOng: string | null | undefined;

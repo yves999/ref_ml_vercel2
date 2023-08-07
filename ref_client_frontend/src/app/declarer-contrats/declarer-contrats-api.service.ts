@@ -89,7 +89,9 @@ export class DeclarerContratsApiService {
 
     console.log ('oldSociete: ', oldSociete);
 
-    return this.http.put(`${this.baseURL}/backend/identicateurs/indicateurUpdate/${oldSociete}`, data);
+    return this.http.put(`${this.baseURL}/backend/identicateurs/indicateurUpdate`, data);
+
+    // return this.http.put(`${this.baseURL}/backend/identicateurs/indicateurUpdate/${oldSociete}`, data);
 
   }
 
@@ -401,6 +403,17 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
         return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurAlertes/${indicateurCible}`);
      }
 
+
+
+
+       // getId
+
+       getId(indicateurCible: any): Observable<any> {
+      
+      // console.log ('indicateurCible_getContraintes: ', indicateurCible );
+  
+        return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurId/${indicateurCible}`);
+     }
 }
 
 

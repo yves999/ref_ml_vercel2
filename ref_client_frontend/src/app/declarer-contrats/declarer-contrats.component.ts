@@ -22,7 +22,7 @@ interface IndicateurBackendData {
   presentationDuClient: any;
   contraintesDuClient: any;
   IDIndicateur : number;
-  // id : number;
+  id : number;
   societe:string;
 }
 
@@ -98,6 +98,8 @@ export class DeclarerContratsComponent implements OnInit {
     'selectedPrincipale': new FormControl('', Validators.required),
     'selectedAlertes': new FormControl('', Validators.required),
     'selectedFiche': new FormControl('', Validators.required),
+    'selectedId': new FormControl('', Validators.required),
+    
   });
   
   selectedPresentationPartenaire_T: any;
@@ -282,6 +284,12 @@ export class DeclarerContratsComponent implements OnInit {
       // this.indicateurBackendData = res.data;
       //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
       this.indicateurForm.controls['selectedAlertes'].setValue(res.data[0].alertes);
+    })
+
+    this.service.getId(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+      // this.indicateurBackendData = res.data;
+      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+      this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
     })
 
   }
@@ -832,15 +840,15 @@ export class DeclarerContratsComponent implements OnInit {
       return;
     }
 
-    if (this.indicateurForm.controls['selectedFamille'].value.includes("/")) {
-      alert("Présence du slash interdit dans la rubrique 'Partenaire' ");
-      return;
-    }
+    // if (this.indicateurForm.controls['selectedFamille'].value.includes("/")) {
+    //   alert("Présence du slash interdite dans la rubrique 'Partenaire' ");
+    //   return;
+    // }
 
-    if (this.indicateurForm.controls['selectedIndicateur'].value.includes("/")) {
-      alert("Présence du slash interdit dans la rubrique 'Intitulé du contrat de service ' ");
-      return;
-    }
+    // if (this.indicateurForm.controls['selectedIndicateur'].value.includes("/")) {
+    //   alert("Présence du slash interdite dans la rubrique 'Intitulé du contrat de service ' ");
+    //   return;
+    // }
 
 
     this.Apostrophe(this.indicateurForm.controls['selectedFamille'].value);
@@ -932,12 +940,12 @@ export class DeclarerContratsComponent implements OnInit {
     }
 
     if (this.indicateurForm.controls['selectedFamille'].value.includes("/")) {
-      alert("Présence du slash interdit dans la rubrique 'Partenaire' ");
+      alert("Présence du slash interdite dans la rubrique 'Partenaire' ");
       return;
     }
 
     if (this.indicateurForm.controls['selectedIndicateur'].value.includes("/")) {
-      alert("Présence du slash interdit dans la rubrique 'Intitulé du contrat de service ' ");
+      alert("Présence du slash interdite dans la rubrique 'Intitulé du contrat de service ' ");
       return;
     }
 

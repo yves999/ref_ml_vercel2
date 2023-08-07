@@ -281,11 +281,8 @@ export class ContratSigneClientComponent implements OnInit {
 
       updatedContratSigneClient.typeEngagement  = this.T_typeEngagement;
       this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, updatedContratSigneClient);
-      this.selectedContratSigneClientId = Infinity;
-     
-      
-
-    
+      this.selectedContratSigneClientId = Infinity;    
+         
 
     });
 

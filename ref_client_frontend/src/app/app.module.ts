@@ -40,11 +40,14 @@ import {MatSelectModule} from '@angular/material/select';
 import { RechercheComponent } from './header/recherche/recherche.component';
 import { GestionUtilisateursComponent } from './gestion-utilisateurs/gestion-utilisateurs.component';
 import { MenuSyntheseServicesComponent } from './menu-synthese-services/menu-synthese-services.component';
-import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
-
-
-
-
+import { RechercheFicheContactsPartenairesComponent } from './menu/recherche-fiche-contacts-partenaires/recherche-fiche-contacts-partenaires.component';
+import { RechercheFicheContactsDsiDgComponent } from './menu/recherche-fiche-contacts-dsi-dg/recherche-fiche-contacts-dsi-dg.component';
+import { RechercheFicheContratsSignesComponent } from './menu/recherche-fiche-contrats-signes/recherche-fiche-contrats-signes.component';
+import { RechercheFichePartenaireComponent } from './menu/recherche-fiche-partenaire/recherche-fiche-partenaire.component';
+import { RechercheFicheSuiviComponent } from './menu/recherche-fiche-suivi/recherche-fiche-suivi.component';
+import { RechercheFicheSyntheseServicesComponent } from './menu/recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
+import { RechercheFicheActionComponent } from './menu/recherche-fiche-action/recherche-fiche-action.component';
+import { RechercheFichePersonnaliseeComponent } from './menu/recherche-fiche-personnalisee/recherche-fiche-personnalisee.component';
 
 @NgModule({
   declarations: [
@@ -69,6 +72,13 @@ import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synth
     GestionUtilisateursComponent,
     MenuSyntheseServicesComponent,
     RechercheFicheSyntheseServicesComponent,
+    RechercheFicheContactsPartenairesComponent,
+    RechercheFicheContactsDsiDgComponent,
+    RechercheFicheContratsSignesComponent,
+    RechercheFichePartenaireComponent,
+    RechercheFicheSuiviComponent,
+    RechercheFicheActionComponent,
+    RechercheFichePersonnaliseeComponent,
     
   ],
   imports: [
@@ -86,9 +96,6 @@ import { RechercheFicheSyntheseServicesComponent } from './recherche-fiche-synth
     MatTableModule,
     ReactiveFormsModule,
     MatSelectModule,
-  
-    
-    
   ],
   providers: [],
   bootstrap: [AppComponent]

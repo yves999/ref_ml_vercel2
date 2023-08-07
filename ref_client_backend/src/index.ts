@@ -17,7 +17,14 @@ import { syntheseServicesRoutes } from './routes/syntheseServices.routes';
 import { rechercheRoutes } from './routes/recherche.routes';
 import { utilisateursRoutes } from './routes/utilisateurs.routes';
 import { menuRoutes } from './routes/menu.routes';
-import { rechercheFicheSyntheseServicesRoutes } from './routes/rechercheFicheSyntheseServices';
+import { rechercheFicheSyntheseServicesRoutes } from './routes/rechercheFicheSyntheseServices.routes';
+import { rechercheFicheContactsPartenairesRoutes } from './routes/rechercheFicheContactsPartenaires.routes';
+import { rechercheFicheContactsDsiDgRoutes } from './routes/rechercheFicheContactsDsiDg.routes';
+import { rechercheFicheContratsSignesRoutes } from './routes/rechercheFicheContratsSignes.routes';
+import { rechercheFichePartenaireRoutes } from './routes/rechercheFichePartenaire.routes';
+import { rechercheFicheSuiviRoutes } from './routes/rechercheFicheSuivi.routes';
+import { rechercheFicheActionRoutes } from './routes/rechercheFicheAction.routes';
+import { rechercheFichePersonnaliseeRoutes } from './routes/rechercheFichePersonnalisee.routes';
 
 
 dotenv.config();
@@ -50,6 +57,13 @@ app.use('/backend/suiviActions2', suiviActions2Routes );
 app.use('/backend/syntheseServices', syntheseServicesRoutes );
 app.use('/backend/utilisateurs', utilisateursRoutes );
 app.use('/backend/rechercheFicheSyntheseServices',rechercheFicheSyntheseServicesRoutes );
+app.use('/backend/rechercheFicheContactsPartenaires',rechercheFicheContactsPartenairesRoutes );
+app.use('/backend/rechercheFicheContactsDsiDg',rechercheFicheContactsDsiDgRoutes );
+app.use('/backend/rechercheFicheContratsSignes',rechercheFicheContratsSignesRoutes );
+app.use('/backend/rechercheFichePartenaire',rechercheFichePartenaireRoutes );
+app.use('/backend/rechercheFicheSuivi',rechercheFicheSuiviRoutes );
+app.use('/backend/rechercheFicheAction',rechercheFicheActionRoutes );
+app.use('/backend/rechercheFichePersonnalisee',rechercheFichePersonnaliseeRoutes );
 app.use('/backend/menu', menuRoutes );
 
 

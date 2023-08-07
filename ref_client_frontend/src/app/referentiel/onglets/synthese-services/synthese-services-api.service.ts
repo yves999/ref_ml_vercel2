@@ -111,25 +111,25 @@ export class SyntheseServicesApiService {
 
   getAllDataSensEchanges(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsSensEchanges`)
+    return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsSensEchanges`)
 
   }
 
   getAllDataCircuitIncident(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsCircuitIncident`)
+    return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsCircuitIncident`)
 
   }
 
   getAllDataCommunicationDISI(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsCommunicationDISI`)
+    return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsCommunicationDISI`)
 
   }
 
   getAllDataTypeEchange(): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/backend/suiviActions2/allFieldsTypeEchange`)
+    return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsTypeEchange`)
 
   }
 

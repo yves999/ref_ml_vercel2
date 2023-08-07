@@ -253,7 +253,34 @@ router.get('/indicateur/:familleCible', (req, res) => {
     });
 });
 
+ //get Id
 
+ router.get('/indicateurId/:indicateurCible', (req, res) => {
+
+   
+    let indicateurCible = req.params.indicateurCible;
+
+    console.info(`[get]: Id `);
+
+    let qr = `select id from indicateurs where societe = '${indicateurCible}'`;
+
+     console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        if (err) { console.log(err); }
+
+         console.log('data: ', result);
+
+        res.send(
+            {
+                message: 'get Id',
+                data: result
+            }
+        )
+
+    });
+});
 
 
 //  compteur Indicateur Create
@@ -329,24 +356,31 @@ router.post('/indicateur', (req, res) => {
 
 //  UPDATE indicateur data
 
-router.put('/indicateurUpdate/:oldSociete', (req, res) => { 
+// router.put('/indicateurUpdate/:oldSociete', (req, res) => { 
 
+router.put('/indicateurUpdate', (req, res) => { 
 
     console.info(`[put]: UPDATE indicateur data `);
     
     let newFamille = req.body['selectedFamille'];
   
     let newSociete = req.body['selectedIndicateur'];
-    let oldSociete = req.params.oldSociete;
+
+    let newId = req.body['selectedId'];
+
+    // let oldSociete = req.params.oldSociete;
      
     let newPresentation_du_client = req.body['selectedPresentationPartenaire'];
     let newInteret_a_suivre_le_client = req.body['selectedPresentationContrat'];
 
   
     let qr = `UPDATE indicateurs SET famille = '${newFamille}',societe = '${newSociete}',presentationDuClient = '${newPresentation_du_client}',interetASuivreLeClient = '${newInteret_a_suivre_le_client}'       
-               WHERE societe = '${oldSociete}'`;	
+               WHERE id = '${newId}'`;	
+
+    // let qr = `UPDATE indicateurs SET famille = '${newFamille}',societe = '${newSociete}',presentationDuClient = '${newPresentation_du_client}',interetASuivreLeClient = '${newInteret_a_suivre_le_client}'       
+    //            WHERE societe = '${oldSociete}'`;	
    
-    //  console.log ( 'qr: ' , qr)
+     console.log ( 'qr: ' , qr)
 
      database.query(qr, (err, result) => {
    

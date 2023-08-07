@@ -199,6 +199,7 @@ onUpdate() {
       return;
     }
 
+    console.log (' activity2: ', activity);
     
     
     if (this.activityForm.value.selectedActivity.substr(0, 1) ===  "'") {
