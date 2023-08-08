@@ -1,0 +1,560 @@
+<div class="container">
+
+    <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">  
+        <strong>{{errormsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div> 
+
+
+    <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>{{successmsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>    
+
+    <a routerLink="/menu" id="pole-emploi-link">
+    <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+    </a>
+
+
+    <form [formGroup]="rechercheFichePersonnaliseeForm">
+
+        <div class=text-center>     
+
+            <br>
+            <br>
+        
+            <h1>Recherche personnalisée des fiches dans le Référentiel </h1>
+            <hr   width="500px;"   >             
+    
+            <br>
+            <br>
+            
+            <label><B>Partenaires</B></label>
+                
+            &nbsp;
+
+            <select formControlName="familleSelect"   id="familleSelect" >
+                    
+                    <option  selected disabled value="" >Tous</option> 
+                
+                    <option *ngFor="let famille of rechercheFichePersonnaliseeBackendData" [value]="famille.famille">{{famille.famille}}</option>            
+
+            </select>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+           
+         
+            <br>
+            <br>
+            <br>
+            <br>
+
+        </div>    
+
+      
+        <div >     
+
+            
+            <TABLE >   
+                <TR>
+                   
+                  
+                    <TH>Liste des rubriques d'un Partenaire</TH>
+                    <TH>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Liste des rubriques d'un 'Contact Partenaire'</TH>
+                    <TH>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Liste des rubriques d'un 'Contact DSI/DG '</TH>
+                    <TH>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Liste des rubriques d'un 'Suivi de la relation partenariale'</TH>
+                    <TH>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Liste des rubriques d'un 'Contrat signé'</TH>
+                    <TH>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Liste des rubriques d'un 'Suivi des actions'</TH>
+                    <TH>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Liste des rubriques d'une 'Synthèse des services'</TH>
+                </TR>
+                <TR>                   
+                    
+                    <TD>    
+                       
+                        <ol> 
+                                <li> <input  type="checkbox" formControlName="presentationDuClientSelect" >Présentation du partenaire</li>
+                                <li> <input  type="checkbox" formControlName="interetASuivreLeClientSelect" >Contacts priviligiés </li>
+                                <li> <input  type="checkbox" formControlName="contraintesDuClientSelect" >Contraintes</li>
+                                <li> <input  type="checkbox" formControlName="contactsPrivilegiesSelect" >Contacts priviligiés </li>
+                                <li> <input  type="checkbox" formControlName="principaleActionSelect" >Principale Action</li>
+                                <li> <input  type="checkbox" formControlName="principaleAlertesSelect" >Principales alertes</li> 
+                               
+                        </ol>
+
+
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+
+                    </TD>  
+                    <TD>    
+                       
+                        <ol> 
+                                <li> <input  type="checkbox" formControlName="nomSelect" >Nom</li>
+                                <li> <input  type="checkbox" formControlName="prenomSelect" >Prénom</li>
+                                <li> <input  type="checkbox" formControlName="fonctionSelect" >Fonction</li>
+                                <li> <input  type="checkbox" formControlName="directionSelect" >Direction</li>
+                                <li> <input  type="checkbox" formControlName="emailSelect" >Adresse e-mail</li>
+                                <li> <input  type="checkbox" formControlName="telephoneMobileSelect" >Téléphone mobile</li>
+                                <li> <input  type="checkbox" formControlName="telephoneFixeSelect" >Téléphone fixe</li> 
+                                <li> <input  type="checkbox" formControlName="problemeSelect" >Commentaire</li> 
+                        </ol>
+
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+
+                    </TD>  
+                    <TD>    
+                       
+                        <ol> 
+                                <li> <input  type="checkbox" formControlName="nomDsiSelect" >Nom</li>
+                                <li> <input  type="checkbox" formControlName="prenomDsiSelect" >Prénom</li>
+                                <li> <input  type="checkbox" formControlName="fonctionDsiSelect" >Fonction</li>
+                                <li> <input  type="checkbox" formControlName="directionDsiSelect" >Direction</li>
+                                <li> <input  type="checkbox" formControlName="emailDsiSelect" >Adresse e-mail</li>
+                                <li> <input  type="checkbox" formControlName="telephoneMobileDsiSelect" >Téléphone mobile</li>
+                                <li> <input  type="checkbox" formControlName="telephoneFixeDsiSelect" >Téléphone fixe</li> 
+                                <li> <input  type="checkbox" formControlName="problemeDsiSelect" >Commentaire</li> 
+                        </ol>
+
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+
+                    </TD>  
+                    <TD>    
+                       
+                        <ol> 
+
+                            <li> <input  type="checkbox" formControlName="dateSelect" >Date</li>
+                            <li> <input  type="checkbox" formControlName="natureSelect" >Nature</li>
+                            <li> <input  type="checkbox" formControlName="participantsSelect" >Fonction</li>
+                            <li> <input  type="checkbox" formControlName="participantsDSISelect" >Participant(s) DSI</li>
+                            <li> <input  type="checkbox" formControlName="nColibriSelect" >Commentaires</li>
+                            <li> <input  type="checkbox" formControlName="commentairesSelect" >N° Colibri</li>
+                            
+                         </ol>
+                         
+                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+    
+                      </TD> 
+                        
+                      <TD>    
+                        
+                            <ol> 
+
+                                <li> <input  type="checkbox" formControlName="typeEngagementSelect" >Contrat/Convention</li>
+                                <li> <input  type="checkbox" formControlName="concluSelect" >Nature</li>
+                                <li> <input  type="checkbox" formControlName="echeanceSelect" >Fonction</li>
+                                <li> <input  type="checkbox" formControlName="documentContractuelSelect" >Participant(s) DSI</li>
+                                
+                                
+                            </ol>
+                            
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+
+                      </TD> 
+
+                         
+                      <TD>    
+                       
+                                <ol> 
+                                        <li> <input  type="checkbox" formControlName="origineSelect" >Origine</li>                                        
+                                        <li> <input  type="checkbox" formControlName="descriptionPhenomeneSelect" >Description du phénomème</li>
+                                        <li> <input  type="checkbox" formControlName="actionProposeeSelect" >Action proposée</li>
+                                        <li> <input  type="checkbox" formControlName="responsableSelect" >Responsable</li>
+                                        <li> <input  type="checkbox" formControlName="etatSelect" >Etat</li>
+                                        <li> <input  type="checkbox" formControlName="avancementSelect" >Avancement</li>
+                                        <li> <input  type="checkbox" formControlName="closLeSelect" >Clos le</li>
+                                        <li> <input  type="checkbox" formControlName="datePriseActionSelect" >Date de prise d'action</li> 
+                                        <li> <input  type="checkbox" formControlName="echeanceInitialeSelect" >Echéance initiale</li> 
+                                        <li> <input  type="checkbox" formControlName="echeanceActualiseeSelect" >Echéance actualisée</li>                                        
+                                </ol>
+
+                           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+
+                       </TD>  
+                       
+                      <TD>    
+                       
+                        <ol> 
+                                <li> <input  type="checkbox" formControlName="fluxSelect" >Services délivrés</li>                                        
+                                <li> <input  type="checkbox" formControlName="descriptionFluxSelect" >Description du service</li>
+                                <li> <input  type="checkbox" formControlName="typeEchangeSelect" >Type d'échange</li>                                       
+                                <li> <input  type="checkbox" formControlName="aPreciser2Select" >à préciser</li>
+                                <li> <input  type="checkbox" formControlName="frequenceEchangeSelect" >Fréquence des échangese</li>
+                                <li> <input  type="checkbox" formControlName="aPreciserSelect" >à préciser</li>  
+                                <li> <input  type="checkbox" formControlName="sensEchangeSelect" >Sens des échanges</li>
+                                <li> <input  type="checkbox" formControlName="circuitIncidentSelect" >Circuit incidents</li> 
+                                <li> <input  type="checkbox" formControlName="aPreciser3Select" >à préciser</li>
+                                <li> <input  type="checkbox" formControlName="communicationDISISelect" >Communication DISI</li>
+                                <li> <input  type="checkbox" formControlName="nColibriDISISelect" > N° Colibri </li>                                          
+                        </ol>
+
+                               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  
+
+                     </TD>                      
+
+                </TR>
+                    
+            </TABLE>
+
+
+                 
+
+       </div>  
+
+       <br>
+       <br>
+
+       <div class=text-center> 
+
+               <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+           
+               &nbsp;    
+
+               <button type="submit" class="bouton" (click)="onRecherche()" >Rechercher</button>
+           
+               &nbsp;
+           
+               <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+           
+               &nbsp;
+           
+               <button routerLink="/menu" class="bouton" >Retour</button>
+   
+       </div>
+
+       <BR>
+       <BR>     
+
+
+       <H3><label><B><U>Résultats avec la Liste des rubriques d'un 'Partenaire'</U></B></label></H3>
+
+       <BR>
+       <BR>     
+
+       
+
+       <TABLE BORDER=1 align="center">  
+        
+         <TR>                 
+        
+            <TH>Nom du partenaire                                                               </TH>
+            <TH>Contrat de service                                                              </TH>
+
+            <TH  *ngIf="presentationDuClient2 === true">Présentation du partenaire               </TH>
+            <TH  *ngIf="interetASuivreLeClient2 === true">Présentation du contrat de service     </TH>
+            <TH  *ngIf="contraintesDuClient2 === true">Contraintes                               </TH>
+            <TH  *ngIf="contactsPrivilegies2 === true">Contacts priviligiés                      </TH>
+            <TH  *ngIf="principaleAction2 === true">Principale Action                            </TH>
+            <TH  *ngIf="principaleAlertes2 === true">Principales alertes                         </TH>
+
+         </TR>  
+
+         <TR *ngFor="let us of rechercheBackendData">     
+                    
+            <TD>{{us.famille}}                                                        </TD>
+            <TD>{{us.societe}}                                                        </TD>
+
+            <TD *ngIf="presentationDuClient2 === true">{{us.presentationDuClient}}     </TD>
+            <TD *ngIf="interetASuivreLeClient2 === true">{{us.interetASuivreLeClient}} </TD>
+            <TD *ngIf="contraintesDuClient2 === true">{{us.contraintesDuClient}}       </TD>
+            <TD *ngIf="contactsPrivilegies2 === true">{{us.contactsPrivilegies}}       </TD>
+            <TD *ngIf="principaleAction2 === true">{{us.principaleAction}}             </TD>
+            <TD *ngIf="principaleAlertes2 === true">{{us.alertes}}                     </TD>
+        
+       </TABLE>
+
+        <BR>
+        <BR>     
+ 
+ 
+        <H3><label><B><U>Résultats avec la Liste des rubriques d'un 'Contact Partenaire '</U></B></label></H3>
+ 
+        <BR>
+        <BR>     
+
+        <TABLE BORDER=1 align="center">  
+        
+                <TR>                 
+               
+                   <TH>Nom du partenaire                                                               </TH>
+                   <TH>Contrat de service                                                              </TH>
+       
+                   <TH  *ngIf="nom2 === true">Nom                                                       </TH>
+                   <TH  *ngIf="prenom2 === true">Prénom                                                 </TH>
+                   <TH  *ngIf="fonction2 === true">Fonction                                             </TH>
+                   <TH  *ngIf="direction2 === true">Direction                                           </TH>
+                   <TH  *ngIf="email2 === true">Adresse e-mail                                          </TH>
+                   <TH  *ngIf="telephoneMobile2 === true">Téléphone mobile                              </TH>
+                   <TH  *ngIf="telephoneFixe2 === true">Téléphone fixe                                  </TH>                          
+                   <TH  *ngIf="probleme2 === true">Commentaire                                          </TH> 
+       
+                </TR>  
+       
+                <TR *ngFor="let us of rechercheBackendData2">     
+                           
+                   <TD>{{us.famille}}                                                        </TD>
+                   <TD>{{us.societe}}                                                        </TD>
+       
+                   <TD *ngIf="nom2 === true">{{us.nomPar}}                                       </TD>
+                   <TD *ngIf="prenom2 === true">{{us.prenomPar}}                                 </TD>
+                   <TD *ngIf="fonction2 === true">{{us.fonctionPar}}                             </TD>
+                   <TD *ngIf="direction2 === true">{{us.directionPar}}                           </TD>
+                   <TD *ngIf="email2 === true">{{us.emailPar}}                                   </TD>
+                   <TD *ngIf="telephoneMobile2 === true">{{us.telephoneMobilePar}}               </TD>
+                   <TD *ngIf="telephoneFixe2 === true">{{us.telephoneFixePar}}                   </TD>
+                   <TD *ngIf="probleme2 === true">{{us.problemePar}}                             </TD>
+
+                </TR>     
+               
+           </TABLE>
+
+           <BR>
+           <BR>          
+     
+            <H3><label><B><U>Résultats avec la Liste des rubriques d'un 'Contact DSI/DG '</U></B></label></H3>
+     
+            <BR>
+            <BR>     
+
+            <TABLE BORDER=1 align="center">  
+
+                  <TR>                 
+
+                            <TH>Nom du partenaire                                                               </TH>
+                            <TH>Contrat de service                                                              </TH>
+                    
+                            <TH  *ngIf="nomDsi2 === true">Nom                                                       </TH>
+                            <TH  *ngIf="prenomDsi2 === true">Prénom                                                 </TH>
+                            <TH  *ngIf="fonctionDsi2 === true">Fonction                                             </TH>
+                            <TH  *ngIf="directionDsi2 === true">Direction                                           </TH>
+                            <TH  *ngIf="emailDsi2 === true">Adresse e-mail                                          </TH>
+                            <TH  *ngIf="telephoneMobileDsi2 === true">Téléphone mobile                              </TH>
+                            <TH  *ngIf="telephoneFixeDsi2 === true">Téléphone fixe                                  </TH>                          
+                            <TH  *ngIf="problemeDsi2 === true">Commentaire                                          </TH> 
+                            
+                    </TR>              
+           
+                    <TR *ngFor="let us of rechercheBackendData3">     
+                               
+                       <TD>{{us.famille}}                                                        </TD>
+                       <TD>{{us.societe}}                                                        </TD>
+           
+                       <TD *ngIf="nomDsi2 === true">{{us.nomDsi}}                                       </TD>
+                       <TD *ngIf="prenomDsi2 === true">{{us.prenomDsi}}                                 </TD>
+                       <TD *ngIf="fonctionDsi2 === true">{{us.fonctionDsi}}                             </TD>
+                       <TD *ngIf="directionDsi2 === true">{{us.directionDsi}}                           </TD>
+                       <TD *ngIf="emailDsi2 === true">{{us.emailDsi}}                                   </TD>
+                       <TD *ngIf="telephoneMobileDsi2 === true">{{us.telephoneMobileDsi}}               </TD>
+                       <TD *ngIf="telephoneFixeDsi2 === true">{{us.telephoneFixeDsi}}                   </TD>
+                       <TD *ngIf="problemeDsi2 === true">{{us.problemeDsi}}                             </TD>
+    
+                    </TR>     
+                   
+               </TABLE>
+
+
+               
+                <BR>
+                <BR>     
+
+
+
+                <H3><label><B><U>Résultats avec la Liste des rubriques d'un 'Suivi de la relation partenariale '</U></B></label></H3>
+         
+                <BR>
+                <BR>     
+    
+                <TABLE BORDER=1 align="center">  
+    
+                      <TR>                 
+    
+                                <TH>Nom du partenaire                                                               </TH>
+                                <TH>Contrat de service                                                              </TH>
+                        
+                                <TH  *ngIf="date2 === true">Date                                                    </TH>
+                                <TH  *ngIf="nature2 === true">Nature                                                </TH>
+                                <TH  *ngIf="participants2 === true">Participant(s)                                        </TH>
+                                <TH  *ngIf="participantsDSI2 === true">Participant(s) DSI                           </TH> 
+                                <TH  *ngIf="commentaires2 === true">Commentaires                                    </TH>
+                                <TH  *ngIf="nColibri2 === true">N° Colibri                                          </TH>
+                              
+                               
+                        </TR>              
+               
+                        <TR *ngFor="let us of rechercheBackendData4">     
+                                   
+                           <TD>{{us.famille}}                                                       </TD>
+                           <TD>{{us.societe}}                                                       </TD>
+               
+                           <TD *ngIf="date2  === true">{{us.date}}                                  </TD>
+                           <TD *ngIf="nature2 === true">{{us.nature}}                               </TD>
+                           <TD *ngIf="participants2 === true">{{us.participants}}                   </TD>
+                           <TD *ngIf="participantsDSI2 === true">{{us.participantsDSI}}             </TD>
+                           <TD *ngIf="commentaires2 === true">{{us.commentaires}}                   </TD>
+                           <TD *ngIf="nColibri2 === true">{{us.nColibri}}                           </TD>
+                        
+        
+                        </TR>     
+          
+                  </TABLE>
+
+                  
+                  <BR>
+                  <BR>   
+
+                  <H3><label><B><U>Résultats avec la Liste des rubriques d'un 'Contrat signé'</U></B></label></H3>
+         
+                  <BR>
+                  <BR>     
+      
+                  <TABLE BORDER=1 align="center">  
+      
+                          <TR>                 
+                                  <TH>Nom du partenaire                                                         </TH>
+                                  <TH>Contrat de service                                                        </TH>
+                          
+                                  <TH  *ngIf="typeEngagement2 === true">Contrat/Convention                      </TH>
+                                  <TH  *ngIf="conclu2 === true">Conclu le                                       </TH>
+                                  <TH  *ngIf="echeance2 === true">Echéance                                      </TH>
+                                  <TH  *ngIf="documentContractuel2 === true">N° Colibri                         </TH> 
+                                 
+                          </TR>              
+                 
+                          <TR *ngFor="let us of rechercheBackendData5">     
+                                     
+                             <TD>{{us.famille}}                                                      </TD>
+                             <TD>{{us.societe}}                                                      </TD>
+                 
+                             <TD *ngIf="typeEngagement2  === true">{{us.typeEngagement}}              </TD>
+                             <TD *ngIf="conclu2 === true">{{us.conclu}}                               </TD>
+                             <TD *ngIf="echeance2 === true">{{us.echeance}}                           </TD>
+                             <TD *ngIf="documentContractuel2 === true">{{us.documentContractuel}}     </TD>                            
+                          
+          
+                          </TR>     
+            
+                  </TABLE>
+
+                    <BR>
+                    <BR>   
+  
+                    <H3><label><B><U>Résultats avec la Liste des rubriques d'un 'Suivi des actions'</U></B></label></H3>
+           
+                    <BR>
+                    <BR>     
+        
+                    <TABLE BORDER=1 align="center">  
+        
+                             <TR>                 
+        
+                                    <TH>Nom du partenaire                                                         </TH>
+                                    <TH>Contrat de service                                                        </TH>
+                            
+                                    <TH  *ngIf="origine2 === true">Origine                                        </TH>
+                                    <TH  *ngIf="descriptionPhenomene2 === true">Description du phénomème          </TH>
+                                    <TH  *ngIf="actionProposee2 === true">Action proposée                         </TH>
+                                    <TH  *ngIf="responsable2 === true">Responsable                                </TH> 
+                                    <TH  *ngIf="etat2 === true">Etat                                              </TH>
+                                    <TH  *ngIf="avancement2 === true">Avancement                                  </TH>
+                                    <TH  *ngIf="closLe2 === true">Clos le                                       </TH>
+                                    <TH  *ngIf="datePriseAction2 === true">Date de prise d'action             </TH> 
+                                    <TH  *ngIf="echeanceInitiale2 === true">Echéance initiale                             </TH>
+                                    <TH  *ngIf="echeanceActualisee2 === true">Echéance actualisée                </TH> 
+                                                                        
+                                                                        
+                                  
+                                   
+                            </TR>              
+                   
+                            <TR *ngFor="let us of rechercheBackendData6">     
+                                       
+                               <TD>{{us.famille}}                                                      </TD>
+                               <TD>{{us.societe}}                                                      </TD>
+                   
+                               <TD *ngIf="origine2  === true">{{us.origine}}                           </TD>
+                               <TD *ngIf="descriptionPhenomene2 === true">{{us.descriptionPhenomene}}  </TD>
+                               <TD *ngIf="actionProposee2 === true">{{us.actionProposee}}              </TD>
+                               <TD *ngIf="responsable2 === true">{{us.responsable}}                    </TD>
+                               <TD *ngIf="etat2  === true">{{us.etat}}                                 </TD>
+                               <TD *ngIf="avancement2 === true">{{us.avancement}}                      </TD>
+                               <TD *ngIf="closLe2 === true">{{us.closLe}}                              </TD>
+                               <TD *ngIf="datePriseAction2 === true">{{us.datePriseAction}}            </TD>
+                               <TD *ngIf="echeanceInitiale2 === true">{{us.echeanceInitiale}}          </TD> 
+                               <TD *ngIf="echeanceActualisee2 === true">{{us.echeanceActualisee}}      </TD>
+                            
+            
+                            </TR>     
+              
+                      </TABLE>
+       
+
+                      <BR>
+                        <BR>   
+      
+                        <H3><label><B><U>Résultats avec la Liste des rubriques d'une 'Synthèse des services'</U></B></label></H3>
+               
+                        <BR>
+                        <BR>     
+            
+                        <TABLE BORDER=1 align="center">  
+            
+                                 <TR>                 
+            
+                                        <TH>Nom du partenaire                                               </TH>
+                                        <TH>Contrat de service                                              </TH>
+                                
+                                        <TH  *ngIf="flux2 === true">Services délivrés                       </TH>
+                                        <TH  *ngIf="descriptionFlux2 === true">Description du service       </TH>
+                                        <TH  *ngIf="typeEchange2 === true">Type d'échange                   </TH>
+                                        <TH  *ngIf="aPreciser22 === true">à préciser                        </TH> 
+                                        <TH  *ngIf="frequenceEchange2 === true">Fréquence des échangese     </TH>
+                                        <TH  *ngIf="aPreciser2 === true">à préciser                         </TH>
+                                        <TH  *ngIf="sensEchange2 === true">Sens des échanges>               </TH>
+                                        <TH  *ngIf="circuitIncident2 === true">Circuit incidents            </TH> 
+                                        <TH  *ngIf="aPreciser32 === true">à préciser                        </TH>
+                                        <TH  *ngIf="communicationDISI2 === true">Communication DISI         </TH> 
+                                        <TH  *ngIf="nColibriDISI2 === true">N° Colibri                      </TH> 
+                                                                            
+                                                                            
+                                      
+                                       
+                                </TR>              
+                       
+                                <TR *ngFor="let us of rechercheBackendData7">     
+                                           
+                                   <TD>{{us.famille}}                                                      </TD>
+                                   <TD>{{us.societe}}                                                      </TD>
+                       
+                                   <TD *ngIf="flux2  === true">{{us.flux}}                           </TD>
+                                   <TD *ngIf="descriptionFlux2 === true">{{us.descriptionFlux}}  </TD>
+                                   <TD *ngIf="typeEchange2 === true">{{us.typeEchange}}              </TD>
+                                   <TD *ngIf="aPreciser22 === true">{{us.aPreciser2}}                    </TD>
+                                   <TD *ngIf="frequenceEchange2  === true">{{us.frequenceEchange}}                                 </TD>
+                                   <TD *ngIf="aPreciser2 === true">{{us.aPreciser}}                      </TD>
+                                   <TD *ngIf="sensEchange2 === true">{{us.sensEchange}}                              </TD>
+                                   <TD *ngIf="circuitIncident2 === true">{{us.circuitIncident}}            </TD>
+                                   <TD *ngIf="aPreciser32 === true">{{us.aPreciser3}}          </TD> 
+                                   <TD *ngIf="communicationDISI2 === true">{{us.communicationDISI}}      </TD>
+                                   <TD *ngIf="nColibriDISI2 === true">{{us.nColibri}}      </TD>
+                                
+                
+                                </TR>     
+                  
+                          </TABLE>
+
+
+
+
+</form>   
+
+</div>    
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<p>recherche-fiche-personnalisee works!</p> -->

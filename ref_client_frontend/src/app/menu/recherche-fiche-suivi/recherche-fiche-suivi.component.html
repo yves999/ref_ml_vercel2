@@ -1,0 +1,181 @@
+
+<div class="container">
+    
+    <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">  
+        <strong>{{errormsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div> 
+  
+    
+    <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>{{successmsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>    
+  
+    <a routerLink="/menu" id="pole-emploi-link">
+      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+    </a>
+
+
+    <form [formGroup]="rechercheFicheSuiviForm">
+
+            <div class=text-center>     
+
+                <br>
+                <br>
+            
+                <h1>Recherche personnalisée des fiches 'Suivi de la relation partenariale' </h1>
+                <hr   width="500px;"   >             
+        
+                <br>
+                <br>
+
+            </div>    
+
+            <div class=text-center>               
+                        
+            
+                <label>Partenaires</label>
+            
+                &nbsp;
+
+                <select formControlName="familleSelect"   id="familleSelect" >
+                        
+                        <option  selected disabled value="" >Tous</option> 
+                    
+                        <option *ngFor="let famille of rechercheFicheSuiviBackendData" [value]="famille.famille">{{famille.famille}}</option>            
+
+                </select>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                <label>Date</label>
+               
+                &nbsp;
+    
+                <select formControlName="dateSelect"   id="dateSelect" >
+                          
+                    <option  selected disabled value="" >Tous</option> 
+             
+                    <option *ngFor="let nom of rechercheFicheSuiviBackendData2" [value]="nom.date">{{nom.date}}</option>                            
+    
+                </select>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                <label>Nature</label>
+               
+                &nbsp;
+    
+                <select formControlName="natureSelect"   id="natureSelect" >
+                          
+                    <option  selected disabled value="" >Tous</option> 
+             
+                    <option *ngFor="let nom of rechercheFicheSuiviBackendData3" [value]="nom.nature">{{nom.nature}}</option>                            
+    
+                </select>
+
+            </div>  
+
+
+            <br>
+            <br>
+           
+  
+  
+            <div class=text-center>               
+                       
+             
+                <label>Participant(s)</label>
+           
+                &nbsp;
+    
+                <select formControlName="participantsSelect"   id="participantsSelect" >
+                          
+                    <option  selected disabled value="" >Tous</option> 
+             
+                    <option *ngFor="let nom of rechercheFicheSuiviBackendData4" [value]="nom.participants">{{nom.participants}}</option>  
+                          
+    
+                </select>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                <label>Participant(s) DSI</label>
+           
+                &nbsp;
+    
+                <select formControlName="participantsDSISelect"   id="participantsDSISelect" >
+                          
+                    <option  selected disabled value="" >Tous</option> 
+             
+                    <option *ngFor="let nom of rechercheFicheSuiviBackendData5" [value]="nom.participantsDSI">{{nom.participantsDSI}}</option>                            
+    
+                </select>
+
+            </div>       
+            
+            
+            <br>
+            <br>
+
+            <div class=text-center> 
+
+                    <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+                
+                    &nbsp;    
+
+                    <button type="submit" class="bouton" (click)="onRecherche()" >Rechercher</button>
+                
+                    &nbsp;
+                
+                    <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+                
+                    &nbsp;
+                
+                    <button routerLink="/menu" class="bouton" >Retour</button>
+        
+            </div>
+
+            <br>
+            <br>     
+            
+            <TABLE BORDER=1 align="center">  
+    
+                <TR>                 
+                    
+                    <TH>Nom du partenaire                        </TH>
+                    <TH>Contrat de service                       </TH>
+                    <TH>Date                                     </TH>
+                    <TH>Conclu le                                </TH>
+                    <TH>Participant(s)                           </TH>
+                    <TH>Participant(s) DSI                       </TH>   
+                    <TH>Commentaires                             </TH>     
+                    <TH>N° Colibri                               </TH>                           
+                                    
+                </TR>          
+
+
+                <tr *ngFor="let us of rechercheBackendData">     
+                    
+                            <td>{{us.famille}}</td>
+                            <td>{{us.societe}}</td>
+                            <td>{{us.date}}</td>
+                            <td>{{us.nature}}</td>
+                            <td>{{us.participants}}</td>
+                            <td>{{us.participantsDSI}}</td>
+                            <td>{{us.commentaires}}</td>
+                            <td>{{us.nColibri}}</td>
+                                                                        
+                </tr>  
+        
+            </TABLE>
+
+    </form>   
+
+</div>    
+
+
+
+<!-- <p>recherche-fiche-suivi works!</p> -->

@@ -1,0 +1,213 @@
+
+<div class="container">
+    
+    <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">  
+        <strong>{{errormsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div> 
+  
+    
+    <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>{{successmsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    
+  
+    <a routerLink="/menu" id="pole-emploi-link">
+      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+    </a> 
+  
+    <form [formGroup]="rechercheFicheContactsPartenairesForm">
+
+
+        <div class=text-center>     
+
+            <br>
+            <br>
+           
+            <h1>Recherche personnalisée des fiches 'Contacts partenaires' </h1>
+            <hr   width="500px;"   >             
+      
+            <br>
+            <br>
+     
+         </div>          
+
+
+
+         <!-- <tr *ngFor="let us of rechercheBackendData">     
+                     
+              <td>{{us.famille}}</td>
+              <td>{{us.societe}}</td>
+              <td>{{us.nom}}</td>
+              <td>{{us.prenom}}</td>
+              <td>{{us.fonction}}</td>
+              <td>{{us.direction}}</td>
+              <td>{{us.email}}</td>
+              <td>{{us.telephoneMobile}}</td>
+              <td>{{us.telephoneFixe}}</td>
+              <td>{{us.probleme}}</td>
+                                  
+        </tr>   -->
+
+         <div class=text-center>                                    
+           
+            <label>Nom</label>
+           
+            &nbsp;
+
+            <select formControlName="nomSelect"   id="nomSelect" >
+                      
+              <option  selected disabled value="" >Tous</option> 
+         
+              <option *ngFor="let nom of rechercheFicheContactsPartenairesBackendData" [value]="nom.nom">{{nom.nom}}</option>  
+
+              <!-- <option *ngFor="let nom of rechercheFicheContactsPartenairesBackendData" >{{nom.prenom}}&nbsp;{{nom.nom}}</option>  -->
+              
+              
+              <!-- <option *ngFor="let nom of rechercheFicheContactsPartenairesBackendData" >{{nom.nom}}&nbsp;{{nom.prenom}}</option>  -->
+
+          
+
+            </select>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+            <label>Prénom</label>
+           
+            &nbsp;
+
+            <select formControlName="prenomSelect"   id="prenomSelect" >
+                      
+                <option  selected disabled value="" >Tous</option>                
+                          
+                <option *ngFor="let nom of rechercheFicheContactsPartenairesBackendData2" [value]="nom.prenom">{{nom.prenom}}</option>            
+
+            </select>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+            <label>Fonction</label>
+           
+            &nbsp;
+
+            <select formControlName="fonctionSelect"   id="fonctionSelect" >
+                      
+                <option  selected disabled value="" >Tous</option>                
+                          
+                <option *ngFor="let nom of rechercheFicheContactsPartenairesBackendData3" [value]="nom.fonction">{{nom.fonction}}</option>            
+
+            </select>           
+
+          </div>  
+
+          <br>
+          <br>
+         
+
+
+          <div class=text-center>               
+                     
+           
+                <label>Partenaires</label>
+            
+                &nbsp;
+
+                <select formControlName="familleSelect"   id="familleSelect" >
+                        
+                        <option  selected disabled value="" >Tous</option> 
+                    
+                        <option *ngFor="let famille of rechercheFicheContactsPartenairesBackendData4" [value]="famille.famille">{{famille.famille}}</option>            
+
+                </select>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                <label>Direction</label>
+           
+                &nbsp;
+    
+                <select formControlName="directionSelect"   id="directionSelect" >
+                          
+                    <option  selected disabled value="" >Tous</option>                
+                              
+                    <option *ngFor="let nom of rechercheFicheContactsPartenairesBackendData5" [value]="nom.direction">{{nom.direction}}</option>            
+    
+                </select>        
+
+          </div>  
+
+          <br>
+          <br>
+ 
+          <div class=text-center> 
+ 
+             <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+       
+             &nbsp;    
+ 
+             <button type="submit" class="bouton" (click)="onRecherche()" >Rechercher</button>
+       
+             &nbsp;
+       
+             <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+       
+             &nbsp;
+       
+             <!-- <button routerLink="/menu-synthese-services" class="bouton" >Retour</button> -->
+ 
+             <button routerLink="/menu" class="bouton" >Retour</button>
+       
+           </div>
+
+           <br>
+           <br>     
+               
+            <TABLE BORDER=1 align="center">  
+     
+                   <TR>                 
+                     
+                       <TH>Nom du partenaire                        </TH>
+                       <TH>Contrat de service                       </TH>
+                       <TH>Nom                                      </TH>
+                       <TH>Prénom                                   </TH>                              
+                       <TH>Fonction                                 </TH>
+                       <TH>Direction                                </TH>   
+                       <TH>Adresse e-mail                           </TH>
+                       <TH>Téléphone mobile                         </TH>
+                       <TH>Téléphone fixe                           </TH>
+                       <TH>Commentaire                              </TH>                          
+                     
+                   </TR>          
+
+
+                   <tr *ngFor="let us of rechercheBackendData">     
+                     
+                            <td>{{us.famille}}</td>
+                            <td>{{us.societe}}</td>
+                            <td>{{us.nom}}</td>
+                            <td>{{us.prenom}}</td>
+                            <td>{{us.fonction}}</td>
+                            <td>{{us.direction}}</td>
+                            <td>{{us.email}}</td>
+                            <td>{{us.telephoneMobile}}</td>
+                            <td>{{us.telephoneFixe}}</td>
+                            <td>{{us.probleme}}</td>
+                                                    
+                   </tr>  
+        
+             </TABLE>     
+ 
+    </form>
+  
+  </div>
+
+
+
+
+
+
+
+
+<!-- <p>recherche-fiche-contacts-partenaires works!</p> -->

@@ -1,0 +1,171 @@
+<div class="container">
+
+        <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">  
+            <strong>{{errormsg}}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div> 
+
+
+        <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>{{successmsg}}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>    
+
+        <a routerLink="/menu" id="pole-emploi-link">
+        <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+        </a>
+
+
+        <form [formGroup]="rechercheFicheActionForm">
+
+            <div class=text-center>     
+
+                <br>
+                <br>
+            
+                <h1>Recherche personnalisée des fiches 'Suivi des actions' </h1>
+                <hr   width="500px;"   >             
+        
+                <br>
+                <br>
+
+            </div>    
+
+
+            <div class=text-center>               
+                        
+            
+                <label>Partenaires</label>
+            
+                &nbsp;
+
+                <select formControlName="familleSelect"   id="familleSelect" >
+                        
+                        <option  selected disabled value="" >Tous</option> 
+                    
+                        <option *ngFor="let famille of rechercheFicheSuiviBackendData" [value]="famille.famille">{{famille.famille}}</option>            
+
+                </select>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                <label>Origine</label>
+               
+                &nbsp;
+    
+                <select formControlName="origineSelect"   id="origineSelect" >
+                          
+                    <option  selected disabled value="" >Tous</option> 
+             
+                    <option *ngFor="let nom of rechercheFicheSuiviBackendData2" [value]="nom.origine">{{nom.origine}}</option>                            
+    
+                </select>
+
+            </div>  
+
+        
+
+
+        <br>
+        <br>
+       
+
+
+                <div class=text-center>               
+                        
+                
+                    <label>Responsable</label>
+                
+                    &nbsp;
+
+                    <select formControlName="responsableSelect"   id="responsableSelect" >
+                            
+                        <option  selected disabled value="" >Tous</option> 
+                
+                        <option *ngFor="let nom of rechercheFicheSuiviBackendData3" [value]="nom.responsable">{{nom.responsable}}</option>                            
+
+                    </select>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                    <label>Etat</label>
+                    
+                    &nbsp;
+
+                    <select formControlName="etatSelect" id="etatSelect" >
+                            
+                        <option  selected disabled value="" >Tous</option> 
+                
+                        <option *ngFor="let nom of rechercheFicheSuiviBackendData4" [value]="nom.etat">{{nom.etat}}</option>                            
+
+                    </select>
+
+                </div>  
+
+                <br>
+                <br>
+    
+                <div class=text-center> 
+    
+                        <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+                    
+                        &nbsp;    
+    
+                        <button type="submit" class="bouton" (click)="onRecherche()" >Rechercher</button>
+                    
+                        &nbsp;
+                    
+                        <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+                    
+                        &nbsp;
+                    
+                        <button routerLink="/menu" class="bouton" >Retour</button>
+            
+                </div>
+    
+                <br>
+                <br>    
+
+                <TABLE BORDER=1 align="center">  
+    
+                    <TR>                 
+                        
+                        <TH>Nom du partenaire                        </TH>
+                        <TH>Contrat de service                       </TH>
+                        <TH>Origine                                  </TH>
+                        <TH>Action proposée                          </TH>
+                        <TH>Responsable                              </TH>
+                        <TH>Etat                                     </TH>   
+                        <TH>Avancement                               </TH>     
+                        <TH>Clos le                                  </TH>     
+                        <TH>Date de prise d'action                   </TH>   
+                        <TH>Echéance initiale                        </TH>     
+                        <TH>Echéance actualisée                      </TH>                                   
+                                        
+                    </TR>          
+    
+    
+                    <TR *ngFor="let us of rechercheBackendData">     
+                        
+                                <td>{{us.famille}}</td>
+                                <td>{{us.societe}}</td>
+                                <td>{{us.origine}}</td>
+                                <td>{{us.descriptionPhenomene}}</td>
+                                <td>{{us.responsable}}</td>
+                                <td>{{us.etat}}</td>                                
+                                <td>{{us.avancement}}</td>
+                                <td>{{us.closLe}}</td>
+                                <td>{{us.datePriseAction}}</td>
+                                <td>{{us.echeanceInitiale}}</td>
+                                <td>{{us.echeanceActualisee}}</td>
+                                                                            
+                    </TR>  
+            
+                </TABLE>
+
+          </form>   
+
+</div>    
+
+
+<!-- <p>recherche-fiche-action works!</p> -->

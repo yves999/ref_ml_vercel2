@@ -1,0 +1,131 @@
+<div class="container">
+    
+    <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">  
+        <strong>{{errormsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div> 
+  
+    
+    <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>{{successmsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>    
+  
+    <a routerLink="/menu" id="pole-emploi-link">
+      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+    </a>
+
+
+    <form [formGroup]="rechercheFichePartenaireForm">
+
+                <div class=text-center>     
+
+                    <br>
+                    <br>
+                
+                    <h1>Recherche personnalisée des fiches 'Partenaire' </h1>
+                    <hr   width="500px;"   >             
+            
+                    <br>
+                    <br>
+
+                </div>    
+
+   
+
+                <div class=text-center>               
+                                
+                    
+                    <label>Partenaires</label>
+                
+                    &nbsp;
+
+                    <select formControlName="familleSelect"   id="familleSelect" >
+                            
+                            <option  selected disabled value="" >Tous</option> 
+                        
+                            <option *ngFor="let famille of rechercheFichePartenaireBackendData" [value]="famille.famille">{{famille.famille}}</option>            
+
+                    </select>
+
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                    <label>Contrats de service</label>
+                
+                    &nbsp;
+
+                    <select formControlName="societeSelect"   id="societeSelect" >
+                            
+                            <option  selected disabled value="">Tous</option> 
+                        
+                            <option *ngFor="let societe of rechercheFichePartenaireBackendData2" [value]="societe.societe">{{societe.societe}}</option>            
+
+                    </select>
+
+                </div>
+
+                <br>
+                <br>
+
+                <div class=text-center> 
+
+                        <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+                    
+                        &nbsp;    
+
+                        <button type="submit" class="bouton" (click)="onRecherche()" >Rechercher</button>
+                    
+                        &nbsp;
+                    
+                        <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+                    
+                        &nbsp;
+                    
+                        <button routerLink="/menu" class="bouton" >Retour</button>
+            
+                </div>
+
+                <br>
+                <br>     
+
+
+                <TABLE BORDER=1 align="center">  
+        
+                    <TR>                 
+                    
+                        <TH>Nom du partenaire                        </TH>
+                        <TH>Contrat de service                       </TH>
+                        <TH>Présentation du partenaire               </TH>
+                        <TH>Présentation du contrat de service       </TH>
+                        <TH>Contraintes                              </TH>
+                        <TH>Contacts priviligiés                     </TH>
+                        <TH>Principale Action                        </TH>  
+                        <TH>Principales alertes                      </TH>                              
+                                    
+                    </TR>          
+
+
+                    <tr *ngFor="let us of rechercheBackendData">     
+                    
+                            <td>{{us.famille}}</td>
+                            <td>{{us.societe}}</td>
+                            <td>{{us.presentationDuClient}}</td>
+                            <td>{{us.interetASuivreLeClient}}</td>
+                            <td>{{us.contraintesDuClient}}</td>
+                            <td>{{us.contactsPrivilegies}}</td>
+                            <td>{{us.principaleAction}}</td>
+                            <td>{{us.alertes}}</td>
+                                                                        
+                    </tr>  
+        
+                </TABLE>
+
+    </form>   
+
+  </div>
+
+
+
+
+
+<!-- <p>recherche-fiche-partenaire works!</p> -->

@@ -1,0 +1,320 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import * as saveAs from 'file-saver';
+import { RechercheFicheContactsDsiDgApiService } from './recherche-fiche-contacts-dsi-dg-api.service';
+import * as Excel from 'exceljs'
+
+@Component({
+  selector: 'app-recherche-fiche-contacts-dsi-dg',
+  templateUrl: './recherche-fiche-contacts-dsi-dg.component.html',
+  styleUrls: ['./recherche-fiche-contacts-dsi-dg.component.scss']
+})
+export class RechercheFicheContactsDsiDgComponent implements OnInit {
+
+  successmsg: string = "";
+  errormsg: string = "";
+
+  rechercheFicheContactsDsiDgBackendData: any[] =[];
+  rechercheFicheContactsDsiDgBackendData2: any[] =[];
+  rechercheFicheContactsDsiDgBackendData3: any[] =[];
+  rechercheFicheContactsDsiDgBackendData4: any[] =[];
+  rechercheFicheContactsDsiDgBackendData5: any[] =[];
+
+  rechercheBackendData: any[] =[];  
+  rechercheBackendData2: any[] =[];
+
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
+
+  T: string = "";
+  T2: string = " ";
+
+  I: number = 0;
+  J: number = 0; 
+
+  rechercheFicheContactsDsiDgForm = new FormGroup({    
+    'nomSelect': new FormControl('', Validators.required),
+    'prenomSelect': new FormControl('', Validators.required),
+    'fonctionSelect': new FormControl('', Validators.required),
+    'familleSelect': new FormControl('', Validators.required),
+    'directionSelect': new FormControl('', Validators.required),
+    'indicateurSelect': new FormControl('', Validators.required),
+      
+  });  
+
+  constructor(private service: RechercheFicheContactsDsiDgApiService) { }
+
+  ngOnInit(): void {
+
+     this.service.getAllNom().subscribe((res: any) => {
+
+      // this.sitListe.sort((a, b) => (a['NOM DU SITE'] > b['NOM DU SITE']) ? 1 : -1);
+
+      // this.rechercheFicheContactsPartenairesBackendData = res.data.sort((a:any, b:any) => (a['nom'] > b['nom']) ? 1 : -1);
+      // console.log ('this.rechercheFicheContactsPartenairesBackendData: ', this.rechercheFicheContactsPartenairesBackendData )
+
+      this.rechercheFicheContactsDsiDgBackendData = res.data;
+      console.log ('this.rechercheFicheContactsDsiDgsBackendData: ', this.rechercheFicheContactsDsiDgBackendData)
+    }) 
+
+
+    this.service.getAllPrenom().subscribe((res: any) => {
+      this.rechercheFicheContactsDsiDgBackendData2 = res.data;
+      console.log ('this.rechercheFicheContactsDsiDgBackendData2: ', this.rechercheFicheContactsDsiDgBackendData2 )
+    })
+
+    this.service.getAllFonction().subscribe((res: any) => {
+      this.rechercheFicheContactsDsiDgBackendData3 = res.data;
+      console.log ('this.rechercheFicheContactsDsiDgBackendData3: ', this.rechercheFicheContactsDsiDgBackendData3 )
+    })
+
+    this.service.getAllFamille().subscribe((res: any) => {
+      this.rechercheFicheContactsDsiDgBackendData4 = res.data;
+      console.log ('this.rechercheFicheContactsDsiDgBackendData4: ', this.rechercheFicheContactsDsiDgBackendData4 )
+    })
+
+
+    this.service.getAllDirection().subscribe((res: any) => {
+      this.rechercheFicheContactsDsiDgBackendData5 = res.data;
+      console.log ('this.rechercheFicheContactsDsiDgBackendData5: ', this.rechercheFicheContactsDsiDgBackendData5 )
+    })
+
+  }
+
+  onAnnuler():void {
+    this.rechercheFicheContactsDsiDgForm.reset();
+    this.rechercheFicheContactsDsiDgForm.controls['nomSelect'].setValue("");
+    this.rechercheFicheContactsDsiDgForm.controls['prenomSelect'].setValue("");
+    this.rechercheFicheContactsDsiDgForm.controls['fonctionSelect'].setValue("");
+    this.rechercheFicheContactsDsiDgForm.controls['familleSelect'].setValue("");
+    this.rechercheFicheContactsDsiDgForm.controls['directionSelect'].setValue("");
+  }
+
+  onRecherche():void {       
+
+          let nom = this. rechercheFicheContactsDsiDgForm.controls['nomSelect'].value;
+
+          let prenom = this.rechercheFicheContactsDsiDgForm.controls['prenomSelect'].value;
+
+          let fonction = this.rechercheFicheContactsDsiDgForm.controls['fonctionSelect'].value;
+        
+          let famille = this.rechercheFicheContactsDsiDgForm.controls['familleSelect'].value;
+        
+          let direction = this.rechercheFicheContactsDsiDgForm.controls['directionSelect'].value;
+
+          this.Apostrophe(nom);
+          let nom_T = this.Chaine_T;
+
+          this.Apostrophe(prenom);
+          let prenom_T = this.Chaine_T;
+
+          this.Apostrophe(fonction);
+          let fonction_T = this.Chaine_T;
+
+          this.Apostrophe(famille);
+          let famille_T = this.Chaine_T;
+
+          this.Apostrophe(direction);
+          let direction_T = this.Chaine_T;
+
+
+          console.log(" nom: " + nom_T); 
+          console.log(" prenom: " + prenom_T);
+          console.log(" fonction: " + fonction_T);  
+          console.log(" famille: " + famille_T); 
+          console.log(" direction: " + direction_T); 
+
+          
+
+          this.service.getRecherche(nom_T,prenom_T,fonction_T,famille_T,direction_T).subscribe((res: any) => {
+            this.rechercheBackendData = res.data;
+            console.log ('res.data: ', res.data);
+           })
+  }
+
+
+  onExcel():void {
+
+
+    let nom = this. rechercheFicheContactsDsiDgForm.controls['nomSelect'].value;
+
+    let prenom = this.rechercheFicheContactsDsiDgForm.controls['prenomSelect'].value;
+
+    let fonction = this.rechercheFicheContactsDsiDgForm.controls['fonctionSelect'].value;
+  
+    let famille = this.rechercheFicheContactsDsiDgForm.controls['familleSelect'].value;
+  
+    let direction = this.rechercheFicheContactsDsiDgForm.controls['directionSelect'].value;
+
+    this.Apostrophe(nom);
+    let nom_T = this.Chaine_T;
+
+    this.Apostrophe(prenom);
+    let prenom_T = this.Chaine_T;
+
+    this.Apostrophe(fonction);
+    let fonction_T = this.Chaine_T;
+
+    this.Apostrophe(famille);
+    let famille_T = this.Chaine_T;
+
+    this.Apostrophe(direction);
+    let direction_T = this.Chaine_T;
+
+
+    console.log(" nom: " + nom_T); 
+    console.log(" prenom: " + prenom_T);
+    console.log(" fonction: " + fonction_T);  
+    console.log(" famille: " + famille_T); 
+    console.log(" direction: " + direction_T); 
+
+    this.service.getRecherche(nom_T,prenom_T,fonction_T,famille_T,direction_T).subscribe((res: any) => {
+          this.rechercheBackendData = res.data;
+          console.log ('res.data: ', res.data);
+
+          
+        // Création du workbook Excel
+
+            const workbook = new Excel.Workbook();
+
+            //  const worksheet = workbook.addWorksheet(sheetName);
+        
+                const usagers  = workbook.addWorksheet('Usagers');
+                const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+                const EXCEL_EXTENSION = '.xlsx';
+        
+            let excelFileName: string = "FichierContactsPartenaires";
+
+            usagers.getColumn("A").width = 40;
+            usagers.getColumn("B").width = 40;
+            usagers.getColumn("C").width = 30;
+            usagers.getColumn("D").width = 30;
+            usagers.getColumn("E").width = 40;
+            usagers.getColumn("F").width = 40;
+            usagers.getColumn("G").width = 30;
+            usagers.getColumn("H").width = 30;
+            usagers.getColumn("I").width = 30;
+            usagers.getColumn("J").width = 60;
+       
+       
+            usagers.getCell('A1').value = "Nom du partenaire";
+            usagers.getCell('B1').value = "Contrat de service";
+            usagers.getCell('C1').value = "Nom";
+            usagers.getCell('D1').value = "Prénom";
+            usagers.getCell('E1').value = "Fonction";
+            usagers.getCell('F1').value = "Direction";
+            usagers.getCell('G1').value = "Adresse e-mail";
+            usagers.getCell('H1').value = "Téléphone mobile";
+            usagers.getCell('I1').value = "Téléphone fixe";
+            usagers.getCell('J1').value = "Commentaire";   
+       
+       
+       
+              usagers.getCell('A1').font = {bold:true};
+              usagers.getCell('B1').font = {bold:true};
+              usagers.getCell('C1').font = {bold:true};
+              usagers.getCell('D1').font = {bold:true};
+              usagers.getCell('E1').font = {bold:true};
+              usagers.getCell('F1').font = {bold:true};
+              usagers.getCell('G1').font = {bold:true};
+              usagers.getCell('H1').font = {bold:true};
+              usagers.getCell('I1').font = {bold:true};
+              usagers.getCell('J1').font = {bold:true};
+       
+              usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('C1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('D1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('E1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('F1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('G1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('H1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('I1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('J1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+       
+       
+                  let ligne = 2;
+       
+                 //  res.data
+               
+                 console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
+       
+                 // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
+       
+                  this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+                  
+                  
+                   console.log ('rechercheBackendData: ', rechercheBackendData);
+       
+                    usagers.getCell(ligne,1).value = rechercheBackendData.famille;
+                    usagers.getCell(ligne,2).value = rechercheBackendData.societe;
+                    usagers.getCell(ligne,3).value = rechercheBackendData.nom;
+                    usagers.getCell(ligne,4).value = rechercheBackendData.prenom;
+                    usagers.getCell(ligne,5).value = rechercheBackendData.fonction;
+                    usagers.getCell(ligne,6).value = rechercheBackendData.direction;
+                    usagers.getCell(ligne,7).value = rechercheBackendData.email;
+                    usagers.getCell(ligne,8).value = rechercheBackendData.telephoneMobile;
+                    usagers.getCell(ligne,9).value = rechercheBackendData.telephoneFixe;
+                    usagers.getCell(ligne,10).value = rechercheBackendData.probleme;             
+       
+       
+                    
+                    usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+       
+                    ligne ++;
+       
+                 });
+       
+       
+             /*Save Excel File*/
+             workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+               const blob = new Blob([data], { type: EXCEL_TYPE });
+               saveAs(blob, excelFileName + EXCEL_EXTENSION);
+             });
+      })
+
+  }
+
+
+  Apostrophe(Chaine_T: any) {
+            
+    this.T2 = " ";
+
+    this.I = 0;
+    this.J = 0;              
+    
+    this.J = Chaine_T.length;
+
+    while (this.I < (this.J + 1)) {
+        if (Chaine_T.substr(this.I, 1) ===  "'") {
+              this.T2 = this.T2 + "'" + "'"
+        }
+        else {
+              this.T2 = this.T2 + Chaine_T.substr(this.I, 1)
+        }
+        this.I++                  
+    }             
+  
+    this.Chaine_T = this.T2.trim()
+    console.log (' J: ', this.Chaine_T);
+
+  } 
+
+  
+
+
+
+
+
+
+
+}
