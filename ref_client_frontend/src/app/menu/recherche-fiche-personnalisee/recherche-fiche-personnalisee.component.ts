@@ -26,8 +26,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       rechercheBackendData5: any[] =[];  
       rechercheBackendData6: any[] =[];
       rechercheBackendData7: any[] =[];
-   
-      
+      rechercheBackendData8: any[] =[];
+      rechercheBackendData9: any[] =[];
+      rechercheBackendData10: any[] =[];
 
       Chaine_T: string = "";
       Chaine_T2: string = " ";
@@ -100,11 +101,14 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       communicationDISI2: any;
       nColibriDISI2: any;
 
-
+      // sensSelect
       
       rechercheFichePersonnaliseeForm = new FormGroup({    
 
         'familleSelect': new FormControl('', Validators.required),
+        'frequenceSelect': new FormControl('', Validators.required),
+        'typeSelect': new FormControl('', Validators.required),
+        'sensSelect': new FormControl('', Validators.required),
         'partenaireSelect': new FormControl('', Validators.required),
         'presentationDuClientSelect': new FormControl('', Validators.required),
         'interetASuivreLeClientSelect': new FormControl('', Validators.required),
@@ -180,6 +184,30 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
             console.log ('this.rechercheFichePersonnaliseeBackendData: ', this.rechercheFichePersonnaliseeBackendData )
           })
 
+          // getAllFrequence
+
+          this.service.getAllFrequence().subscribe((res: any) => {
+            this.rechercheBackendData8 = res.data;
+            console.log ('this.rechercheBackendData8: ', this.rechercheBackendData8 )
+          })
+
+
+          //  getAllType
+
+          this.service.getAllType().subscribe((res: any) => {
+            this.rechercheBackendData9 = res.data;
+            console.log ('this.rechercheBackendData9: ', this.rechercheBackendData9 )
+          })
+
+          // getAllSens
+
+          this.service.getAllSens().subscribe((res: any) => {
+            this.rechercheBackendData10 = res.data;
+            console.log ('this.rechercheBackendData10: ', this.rechercheBackendData10 )
+          })
+  
+ 
+
       }
 
 
@@ -196,6 +224,10 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       onRecherche():void {     
    
         let famille = this.rechercheFichePersonnaliseeForm.controls['familleSelect'].value;
+        let frequence = this.rechercheFichePersonnaliseeForm.controls['frequenceSelect'].value;
+        let type = this.rechercheFichePersonnaliseeForm.controls['typeSelect'].value;
+        let sens = this.rechercheFichePersonnaliseeForm.controls['sensSelect'].value;
+
 
         let presentationDuClient: boolean = this.rechercheFichePersonnaliseeForm.value.presentationDuClientSelect;
         this.presentationDuClient2 = presentationDuClient;
@@ -399,7 +431,17 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           console.log (res.data);
         })
 
-        this.service.getRechercheSynthese(famille_T).subscribe((res: any) => {
+        this.service.getRechercheSynthese(famille_T,frequence,type,sens).subscribe((res: any) => {
+
+          console.log ("famille_T: " + famille_T);
+          console.log ("frequence: " + frequence);
+          console.log ("type: " + type);
+          console.log ("sens: " + sens);
+
+          
+
+
+
           this.rechercheBackendData7 = res.data;
           console.log (res.data);
         })
@@ -416,6 +458,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
    
     let famille = this.rechercheFichePersonnaliseeForm.controls['familleSelect'].value;
+    let frequence = this.rechercheFichePersonnaliseeForm.controls['frequenceSelect'].value;
+    let type = this.rechercheFichePersonnaliseeForm.controls['typeSelect'].value;
+    let sens = this.rechercheFichePersonnaliseeForm.controls['sensSelect'].value;
 
     let presentationDuClient: boolean = this.rechercheFichePersonnaliseeForm.value.presentationDuClientSelect;
     this.presentationDuClient2 = presentationDuClient;
@@ -1756,7 +1801,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
        
        
-       this.service.getRechercheSynthese(famille_T).subscribe((res: any) => {
+       this.service.getRechercheSynthese(famille_T,frequence,type,sens).subscribe((res: any) => {
         this.rechercheBackendData7 = res.data;
         console.log (res.data);
        

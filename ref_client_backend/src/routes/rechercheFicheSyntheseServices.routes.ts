@@ -38,7 +38,6 @@ router.get('/getAllFrequence', (request: Request, response: Response) => {
 
 // getAllType
 
-
 router.get('/getAllType', (request: Request, response: Response) => {
 
     console.info(`[get]: getAllType `); 

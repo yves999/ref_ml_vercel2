@@ -46,6 +46,50 @@
          
             <br>
             <br>
+            
+           <label><B>Fréquence des échanges</B></label>
+           
+           &nbsp;
+
+           <select formControlName="frequenceSelect"   id="frequenceSelect" >
+                     
+             <option  selected disabled value="" >Tous</option> 
+        
+             <option *ngFor="let frequence of rechercheBackendData8" [value]="frequence.nom">{{frequence.nom}}</option>            
+
+           </select>
+
+            <br>
+            <br>
+
+            <label><B>Type d'échanges</B></label>
+           
+            &nbsp;
+
+            <select formControlName="typeSelect"   id="typeSelect" >
+                      
+                <option  selected disabled value="" >Tous</option> 
+           
+                <option *ngFor="let type of rechercheBackendData9" [value]="type.nom">{{type.nom}}</option>            
+  
+             </select>
+
+            <br>
+            <br>
+
+            <label><B>Sens des échanges</B></label>
+           
+            &nbsp;
+
+            <select formControlName="sensSelect"   id="sensSelect" >
+                      
+                <option  selected disabled value="" >Tous</option> 
+           
+                <option *ngFor="let sens of rechercheBackendData10" [value]="sens.nom">{{sens.nom}}</option>            
+  
+            </select>
+            <br>
+            <br>
             <br>
             <br>
 

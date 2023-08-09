@@ -311,11 +311,99 @@ router.get('/getRecherchePartenaire', (request: Request, response: Response) => 
        })
 
 
+       
+// getAllFrequence
+
+router.get('/getAllFrequence', (request: Request, response: Response) => {
+
+  console.info(`[get]: getAllFrequence `);  
+
+  let query = ` SELECT DISTINCT nom FROM frequence order by nom`;
+
+    console.log ('query: ', query);  
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting all fields of frequence : ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of frequence: no data retrieved`);
+    }   
+      console.log('data: ', result)
+
+      response.send({
+          message: `all fields of frequence ${result} created`,
+          data: result
+      })    
+  })
+
+});
+
+// getAllType
+
+router.get('/getAllType', (request: Request, response: Response) => {
+
+  console.info(`[get]: getAllType `); 
+
+  let query = ` SELECT DISTINCT nom FROM typeechange order by nom`;
+
+    console.log ('query: ', query); 
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting all fields of typeechange : ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of typeechange: no data retrieved`);
+    }
+ 
+    console.log('data: ', result)  
+    response.send({
+      message: `all fields of typeechange ${result} created`,
+      data: result
+    })   
+  })
+
+});
+
+
+   // getAllSens
+
+
+      router.get('/getAllSens', (request: Request, response: Response) => {
+
+        console.info(`[get]: getAllSens `); 
+
+        let query = ` SELECT DISTINCT nom FROM sensechanges order by nom`;
+
+        console.log ('query: ', query); 
+
+        database.query(query, (error: QueryError, result: RowDataPacket) => {
+          if (error) {
+              console.error(`[database]: on getting all fields of sensechanges : ${error}`);
+          }
+          if (result.length == 0) {
+              console.warn(`[database]: on getting all fields of sensechanges: no data retrieved`);
+          }
+      
+          console.log('data: ', result)  
+          response.send({
+              message: `all fields of sensechanges ${result} created`,
+              data: result
+          })            
+        })
+    });
+
+
+
        router.get('/getRechercheSynthese', (request: Request, response: Response) => {
 
         console.info(`[get]: getRechercheSynthese`);   
         
         let famille = request.query.famille; 
+        let frequence = request.query.frequence; 
+        let type = request.query.type; 
+        let sens = request.query.sens; 
     
            
         let conditionWhere = '';  
@@ -324,6 +412,20 @@ router.get('/getRecherchePartenaire', (request: Request, response: Response) => 
                conditionWhere = conditionWhere + " AND famille LIKE \'%" + famille + "\%'"
          }
       
+         if (frequence != '') {       
+          conditionWhere = conditionWhere + " AND frequenceEchange LIKE \'%" + frequence + "\%'"
+         }
+
+         if (type != '') {       
+          conditionWhere = conditionWhere + " AND typeEchange LIKE \'%" + type + "\%'"
+         }
+
+         if (sens != '') {       
+          conditionWhere = conditionWhere + " AND sensEchange LIKE \'%" + sens + "\%'"
+         }
+ 
+ 
+ 
          
          console.log("  conditionWhere: " +  conditionWhere);  
     

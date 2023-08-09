@@ -122,14 +122,67 @@ export class RechercheFichePersonnaliseeApiService {
         
               }
 
+                // getAllFrequence
+
+                getAllFrequence(): Observable<any> {
+
+                  return this.http.get(`${this.baseURL}/backend/rechercheFichePersonnalisee/getAllFrequence`)    
+
+                }
+
+                 // getAllType
+
+                getAllType(): Observable<any> {
+                  return this.http.get(`${this.baseURL}/backend/rechercheFichePersonnalisee/getAllType`)   
+                }
+
+                // getAllSens
+
+                getAllSens(): Observable<any> {
+                  return this.http.get(`${this.baseURL}/backend/rechercheFichePersonnalisee/getAllSens`)    
+                }
+
+
+
+                   // getRecherche
+
+  getRecherche(famille:any,origine:any,responsable:any,etat:any): Observable<any> {       
+
+    console.log(" famille: " + famille); 
+    console.log(" origine: " + origine); 
+    console.log(" responsable: " + responsable); 
+    console.log(" etat: " + etat); 
+    
+
+    let  params = new HttpParams()
+      .set('famille', famille)
+      .set('origine', origine)
+      .set('responsable', responsable)
+      .set('etat', etat)
+     
+      console.log(" params: " + params); 
+
+      return this.http.get(this.baseURL + '/backend/rechercheFicheAction/getRechercheSociete',{params});
+
+  }
+
 
                // getRechercheSynthese
 
-               getRechercheSynthese(famille:any): Observable<any> {       
+               getRechercheSynthese(famille:any,frequence:any,type:any,sens:any): Observable<any> {       
 
-                console.log(" famille: " + famille); 
+                console.log(" famille: " + famille);                
+                console.log ("frequence: " + frequence);
+                console.log ("type: " + type);
+                console.log ("sens: " + sens);
+      
         
-                let  params = new HttpParams().set('famille', famille)               
+                let  params = new HttpParams()
+                                   .set('famille', famille)
+                                   .set('frequence', frequence)
+                                   .set('type', type)
+                                   .set('sens', sens)
+
         
                 console.log(" params: " + params); 
         
