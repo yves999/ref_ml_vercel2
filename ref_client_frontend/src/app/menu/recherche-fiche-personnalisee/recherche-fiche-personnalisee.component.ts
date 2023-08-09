@@ -1963,7 +1963,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                   usagers.getCell(ligne,7).value = valeur7;
                   const valeur8 = aPreciser?rechercheBackendData7.aPreciser:"";
                   usagers.getCell(ligne,8).value = valeur8;
-                  const valeur9 = aPreciser?rechercheBackendData7.sensEchange:"";
+                  const valeur9 = sensEchange?rechercheBackendData7.sensEchange:"";
                   usagers.getCell(ligne,9).value = valeur9;
                   const valeur10 = circuitIncident?rechercheBackendData7.circuitIncident:"";
                   usagers.getCell(ligne,10).value = valeur10;
