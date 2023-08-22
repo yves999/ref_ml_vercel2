@@ -48,6 +48,7 @@ import { RechercheFicheSuiviComponent } from './menu/recherche-fiche-suivi/reche
 import { RechercheFicheSyntheseServicesComponent } from './menu/recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
 import { RechercheFicheActionComponent } from './menu/recherche-fiche-action/recherche-fiche-action.component';
 import { RechercheFichePersonnaliseeComponent } from './menu/recherche-fiche-personnalisee/recherche-fiche-personnalisee.component';
+import { ModificationMotPasseComponent } from './menu/modification-mot-passe/modification-mot-passe.component';
 
 @NgModule({
   declarations: [
@@ -79,6 +80,7 @@ import { RechercheFichePersonnaliseeComponent } from './menu/recherche-fiche-per
     RechercheFicheSuiviComponent,
     RechercheFicheActionComponent,
     RechercheFichePersonnaliseeComponent,
+    ModificationMotPasseComponent,
     
   ],
   imports: [

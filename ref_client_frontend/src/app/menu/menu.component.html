@@ -73,18 +73,23 @@
 
       <p *ngIf="statutBackendData[0].statut === 1">
         <button type="submit" class="link-button" (click)="onDeclarer()" >
-          <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
+
+          <!-- <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4> -->
+
+          <h4>  Gestion des contrats de service  </h4>
         </button>
       </p>          
 
       <p *ngIf="statutBackendData[0].statut === 2">
         <button class="link-button" routerLink="/declarer-contrats">
-          <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4>
+            <!-- <h4> Déclarer un contrat de service &nbsp;&nbsp;</h4> -->
+
+            <h4>  Gestion des contrats de service  </h4>
         </button>
       </p>             
 
 
-  
+     
 
     <p *ngIf="statutBackendData[0].statut === 1">
          <button type="submit" class="link-button" (click)="onGerer()" >
@@ -121,15 +126,18 @@
     <br>
     <br>
 
-     
+    <p>
+      &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/modification-mot-passe" id="ModificationMotPasse"><b>Modification du mot de passe</b></a>      
+    </p>  
 
-  <p *ngIf="statutBackendData[0].statut === 2">
+    <br>  
+
+    <p *ngIf="statutBackendData[0].statut === 2">
           
       &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/gestion-utilisateurs" id="Gestion"><b>Gestion des utilisateurs</b></a>      
       
-  </p>     
-        
-     
+    </p>     
+            
 
   </div>
 

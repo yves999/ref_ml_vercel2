@@ -215,7 +215,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
     
         this.rechercheFichePersonnaliseeForm.reset();   
         this.rechercheFichePersonnaliseeForm.controls['familleSelect'].setValue("");    
-      
+        this.rechercheFichePersonnaliseeForm.controls['frequenceSelect'].setValue("");
+        this.rechercheFichePersonnaliseeForm.controls['typeSelect'].setValue("");      
+        this.rechercheFichePersonnaliseeForm.controls['sensSelect'].setValue("");
        
       }
     

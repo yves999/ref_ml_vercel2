@@ -25,6 +25,7 @@ import { rechercheFichePartenaireRoutes } from './routes/rechercheFichePartenair
 import { rechercheFicheSuiviRoutes } from './routes/rechercheFicheSuivi.routes';
 import { rechercheFicheActionRoutes } from './routes/rechercheFicheAction.routes';
 import { rechercheFichePersonnaliseeRoutes } from './routes/rechercheFichePersonnalisee.routes';
+import { modificationMotPasseRoutes } from './routes/modificationMotPasse.routes';
 
 
 dotenv.config();
@@ -64,6 +65,7 @@ app.use('/backend/rechercheFichePartenaire',rechercheFichePartenaireRoutes );
 app.use('/backend/rechercheFicheSuivi',rechercheFicheSuiviRoutes );
 app.use('/backend/rechercheFicheAction',rechercheFicheActionRoutes );
 app.use('/backend/rechercheFichePersonnalisee',rechercheFichePersonnaliseeRoutes );
+app.use('/backend/modificationMotPasse',modificationMotPasseRoutes );
 app.use('/backend/menu', menuRoutes );
 
 

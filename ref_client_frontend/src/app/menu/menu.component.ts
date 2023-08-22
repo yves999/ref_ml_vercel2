@@ -15,11 +15,8 @@ export class MenuComponent implements OnInit {
   // statutBackendData: any;
 
 
-  statutBackendData: any[] =[];
-
-
  
-
+ statutBackendData: any[] =[];
 
   constructor(private service: MenuApiService) {}
 
