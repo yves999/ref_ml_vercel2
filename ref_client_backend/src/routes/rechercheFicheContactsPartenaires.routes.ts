@@ -163,6 +163,36 @@ router.get('/getAllDirection', (request: Request, response: Response) => {
 
 });
 
+
+
+// getAllEnvoiCommunication
+
+router.get('/getAllEnvoiCommunication', (request: Request, response: Response) => {
+
+  console.info(`[get]: getAllEnvoiCommunication `);  
+
+  let query = ` SELECT DISTINCT envoiCommunication FROM contactspartenaires where envoiCommunication <> '' and  envoiCommunication <> ' ' order by envoiCommunication`;
+
+    console.log ('query: ', query);  
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting all fields of envoiCommunication of contactspartenaires : ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of envoiCommunication of contactspartenaires: no data retrieved`);
+    }   
+      console.log('data: ', result)
+
+      response.send({
+          message: `all fields of envoiCommunication of contactspartenaires ${result} created`,
+          data: result
+      })    
+  })
+
+});
+
+
 // getRecherche
 
 router.get('/getRechercheSociete', (request: Request, response: Response) => {
@@ -180,6 +210,10 @@ router.get('/getRechercheSociete', (request: Request, response: Response) => {
     let fonction =request.query.fonction;
     let famille =request.query.famille;
     let direction =request.query.direction;
+    let envoiCommunication =request.query.envoiCommunication;
+    
+
+   
 
     let conditionWhere = '';  
 
@@ -252,13 +286,17 @@ router.get('/getRechercheSociete', (request: Request, response: Response) => {
            conditionWhere = conditionWhere + "AND direction LIKE \'%" + direction + "\%'"
      }
 
+   
+     if ( envoiCommunication != '') {      
+        conditionWhere = conditionWhere + "AND  envoiCommunication LIKE \'%" +  envoiCommunication + "\%'"
+      }
   
 
      console.log("  conditionWhere: " +  conditionWhere); 
 
 
 
-     let query = `SELECT nom,prenom,fonction,famille,societe,direction,email,telephoneMobile,telephoneFixe,probleme 
+     let query = `SELECT nom,prenom,fonction,famille,societe,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication 
                 FROM indicateurs,contactspartenaires
                 WHERE indicateurs.id = contactspartenaires.indicateurId  ` + conditionWhere + `
                 ORDER BY famille,societe,nom,prenom `

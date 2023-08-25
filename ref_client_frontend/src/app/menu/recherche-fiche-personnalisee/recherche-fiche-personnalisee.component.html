@@ -137,6 +137,7 @@
                                 <li> <input  type="checkbox" formControlName="fonctionSelect" >Fonction</li>
                                 <li> <input  type="checkbox" formControlName="directionSelect" >Direction</li>
                                 <li> <input  type="checkbox" formControlName="emailSelect" >Adresse e-mail</li>
+                                <li> <input  type="checkbox" formControlName="envoiCommunicationSelect" >Envoi communication</li>
                                 <li> <input  type="checkbox" formControlName="telephoneMobileSelect" >Téléphone mobile</li>
                                 <li> <input  type="checkbox" formControlName="telephoneFixeSelect" >Téléphone fixe</li> 
                                 <li> <input  type="checkbox" formControlName="problemeSelect" >Commentaire</li> 
@@ -326,6 +327,7 @@
                    <TH  *ngIf="fonction2 === true">Fonction                                             </TH>
                    <TH  *ngIf="direction2 === true">Direction                                           </TH>
                    <TH  *ngIf="email2 === true">Adresse e-mail                                          </TH>
+                   <TH  *ngIf="envoiCommunication2 === true">Envoi communication                        </TH>
                    <TH  *ngIf="telephoneMobile2 === true">Téléphone mobile                              </TH>
                    <TH  *ngIf="telephoneFixe2 === true">Téléphone fixe                                  </TH>                          
                    <TH  *ngIf="probleme2 === true">Commentaire                                          </TH> 
@@ -342,6 +344,7 @@
                    <TD *ngIf="fonction2 === true">{{us.fonctionPar}}                             </TD>
                    <TD *ngIf="direction2 === true">{{us.directionPar}}                           </TD>
                    <TD *ngIf="email2 === true">{{us.emailPar}}                                   </TD>
+                   <TD *ngIf="envoiCommunication2 === true">{{us.envoiCommunicationPar}}         </TD>
                    <TD *ngIf="telephoneMobile2 === true">{{us.telephoneMobilePar}}               </TD>
                    <TD *ngIf="telephoneFixe2 === true">{{us.telephoneFixePar}}                   </TD>
                    <TD *ngIf="probleme2 === true">{{us.problemePar}}                             </TD>

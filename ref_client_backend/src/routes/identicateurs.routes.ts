@@ -828,7 +828,7 @@ router.get('/indicateurAllDataContact/:idCible', (req, res) => {
 
     let idCible = req.params.idCible;
 
-    let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme
+    let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
        FROM contactspartenaires,indicateurs WHERE contactspartenaires.indicateurId = '${idCible}'`;
 
     console.log('qr: ',qr);
@@ -908,7 +908,7 @@ router.get('/contactsPartenaires/:indCible', (req, res) => {
  
     // //console.log('createdata', Societe);
 
- let qr = `SELECT  nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme
+ let qr = `SELECT  nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
  FROM Indicateurs,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
  And  indicateurs.id = '${indicateurCible}' ORDER BY contactspartenaires.id`;
 
@@ -1097,9 +1097,10 @@ router.get('/indicateur_Famille/:societeCible', (req, res) => {
                     email,
                     telephoneMobile,
                     telephoneFixe,
-                    probleme
+                    probleme,
+                    envoiCommunication
                     )
-                    SELECT  '${idCibleDup}',nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme
+                    SELECT  '${idCibleDup}',nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
                     FROM indicateurs,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
                     And  indicateurs.id = '${idCible}' order by contactspartenaires.id`;
 
@@ -1465,10 +1466,13 @@ router.post('/syntheseServices/:id', (req, res) => {
                 aPreciser,
                 sensEchange,
                 communicationDISI,
-                nColibri
+                nColibri,
+                aPreciser2,
+                circuitIncident,
+                aPreciser3
                 )
                 SELECT  '${idCibleDup}',flux,descriptionFlux,typeEchange,frequenceEchange,
-                aPreciser,sensEchange,communicationDISI,nColibri
+                aPreciser,sensEchange,communicationDISI,nColibri,aPreciser2,circuitIncident,aPreciser3
                 FROM indicateurs,syntheseservices WHERE indicateurs.id = syntheseservices.indicateurId
                 And  indicateurs.id = '${idCible}' order by syntheseservices.id`;
 

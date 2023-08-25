@@ -27,6 +27,8 @@ router.get('/utilisateurExists', (request: Request, response: Response) => {
       Utilisateurs.motDePasse = '${motDePasse}'
   `;
 
+  console.log( 'query: ',query )
+
   database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {
       console.error(`[database]: on getting identifiant  ${identifiant} error: ${error}`);

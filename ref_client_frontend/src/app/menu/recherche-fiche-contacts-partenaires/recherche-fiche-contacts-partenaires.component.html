@@ -136,6 +136,21 @@
     
                 </select>        
 
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+                <label>Envoi communication</label>
+           
+                &nbsp;
+              
+                <select formControlName="envoiCommunicationSelect"   id="envoiCommunicationSelect" >
+                          
+                    <option  selected disabled value="" >Tous</option>                
+                              
+                    <option *ngFor="let nom of rechercheFicheContactsPartenairesBackendData6" [value]="nom.envoiCommunication">{{nom.envoiCommunication}}</option>            
+    
+                </select>        
+
           </div>  
 
           <br>
@@ -175,6 +190,7 @@
                        <TH>Fonction                                 </TH>
                        <TH>Direction                                </TH>   
                        <TH>Adresse e-mail                           </TH>
+                       <TH>Envoi communication                      </TH>
                        <TH>Téléphone mobile                         </TH>
                        <TH>Téléphone fixe                           </TH>
                        <TH>Commentaire                              </TH>                          
@@ -191,6 +207,7 @@
                             <td>{{us.fonction}}</td>
                             <td>{{us.direction}}</td>
                             <td>{{us.email}}</td>
+                            <td>{{us.envoiCommunication}}</td>
                             <td>{{us.telephoneMobile}}</td>
                             <td>{{us.telephoneFixe}}</td>
                             <td>{{us.probleme}}</td>

@@ -101,7 +101,9 @@ router.get('/getRecherchePartenaire', (request: Request, response: Response) => 
          let query = `     
                         SELECT DISTINCT
                                indicateurs.famille,indicateurs.societe,
-                               contactspartenaires.nom as nomPar,contactspartenaires.prenom as prenomPar,contactspartenaires.fonction as fonctionPar,contactspartenaires.direction as directionPar,contactspartenaires.email as emailPar,contactspartenaires.telephoneMobile as telephoneMobilePar,contactspartenaires.telephoneFixe as telephoneFixePar,contactspartenaires.probleme as problemePar                         
+                               contactspartenaires.nom as nomPar,contactspartenaires.prenom as prenomPar,contactspartenaires.fonction as fonctionPar,
+                               contactspartenaires.direction as directionPar,contactspartenaires.email as emailPar,contactspartenaires.telephoneMobile as telephoneMobilePar,
+                               contactspartenaires.telephoneFixe as telephoneFixePar,contactspartenaires.probleme as problemePar,envoiCommunication as envoiCommunicationPar                    
                         FROM indicateurs left JOIN contactspartenaires ON indicateurs.id = contactspartenaires.indicateurId                                                    
                         WHERE  indicateurs.id = indicateurs.id  ` + conditionWhere + `ORDER BY famille,societe`
           

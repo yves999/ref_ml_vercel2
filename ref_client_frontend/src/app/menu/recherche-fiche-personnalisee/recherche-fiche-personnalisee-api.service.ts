@@ -146,7 +146,8 @@ export class RechercheFichePersonnaliseeApiService {
 
                    // getRecherche
 
-  getRecherche(famille:any,origine:any,responsable:any,etat:any): Observable<any> {       
+ 
+ getRecherche(famille:any,origine:any,responsable:any,etat:any): Observable<any> {       
 
     console.log(" famille: " + famille); 
     console.log(" origine: " + origine); 
@@ -165,7 +166,6 @@ export class RechercheFichePersonnaliseeApiService {
       return this.http.get(this.baseURL + '/backend/rechercheFicheAction/getRechercheSociete',{params});
 
   }
-
 
                // getRechercheSynthese
 

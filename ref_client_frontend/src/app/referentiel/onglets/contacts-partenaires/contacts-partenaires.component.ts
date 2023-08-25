@@ -24,6 +24,7 @@ T_telephoneMobile: string = "";
 T_telephoneFixe: string = "";
 T_probleme: string = "";
 
+ activitiesBackendData: any[] =[];  
 
 
   Chaine_T: string = "";
@@ -70,6 +71,7 @@ T_probleme: string = "";
       "fonction",
       "direction",
       "email",
+      "envoiCommunication",
       "telephoneMobile",
       "telephoneFixe",
       "probleme",
@@ -86,6 +88,7 @@ T_probleme: string = "";
       fonction: "",
       direction: "",
       email: "",
+      envoiCommunication:"",
       telephoneMobile: "",
       telephoneFixe: "",
       probleme: "",
@@ -105,6 +108,14 @@ T_probleme: string = "";
       console.log ('res.data[0].statut: ', (res.data[0].statut));
 
       console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+
+
+      
+        this.contactsPartenairesApiService.getAllDataCommunicationDISI().subscribe((res: any) => {
+          this.activitiesBackendData = res.data;
+        })
+
+
 
     })
 
@@ -409,6 +420,7 @@ T_probleme: string = "";
       "fonction": "",
       "direction": "",
       "email": "",
+      "envoiCommunication": "",
       "telephoneMobile": "",
       "telephoneFixe": "",
       "probleme": "",
@@ -420,6 +432,13 @@ T_probleme: string = "";
     this.selectedContactId = newEmptyContact.id;
     this.bondValuesOfContactToForm(newEmptyContact);
   }
+
+    
+  getSelectedActivity_3(event:any){
+    this.editingContractForm.controls['envoiCommunication'].setValue(event.target.value);
+  }
+
+
 
   Apostrophe(Chaine_T: any) {
 
@@ -463,7 +482,9 @@ T_probleme: string = "";
     }
 
 
- }
+   }
+
+ 
 
 
 

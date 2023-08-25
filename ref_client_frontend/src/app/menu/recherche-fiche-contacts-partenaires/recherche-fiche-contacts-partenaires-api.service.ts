@@ -62,15 +62,25 @@ export class RechercheFicheContactsPartenairesApiService {
   
        }
 
+      // getAllEnvoiCommunication
+
+      getAllEnvoiCommunication(): Observable<any> {
+
+        return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllEnvoiCommunication`)    
+  
+       }
+
+
        // getRecherche
 
-          getRecherche(nom:any,prenom:any,fonction:any,famille:any,direction:any): Observable<any> {       
+          getRecherche(nom:any,prenom:any,fonction:any,famille:any,direction:any,envoiCommunication:any): Observable<any> {       
 
                 console.log(" nom: " + nom); 
                 console.log(" prenom: " + prenom); 
                 console.log(" fonction: " + fonction); 
                 console.log(" famille: " + famille); 
                 console.log(" direction: " + direction); 
+                console.log(" envoiCommunication: " + envoiCommunication); 
               
               // return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getRechercheSociete/${nom},${prenom},${fonction},${famille},${direction}`);
 
@@ -79,7 +89,8 @@ export class RechercheFicheContactsPartenairesApiService {
               .set('prenom', prenom)
               .set('fonction', fonction)
               .set('famille', famille)
-              .set('direction', direction);
+              .set('direction', direction)
+              .set('envoiCommunication', envoiCommunication);
 
               console.log(" params: " + params); 
 

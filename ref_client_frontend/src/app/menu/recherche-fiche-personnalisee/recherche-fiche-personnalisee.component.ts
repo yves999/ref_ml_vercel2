@@ -52,6 +52,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       fonction2: any;
       direction2: any;
       email2: any;
+      envoiCommunication2: any;
       telephoneMobile2: any;
       telephoneFixe2: any;
       probleme2: any;
@@ -122,6 +123,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         'fonctionSelect': new FormControl('', Validators.required),
         'directionSelect': new FormControl('', Validators.required),
         'emailSelect': new FormControl('', Validators.required),
+        'envoiCommunicationSelect': new FormControl('', Validators.required),
         'telephoneMobileSelect': new FormControl('', Validators.required),
         'telephoneFixeSelect': new FormControl('', Validators.required),
         'problemeSelect': new FormControl('', Validators.required),
@@ -253,7 +255,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         let direction: boolean = this.rechercheFichePersonnaliseeForm.value.directionSelect;
         this.direction2 = direction;
         let email: boolean = this.rechercheFichePersonnaliseeForm.value.emailSelect;
-        this.email2 = email;       
+        this.email2 = email;
+        let envoiCommunication: boolean = this.rechercheFichePersonnaliseeForm.value.envoiCommunicationSelect;
+        this.envoiCommunication2 = envoiCommunication;            
         let telephoneMobile: boolean = this.rechercheFichePersonnaliseeForm.value.telephoneMobileSelect;
         this.telephoneMobile2 = telephoneMobile;
         let telephoneFixe: boolean = this.rechercheFichePersonnaliseeForm.value.telephoneFixeSelect;
@@ -487,6 +491,8 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
     this.direction2 = direction;
     let email: boolean = this.rechercheFichePersonnaliseeForm.value.emailSelect;
     this.email2 = email;       
+    let envoiCommunication: boolean = this.rechercheFichePersonnaliseeForm.value.envoiCommunicationSelect;
+    this.envoiCommunication2 = envoiCommunication; 
     let telephoneMobile: boolean = this.rechercheFichePersonnaliseeForm.value.telephoneMobileSelect;
     this.telephoneMobile2 = telephoneMobile;
     let telephoneFixe: boolean = this.rechercheFichePersonnaliseeForm.value.telephoneFixeSelect;
@@ -841,9 +847,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
          
   
-          console.log ('a: ');  
-          
-           
+               
   
           usagers.getColumn("A").width = 60;
           usagers.getColumn("B").width = 60;
@@ -874,11 +878,14 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
           const largeur10 = probleme?100:0;
           usagers.getColumn("J").width = largeur10;
+
+          const largeur11 = probleme?100:0;
+          usagers.getColumn("K").width = largeur11;
   
                                  
          
           
-          console.log ('a2: ');   
+      
   
          
          
@@ -903,14 +910,16 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
               usagers.getCell('E6').value = nom11;
               const nom12 = direction?"Direction":"";
               usagers.getCell('F6').value = nom12;
-              const nom13 = email?"Adresse e-mail":"";
-              usagers.getCell('G6').value = nom13;
-              const nom14 = telephoneMobile?"Téléphone mobile":"";
-              usagers.getCell('H6').value = nom14;
-              const nom15 = telephoneFixe?"Téléphone fixe":"";
-              usagers.getCell('I6').value = nom15;
-              const nom16 = probleme?"Commentaire":"";
-              usagers.getCell('J6').value = nom16;
+              const nom14 = email?"Adresse e-mail":"";
+              usagers.getCell('G6').value = nom14;
+              const nom15 = envoiCommunication?"Envoi communication":"";
+              usagers.getCell('H6').value = nom15;
+              const nom16 = telephoneMobile?"Téléphone mobile":"";
+              usagers.getCell('I6').value = nom16;
+              const nom17 = telephoneFixe?"Téléphone fixe":"";
+              usagers.getCell('J6').value = nom17;
+              const nom18 = probleme?"Commentaire":"";
+              usagers.getCell('K6').value = nom18;
   
                 
   
@@ -926,9 +935,10 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
            fonction?(usagers.getCell('E6').font = {bold:true}):"";
            direction?(usagers.getCell('F6').font = {bold:true}):"";
            email?(usagers.getCell('G6').font = {bold:true}):"";
-           telephoneMobile?(usagers.getCell('H6').font = {bold:true}):"";
-           telephoneFixe?(usagers.getCell('I6').font = {bold:true}):"";
-           probleme?(usagers.getCell('J6').font = {bold:true}):"";
+           envoiCommunication?(usagers.getCell('H6').font = {bold:true}):"";
+           telephoneMobile?(usagers.getCell('I6').font = {bold:true}):"";
+           telephoneFixe?(usagers.getCell('J6').font = {bold:true}):"";
+           probleme?(usagers.getCell('K6').font = {bold:true}):"";
          
           console.log ('a4: ');
   
@@ -942,9 +952,10 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           fonction?(usagers.getCell('E6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
           direction?(usagers.getCell('F6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
           email?(usagers.getCell('G6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          telephoneMobile?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          telephoneFixe?(usagers.getCell('I6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          probleme?(usagers.getCell('J6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          envoiCommunication?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          telephoneMobile?(usagers.getCell('I6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          telephoneFixe?(usagers.getCell('J6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          probleme?(usagers.getCell('K6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
   
       
           
@@ -977,12 +988,14 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                   usagers.getCell(ligne,6).value = valeur6;
                   const valeur7 = email?rechercheBackendData2.emailPar:"";
                   usagers.getCell(ligne,7).value = valeur7;
-                  const valeur8 = telephoneMobile?rechercheBackendData2.telephoneMobilePar:"";
+                  const valeur8 = envoiCommunication?rechercheBackendData2.envoiCommunicationPar:"";
                   usagers.getCell(ligne,8).value = valeur8;
-                  const valeur9 = telephoneFixe?rechercheBackendData2.telephoneFixePar:"";
+                  const valeur9 = telephoneMobile?rechercheBackendData2.telephoneMobilePar:"";
                   usagers.getCell(ligne,9).value = valeur9;
-                  const valeur10 = probleme?rechercheBackendData2.problemePar:"";
+                  const valeur10 = telephoneFixe?rechercheBackendData2.telephoneFixePar:"";
                   usagers.getCell(ligne,10).value = valeur10;
+                  const valeur11 = probleme?rechercheBackendData2.problemePar:"";
+                  usagers.getCell(ligne,11).value = valeur11;
   
                  
   
@@ -1002,14 +1015,14 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                   fonction?(usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
                   direction?(usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
                   email?(usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  telephoneMobile?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  telephoneFixe?(usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  probleme?(usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  envoiCommunication?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  telephoneMobile?(usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  telephoneFixe?(usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  probleme?(usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
   
                         
                    
-  
-                  console.log ('a7: ');        
+                
             
                   ligne ++;
       
