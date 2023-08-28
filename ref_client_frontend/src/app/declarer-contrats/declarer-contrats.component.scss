@@ -34,14 +34,33 @@ h1 {
  } 
 
  .bouton {
+    background-color: #0000FF;
+    border: .1rem solid #0000FF;
+    color: white;
+    padding: .5rem;
+    margin: .5rem;
+    font-size: 12px;
+    height: 2rem;
+    width: 10rem;
+
+
+    &:hover {
+      background-color: white;
+      color:  #0000FF;
+      cursor: pointer;
+      border: .13rem solid #0000FF;
+    } 
+ } 
+
+ .bouton2 {
   background-color: #0000FF;
   border: .1rem solid #0000FF;
   color: white;
-  padding: .5rem;
+  padding: .2rem;
   margin: .5rem;
   font-size: 12px;
-  height: 2rem;
-  width: 10rem;
+  height: 1.2rem;
+  width: 6rem;
 
 
   &:hover {
@@ -49,10 +68,5 @@ h1 {
     color:  #0000FF;
     cursor: pointer;
     border: .13rem solid #0000FF;
-  }
-
-
-
-  
-
+  } 
 } 
