@@ -7,14 +7,22 @@
 </h2> </div>  -->
 
 <br>
+
+
+<div>
+
+  <img align = "right"  id="image" src="assets/image.png" >
+
+</div>  
+
 <br>
 
-
-
 <div align="center"  class="menu-header-container">
-   
-      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-
+   <p align = "center" >
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <img align = "center"  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+   </p>
       <!-- <h1  color="blue">Référentiel 'Partenaires' ({{num}})</h1> -->
 
       <h1  color="blue">Référentiel 'Partenaires'</h1>
@@ -120,6 +128,18 @@
   </div>
 
   <div class="central-button">
+
+
+    <!-- <img align = "center"  id="image" src="assets/image2.png" > -->
+
+    <p align = "center" >
+                  <img align = "center"   id="image" src="assets/image2.png" >
+    </p>
+
+    <br>
+    <br>
+    <br>
+
     <button class="link-button3" routerLink="/referentiel">
      <h4> Accéder au Référentiel</h4>
     </button>
@@ -127,13 +147,13 @@
     <br>
     <br>
 
-    <p align = center >
+    <p align = "center" >
       &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/modification-mot-passe" id="ModificationMotPasse"><b>Modification du mot de passe</b></a>      
     </p>  
 
     <!-- <br>   -->
 
-    <p align = center *ngIf="statutBackendData[0].statut === 2">
+    <p align = "center" *ngIf="statutBackendData[0].statut === 2">
           
       &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/gestion-utilisateurs" id="Gestion"><b>Gestion des utilisateurs</b></a>      
       

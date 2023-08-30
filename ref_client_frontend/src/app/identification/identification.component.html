@@ -1,7 +1,20 @@
 
 <div class="identification-container">
 
-    <div align="right"> <h2> Identification </h2> </div> 
+    <!-- <div align="left"> <h2> Identification </h2>  </div>  -->
+
+    <div> 
+
+      <br>
+       
+      <img align = "right"  id="image" src="assets/image.png" >
+      <h2 align="left"> Identification </h2>
+     
+    
+    </div> 
+
+
+   
 
     <br>
 
@@ -26,7 +39,9 @@
 
     <form class="utilisateur-form" [formGroup]="utilisateurForm" (ngSubmit)="onValider()">
       <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-      
+
+    
+        
 
       <!-- <form [formGroup]="inputForm" (ngSubmit)="onSubmitForm()" class="formulaire"></form> -->
 
@@ -42,12 +57,11 @@
 
       
     
-
+      <img align = "left"  id="image" src="assets/image2.png" >
 
       <p>Entrez votre identifiant et votre mot de passe</p>
       
-      
-      
+          
       <input
         type="text"
         class="form-control"
