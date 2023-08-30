@@ -50,12 +50,17 @@ export class RechercheFichePersonnaliseeApiService {
 
         // getRechercheContactPartenaire
 
-       getRechercheContactPartenaire(famille:any): Observable<any> {       
+       getRechercheContactPartenaire(famille:any,envoiCommunication:any): Observable<any> {       
 
           console.log(" famille: " + famille); 
+          console.log(" envoiCommunication: " + envoiCommunication); 
 
-          let  params = new HttpParams().set('famille', famille)               
-  
+
+          let  params = new HttpParams()
+          .set('famille', famille)
+          .set('envoiCommunication', envoiCommunication)
+        
+        
           console.log(" params: " + params); 
 
           return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheContactPartenaire',{params});
@@ -143,53 +148,62 @@ export class RechercheFichePersonnaliseeApiService {
                 }
 
 
+                  // getAllEnvoiCommunication
 
-                   // getRecherche
+                getAllEnvoiCommunication(): Observable<any> {
 
- 
- getRecherche(famille:any,origine:any,responsable:any,etat:any): Observable<any> {       
+                  return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllEnvoiCommunication`)    
+            
+                }
 
-    console.log(" famille: " + famille); 
-    console.log(" origine: " + origine); 
-    console.log(" responsable: " + responsable); 
-    console.log(" etat: " + etat); 
-    
 
-    let  params = new HttpParams()
-      .set('famille', famille)
-      .set('origine', origine)
-      .set('responsable', responsable)
-      .set('etat', etat)
-     
-      console.log(" params: " + params); 
 
-      return this.http.get(this.baseURL + '/backend/rechercheFicheAction/getRechercheSociete',{params});
+                 // getRecherche
 
-  }
+                  
+                  getRecherche(famille:any,origine:any,responsable:any,etat:any): Observable<any> {       
 
-               // getRechercheSynthese
+                      console.log(" famille: " + famille); 
+                      console.log(" origine: " + origine); 
+                      console.log(" responsable: " + responsable); 
+                      console.log(" etat: " + etat); 
+                      
 
-               getRechercheSynthese(famille:any,frequence:any,type:any,sens:any): Observable<any> {       
+                      let  params = new HttpParams()
+                        .set('famille', famille)
+                        .set('origine', origine)
+                        .set('responsable', responsable)
+                        .set('etat', etat)
+                      
+                        console.log(" params: " + params); 
 
-                console.log(" famille: " + famille);                
-                console.log ("frequence: " + frequence);
-                console.log ("type: " + type);
-                console.log ("sens: " + sens);
-      
-        
-                let  params = new HttpParams()
-                                   .set('famille', famille)
-                                   .set('frequence', frequence)
-                                   .set('type', type)
-                                   .set('sens', sens)
+                        return this.http.get(this.baseURL + '/backend/rechercheFicheAction/getRechercheSociete',{params});
 
-        
-                console.log(" params: " + params); 
-        
-                return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheSynthese',{params});
-        
-              }
-  
+                    }
+
+                     // getRechercheSynthese
+
+                     getRechercheSynthese(famille:any,frequence:any,type:any,sens:any): Observable<any> {       
+
+                                  console.log(" famille: " + famille);                
+                                  console.log ("frequence: " + frequence);
+                                  console.log ("type: " + type);
+                                  console.log ("sens: " + sens);
+                        
+                          
+                                  let  params = new HttpParams()
+                                                    .set('famille', famille)
+                                                    .set('frequence', frequence)
+                                                    .set('type', type)
+                                                    .set('sens', sens)
+
+                          
+                                  console.log(" params: " + params); 
+                          
+                                  return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheSynthese',{params});
+                          
+                                }
+                    
 
 
 

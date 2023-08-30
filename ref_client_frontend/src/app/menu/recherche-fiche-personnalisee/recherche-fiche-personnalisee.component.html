@@ -88,6 +88,25 @@
                 <option *ngFor="let sens of rechercheBackendData10" [value]="sens.nom">{{sens.nom}}</option>            
   
             </select>
+
+
+
+            <br>
+            <br>
+
+            <label><B>Envoi communication</B></label>
+           
+                &nbsp;
+              
+                <select formControlName="envoiCommunication3Select"   id="envoiCommunication3Select" >
+                          
+                    <option  selected disabled value="" >Tous</option>                
+                              
+                    <option *ngFor="let nom of rechercheBackendData11" [value]="nom.envoiCommunication">{{nom.envoiCommunication}}</option>            
+    
+                </select>  
+
+
             <br>
             <br>
             <br>
@@ -280,8 +299,13 @@
         
          <TR>                 
         
-            <TH>Nom du partenaire                                                               </TH>
-            <TH>Contrat de service                                                              </TH>
+            <TH *ngIf="presentationDuClient2 === true || interetASuivreLeClient2 === true ||
+                       contraintesDuClient2 === true  ||  contactsPrivilegies2 === true ||
+                       principaleAction2 === true || principaleAlertes2 === true "> Nom du partenaire  </TH>
+
+            <TH *ngIf="presentationDuClient2 === true || interetASuivreLeClient2 === true ||
+                       contraintesDuClient2 === true  ||  contactsPrivilegies2 === true ||
+                       principaleAction2 === true || principaleAlertes2 === true ">Contrat de service   </TH>
 
             <TH  *ngIf="presentationDuClient2 === true">Présentation du partenaire               </TH>
             <TH  *ngIf="interetASuivreLeClient2 === true">Présentation du contrat de service     </TH>
@@ -294,8 +318,12 @@
 
          <TR *ngFor="let us of rechercheBackendData">     
                     
-            <TD>{{us.famille}}                                                        </TD>
-            <TD>{{us.societe}}                                                        </TD>
+            <TD *ngIf="presentationDuClient2 === true || interetASuivreLeClient2 === true ||
+                       contraintesDuClient2 === true  ||  contactsPrivilegies2 === true ||
+                       principaleAction2 === true || principaleAlertes2 === true ">{{us.famille}} </TD>
+            <TD *ngIf="presentationDuClient2 === true || interetASuivreLeClient2 === true ||
+                       contraintesDuClient2 === true  ||  contactsPrivilegies2 === true ||
+                       principaleAction2 === true || principaleAlertes2 === true ">{{us.societe}} </TD>
 
             <TD *ngIf="presentationDuClient2 === true">{{us.presentationDuClient}}     </TD>
             <TD *ngIf="interetASuivreLeClient2 === true">{{us.interetASuivreLeClient}} </TD>
@@ -319,8 +347,14 @@
         
                 <TR>                 
                
-                   <TH>Nom du partenaire                                                               </TH>
-                   <TH>Contrat de service                                                              </TH>
+                    <TH *ngIf="nom2 === true || prenom2 === true ||
+                               fonction2 === true  || direction2 === true ||
+                               email2 === true || envoiCommunication2 === true ||
+                               telephoneMobile2 === true || telephoneFixe2 === true || probleme2 === true"> Nom du partenaire</TH>
+                    <TH *ngIf="nom2 === true || prenom2 === true ||
+                               fonction2 === true  || direction2 === true ||
+                               email2 === true || envoiCommunication2 === true ||
+                               telephoneMobile2 === true || telephoneFixe2 === true || probleme2 === true"> Contrat de service </TH>                
        
                    <TH  *ngIf="nom2 === true">Nom                                                       </TH>
                    <TH  *ngIf="prenom2 === true">Prénom                                                 </TH>
@@ -336,8 +370,14 @@
        
                 <TR *ngFor="let us of rechercheBackendData2">     
                            
-                   <TD>{{us.famille}}                                                        </TD>
-                   <TD>{{us.societe}}                                                        </TD>
+                   <TD *ngIf="nom2 === true || prenom2 === true ||
+                               fonction2 === true  || direction2 === true ||
+                               email2 === true || envoiCommunication2 === true ||
+                               telephoneMobile2 === true || telephoneFixe2 === true || probleme2 === true">{{us.famille}} </TD>
+                    <TD *ngIf="nom2 === true || prenom2 === true ||
+                               fonction2 === true  || direction2 === true ||
+                               email2 === true || envoiCommunication2 === true ||
+                               telephoneMobile2 === true || telephoneFixe2 === true || probleme2 === true">{{us.societe}}</TD>
        
                    <TD *ngIf="nom2 === true">{{us.nomPar}}                                       </TD>
                    <TD *ngIf="prenom2 === true">{{us.prenomPar}}                                 </TD>
@@ -365,33 +405,45 @@
 
                   <TR>                 
 
-                            <TH>Nom du partenaire                                                               </TH>
-                            <TH>Contrat de service                                                              </TH>
+                               <TH *ngIf="nomDsi2 === true || prenomDsi2 === true ||
+                                        fonctionDsi2 === true  || directionDsi2 === true ||
+                                        emailDsi2 === true || 
+                                        telephoneMobileDsi2 === true || telephoneFixeDsi2 === true || problemeDsi2 === true"> Nom du partenaire</TH>
+                                <TH *ngIf="nomDsi2 === true || prenomDsi2 === true ||
+                                        fonctionDsi2 === true  || directionDsi2 === true ||
+                                        emailDsi2 === true || 
+                                        telephoneMobileDsi2 === true || telephoneFixeDsi2 === true || problemeDsi2 === true">Contrat de service</TH>
                     
-                            <TH  *ngIf="nomDsi2 === true">Nom                                                       </TH>
-                            <TH  *ngIf="prenomDsi2 === true">Prénom                                                 </TH>
-                            <TH  *ngIf="fonctionDsi2 === true">Fonction                                             </TH>
-                            <TH  *ngIf="directionDsi2 === true">Direction                                           </TH>
-                            <TH  *ngIf="emailDsi2 === true">Adresse e-mail                                          </TH>
-                            <TH  *ngIf="telephoneMobileDsi2 === true">Téléphone mobile                              </TH>
-                            <TH  *ngIf="telephoneFixeDsi2 === true">Téléphone fixe                                  </TH>                          
-                            <TH  *ngIf="problemeDsi2 === true">Commentaire                                          </TH> 
+                                <TH  *ngIf="nomDsi2 === true">Nom                                                       </TH>
+                                <TH  *ngIf="prenomDsi2 === true">Prénom                                                 </TH>
+                                <TH  *ngIf="fonctionDsi2 === true">Fonction                                             </TH>
+                                <TH  *ngIf="directionDsi2 === true">Direction                                           </TH>
+                                <TH  *ngIf="emailDsi2 === true">Adresse e-mail                                          </TH>
+                                <TH  *ngIf="telephoneMobileDsi2 === true">Téléphone mobile                              </TH>
+                                <TH  *ngIf="telephoneFixeDsi2 === true">Téléphone fixe                                  </TH>                          
+                                <TH  *ngIf="problemeDsi2 === true">Commentaire                                          </TH> 
                             
                     </TR>              
            
                     <TR *ngFor="let us of rechercheBackendData3">     
                                
-                       <TD>{{us.famille}}                                                        </TD>
-                       <TD>{{us.societe}}                                                        </TD>
+                        <TD *ngIf="nomDsi2 === true || prenomDsi2 === true ||
+                                        fonctionDsi2 === true  || directionDsi2 === true ||
+                                        emailDsi2 === true || 
+                                        telephoneMobileDsi2 === true || telephoneFixeDsi2 === true || problemeDsi2 === true">{{us.famille}}</TD>
+                        <TD *ngIf="nomDsi2 === true || prenomDsi2 === true ||
+                                        fonctionDsi2 === true  || directionDsi2 === true ||
+                                        emailDsi2 === true || 
+                                        telephoneMobileDsi2 === true || telephoneFixeDsi2 === true || problemeDsi2 === true">{{us.societe}}</TD>
            
-                       <TD *ngIf="nomDsi2 === true">{{us.nomDsi}}                                       </TD>
-                       <TD *ngIf="prenomDsi2 === true">{{us.prenomDsi}}                                 </TD>
-                       <TD *ngIf="fonctionDsi2 === true">{{us.fonctionDsi}}                             </TD>
-                       <TD *ngIf="directionDsi2 === true">{{us.directionDsi}}                           </TD>
-                       <TD *ngIf="emailDsi2 === true">{{us.emailDsi}}                                   </TD>
-                       <TD *ngIf="telephoneMobileDsi2 === true">{{us.telephoneMobileDsi}}               </TD>
-                       <TD *ngIf="telephoneFixeDsi2 === true">{{us.telephoneFixeDsi}}                   </TD>
-                       <TD *ngIf="problemeDsi2 === true">{{us.problemeDsi}}                             </TD>
+                        <TD *ngIf="nomDsi2 === true">{{us.nomDsi}}                                       </TD>
+                        <TD *ngIf="prenomDsi2 === true">{{us.prenomDsi}}                                 </TD>
+                        <TD *ngIf="fonctionDsi2 === true">{{us.fonctionDsi}}                             </TD>
+                        <TD *ngIf="directionDsi2 === true">{{us.directionDsi}}                           </TD>
+                        <TD *ngIf="emailDsi2 === true">{{us.emailDsi}}                                   </TD>
+                        <TD *ngIf="telephoneMobileDsi2 === true">{{us.telephoneMobileDsi}}               </TD>
+                        <TD *ngIf="telephoneFixeDsi2 === true">{{us.telephoneFixeDsi}}                   </TD>
+                        <TD *ngIf="problemeDsi2 === true">{{us.problemeDsi}}                             </TD>
     
                     </TR>     
                    
@@ -413,12 +465,15 @@
     
                       <TR>                 
     
-                                <TH>Nom du partenaire                                                               </TH>
-                                <TH>Contrat de service                                                              </TH>
-                        
+                                <TH *ngIf="date2 === true || nature2 === true ||
+                                       fonctionDsi2 === true  || directionDsi2 === true ||
+                                       participants2 === true ||  nColibri2 === true || commentaires2 === true">Nom du partenaire</TH>
+                                <TH *ngIf="date2 === true || nature2 === true ||
+                                       fonctionDsi2 === true  || directionDsi2 === true ||
+                                       participants2 === true ||  nColibri2 === true || commentaires2 === true">Contrat de service</TH>
                                 <TH  *ngIf="date2 === true">Date                                                    </TH>
                                 <TH  *ngIf="nature2 === true">Nature                                                </TH>
-                                <TH  *ngIf="participants2 === true">Participant(s)                                        </TH>
+                                <TH  *ngIf="participants2 === true">Participant(s)                                  </TH>
                                 <TH  *ngIf="participantsDSI2 === true">Participant(s) DSI                           </TH> 
                                 <TH  *ngIf="commentaires2 === true">Commentaires                                    </TH>
                                 <TH  *ngIf="nColibri2 === true">N° Colibri                                          </TH>
@@ -428,15 +483,18 @@
                
                         <TR *ngFor="let us of rechercheBackendData4">     
                                    
-                           <TD>{{us.famille}}                                                       </TD>
-                           <TD>{{us.societe}}                                                       </TD>
-               
-                           <TD *ngIf="date2  === true">{{us.date}}                                  </TD>
-                           <TD *ngIf="nature2 === true">{{us.nature}}                               </TD>
-                           <TD *ngIf="participants2 === true">{{us.participants}}                   </TD>
-                           <TD *ngIf="participantsDSI2 === true">{{us.participantsDSI}}             </TD>
-                           <TD *ngIf="commentaires2 === true">{{us.commentaires}}                   </TD>
-                           <TD *ngIf="nColibri2 === true">{{us.nColibri}}                           </TD>
+                            <TD *ngIf="date2 === true || nature2 === true ||
+                               fonctionDsi2 === true  || directionDsi2 === true ||
+                               participants2 === true ||  nColibri2 === true || commentaires2 === true">{{us.famille}}</TD>
+                            <TD *ngIf="date2 === true || nature2 === true ||
+                               fonctionDsi2 === true  || directionDsi2 === true ||
+                               participants2 === true ||  nColibri2 === true || commentaires2 === true">{{us.societe}}</TD>               
+                            <TD *ngIf="date2  === true">{{us.date}}                                  </TD>
+                            <TD *ngIf="nature2 === true">{{us.nature}}                               </TD>
+                            <TD *ngIf="participants2 === true">{{us.participants}}                   </TD>
+                            <TD *ngIf="participantsDSI2 === true">{{us.participantsDSI}}             </TD>
+                            <TD *ngIf="commentaires2 === true">{{us.commentaires}}                   </TD>
+                            <TD *ngIf="nColibri2 === true">{{us.nColibri}}                           </TD>
                         
         
                         </TR>     
@@ -455,9 +513,12 @@
                   <TABLE BORDER=1 align="center">  
       
                           <TR>                 
-                                  <TH>Nom du partenaire                                                         </TH>
-                                  <TH>Contrat de service                                                        </TH>
-                          
+                                  <TH *ngIf="typeEngagement2 === true || conclu2 === true ||
+                                       echeance2 === true  || directionDsi2 === true ||
+                                       participants2 === true || echeance2 === true ">Nom du partenaire</TH>
+                                  <TH *ngIf="typeEngagement2 === true || conclu2 === true ||
+                                       echeance2 === true  || directionDsi2 === true ||
+                                       participants2 === true || echeance2 === true ">Contrat de service</TH>                          
                                   <TH  *ngIf="typeEngagement2 === true">Contrat/Convention                      </TH>
                                   <TH  *ngIf="conclu2 === true">Conclu le                                       </TH>
                                   <TH  *ngIf="echeance2 === true">Echéance                                      </TH>
@@ -467,9 +528,12 @@
                  
                           <TR *ngFor="let us of rechercheBackendData5">     
                                      
-                             <TD>{{us.famille}}                                                      </TD>
-                             <TD>{{us.societe}}                                                      </TD>
-                 
+                             <TD *ngIf="typeEngagement2 === true || conclu2 === true ||
+                                  echeance2 === true  || directionDsi2 === true ||
+                                  participants2 === true || echeance2 === true ">{{us.famille}}</TD>
+                             <TD *ngIf="typeEngagement2 === true || conclu2 === true ||
+                                  echeance2 === true  || directionDsi2 === true ||
+                                  participants2 === true || echeance2 === true ">{{us.societe}}</TD>                 
                              <TD *ngIf="typeEngagement2  === true">{{us.typeEngagement}}              </TD>
                              <TD *ngIf="conclu2 === true">{{us.conclu}}                               </TD>
                              <TD *ngIf="echeance2 === true">{{us.echeance}}                           </TD>
@@ -492,8 +556,16 @@
         
                              <TR>                 
         
-                                    <TH>Nom du partenaire                                                         </TH>
-                                    <TH>Contrat de service                                                        </TH>
+                                    <TH *ngIf="origine2 === true || descriptionPhenomene2 === true ||
+                                               actionProposee2 === true  || responsable2 === true ||
+                                               etat2 === true || avancement2 === true ||
+                                               closLe2 === true || datePriseAction2 === true || echeanceInitiale2 === true ||
+                                               echeanceInitiale2 === true"> Nom du partenaire</TH>
+                                    <TH *ngIf="origine2 === true || descriptionPhenomene2 === true ||
+                                               actionProposee2 === true  || responsable2 === true ||
+                                               etat2 === true || avancement2 === true ||
+                                               closLe2 === true || datePriseAction2 === true || echeanceInitiale2 === true ||
+                                               echeanceInitiale2 === true">Contrat de service</TH>
                             
                                     <TH  *ngIf="origine2 === true">Origine                                        </TH>
                                     <TH  *ngIf="descriptionPhenomene2 === true">Description du phénomème          </TH>
@@ -513,20 +585,27 @@
                    
                             <TR *ngFor="let us of rechercheBackendData6">     
                                        
-                               <TD>{{us.famille}}                                                      </TD>
-                               <TD>{{us.societe}}                                                      </TD>
-                   
-                               <TD *ngIf="origine2  === true">{{us.origine}}                           </TD>
-                               <TD *ngIf="descriptionPhenomene2 === true">{{us.descriptionPhenomene}}  </TD>
-                               <TD *ngIf="actionProposee2 === true">{{us.actionProposee}}              </TD>
-                               <TD *ngIf="responsable2 === true">{{us.responsable}}                    </TD>
-                               <TD *ngIf="etat2  === true">{{us.etat}}                                 </TD>
-                               <TD *ngIf="avancement2 === true">{{us.avancement}}                      </TD>
-                               <TD *ngIf="closLe2 === true">{{us.closLe}}                              </TD>
-                               <TD *ngIf="datePriseAction2 === true">{{us.datePriseAction}}            </TD>
-                               <TD *ngIf="echeanceInitiale2 === true">{{us.echeanceInitiale}}          </TD> 
-                               <TD *ngIf="echeanceActualisee2 === true">{{us.echeanceActualisee}}      </TD>
-                            
+                                <TD *ngIf="origine2 === true || descriptionPhenomene2 === true ||
+                                        actionProposee2 === true  || responsable2 === true ||
+                                        etat2 === true || avancement2 === true ||
+                                        closLe2 === true || datePriseAction2 === true || echeanceInitiale2 === true ||
+                                        echeanceInitiale2 === true">{{us.famille}}</TD>
+                                <TD *ngIf="origine2 === true || descriptionPhenomene2 === true ||
+                                        actionProposee2 === true  || responsable2 === true ||
+                                        etat2 === true || avancement2 === true ||
+                                        closLe2 === true || datePriseAction2 === true || echeanceInitiale2 === true ||
+                                        echeanceInitiale2 === true">{{us.societe}}</TD>
+                    
+                                <TD *ngIf="origine2  === true">{{us.origine}}                           </TD>
+                                <TD *ngIf="descriptionPhenomene2 === true">{{us.descriptionPhenomene}}  </TD>
+                                <TD *ngIf="actionProposee2 === true">{{us.actionProposee}}              </TD>
+                                <TD *ngIf="responsable2 === true">{{us.responsable}}                    </TD>
+                                <TD *ngIf="etat2  === true">{{us.etat}}                                 </TD>
+                                <TD *ngIf="avancement2 === true">{{us.avancement}}                      </TD>
+                                <TD *ngIf="closLe2 === true">{{us.closLe}}                              </TD>
+                                <TD *ngIf="datePriseAction2 === true">{{us.datePriseAction}}            </TD>
+                                <TD *ngIf="echeanceInitiale2 === true">{{us.echeanceInitiale}}          </TD> 
+                                <TD *ngIf="echeanceActualisee2 === true">{{us.echeanceActualisee}}      </TD>                            
             
                             </TR>     
               
@@ -545,8 +624,16 @@
             
                                  <TR>                 
             
-                                        <TH>Nom du partenaire                                               </TH>
-                                        <TH>Contrat de service                                              </TH>
+                                        <TH *ngIf="flux2 === true || descriptionFlux2 === true ||
+                                             typeEchange2 === true  || aPreciser22 === true ||
+                                             frequenceEchange2 === true || aPreciser2 === true ||
+                                             sensEchange2 === true || circuitIncident2 === true || aPreciser32 === true ||
+                                             communicationDISI2 === true || nColibriDISI2 === true">Nom du partenaire      </TH>
+                                        <TH *ngIf="flux2 === true || descriptionFlux2 === true ||
+                                             typeEchange2 === true  || aPreciser22 === true ||
+                                             frequenceEchange2 === true || aPreciser2 === true ||
+                                             sensEchange2 === true || circuitIncident2 === true || aPreciser32 === true ||
+                                             communicationDISI2 === true || nColibriDISI2 === true">Contrat de service     </TH>
                                 
                                         <TH  *ngIf="flux2 === true">Services délivrés                       </TH>
                                         <TH  *ngIf="descriptionFlux2 === true">Description du service       </TH>
@@ -567,9 +654,16 @@
                        
                                 <TR *ngFor="let us of rechercheBackendData7">     
                                            
-                                   <TD>{{us.famille}}                                                      </TD>
-                                   <TD>{{us.societe}}                                                      </TD>
-                       
+                                   <TD *ngIf="flux2 === true || descriptionFlux2 === true ||
+                                             typeEchange2 === true  || aPreciser22 === true ||
+                                             frequenceEchange2 === true || aPreciser2 === true ||
+                                             sensEchange2 === true || circuitIncident2 === true || aPreciser32 === true ||
+                                             communicationDISI2 === true || nColibriDISI2 === true">{{us.famille}}         </TD>
+                                   <TD *ngIf="flux2 === true || descriptionFlux2 === true ||
+                                             typeEchange2 === true  || aPreciser22 === true ||
+                                             frequenceEchange2 === true || aPreciser2 === true ||
+                                             sensEchange2 === true || circuitIncident2 === true || aPreciser32 === true ||
+                                             communicationDISI2 === true || nColibriDISI2 === true">{{us.societe}}          </TD>                       
                                    <TD *ngIf="flux2  === true">{{us.flux}}                           </TD>
                                    <TD *ngIf="descriptionFlux2 === true">{{us.descriptionFlux}}  </TD>
                                    <TD *ngIf="typeEchange2 === true">{{us.typeEchange}}              </TD>
@@ -587,21 +681,10 @@
                   
                           </TABLE>
 
-
-
-
-</form>   
+    </form>   
 
 </div>    
 
 
 
 
-
-
-
-
-
-
-<!-- 
-<p>recherche-fiche-personnalisee works!</p> -->

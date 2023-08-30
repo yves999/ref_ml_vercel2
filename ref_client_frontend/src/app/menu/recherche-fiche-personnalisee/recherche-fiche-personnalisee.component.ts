@@ -29,6 +29,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       rechercheBackendData8: any[] =[];
       rechercheBackendData9: any[] =[];
       rechercheBackendData10: any[] =[];
+      rechercheBackendData11: any[] =[];
 
       Chaine_T: string = "";
       Chaine_T2: string = " ";
@@ -110,6 +111,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         'frequenceSelect': new FormControl('', Validators.required),
         'typeSelect': new FormControl('', Validators.required),
         'sensSelect': new FormControl('', Validators.required),
+        'envoiCommunication3Select': new FormControl('', Validators.required),
+
+
         'partenaireSelect': new FormControl('', Validators.required),
         'presentationDuClientSelect': new FormControl('', Validators.required),
         'interetASuivreLeClientSelect': new FormControl('', Validators.required),
@@ -193,7 +197,6 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
             console.log ('this.rechercheBackendData8: ', this.rechercheBackendData8 )
           })
 
-
           //  getAllType
 
           this.service.getAllType().subscribe((res: any) => {
@@ -207,9 +210,14 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
             this.rechercheBackendData10 = res.data;
             console.log ('this.rechercheBackendData10: ', this.rechercheBackendData10 )
           })
-  
- 
 
+          // getAllEnvoiCommunication
+
+          this.service.getAllEnvoiCommunication().subscribe((res: any) => {
+            this.rechercheBackendData11 = res.data;
+            console.log ('this.rechercheBackendData11: ', this.rechercheBackendData11 )
+          })
+  
       }
 
 
@@ -220,6 +228,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         this.rechercheFichePersonnaliseeForm.controls['frequenceSelect'].setValue("");
         this.rechercheFichePersonnaliseeForm.controls['typeSelect'].setValue("");      
         this.rechercheFichePersonnaliseeForm.controls['sensSelect'].setValue("");
+        this.rechercheFichePersonnaliseeForm.controls['envoiCommunication3Select'].setValue("");
        
       }
     
@@ -231,8 +240,8 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         let frequence = this.rechercheFichePersonnaliseeForm.controls['frequenceSelect'].value;
         let type = this.rechercheFichePersonnaliseeForm.controls['typeSelect'].value;
         let sens = this.rechercheFichePersonnaliseeForm.controls['sensSelect'].value;
-
-
+        let envoiCommunication3 = this.rechercheFichePersonnaliseeForm.controls['envoiCommunication3Select'].value;
+        
         let presentationDuClient: boolean = this.rechercheFichePersonnaliseeForm.value.presentationDuClientSelect;
         this.presentationDuClient2 = presentationDuClient;
         let interetASuivreLeClient: boolean = this.rechercheFichePersonnaliseeForm.value.interetASuivreLeClientSelect;
@@ -406,52 +415,72 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         let famille_T = this.Chaine_T;
      
     
-        this.service.getRecherchePartenaire(famille_T).subscribe((res: any) => {
-          this.rechercheBackendData = res.data;
-          console.log (res.data);
-        })
+        // if  ( presentationDuClient || interetASuivreLeClient || contraintesDuClient || contactsPrivilegies 
+        //       || principaleAction || principaleAlertes) {  
+                  this.service.getRecherchePartenaire(famille_T).subscribe((res: any) => {
+                    this.rechercheBackendData = res.data;
+                      //  console.log (res.data);
+                      // this.onAnnuler();
+                  })
+        // }  
 
-        this.service.getRechercheContactPartenaire(famille_T).subscribe((res: any) => {
-          this.rechercheBackendData2 = res.data;
-          console.log (res.data);
-        })
 
-        this.service.getRechercheContactDsi(famille_T).subscribe((res: any) => {
-          this.rechercheBackendData3 = res.data;
-          console.log (res.data);
-        })
+        // if  ( this.nom2 || this.prenom2 || this.fonction2 || this.direction2  || this.email2 
+        //         || this.envoiCommunication2 || this.telephoneMobile2 || this.telephoneFixe2 || this.probleme2 ) {   
+                this.service.getRechercheContactPartenaire(famille_T,envoiCommunication3).subscribe((res: any) => {
+                  this.rechercheBackendData2 = res.data;
+                  console.log (res.data);
+                })
+        // }      
 
-        this.service.getRechercheSuivi(famille_T).subscribe((res: any) => {
-          this.rechercheBackendData4 = res.data;
-          console.log (res.data);
-        })
 
-        this.service.getRechercheContrat(famille_T).subscribe((res: any) => {
-          this.rechercheBackendData5 = res.data;
-          console.log (res.data);
-        })
+        // if  ( this.nomDsi2 || this.prenomDsi2 || this.fonctionDsi2 || this.directionDsi2  || this.emailDsi2 
+        //      || this.telephoneMobileDsi2 || this.telephoneFixeDsi2 || this.problemeDsi2 ) { 
+              this.service.getRechercheContactDsi(famille_T).subscribe((res: any) => {
+                this.rechercheBackendData3 = res.data;
+                console.log (res.data);
+              })
+        // }       
+         
+        // if  ( this.date2 || this.nature2 || this.participants2 || this.participantsDSI2  || this.nColibri2 
+        //   || this.commentaires2 ) { 
+              this.service.getRechercheSuivi(famille_T).subscribe((res: any) => {
+                this.rechercheBackendData4 = res.data;
+                console.log (res.data);
+              })
+          // }       
 
+        // if  ( this.typeEngagement2 || this.conclu2 || this.echeance2 || this.documentContractuel2 ) { 
+             this.service.getRechercheContrat(famille_T).subscribe((res: any) => {
+                this.rechercheBackendData5 = res.data;
+                console.log (res.data);
+             })
+          // }  
         
-        this.service.getRechercheSuiviActions(famille_T).subscribe((res: any) => {
-          this.rechercheBackendData6 = res.data;
-          console.log (res.data);
-        })
 
-        this.service.getRechercheSynthese(famille_T,frequence,type,sens).subscribe((res: any) => {
+      
+          // if  ( this.origine2 || this.descriptionPhenomene2 || this.fonction2 || this.actionProposee2  || this.responsable2
+              //  || this.etat2 || this.closLe2 || this.datePriseAction2 || this.echeanceInitiale2 || this.echeanceActualisee2 ) {     
+               this.service.getRechercheSuiviActions(famille_T).subscribe((res: any) => {
+                  this.rechercheBackendData6 = res.data;
+                  console.log (res.data);
+                })
+          //  }
 
-          console.log ("famille_T: " + famille_T);
-          console.log ("frequence: " + frequence);
-          console.log ("type: " + type);
-          console.log ("sens: " + sens);
+          //  if  ( this.flux2 || this.descriptionFlux2 || this.typeEchange2 || this.aPreciser22  || this.frequenceEchange2
+          //   || this.aPreciser2 || this.sensEchange2 || this.circuitIncident2 || this.aPreciser32 || this.communicationDISI2
+          //   || this. nColibriDISI2 ) {    
+                                          this.service.getRechercheSynthese(famille_T,frequence,type,sens).subscribe((res: any) => {
 
-          
+                                                // console.log ("famille_T: " + famille_T);
+                                                // console.log ("frequence: " + frequence);
+                                                // console.log ("type: " + type);
+                                                // console.log ("sens: " + sens);       
 
-
-
-          this.rechercheBackendData7 = res.data;
-          console.log (res.data);
-        })
-    
+                                                this.rechercheBackendData7 = res.data;
+                                                //  console.log (res.data);
+                                          })
+            // }
       }
     
     
@@ -467,6 +496,8 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
     let frequence = this.rechercheFichePersonnaliseeForm.controls['frequenceSelect'].value;
     let type = this.rechercheFichePersonnaliseeForm.controls['typeSelect'].value;
     let sens = this.rechercheFichePersonnaliseeForm.controls['sensSelect'].value;
+    let envoiCommunication3 = this.rechercheFichePersonnaliseeForm.controls['envoiCommunication3Select'].value;
+
 
     let presentationDuClient: boolean = this.rechercheFichePersonnaliseeForm.value.presentationDuClientSelect;
     this.presentationDuClient2 = presentationDuClient;
@@ -639,405 +670,408 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
    
     this.Apostrophe(famille);
     let famille_T = this.Chaine_T;
+
+    
  
+    // if  ( this.nom2 || this.prenom2 || this.fonction2 || this.direction2  || this.email2 
+    //   || this.envoiCommunication2 || this.telephoneMobile2 || this.telephoneFixe2 || this.probleme2 ) { 
+                   this.service.getRecherchePartenaire(famille_T).subscribe((res: any) => {
+                          this.rechercheBackendData = res.data;
+                          console.log (res.data);
+                      
+                        
+                            // Création du workbook Excel
 
-    this.service.getRecherchePartenaire(famille_T).subscribe((res: any) => {
-      this.rechercheBackendData = res.data;
-      console.log (res.data);
-   
-    
-        // Création du workbook Excel
+                            const workbook = new Excel.Workbook();
 
-        const workbook = new Excel.Workbook();
+                            //  const worksheet = workbook.addWorksheet(sheetName);
 
-        //  const worksheet = workbook.addWorksheet(sheetName);
+                            const usagers  = workbook.addWorksheet('Usagers');
+                            const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+                            const EXCEL_EXTENSION = '.xlsx';
 
-        const usagers  = workbook.addWorksheet('Usagers');
-        const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-        const EXCEL_EXTENSION = '.xlsx';
+                            let excelFileName: string = "FichierPartenaire";
 
-        let excelFileName: string = "FichierPartenaire";
+                            console.log ('a: ');  
+                            
+                            
 
-        console.log ('a: ');  
-        
-         
-
-        usagers.getColumn("A").width = 60;
-        usagers.getColumn("B").width = 60;
-        
-
-
-        // If (presentationDuClient === true) 
-        //     {   console.log ('this.presentationDuClient3: ' + presentationDuClient); 
-        //   }   
-
-        const largeur3 = presentationDuClient?100:0;
-        usagers.getColumn("C").width = largeur3;
-
-        const largeur4 = interetASuivreLeClient?100:0;
-        usagers.getColumn("D").width = largeur4;
-
-        const largeur5 = contraintesDuClient?100:0;
-        usagers.getColumn("E").width = largeur5;
-
-        const largeur6 = contactsPrivilegies?100:0;
-        usagers.getColumn("F").width = largeur6;
-
-        const largeur7 = principaleAction?100:0;
-        usagers.getColumn("G").width = largeur7;
-
-        const largeur8 = principaleAlertes?100:0;
-        usagers.getColumn("H").width = largeur8;
-
-                               
-       
-        
-        console.log ('a2: ');   
-
-       
-       
-
-        usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
-        usagers.getCell('D1').font = {bold:true};
-
-        usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Partenaire'";
-        usagers.getCell('A4').font = {bold:true};
-
-        usagers.getCell('A6').value = "Nom du partenaire";
-        usagers.getCell('B6').value = "Contrat de service";
-
-        // Liste des rubriques d'un Partenaire
-
-        const nom3 = presentationDuClient?"Présentation du partenaire":"";
-        usagers.getCell('C6').value = nom3;
-        const nom4 = interetASuivreLeClient?"Présentation du contrat de service":"";
-        usagers.getCell('D6').value = nom4;
-        const nom5 = contraintesDuClient?"Contraintes":"";
-        usagers.getCell('E6').value = nom5;
-        const nom6 = contactsPrivilegies?"Contacts priviligiés":"";
-        usagers.getCell('F6').value = nom6;
-        const nom7 = principaleAction?"Principale Action":"";
-        usagers.getCell('G6').value = nom7;
-        const nom8 = principaleAlertes?"Principales alertes":"";
-        usagers.getCell('H6').value = nom8;
-
-              
-
-        console.log ('a3: ');          
-          
-      
-        usagers.getCell('A6').font = {bold:true};
-        usagers.getCell('B6').font = {bold:true};
-        
-
-         presentationDuClient?(usagers.getCell('C6').font = {bold:true}):"";
-         interetASuivreLeClient?(usagers.getCell('D6').font = {bold:true}):"";
-         contraintesDuClient?(usagers.getCell('E6').font = {bold:true}):"";
-         contactsPrivilegies?(usagers.getCell('F6').font = {bold:true}):"";
-         principaleAction?(usagers.getCell('G6').font = {bold:true}):"";
-         principaleAlertes?(usagers.getCell('H6').font = {bold:true}):"";
-
-       
-        console.log ('a4: ');
-
-  
-        usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-        usagers.getCell('B6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                            usagers.getColumn("A").width = 60;
+                            usagers.getColumn("B").width = 60;
+                            
 
 
-        presentationDuClient?(usagers.getCell('C6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-        interetASuivreLeClient?(usagers.getCell('D6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-        contraintesDuClient?(usagers.getCell('E6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-        contactsPrivilegies?(usagers.getCell('F6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-        principaleAction?(usagers.getCell('G6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-        principaleAlertes?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                            // If (presentationDuClient === true) 
+                            //     {   console.log ('this.presentationDuClient3: ' + presentationDuClient); 
+                            //   }   
 
-    
-        
-        console.log ('a5: ');
+                            const largeur3 = presentationDuClient?100:0;
+                            usagers.getColumn("C").width = largeur3;
 
-           
-              
-         let ligne = 7;
+                            const largeur4 = interetASuivreLeClient?100:0;
+                            usagers.getColumn("D").width = largeur4;
 
-          console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+                            const largeur5 = contraintesDuClient?100:0;
+                            usagers.getColumn("E").width = largeur5;
 
-   
-          // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
+                            const largeur6 = contactsPrivilegies?100:0;
+                            usagers.getColumn("F").width = largeur6;
 
-           this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+                            const largeur7 = principaleAction?100:0;
+                            usagers.getColumn("G").width = largeur7;
+
+                            const largeur8 = principaleAlertes?100:0;
+                            usagers.getColumn("H").width = largeur8;
+
+                                                  
+                          
+                            
+                            console.log ('a2: ');   
+
+                          
                           
 
-                 console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
-    
-                usagers.getCell(ligne,1).value = rechercheBackendData.famille;
-                usagers.getCell(ligne,2).value = rechercheBackendData.societe;
+                            usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
+                            usagers.getCell('D1').font = {bold:true};
 
-                
-                const valeur3 = presentationDuClient?rechercheBackendData.presentationDuClient:"";
-                usagers.getCell(ligne,3).value = valeur3;
-                const valeur4 = interetASuivreLeClient?rechercheBackendData.interetASuivreLeClient:"";
-                usagers.getCell(ligne,4).value = valeur4;
-                const valeur5 = contraintesDuClient?rechercheBackendData.contraintesDuClient:"";
-                usagers.getCell(ligne,5).value = valeur5;
-                const valeur6 = contactsPrivilegies?rechercheBackendData.contactsPrivilegies:"";
-                usagers.getCell(ligne,6).value = valeur6;
-                const valeur7 = principaleAction?rechercheBackendData.principaleAction:"";
-                usagers.getCell(ligne,7).value = valeur7;
-                const valeur8 = principaleAlertes?rechercheBackendData.alertes:"";
-                usagers.getCell(ligne,8).value = valeur8;
+                            usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Partenaire'";
+                            usagers.getCell('A4').font = {bold:true};
 
-               
+                            usagers.getCell('A6').value = "Nom du partenaire";
+                            usagers.getCell('B6').value = "Contrat de service";
 
+                            // Liste des rubriques d'un Partenaire
 
+                            const nom3 = presentationDuClient?"Présentation du partenaire":"";
+                            usagers.getCell('C6').value = nom3;
+                            const nom4 = interetASuivreLeClient?"Présentation du contrat de service":"";
+                            usagers.getCell('D6').value = nom4;
+                            const nom5 = contraintesDuClient?"Contraintes":"";
+                            usagers.getCell('E6').value = nom5;
+                            const nom6 = contactsPrivilegies?"Contacts priviligiés":"";
+                            usagers.getCell('F6').value = nom6;
+                            const nom7 = principaleAction?"Principale Action":"";
+                            usagers.getCell('G6').value = nom7;
+                            const nom8 = principaleAlertes?"Principales alertes":"";
+                            usagers.getCell('H6').value = nom8;
 
-                console.log ('a6: ');             
-              
-                 
-                                
-                usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                                  
 
+                            console.log ('a3: ');          
+                              
+                          
+                            usagers.getCell('A6').font = {bold:true};
+                            usagers.getCell('B6').font = {bold:true};
+                            
 
+                            presentationDuClient?(usagers.getCell('C6').font = {bold:true}):"";
+                            interetASuivreLeClient?(usagers.getCell('D6').font = {bold:true}):"";
+                            contraintesDuClient?(usagers.getCell('E6').font = {bold:true}):"";
+                            contactsPrivilegies?(usagers.getCell('F6').font = {bold:true}):"";
+                            principaleAction?(usagers.getCell('G6').font = {bold:true}):"";
+                            principaleAlertes?(usagers.getCell('H6').font = {bold:true}):"";
 
-                presentationDuClient?(usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                interetASuivreLeClient?(usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                contraintesDuClient?(usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                contactsPrivilegies?(usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                principaleAction?(usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                principaleAlertes?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                          
+                            console.log ('a4: ');
 
                       
-                 
-
-                console.log ('a7: ');        
-          
-                ligne ++;
-    
-            });
-
-              /*Save Excel File*/
-
-            workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
-            const blob = new Blob([data], { type: EXCEL_TYPE });
-            saveAs(blob, excelFileName + EXCEL_EXTENSION);
-
-           
-         });
-
-      })
+                            usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                            usagers.getCell('B6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
 
 
-      this.service.getRechercheContactPartenaire(famille_T).subscribe((res: any) => {
-        this.rechercheBackendData2 = res.data;
-        console.log (res.data);
-     
-      
-          // Création du workbook Excel
-  
-          const workbook = new Excel.Workbook();
-  
-          //  const worksheet = workbook.addWorksheet(sheetName);
-  
-          const usagers  = workbook.addWorksheet('Usagers');
-          const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-          const EXCEL_EXTENSION = '.xlsx';
-  
-          let excelFileName: string = "FichierContactPartenaire";
+                            presentationDuClient?(usagers.getCell('C6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                            interetASuivreLeClient?(usagers.getCell('D6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                            contraintesDuClient?(usagers.getCell('E6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                            contactsPrivilegies?(usagers.getCell('F6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                            principaleAction?(usagers.getCell('G6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                            principaleAlertes?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
 
-         
-  
-               
-  
-          usagers.getColumn("A").width = 60;
-          usagers.getColumn("B").width = 60;
-          
-  
-   
-  
-          const largeur3 = nom?100:0;
-          usagers.getColumn("C").width = largeur3;
-  
-          const largeur4 = prenom?100:0;
-          usagers.getColumn("D").width = largeur4;
-  
-          const largeur5 = fonction?100:0;
-          usagers.getColumn("E").width = largeur5;
-  
-          const largeur6 = direction?100:0;
-          usagers.getColumn("F").width = largeur6;
-  
-          const largeur7 = email?100:0;
-          usagers.getColumn("G").width = largeur7;
-  
-          const largeur8 = telephoneMobile?100:0;
-          usagers.getColumn("H").width = largeur8;
-  
-          const largeur9 = telephoneFixe?100:0;
-          usagers.getColumn("I").width = largeur9;
-  
-          const largeur10 = probleme?100:0;
-          usagers.getColumn("J").width = largeur10;
-
-          const largeur11 = probleme?100:0;
-          usagers.getColumn("K").width = largeur11;
-  
-                                 
-         
-          
-      
-  
-         
-         
-  
-          usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
-          usagers.getCell('D1').font = {bold:true};
-  
-          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contact Partenaire '";
-          usagers.getCell('A4').font = {bold:true};
-  
-          usagers.getCell('A6').value = "Nom du partenaire";
-          usagers.getCell('B6').value = "Contrat de service";
-  
-          // Liste des rubriques d'un 'Contact partenaire'	
-  
-         
-              const nom9 = nom?"Nom":"";
-              usagers.getCell('C6').value = nom9;
-              const nom10 =  prenom?"Prénom":"";
-              usagers.getCell('D6').value = nom10;
-              const nom11 = fonction?"Fonction":"";
-              usagers.getCell('E6').value = nom11;
-              const nom12 = direction?"Direction":"";
-              usagers.getCell('F6').value = nom12;
-              const nom14 = email?"Adresse e-mail":"";
-              usagers.getCell('G6').value = nom14;
-              const nom15 = envoiCommunication?"Envoi communication":"";
-              usagers.getCell('H6').value = nom15;
-              const nom16 = telephoneMobile?"Téléphone mobile":"";
-              usagers.getCell('I6').value = nom16;
-              const nom17 = telephoneFixe?"Téléphone fixe":"";
-              usagers.getCell('J6').value = nom17;
-              const nom18 = probleme?"Commentaire":"";
-              usagers.getCell('K6').value = nom18;
-  
-                
-  
-          console.log ('a3: ');          
-            
-        
-          usagers.getCell('A6').font = {bold:true};
-          usagers.getCell('B6').font = {bold:true};
-          
-  
-           nom?(usagers.getCell('C6').font = {bold:true}):"";
-           prenom?(usagers.getCell('D6').font = {bold:true}):"";
-           fonction?(usagers.getCell('E6').font = {bold:true}):"";
-           direction?(usagers.getCell('F6').font = {bold:true}):"";
-           email?(usagers.getCell('G6').font = {bold:true}):"";
-           envoiCommunication?(usagers.getCell('H6').font = {bold:true}):"";
-           telephoneMobile?(usagers.getCell('I6').font = {bold:true}):"";
-           telephoneFixe?(usagers.getCell('J6').font = {bold:true}):"";
-           probleme?(usagers.getCell('K6').font = {bold:true}):"";
-         
-          console.log ('a4: ');
-  
-    
-          usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('B6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-  
-  
-          nom?(usagers.getCell('C6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          prenom?(usagers.getCell('D6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          fonction?(usagers.getCell('E6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          direction?(usagers.getCell('F6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          email?(usagers.getCell('G6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          envoiCommunication?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          telephoneMobile?(usagers.getCell('I6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          telephoneFixe?(usagers.getCell('J6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          probleme?(usagers.getCell('K6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-  
-      
-          
-          console.log ('a5: ');
-  
-             
-                
-           let ligne = 7;
-  
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData2);
-  
-                   
-  
-             this.rechercheBackendData2.forEach(function (rechercheBackendData2) {      
-                            
-  
-                   console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData2);
-      
-                  usagers.getCell(ligne,1).value = rechercheBackendData2.famille;
-                  usagers.getCell(ligne,2).value = rechercheBackendData2.societe;
-  
-                  
-                  const valeur3 = nom?rechercheBackendData2.nomPar:"";
-                  usagers.getCell(ligne,3).value = valeur3;
-                  const valeur4 = prenom?rechercheBackendData2.prenomPar:"";
-                  usagers.getCell(ligne,4).value = valeur4;
-                  const valeur5 = fonction?rechercheBackendData2.fonctionPar:"";
-                  usagers.getCell(ligne,5).value = valeur5;
-                  const valeur6 = direction?rechercheBackendData2.directionPar:"";
-                  usagers.getCell(ligne,6).value = valeur6;
-                  const valeur7 = email?rechercheBackendData2.emailPar:"";
-                  usagers.getCell(ligne,7).value = valeur7;
-                  const valeur8 = envoiCommunication?rechercheBackendData2.envoiCommunicationPar:"";
-                  usagers.getCell(ligne,8).value = valeur8;
-                  const valeur9 = telephoneMobile?rechercheBackendData2.telephoneMobilePar:"";
-                  usagers.getCell(ligne,9).value = valeur9;
-                  const valeur10 = telephoneFixe?rechercheBackendData2.telephoneFixePar:"";
-                  usagers.getCell(ligne,10).value = valeur10;
-                  const valeur11 = probleme?rechercheBackendData2.problemePar:"";
-                  usagers.getCell(ligne,11).value = valeur11;
-  
-                 
-  
-  
-  
-                  console.log ('a6: ');             
-                
-                   
-                                  
-                  usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                  usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-  
-  
-  
-                  nom?(usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  prenom?(usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  fonction?(usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  direction?(usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  email?(usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  envoiCommunication?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  telephoneMobile?(usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  telephoneFixe?(usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  probleme?(usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-  
                         
-                   
-                
-            
-                  ligne ++;
-      
-              });
-  
-                /*Save Excel File*/
-  
-              workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
-              const blob = new Blob([data], { type: EXCEL_TYPE });
-              saveAs(blob, excelFileName + EXCEL_EXTENSION);
-  
-             
-          });
-  
-       })
+                            
+                            console.log ('a5: ');
+
+                              
+                                  
+                            let ligne = 7;
+
+                              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+
+                      
+                              // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
+
+                              this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+                                              
+
+                                    console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                        
+                                    usagers.getCell(ligne,1).value = rechercheBackendData.famille;
+                                    usagers.getCell(ligne,2).value = rechercheBackendData.societe;
+
+                                    
+                                    const valeur3 = presentationDuClient?rechercheBackendData.presentationDuClient:"";
+                                    usagers.getCell(ligne,3).value = valeur3;
+                                    const valeur4 = interetASuivreLeClient?rechercheBackendData.interetASuivreLeClient:"";
+                                    usagers.getCell(ligne,4).value = valeur4;
+                                    const valeur5 = contraintesDuClient?rechercheBackendData.contraintesDuClient:"";
+                                    usagers.getCell(ligne,5).value = valeur5;
+                                    const valeur6 = contactsPrivilegies?rechercheBackendData.contactsPrivilegies:"";
+                                    usagers.getCell(ligne,6).value = valeur6;
+                                    const valeur7 = principaleAction?rechercheBackendData.principaleAction:"";
+                                    usagers.getCell(ligne,7).value = valeur7;
+                                    const valeur8 = principaleAlertes?rechercheBackendData.alertes:"";
+                                    usagers.getCell(ligne,8).value = valeur8;
+
+                                  
+
+
+
+                                    console.log ('a6: ');             
+                                  
+                                    
+                                                    
+                                    usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                                    usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+
+
+
+                                    presentationDuClient?(usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                    interetASuivreLeClient?(usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                    contraintesDuClient?(usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                    contactsPrivilegies?(usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                    principaleAction?(usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                    principaleAlertes?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+
+                                          
+                                    
+
+                                    console.log ('a7: ');        
+                              
+                                    ligne ++;
+                        
+                                });
+
+                                  /*Save Excel File*/
+
+                                workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+                                    const blob = new Blob([data], { type: EXCEL_TYPE });
+                                    saveAs(blob, excelFileName + EXCEL_EXTENSION);
+                              
+                                });
+
+                          })
+                    // }
+                    
+
+                    // if  ( presentationDuClient || interetASuivreLeClient || contraintesDuClient || contactsPrivilegies 
+                    //         || principaleAction || principaleAlertes) {       
+                          this.service.getRechercheContactPartenaire(famille_T,envoiCommunication3).subscribe((res: any) => {
+                            this.rechercheBackendData2 = res.data;
+                            console.log (res.data);
+                        
+                          
+                              // Création du workbook Excel
+                      
+                              const workbook = new Excel.Workbook();
+                      
+                              //  const worksheet = workbook.addWorksheet(sheetName);
+                      
+                              const usagers  = workbook.addWorksheet('Usagers');
+                              const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+                              const EXCEL_EXTENSION = '.xlsx';
+                      
+                              let excelFileName: string = "FichierContactPartenaire";
+
+                            
+                      
+                                  
+                      
+                              usagers.getColumn("A").width = 60;
+                              usagers.getColumn("B").width = 60;
+                              
+                      
+                      
+                      
+                              const largeur3 = nom?100:0;
+                              usagers.getColumn("C").width = largeur3;
+                      
+                              const largeur4 = prenom?100:0;
+                              usagers.getColumn("D").width = largeur4;
+                      
+                              const largeur5 = fonction?100:0;
+                              usagers.getColumn("E").width = largeur5;
+                      
+                              const largeur6 = direction?100:0;
+                              usagers.getColumn("F").width = largeur6;
+                      
+                              const largeur7 = email?100:0;
+                              usagers.getColumn("G").width = largeur7;
+                      
+                              const largeur8 = telephoneMobile?100:0;
+                              usagers.getColumn("H").width = largeur8;
+                      
+                              const largeur9 = telephoneFixe?100:0;
+                              usagers.getColumn("I").width = largeur9;
+                      
+                              const largeur10 = probleme?100:0;
+                              usagers.getColumn("J").width = largeur10;
+
+                              const largeur11 = probleme?100:0;
+                              usagers.getColumn("K").width = largeur11;
+
+
+                      
+                              usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
+                              usagers.getCell('D1').font = {bold:true};
+                      
+                              usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contact Partenaire '";
+                              usagers.getCell('A4').font = {bold:true};
+                      
+                              usagers.getCell('A6').value = "Nom du partenaire";
+                              usagers.getCell('B6').value = "Contrat de service";
+                      
+                              // Liste des rubriques d'un 'Contact partenaire'	
+                      
+                            
+                                  const nom9 = nom?"Nom":"";
+                                  usagers.getCell('C6').value = nom9;
+                                  const nom10 =  prenom?"Prénom":"";
+                                  usagers.getCell('D6').value = nom10;
+                                  const nom11 = fonction?"Fonction":"";
+                                  usagers.getCell('E6').value = nom11;
+                                  const nom12 = direction?"Direction":"";
+                                  usagers.getCell('F6').value = nom12;
+                                  const nom14 = email?"Adresse e-mail":"";
+                                  usagers.getCell('G6').value = nom14;
+                                  const nom15 = envoiCommunication?"Envoi communication":"";
+                                  usagers.getCell('H6').value = nom15;
+                                  const nom16 = telephoneMobile?"Téléphone mobile":"";
+                                  usagers.getCell('I6').value = nom16;
+                                  const nom17 = telephoneFixe?"Téléphone fixe":"";
+                                  usagers.getCell('J6').value = nom17;
+                                  const nom18 = probleme?"Commentaire":"";
+                                  usagers.getCell('K6').value = nom18;
+                      
+                                    
+                      
+                              console.log ('a3: ');          
+                                
+                            
+                              usagers.getCell('A6').font = {bold:true};
+                              usagers.getCell('B6').font = {bold:true};
+                              
+                      
+                              nom?(usagers.getCell('C6').font = {bold:true}):"";
+                              prenom?(usagers.getCell('D6').font = {bold:true}):"";
+                              fonction?(usagers.getCell('E6').font = {bold:true}):"";
+                              direction?(usagers.getCell('F6').font = {bold:true}):"";
+                              email?(usagers.getCell('G6').font = {bold:true}):"";
+                              envoiCommunication?(usagers.getCell('H6').font = {bold:true}):"";
+                              telephoneMobile?(usagers.getCell('I6').font = {bold:true}):"";
+                              telephoneFixe?(usagers.getCell('J6').font = {bold:true}):"";
+                              probleme?(usagers.getCell('K6').font = {bold:true}):"";
+                            
+                              console.log ('a4: ');
+                      
+                        
+                              usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                              usagers.getCell('B6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                      
+                      
+                              nom?(usagers.getCell('C6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                              prenom?(usagers.getCell('D6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                              fonction?(usagers.getCell('E6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                              direction?(usagers.getCell('F6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                              email?(usagers.getCell('G6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                              envoiCommunication?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                              telephoneMobile?(usagers.getCell('I6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                              telephoneFixe?(usagers.getCell('J6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                              probleme?(usagers.getCell('K6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                      
+                          
+                              
+                              console.log ('a5: ');
+                      
+                                
+                                    
+                              let ligne = 7;
+                      
+                                console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData2);
+                      
+                                      
+                      
+                                this.rechercheBackendData2.forEach(function (rechercheBackendData2) {      
+                                                
+                      
+                                      console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData2);
+                          
+                                      usagers.getCell(ligne,1).value = rechercheBackendData2.famille;
+                                      usagers.getCell(ligne,2).value = rechercheBackendData2.societe;
+                      
+                                      
+                                      const valeur3 = nom?rechercheBackendData2.nomPar:"";
+                                      usagers.getCell(ligne,3).value = valeur3;
+                                      const valeur4 = prenom?rechercheBackendData2.prenomPar:"";
+                                      usagers.getCell(ligne,4).value = valeur4;
+                                      const valeur5 = fonction?rechercheBackendData2.fonctionPar:"";
+                                      usagers.getCell(ligne,5).value = valeur5;
+                                      const valeur6 = direction?rechercheBackendData2.directionPar:"";
+                                      usagers.getCell(ligne,6).value = valeur6;
+                                      const valeur7 = email?rechercheBackendData2.emailPar:"";
+                                      usagers.getCell(ligne,7).value = valeur7;
+                                      const valeur8 = envoiCommunication?rechercheBackendData2.envoiCommunicationPar:"";
+                                      usagers.getCell(ligne,8).value = valeur8;
+                                      const valeur9 = telephoneMobile?rechercheBackendData2.telephoneMobilePar:"";
+                                      usagers.getCell(ligne,9).value = valeur9;
+                                      const valeur10 = telephoneFixe?rechercheBackendData2.telephoneFixePar:"";
+                                      usagers.getCell(ligne,10).value = valeur10;
+                                      const valeur11 = probleme?rechercheBackendData2.problemePar:"";
+                                      usagers.getCell(ligne,11).value = valeur11;
+                      
+                                    
+                      
+                      
+                      
+                                      console.log ('a6: ');             
+                                    
+                                      
+                                                      
+                                      usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                                      usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                      
+                      
+                      
+                                      nom?(usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                      prenom?(usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                      fonction?(usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                      direction?(usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                      email?(usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                      envoiCommunication?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                      telephoneMobile?(usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                      telephoneFixe?(usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                                      probleme?(usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                      
+                                                                      
+                                      ligne ++;
+                          
+                                  });
+                      
+                                    /*Save Excel File*/
+                      
+                                  workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+                                      const blob = new Blob([data], { type: EXCEL_TYPE });
+                                      saveAs(blob, excelFileName + EXCEL_EXTENSION);                   
+                                  });
+                      
+                          })
+                      // }
+                                            
+
+
+
+
+
+
+
 
        this.service.getRechercheContactDsi(famille_T).subscribe((res: any) => {
         this.rechercheBackendData3 = res.data;
@@ -1241,6 +1275,13 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           });
   
        })
+
+
+
+
+
+
+
 
        this.service.getRechercheSuivi(famille_T).subscribe((res: any) => {
         this.rechercheBackendData4 = res.data;

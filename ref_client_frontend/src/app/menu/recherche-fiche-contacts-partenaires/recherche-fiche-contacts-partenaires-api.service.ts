@@ -68,12 +68,14 @@ export class RechercheFicheContactsPartenairesApiService {
 
         return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllEnvoiCommunication`)    
   
-       }
+      }
+
+      
 
 
        // getRecherche
 
-          getRecherche(nom:any,prenom:any,fonction:any,famille:any,direction:any,envoiCommunication:any): Observable<any> {       
+        getRecherche(nom:any,prenom:any,fonction:any,famille:any,direction:any,envoiCommunication:any): Observable<any> {       
 
                 console.log(" nom: " + nom); 
                 console.log(" prenom: " + prenom); 

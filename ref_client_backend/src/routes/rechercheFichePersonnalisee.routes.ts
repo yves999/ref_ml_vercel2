@@ -80,12 +80,20 @@ router.get('/getRecherchePartenaire', (request: Request, response: Response) => 
       });
 
 
+      // getRechercheContactPartenaire
 
       router.get('/getRechercheContactPartenaire', (request: Request, response: Response) => {
 
         console.info(`[get]: getRechercheContactPartenaire`);   
         
         let famille = request.query.famille; 
+
+        let envoiCommunication = request.query.envoiCommunication; 
+
+        console.log("  famille: " +  famille);  
+
+        console.log("  envoiCommunication: " +  envoiCommunication);  
+    
     
            
         let conditionWhere = '';  
@@ -93,6 +101,11 @@ router.get('/getRecherchePartenaire', (request: Request, response: Response) => 
          if (famille != '') {       
                conditionWhere = conditionWhere + " AND famille LIKE \'%" + famille + "\%'"
          }
+
+         if (envoiCommunication != '') {       
+                conditionWhere = conditionWhere + " AND envoiCommunication LIKE \'%" + envoiCommunication+ "\%'"
+         }
+
       
          
          console.log("  conditionWhere: " +  conditionWhere);  
@@ -129,6 +142,7 @@ router.get('/getRecherchePartenaire', (request: Request, response: Response) => 
   
      })
 
+    //  getRechercheContactDsi
      
      router.get('/getRechercheContactDsi', (request: Request, response: Response) => {
 
@@ -174,6 +188,7 @@ router.get('/getRecherchePartenaire', (request: Request, response: Response) => 
     
       })
 
+      // getRechercheSuivi
 
       router.get('/getRechercheSuivi', (request: Request, response: Response) => {
 
@@ -265,6 +280,7 @@ router.get('/getRecherchePartenaire', (request: Request, response: Response) => 
        })
 
 
+      //  getRechercheSuiviActions
          
       router.get('/getRechercheSuiviActions', (request: Request, response: Response) => {
 
@@ -396,7 +412,36 @@ router.get('/getAllType', (request: Request, response: Response) => {
         })
     });
 
+       
+  // getAllEnvoiCommunication
 
+        router.get('/getAllEnvoiCommunication', (request: Request, response: Response) => {
+
+            console.info(`[get]: getAllEnvoiCommunication `);  
+
+            let query = ` SELECT DISTINCT envoiCommunication FROM contactspartenaires where envoiCommunication <> '' and  envoiCommunication <> ' ' order by envoiCommunication`;
+
+              console.log ('query: ', query);  
+
+            database.query(query, (error: QueryError, result: RowDataPacket) => {
+              if (error) {
+                console.error(`[database]: on getting all fields of envoiCommunication of contactspartenaires : ${error}`);
+              }
+              if (result.length == 0) {
+                console.warn(`[database]: on getting all fields of envoiCommunication of contactspartenaires: no data retrieved`);
+              }   
+                console.log('data: ', result)
+
+                response.send({
+                    message: `all fields of envoiCommunication of contactspartenaires ${result} created`,
+                    data: result
+                })    
+            })
+
+        });
+
+
+        // getRechercheSynthese
 
        router.get('/getRechercheSynthese', (request: Request, response: Response) => {
 
@@ -460,6 +505,7 @@ router.get('/getAllType', (request: Request, response: Response) => {
           });
       
        })
+
 
    
 
