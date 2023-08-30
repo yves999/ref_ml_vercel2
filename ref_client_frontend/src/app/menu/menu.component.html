@@ -120,20 +120,20 @@
   </div>
 
   <div class="central-button">
-    <button class="link-button" routerLink="/referentiel">
+    <button class="link-button3" routerLink="/referentiel">
      <h4> Accéder au Référentiel</h4>
     </button>
 
     <br>
     <br>
 
-    <p>
+    <p align = center >
       &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/modification-mot-passe" id="ModificationMotPasse"><b>Modification du mot de passe</b></a>      
     </p>  
 
-    <br>  
+    <!-- <br>   -->
 
-    <p *ngIf="statutBackendData[0].statut === 2">
+    <p align = center *ngIf="statutBackendData[0].statut === 2">
           
       &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/gestion-utilisateurs" id="Gestion"><b>Gestion des utilisateurs</b></a>      
       
@@ -148,98 +148,98 @@
 
 
     <p *ngIf="statutBackendData[0].statut === 1"  >
-          <button class="link-button" routerLink="/recherche-fiche-partenaire">
+          <button class="link-button2" routerLink="/recherche-fiche-partenaire">
             <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Partenaires&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
           </button>
     </p>
   
      <p *ngIf="statutBackendData[0].statut === 2"  >
-          <button class="link-button" routerLink="/recherche-fiche-partenaire">
+          <button class="link-button2" routerLink="/recherche-fiche-partenaire">
             <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Partenaires&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
           </button>
      </p>
 
     <p *ngIf="statutBackendData[0].statut === 1"  >
-        <button class="link-button" routerLink="/recherche-fiche-contacts-partenaires">
+        <button class="link-button2" routerLink="/recherche-fiche-contacts-partenaires">
           <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contacts partenaires&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
         </button>
     </p>
     
     <p *ngIf="statutBackendData[0].statut === 2"  >
-        <button class="link-button" routerLink="/recherche-fiche-contacts-partenaires">
+        <button class="link-button2" routerLink="/recherche-fiche-contacts-partenaires">
           <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contacts partenaires&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
         </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 1"  >
-        <button class="link-button" routerLink="/recherche-fiche-contacts-dsi-dg">
+        <button class="link-button2" routerLink="/recherche-fiche-contacts-dsi-dg">
           <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contacts DSI/DG&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
         </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 2"  >
-      <button class="link-button" routerLink="/recherche-fiche-contacts-dsi-dg">
+      <button class="link-button2" routerLink="/recherche-fiche-contacts-dsi-dg">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contacts DSI/DG&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 1"  >
-      <button class="link-button" routerLink="/recherche-fiche-suivi">
+      <button class="link-button2" routerLink="/recherche-fiche-suivi">
        <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Suivi de la relation partenariale</h4>
       </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 2"  >
-      <button class="link-button" routerLink="/recherche-fiche-suivi">
+      <button class="link-button2" routerLink="/recherche-fiche-suivi">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Suivi de la relation partenariale</h4>
       </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 1"  >
-      <button class="link-button" routerLink="/recherche-fiche-contrats-signes">
+      <button class="link-button2" routerLink="/recherche-fiche-contrats-signes">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contrats signés&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 2"  >
-      <button class="link-button" routerLink="/recherche-fiche-contrats-signes">
+      <button class="link-button2" routerLink="/recherche-fiche-contrats-signes">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Contrats signés&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>
 
 
     <p *ngIf="statutBackendData[0].statut === 1"  >
-      <button class="link-button" routerLink="/recherche-fiche-action">
+      <button class="link-button2" routerLink="/recherche-fiche-action">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Suivi des actions&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 2"  >
-      <button class="link-button" routerLink="/recherche-fiche-action">
+      <button class="link-button2" routerLink="/recherche-fiche-action">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Suivi des actions&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>
      
     <p *ngIf="statutBackendData[0].statut === 1"  >
-      <button class="link-button" routerLink="/recherche-fiche-synthese-services">
+      <button class="link-button2" routerLink="/recherche-fiche-synthese-services">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Synthèse des services&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 2"  >
-      <button class="link-button" routerLink="/recherche-fiche-synthese-services">
+      <button class="link-button2" routerLink="/recherche-fiche-synthese-services">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Synthèse des services&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 1"  >
-      <button class="link-button" routerLink="/recherche-fiche-personnalisee">
+      <button class="link-button2" routerLink="/recherche-fiche-personnalisee">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recherche personnalisée dans le Référentiel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>
 
     <p *ngIf="statutBackendData[0].statut === 2"  >
-      <button class="link-button" routerLink="/recherche-fiche-personnalisee">
+      <button class="link-button2" routerLink="/recherche-fiche-personnalisee">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recherche personnalisée dans le Référentiel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
     </p>

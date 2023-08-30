@@ -52,10 +52,11 @@ h1,h4 {
 }
 
 .link-button {
-  height: 5rem;
+  height: 12rem;
+  width: 20rem;
   font-weight: 600;
   border: .1rem solid grey;
-  border-radius: 1rem;
+  border-radius: 4rem;
   padding: 1rem;
   background: linear-gradient(45deg, white, lightgrey);
 
@@ -64,6 +65,39 @@ h1,h4 {
     background: linear-gradient(-45deg, white, lightgrey);
   }
 }
+
+
+.link-button2 {
+  height: 4rem;
+  width: 20rem;
+  font-weight: 600;
+  border: .1rem solid grey;
+  border-radius: 4rem;
+  padding: 1rem;
+  background: linear-gradient(45deg, white, lightgrey);
+
+  &:hover {
+    cursor: pointer;
+    background: linear-gradient(-45deg, white, lightgrey);
+  }
+}
+
+
+.link-button3 {
+  height: 20rem;
+  width: 40rem;
+  font-weight: 600;
+  border: .1rem solid grey;
+  border-radius: 4rem;
+  padding: 1rem;
+  background: linear-gradient(45deg, white, lightgrey);
+
+  &:hover {
+    cursor: pointer;
+    background: linear-gradient(-45deg, white, lightgrey);
+  }
+}
+
 
 #Gestion {
   color: black;
