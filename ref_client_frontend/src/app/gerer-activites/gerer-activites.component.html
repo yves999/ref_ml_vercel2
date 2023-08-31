@@ -15,10 +15,14 @@
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
   
+  <div>
+      <img align = "right"  id="image" src="assets/image.png" >   
 
-  <a routerLink="/menu" id="pole-emploi-link">
-    <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-  </a> 
+      <a routerLink="/menu" id="pole-emploi-link">
+        <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+      </a> 
+
+  </div>    
 
   <form [formGroup]="activityForm">
 
@@ -34,15 +38,26 @@
 
     <div class=text-center>
 
-       <!-- <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" > -->
-      
-       <h1>Description d'une activité </h1>
-       <hr   width="500px;"   >
-   
-       <!-- <hr   width="500px;"  color="black;"  size="1"> -->
- 
+        
+       <!-- <h1>Description d'une activité </h1>
+       <hr   width="500px;"   > -->
+
        <br>
        <br>
+
+       <table align = "center" border = 0 width= '820'>
+          <tr>
+              <td width= '200' >&nbsp;</td>
+              <td width= '20' align = "right" > <img  id="image5" src="assets/image5.png" ></td>
+              <td  width='460' align = "left"> <h1>Description d'une activité</h1></td>             
+          </tr>
+      </table>
+
+      <hr   width="600px;"   >
+
+
+
+
 
     </div>  
       

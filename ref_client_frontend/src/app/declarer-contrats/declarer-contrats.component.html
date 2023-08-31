@@ -19,9 +19,15 @@
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
 
-  <a routerLink="/menu" id="pole-emploi-link">
-    <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-  </a> 
+  <div>
+
+      <img align = "right"  id="image" src="assets/image.png" >   
+
+      <a routerLink="/menu" id="pole-emploi-link">
+        <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+      </a> 
+
+  </div>     
 
 
 
@@ -31,6 +37,7 @@
 
     <div class=text-center>
        <h1 >Gestion du contenu des fiches 'Clients/Partenaires'</h1>
+       <hr   width="500px;"   >
    </div>
 
 
@@ -167,15 +174,23 @@
 
 
      <BR>
-     <BR>
+     <BR>     
+
+       <table  border = 0 width= '820'>
+            <tr>
+                <td width= '300' >&nbsp;</td>
+                <td width= '60' > <img id="image3" src="assets/image3.png" ></td>
+                <td  width='460'> <h2><U>Description du 'Client/Partenaire'</U></h2></td>
+            </tr>
+       </table>
 
 
-       <table  border = 0 width= '800'>
+        <!-- <table  border = 0 width= '800'>
         <tr>
             <td width= '400' >&nbsp;</td>
             <td  width='300'> <h2><U>Description du 'Client/Partenaire'</U></h2></td>
         </tr>
-       </table>
+       </table> -->
 
 
     <BR>
@@ -197,7 +212,7 @@
     <table  border = 0 width= '1600'>
         <tr>
             <td width= '400' >&nbsp;</td>
-            <td  width='200'> <label><B>Partenaire (*)</B></label></td>
+            <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Partenaire (*)</B></label></td>
             <td  width='200'>  <input type="text" size="100" formControlName="selectedFamille" placeholder="Partenaire (*)" ></td>
         </tr>
         <tr>
@@ -205,7 +220,7 @@
         </tr>
         <tr>
             <td width= '400' >&nbsp;</td>
-            <td  width='200'> <label><B>Intitulé du contrat de service (*)</B></label></td>
+            <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Intitulé du contrat de service (*)</B></label></td>
             <td  width='200'>  <input type="text" size="100" formControlName="selectedIndicateur" placeholder="Intitulé du contrat de service  (*)" ></td>
         </tr>
 
@@ -213,18 +228,25 @@
           <td width= '400' >&nbsp;</td>
         </tr>
 
-        <tr>
+        <tr>         
+          <td width= '400' > <img align = "right" id="image4" src="assets/image4.png">&nbsp;</td>          
+          <td  width='200'> <label ><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation du partenaire</B></label></td>
+          <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationPartenaire"   placeholder="Présentation du partenaire"> </textarea></td>
+        </tr>
+
+
+        <!-- <tr>
           <td width= '400' >&nbsp;</td>
           <td  width='200'> <label ><B>Présentation du partenaire</B></label></td>
           <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationPartenaire"   placeholder="Présentation du partenaire"> </textarea></td>
-        </tr>
+        </tr> -->
 
         <tr>
           <td width= '400' >&nbsp;</td>
         </tr>
         <tr>
           <td width= '400' >&nbsp;</td>
-          <td  width='200'> <label><B>Présentation du contrat de service</B></label></td>
+          <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation du contrat de service</B></label></td>
           <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationContrat"   placeholder="Présentation du contrat de service"> </textarea></td>
         </tr>
    
