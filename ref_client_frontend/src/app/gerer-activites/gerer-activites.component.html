@@ -17,11 +17,9 @@
   
   <div>
       <img align = "right"  id="image" src="assets/image.png" >   
-
       <a routerLink="/menu" id="pole-emploi-link">
         <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
       </a> 
-
   </div>    
 
   <form [formGroup]="activityForm">
@@ -49,7 +47,7 @@
           <tr>
               <td width= '200' >&nbsp;</td>
               <td width= '20' align = "right" > <img  id="image5" src="assets/image5.png" ></td>
-              <td  width='460' align = "left"> <h1>Description d'une activité</h1></td>             
+              <td  width='460' align = "left"> <h1>&nbsp;&nbsp;&nbsp;&nbsp;Description d'une activité</h1></td>             
           </tr>
       </table>
 
@@ -67,7 +65,8 @@
           
     <div class=text-center> 
               
-            <label><B>Choisir une activité (*)</B></label>
+            <label><B>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; 
+                Choisir une activité (*)</B></label>
            
             &nbsp;
             <select formControlName="activitySelect"   id="activitySelect" (change)="getSelectedActivity($event) ">
@@ -89,7 +88,8 @@
 
     <div class=text-center>  
       &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;
-      <label><B>Activité (*)</B></label>
+      <img align = "center" id="image4" src="assets/image4.png">&nbsp;
+      <label><B>&nbsp; &nbsp; &nbsp; &nbsp; Activité (*)</B></label>
            
       &nbsp;
       <input type="text" formControlName="selectedActivity" placeholder="Activité (*)" >

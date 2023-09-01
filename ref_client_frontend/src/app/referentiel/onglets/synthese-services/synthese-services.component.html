@@ -1,12 +1,27 @@
 
-<h1>
+<!-- <h1>
     Synthèse des services
     <b>{{ selectedFamilleName$ | async }}</b>
      -
     <b>{{ selectedSocieteName$ | async }}</b>
-</h1>
+</h1> -->
 
+<br>
 <form [formGroup]="editingSyntheseServicesForm">
+
+  <h1>  
+
+    <img  id="image11" src="assets/image11.png" >
+       &nbsp;&nbsp;    Synthèse des services
+                                                    <b>{{ selectedFamilleName$ | async }}</b>
+                                                    -
+                                                    <b>{{ selectedSocieteName$ | async }}</b>
+  </h1>
+
+
+
+
+
 
     <table mat-table [dataSource]="syntheseServicesData" class="mat-elevation-z8">
           

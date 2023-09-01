@@ -11,17 +11,29 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
   
-    <a routerLink="/menu" id="pole-emploi-link">
-      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-    </a> 
-  
+    <div>
+      <img align = "right"  id="image" src="assets/image.png" >   
+      <a routerLink="/menu" id="pole-emploi-link">
+        <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+      </a> 
+    </div>   
+
+
     <form [formGroup]="utilisateursForm">
   
       <BR>
   
-      <div class=text-center>
+      <!-- <div class=text-center>
          <h1 >Gestion du contenu des usagers</h1>
-      </div>
+      </div> -->
+
+      <table align = "center" border = 0 width= '820'>
+            <tr>
+                <td width= '200' >&nbsp;</td>
+                <td width= '20' align = "right" > <img  id="image7" src="assets/image7.png" ></td>
+                <td  width='460' align = "left"> <h1>&nbsp;&nbsp;&nbsp;&nbsp;Gestion du contenu des usagers</h1></td>             
+            </tr>
+       </table>
   
       <BR>
       <BR>
@@ -90,7 +102,7 @@
         <table  border = 0 width= '1600'>
               <tr>
                   <td width= '600' >&nbsp;</td>
-                  <td  width='200'> <label><B>Nom (*)</B></label></td>
+                  <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nom (*)</B></label></td>
                   <td  width='200'>  <input type="text" size="100" formControlName="selectedNom" placeholder="Nom (*)" ></td>
               </tr>
               <tr>
@@ -98,7 +110,7 @@
               </tr>
               <tr>
                   <td width= '600' >&nbsp;</td>
-                  <td  width='200'> <label><B>Prénom (*)</B></label></td>
+                  <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Prénom (*)</B></label></td>
                   <td  width='200'>  <input type="text" size="100" formControlName="selectedPrenom" placeholder="Prénom (*)" ></td>
               </tr>
               <tr>
@@ -106,23 +118,23 @@
               </tr>
               <tr>
                 <td width= '600' >&nbsp;</td>
-                <td  width='200'> <label><B>Identifiant (*)</B></label></td>
+                <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Identifiant (*)</B></label></td>
                 <td  width='200'>  <input type="text" size="100"  formControlName="selectedIdentifiant"   placeholder="Identifiant (*)"> </td>
               </tr>
-              <tr>
+              <!-- <tr>
                 <td width= '400' >&nbsp;</td>
-              </tr>
+              </tr> -->
                <tr>
-                <td width= '600' >&nbsp;</td>
-                <td  width='200'> <label><B>Mot de passe (*)</B></label></td>
+                <td width= '600'><img align = "right" id="image4" src="assets/image4.png">&nbsp;</td>
+                <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mot de passe (*)</B></label></td>
                 <td  width='200'>  <input type="text" size="100"  formControlName="selectedMotPasse"   placeholder="Mot de passe (*)"> </td>
               </tr>
-              <tr>
+              <!-- <tr>
                 <td width= '400' >&nbsp;</td>
-              </tr>
+              </tr> -->
               <tr>
                 <td width= '600' >&nbsp;</td>
-                <td  width='200'> <label><B>Email (*)</B></label></td>
+                <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Email (*)</B></label></td>
                 <td  width='200'>  <input type="text" size="100"  formControlName="selectedEmail"   placeholder="Email (*)"> </td>
               </tr>
               <tr>
@@ -130,7 +142,7 @@
               </tr>
               <tr>
                 <td width= '600' >&nbsp;</td>
-                <td  width='200'> <label ><B>Fonction </B></label></td>
+                <td  width='200'> <label ><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fonction </B></label></td>
                 <td  width='200'>  <input type="text" size="100"  formControlName="selectedFonction"   placeholder="Fonction"> </td>
               </tr>
               <tr>
@@ -138,7 +150,7 @@
               </tr>
               <tr>
                  <td width= '600' >&nbsp;</td>
-                 <td  width='200'> <label><B>Description de la Fonction</B></label></td>                            
+                 <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description de la Fonction</B></label></td>                            
                  <!-- <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedDescriptionFonction"   placeholder="Description de la Fonction"> </textarea></td> -->
                  <td  width='200'>  <textarea rows = 4 cols= 89  formControlName="selectedDescriptionFonction"   placeholder="Description de la Fonction"> </textarea></td>                              
               </tr>

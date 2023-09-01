@@ -1,9 +1,16 @@
 
 <div class="header-main-container">
 
-    <a routerLink="/menu" id="pole-emploi-link">
+    <!-- <a routerLink="/menu" id="pole-emploi-link">
         <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-    </a>
+    </a> -->
+
+    <div>       
+        <a routerLink="/menu" id="pole-emploi-link">
+          <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+        </a> 
+    </div>    
+  
 
     <!-- style="width:400px;" -->
 
@@ -31,23 +38,34 @@
             
              <button type="submit" class="bouton" (click)="onRecherche()" >OK</button>  
 
-            
-
-
-
-
-
 
         </div>
     
      </form>
 
     <div>
-        <button routerLink="/menu" class="return-bouton">
+        
+        <!-- <img align = "right"  id="image" src="assets/image.png" > -->
+        
+        <button routerLink="/menu" align = "rigt" class="return-bouton">
             <mat-icon>arrow_back</mat-icon>
             Retour au menu
-        </button>
+        </button>       
+        
+        <!-- &nbsp;
+        &nbsp; -->
+       
     </div>
+
+    <div>
+        <!-- <button routerLink="/menu" align = "right" class="return-bouton">
+            <mat-icon>arrow_back</mat-icon>
+            Retour au menu
+        </button>  -->
+        
+        <img align = "right"  id="image" src="assets/image.png" >  
+    </div>
+
 
 
 </div> 

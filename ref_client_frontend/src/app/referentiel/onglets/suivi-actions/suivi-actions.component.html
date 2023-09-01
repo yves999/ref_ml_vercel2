@@ -1,13 +1,23 @@
 
-<h1>
+<!-- <h1>
     Suivi des actions
     <b>{{ selectedFamilleName$ | async }}</b>
     -
     <b>{{ selectedSocieteName$ | async }}</b>
-</h1>
+</h1> -->
  
+<br>
 
  <form [formGroup]="editingSuiviActionsForm">
+
+      <h1>  
+
+        <img  id="image10" src="assets/image10.png" >
+          &nbsp;&nbsp;   Suivi des actions
+                                                        <b>{{ selectedFamilleName$ | async }}</b>
+                                                        -
+                                                        <b>{{ selectedSocieteName$ | async }}</b>
+      </h1>
 
     <table mat-table [dataSource]="suiviActionsData" class="mat-elevation-z8">
   

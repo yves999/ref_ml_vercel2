@@ -1,10 +1,10 @@
 
-<h1>
+<!-- <h1>
    Suivi de la relation partenariale
     <b>{{ selectedFamilleName$ | async }}</b>
      -
     <b>{{ selectedSocieteName$ | async }}</b>
-</h1>
+</h1> -->
 
 
   <!-- export interface SuiviInfomation {
@@ -28,6 +28,21 @@
    <!-- "N° Colibri" Column -->
   
 <form [formGroup]="editingSuiviForm">
+
+  <h1>  
+
+    <img  id="image8" src="assets/image8.png" >
+       &nbsp;&nbsp;   Suivi de la relation partenariale
+                                                    <b>{{ selectedFamilleName$ | async }}</b>
+                                                    -
+                                                    <b>{{ selectedSocieteName$ | async }}</b>
+  </h1>
+
+
+
+
+
+
   <table mat-table [dataSource]="suiviData" class="mat-elevation-z8">
 
 

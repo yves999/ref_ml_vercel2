@@ -1,13 +1,37 @@
 
 
- <h1>
+ <!-- <h1>
   
         Partenaire de
     <b>{{ selectedFamilleName$ | async }}</b>
      -
     <b>{{ selectedSocieteName$ | async }}</b>
- </h1>
+ </h1> -->
+
+ <div class="container">  
+
+
     <form [formGroup]="partenaireForm">
+
+        <table align = "left" border = 0 width= '2000'>
+            <tr>
+                <!-- <td width= '200' >&nbsp;</td> -->
+                <td width= '20' align = "right" > <img  id="image8" src="assets/image8.png" ></td>
+                <td  width='1880' align = "left"> <h1>  
+                                                    Partenaire de
+                                                        <b>{{ selectedFamilleName$ | async }}</b>
+                                                        -
+                                                        <b>{{ selectedSocieteName$ | async }}</b>
+                                                   </h1></td>    
+                <!-- <td width= '200' >&nbsp;</td> 
+                <td width= '200' >&nbsp;</td>                                             -->
+            </tr>
+        </table>
+
+        <br>
+        <br>
+        <br>        
+
         <div *ngIf="statutBackendData[0].statut === 1">                 
             <h3>Présentation du partenaire</h3>
             <textarea 
@@ -120,3 +144,5 @@
         </div>
 
     </form>
+
+</div>

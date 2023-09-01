@@ -10,17 +10,20 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
   
-    <a routerLink="/menu" id="pole-emploi-link">
-      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-    </a> 
-
+    <div>
+        <img align = "right"  id="image" src="assets/image.png" >   
+        <a routerLink="/menu" id="pole-emploi-link">
+          <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+        </a> 
+    </div>    
+  
 
     <form [formGroup]="modificationMotPasseForm">
   
         <BR>
     
         <div class=text-center>
-           <h1 >Modification du mot de passe</h1>
+           <h1 >Modification du mot de passe&nbsp;&nbsp;<img  id="image6" src="assets/image6.png" ></h1>
            <hr   width="500px;"   >        
            <br>
            <br>
@@ -40,7 +43,9 @@
         <table border = 0 align = center >
 
             <tr>
-                <td ><h2>Identifiant :</h2></td>
+                <td ></td>
+                <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    Identifiant :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                 <td ><h2>{{identifiantEdit}}</h2></td>               
             </tr>    
@@ -48,17 +53,23 @@
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
             </tr>
             <tr>
-                <td ><h2>Ancien mot de passe (*) :</h2></td>
+                <td ></td>
+                <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    Ancien mot de passe (*) :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                 <td ><h2><input type="text" size="40" formControlName="selectedAncienMotPasse" placeholder="Ancien mot de passe (*)" ></h2></td>               
             </tr>    
             <tr>
-                <td ><h2>Nouveau mot de passe (*) :</h2></td>
+                <td ><img  id="image2" src="assets/image2.png"></td>
+                <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    Nouveau mot de passe (*) :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                 <td ><h2><input type="text" size="40" formControlName="selectedNouveauMotPasse" placeholder="Nouveau mot de passe (*)" ></h2></td>               
             </tr>    
             <tr>
-                <td ><h2>Confirmation du mot de passe (*) :</h2></td>
+                <td ></td>
+                <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    Confirmation du mot de passe (*) :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                 <td ><h2><input type="text" size="40" formControlName="selectedConfirmationMotPasse" placeholder="Confirmation du mot de passe (*)" ></h2></td>               
             </tr>    
@@ -73,7 +84,7 @@
         <table border = 0 align = right width= '1600'>
             <tr>
               <td width= '1400' >&nbsp;</td>
-              <td width= '200'>  <h4>(*): Champ obligatoire</h4>  </td>
+              <td width= '200'>  <h4><B>(*): Champ obligatoire</B></h4>  </td>
             </tr>    
         </table>
 

@@ -1,12 +1,28 @@
-<h1>
+<!-- <h1>
     Contrats signés avec le client
     <b>{{ selectedFamilleName$ | async }}</b>
     -
     <b>{{ selectedSocieteName$ | async }}</b>
-</h1>
+</h1> -->
  <!-- <table mat-table [dataSource]="suiviData" class="mat-elevation-z8"></table> -->
 
  <form [formGroup]="editingContratSigneClientForm">
+
+
+  <h1>  
+
+    <img  id="image9" src="assets/image9.png" >
+       &nbsp;&nbsp;   Contrats signés avec le client
+                                                    <b>{{ selectedFamilleName$ | async }}</b>
+                                                    -
+                                                    <b>{{ selectedSocieteName$ | async }}</b>
+  </h1>
+
+
+
+
+
+
     <table mat-table [dataSource]="contratSigneClientData" class="mat-elevation-z8">
 
       <ng-container matColumnDef="typeEngagement">

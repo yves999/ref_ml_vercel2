@@ -1,11 +1,25 @@
-<h1>
+   <!-- <h1>
     Contacts DSI/DG de
     <b>{{ selectedFamilleName$ | async }}</b>
      -
     <b>{{ selectedSocieteName$ | async }}</b>
   </h1>
-  
+   -->
+
+
   <form [formGroup]="editingContractForm">
+
+
+    <h1>  
+
+      <img  id="image8" src="assets/image8.png" >
+         &nbsp;&nbsp;   Contacts DSI/DG de
+                                                      <b>{{ selectedFamilleName$ | async }}</b>
+                                                      -
+                                                      <b>{{ selectedSocieteName$ | async }}</b>
+    </h1>
+
+
     <table mat-table [dataSource]="contactsData" class="mat-elevation-z8">
   
       <!-- "Nom" Column -->
