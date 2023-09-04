@@ -1,21 +1,50 @@
 <!-- <mat-tab label="recherche">  -->
                              
 
-  <a routerLink="/menu" id="pole-emploi-link">
+  <!-- <a routerLink="/menu" id="pole-emploi-link">
     <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-  </a>
+  </a> -->
+
+
+  <div>
+      <img align = "right"  id="image" src="assets/image.png" >   
+      <a routerLink="/menu" id="pole-emploi-link">
+        <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+      </a> 
+  </div> 
+
 
  <div class=text-center>
  
-   <h1>Résultats de la recherche des contrats de service à l'aide du mot-clé : <b> {{editRechercheSelected}} </b> </h1>
+   <!-- <h1>Résultats de la recherche des contrats de service à l'aide du mot-clé : <b> {{editRechercheSelected}} </b> </h1> -->
    <!-- <app-table-basic-example></app-table-basic-example>  -->
-   <BR>
+
+
+   <div class=text-center> 
+    <table align = "center" border = 0 width= '1480'>
+         <tr>
+             <td width= '100' >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+             <td width= '80' align = "right" > <img  id="image7" src="assets/image7.png" >&nbsp;&nbsp;&nbsp;&nbsp;</td>
+             <td  width='600' align = "left"> <h1>Résultats de la recherche des contrats de service à l'aide du mot-clé : <b> {{editRechercheSelected}} </b> </h1></td>                                     
+         </tr>
+     </table>
+     <hr   width="900px"   >
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+</div>
+
+
+   <!-- <BR>
    <BR>  
    <BR>
    <BR>  
    <BR>
    <BR>  
-   
+    -->
    
 
    <!-- <app-contact-partenaires></app-contact-partenaires>  -->
@@ -86,6 +115,9 @@
 
 
           <br>
+          <img align = "center" id="image4" src="assets/image4.png">                        
+                        
+          &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;
 
          <button routerLink="/referentiel" class="bouton" >Annuler</button>
 

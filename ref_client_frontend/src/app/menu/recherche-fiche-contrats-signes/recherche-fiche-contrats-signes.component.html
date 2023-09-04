@@ -13,14 +13,36 @@
     </div>
     
   
-    <a routerLink="/menu" id="pole-emploi-link">
-      <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
-    </a> 
+    <div>
+        <img align = "right"  id="image" src="assets/image.png" >   
+        <a routerLink="/menu" id="pole-emploi-link">
+          <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+        </a> 
+    </div>    
   
+
+
     <form [formGroup]="rechercheFicheContratsSignesForm ">
 
 
-        <div class=text-center>     
+        <div class=text-center> 
+            <table align = "center" border = 0 width= '1480'>
+                 <tr>
+                     <td width= '250' >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                     <td width= '80' align = "right" > <img  id="image9" src="assets/image9.png" >&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                     <td  width='600' align = "left"> <h1>Recherche personnalisée des fiches 'Contrats signés'</h1></td>                                     
+                 </tr>
+             </table>
+             <hr   width="700px"   >
+             <br>
+             <br>
+             <br>
+        </div>
+
+
+
+
+        <!-- <div class=text-center>     
 
             <br>
             <br>
@@ -31,7 +53,7 @@
             <br>
             <br>
 
-        </div>    
+        </div>     -->
 
         <div class=text-center>     
             
@@ -108,6 +130,11 @@
         <br>
   
         <div class=text-center> 
+
+            <img align = "center" id="image4" src="assets/image4.png">                        
+                        
+            &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;
+
   
            <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
      
