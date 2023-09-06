@@ -16,6 +16,19 @@ export class PartenairesComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
+
+  contrat: string = " "; 
+  partenaire: string = " "; 
+
+  expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+  destinataire: string = " ";   
+  sujet: string = "Notification";
+  message: string | undefined ;
+  message2: string | undefined ;
+
+
+
+
   Chaine_U: string = "";
 
   I: number = 0;
@@ -93,8 +106,6 @@ export class PartenairesComponent implements OnInit {
     })
 
 
-
-
     
     
     let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(
@@ -108,7 +119,7 @@ export class PartenairesComponent implements OnInit {
 
 
 
-    // console.log ("ngoninit_selectedSocieteId:", selectedSocieteId)
+     
 
     partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
       this.partenaireInformation = partenaireInformation;
@@ -190,9 +201,9 @@ export class PartenairesComponent implements OnInit {
 
  
    
-    this.service.updatePartenaireInfomation(
-      this.partenaireForm.value,
-      this.selectedSocieteId).subscribe(() => { 
+    this.service.updatePartenaireInfomation(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
+
+      
      
         this.partenaireForm.controls['presentationDuClient'].setValue(this.T_presentationDuClient);
        
@@ -209,6 +220,42 @@ export class PartenairesComponent implements OnInit {
         alert ("La fiche 'Client/Partenaire' est modifiée")
 
     })
+  }
+
+  
+
+  onNotification() {
+
+
+    console.log ("this.selectedSocieteId: ", this.selectedSocieteId)
+
+    this.service.getContratPartenaire(this.selectedSocieteId).subscribe((res: any) => { 
+
+       this.contrat = res.data[0].societe;
+       this.partenaire = res.data[0].famille;
+
+       console.log ('this.contrat: ', this.contrat);     
+       console.log ('this.partenaire: ', this.partenaire); 
+
+
+        this.destinataire = "yves.lohier@pole-emploi.fr"
+
+        this.message = "Bonjour,"+ "<BR><BR><BR>"
+                        + "Le contrat "+ this.contrat + " ayant pour partenaire " + this.partenaire
+                        + " a été créé  ou modifié."
+                        +"<BR><BR><BR>"
+                              
+        this.message2 =  "Cordialement, "+ "<BR>"
+                          +"L’équipe Relation Partenaire" 
+
+        this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
+
+
+
+
+
+
+   })
   }
 
 

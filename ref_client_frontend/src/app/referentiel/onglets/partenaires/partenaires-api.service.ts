@@ -65,6 +65,40 @@ export class PartenairesApiService {
     }
 
 
+    
+ //getContratPartenaire
+
+    getContratPartenaire(identifiantCible: any): Observable<any> {
+          
+         console.log ('identifiantCible: ', identifiantCible );
+
+         return this.http.get(`${this.baseURL}/backend/partenaires/getContratPartenaire/${identifiantCible}`);
+
+    }
+
+ // sendMail
+
+ sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
+          
+  console.log ('expediteurCibleSendMail: ', expediteurCible );
+
+  console.log ('destinataireCibleSendMail: ', destinataireCible );
+
+  console.log ('sujetCibleSendMail: ', sujetCible);
+
+  console.log ('messageCibleSendMail: ', messageCible );
+
+  // const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
+
+  const email = {from: expediteurCible, to: destinataireCible, subject: sujetCible, htmlbody: messageCible};
+
+
+
+   // return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
+
+   return this.http.put( this.baseURL + '/backend/identifiants/mail/', email);
+
+}
 
 
 }
