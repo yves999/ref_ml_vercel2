@@ -259,13 +259,10 @@ export class PartenairesComponent implements OnInit {
              this.message2 =  "Cordialement, "+ "<BR>"
                           +"L’équipe Relation Partenaire"           
 
-              for (const item of this.emailBackendData) {
-
-                            console.log ('item: ',item )  
-
-                             this.service.sendMail(this.expediteur,item,this.sujet,this.message + this.message2).subscribe((res: any) => {})             
-              
-                
+              for (const item of res.data) {
+                            console.log ('item: ',item.email )  
+                             this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})           
+                              
               }
         
             })         
