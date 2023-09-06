@@ -251,9 +251,8 @@ export class PartenairesComponent implements OnInit {
         this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
 
 
-
-
-
+        alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
+        "la notification concernée.")
 
    })
   }
