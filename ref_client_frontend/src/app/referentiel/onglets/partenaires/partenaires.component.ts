@@ -21,13 +21,17 @@ export class PartenairesComponent implements OnInit {
   partenaire: string = " "; 
 
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
-  destinataire: string = " ";   
+
+  // destinataire: string = " ";   
+
+  destinataire: string | undefined ; 
+
   sujet: string = "Notification";
   message: string | undefined ;
   message2: string | undefined ;
 
 
-
+  emailBackendData: any[] =[];
 
   Chaine_U: string = "";
 
@@ -236,20 +240,35 @@ export class PartenairesComponent implements OnInit {
 
        console.log ('this.contrat: ', this.contrat);     
        console.log ('this.partenaire: ', this.partenaire); 
+       
+
+       //  getAllEmail()
+
+           this.service.getAllEmail().subscribe((res: any) => {
+               this.emailBackendData = res.data;
+                console.log ('this.emailBackendData: ', this.emailBackendData )        
+
+               // this.destinataire = "yves.lohier@pole-emploi.fr"     
 
 
-        this.destinataire = "yves.lohier@pole-emploi.fr"
-
-        this.message = "Bonjour,"+ "<BR><BR><BR>"
+              this.message = "Bonjour,"+ "<BR><BR><BR>"
                         + "Le contrat "+ this.contrat + " ayant pour partenaire " + this.partenaire
                         + " a été créé  ou modifié."
                         +"<BR><BR><BR>"
                               
-        this.message2 =  "Cordialement, "+ "<BR>"
-                          +"L’équipe Relation Partenaire" 
+             this.message2 =  "Cordialement, "+ "<BR>"
+                          +"L’équipe Relation Partenaire"           
 
-        this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
+              for (const item of this.emailBackendData) {
 
+                            console.log ('item: ',item )  
+
+                             this.service.sendMail(this.expediteur,item,this.sujet,this.message + this.message2).subscribe((res: any) => {})             
+              
+                
+              }
+        
+            })         
 
         alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
         "la notification concernée.")
@@ -267,8 +286,6 @@ export class PartenairesComponent implements OnInit {
     this.J = 0;
 
     this.J = Chaine_T.length;
-
-
 
     while (this.I < (this.J + 1)) {
         if (Chaine_T.substr(this.I, 1) ===  "'") {

@@ -66,7 +66,7 @@ export class PartenairesApiService {
 
 
     
- //getContratPartenaire
+   //getContratPartenaire
 
     getContratPartenaire(identifiantCible: any): Observable<any> {
           
@@ -76,29 +76,43 @@ export class PartenairesApiService {
 
     }
 
- // sendMail
 
- sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
-          
-  console.log ('expediteurCibleSendMail: ', expediteurCible );
+    // getAllEmail()
 
-  console.log ('destinataireCibleSendMail: ', destinataireCible );
+    getAllEmail(): Observable<any> {
+      return this.http.get(`${this.baseURL}/backend/partenaires/getAllEmail`)
+    }
 
-  console.log ('sujetCibleSendMail: ', sujetCible);
+    
 
-  console.log ('messageCibleSendMail: ', messageCible );
+    // sendMail
 
-  // const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
+    sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
+              
+      console.log ('expediteurCibleSendMail: ', expediteurCible );
 
-  const email = {from: expediteurCible, to: destinataireCible, subject: sujetCible, htmlbody: messageCible};
+      console.log ('destinataireCibleSendMail: ', destinataireCible );
+
+      console.log ('sujetCibleSendMail: ', sujetCible);
+
+      console.log ('messageCibleSendMail: ', messageCible );
+
+      // const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
+
+      const email = {from: expediteurCible, to: destinataireCible, subject: sujetCible, htmlbody: messageCible};
+
+      // return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
+
+      return this.http.put( this.baseURL + '/backend/identifiants/mail/', email);
+
+    }
 
 
 
-   // return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
 
-   return this.http.put( this.baseURL + '/backend/identifiants/mail/', email);
+    
 
-}
+
 
 
 }

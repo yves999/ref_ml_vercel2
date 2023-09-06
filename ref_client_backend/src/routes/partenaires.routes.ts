@@ -151,6 +151,41 @@ router.get('/getContratPartenaire/:societeId', (request: Request, response: Resp
                  data: result
                })
    })
+
+
+
+   router.get('/getAllEmail', (request: Request, response: Response) => {
+
+    console.info(`[get]: getAllEmail `);
+  
+      let query = `select DISTINCT email from utilisateurs order by email`;
+  
+       console.log ('query: ', query);
+  
+  
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+          if (error) {
+          console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
+          }
+          if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
+          }
+  
+  
+          console.log('data: ', result)
+  
+          response.send({
+              message: `all fields of utilisateurs ${result} created`,
+              data: result
+          })
+  
+      })
+
+    })    
+
+
+
+
     
 
 });

@@ -35,11 +35,9 @@ export class GestionUtilisateursApiService {
 
     //    getPrenom
 
-     getPrenom(nomCible: any): Observable<any> {
-      
+     getPrenom(nomCible: any): Observable<any> {      
         console.log ('nomCible3: ', nomCible );
          return this.http.get(`${this.baseURL}/backend/utilisateurs/prenom/${nomCible}`);
-
       }
 
       
