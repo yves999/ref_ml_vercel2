@@ -184,6 +184,36 @@ router.get('/getContratPartenaire/:societeId', (request: Request, response: Resp
     })    
 
 
+    //getEmailContactsDsiDg
+
+router.get('/getEmailContactsDsiDg/:societeId', (request: Request, response: Response) => {
+
+  let societeId: string = request.params.societeId;
+
+ // let societeId: number = request.params.societeId;
+
+  console.info(`[get]: getEmailContactsDsiDg ${societeId}`);
+   
+  let query = ` SELECT DISTINCT email FROM indicateurs,contactsdsidg WHERE indicateurId = ${societeId} order by email`;       
+    
+  console.log( 'query: ',query )
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+              if (error) {
+                console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
+              }
+
+              if (result.length == 0) {
+                console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
+              }
+
+              response.send({
+                message: `getEmailContactsDsiDg ${societeId}`,
+                data: result
+              })
+  })
+
+}) 
 
 
     

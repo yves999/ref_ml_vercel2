@@ -70,7 +70,7 @@ export class PartenairesApiService {
 
     getContratPartenaire(identifiantCible: any): Observable<any> {
           
-         console.log ('identifiantCible: ', identifiantCible );
+         console.log ('identifiantCiblegetContratPartenaire: ', identifiantCible );
 
          return this.http.get(`${this.baseURL}/backend/partenaires/getContratPartenaire/${identifiantCible}`);
 
@@ -82,6 +82,20 @@ export class PartenairesApiService {
     getAllEmail(): Observable<any> {
       return this.http.get(`${this.baseURL}/backend/partenaires/getAllEmail`)
     }
+
+     // getEmailContactsDsiDg
+
+     getEmailContactsDsiDg(identifiantCible: any): Observable<any> {
+          
+          console.log ('identifiantCiblegetEmailContactsDsiDg: ', identifiantCible );
+
+          return this.http.get(`${this.baseURL}/backend/partenaires/getEmailContactsDsiDg/${identifiantCible}`);
+
+      }
+
+
+
+
 
     
 

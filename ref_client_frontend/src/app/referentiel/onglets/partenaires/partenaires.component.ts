@@ -32,6 +32,7 @@ export class PartenairesComponent implements OnInit {
 
 
   emailBackendData: any[] =[];
+  emailBackendData2: any[] =[];
 
   Chaine_U: string = "";
 
@@ -93,6 +94,9 @@ export class PartenairesComponent implements OnInit {
     }
 
   ngOnInit(): void {
+
+
+    
 
 
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -242,36 +246,58 @@ export class PartenairesComponent implements OnInit {
        console.log ('this.partenaire: ', this.partenaire); 
        
 
+        // this.destinataire = "yves.lohier@pole-emploi.fr"     
+
+
        //  getAllEmail()
 
            this.service.getAllEmail().subscribe((res: any) => {
                this.emailBackendData = res.data;
-                console.log ('this.emailBackendData: ', this.emailBackendData )        
 
-               // this.destinataire = "yves.lohier@pole-emploi.fr"     
+                console.log ('this.emailBackendData: ', this.emailBackendData )                      
 
+                this.message = "Bonjour,"+ "<BR><BR><BR>"
+                            + "Le contrat "+ this.contrat + " ayant pour partenaire " + this.partenaire
+                            + " a été créé  ou modifié."
+                            +"<BR><BR><BR>"
+                                  
+                this.message2 =  "Cordialement, "+ "<BR>"
+                              +"L’équipe Relation Partenaire"           
 
-              this.message = "Bonjour,"+ "<BR><BR><BR>"
-                        + "Le contrat "+ this.contrat + " ayant pour partenaire " + this.partenaire
-                        + " a été créé  ou modifié."
-                        +"<BR><BR><BR>"
-                              
-             this.message2 =  "Cordialement, "+ "<BR>"
-                          +"L’équipe Relation Partenaire"           
+                  for (const item of this.emailBackendData) {
+                                console.log ('item: ',item.email )  
+                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
+                  }        
+           })             
+           
+         // getEmailContactsDsiDg
 
-              for (const item of res.data) {
-                            console.log ('item: ',item.email )  
-                             this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})           
-                              
-              }
-        
-            })         
+             this.service.getEmailContactsDsiDg(this.selectedSocieteId).subscribe((res: any) => { 
 
-        alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
-        "la notification concernée.")
-        
+                    this.emailBackendData2 = res.data;
 
-   })
+                    console.log ('this.emailBackendData2: ', this.emailBackendData2 )                      
+
+                    this.message = "Bonjour,"+ "<BR><BR><BR>"
+                                + "Le contrat "+ this.contrat + " ayant pour partenaire " + this.partenaire
+                                + " a été créé  ou modifié."
+                                +"<BR><BR><BR>"
+                                      
+                    this.message2 =  "Cordialement, "+ "<BR>"
+                                  +"L’équipe Relation Partenaire"           
+
+                    for (const item2 of this.emailBackendData2) {
+                                    console.log ('item2: ',item2.email )  
+                                    this.service.sendMail(this.expediteur,item2.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
+                     }        
+            })        
+                     
+
+           alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
+              "la notification concernée.")       
+
+    })
+
   }
 
 
