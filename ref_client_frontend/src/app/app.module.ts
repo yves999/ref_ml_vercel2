@@ -49,6 +49,8 @@ import { RechercheFicheSyntheseServicesComponent } from './menu/recherche-fiche-
 import { RechercheFicheActionComponent } from './menu/recherche-fiche-action/recherche-fiche-action.component';
 import { RechercheFichePersonnaliseeComponent } from './menu/recherche-fiche-personnalisee/recherche-fiche-personnalisee.component';
 import { ModificationMotPasseComponent } from './menu/modification-mot-passe/modification-mot-passe.component';
+import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { ManuelComponent } from './menu/manuel/manuel.component';
 
 @NgModule({
   declarations: [
@@ -81,6 +83,8 @@ import { ModificationMotPasseComponent } from './menu/modification-mot-passe/mod
     RechercheFicheActionComponent,
     RechercheFichePersonnaliseeComponent,
     ModificationMotPasseComponent,
+    ManuelComponent,
+   
     
   ],
   imports: [
@@ -98,6 +102,7 @@ import { ModificationMotPasseComponent } from './menu/modification-mot-passe/mod
     MatTableModule,
     ReactiveFormsModule,
     MatSelectModule,
+    PdfViewerModule,
   ],
   providers: [],
   bootstrap: [AppComponent]
