@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuApiService } from './menu-api.service';
+import { ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-menu',
@@ -12,13 +14,16 @@ export class MenuComponent implements OnInit {
 
   identifiantEdit:  any;
 
+
+  pdfSrc: string | undefined;
+
   // statutBackendData: any;
 
 
  
  statutBackendData: any[] =[];
 
-  constructor(private service: MenuApiService) {}
+  constructor(private service: MenuApiService,private route: ActivatedRoute, private router: Router) {}
 
   ngOnInit(): void {
 
@@ -33,7 +38,6 @@ export class MenuComponent implements OnInit {
               console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
 
-
             // this.statutBackendData = res.data[0].statut;
 
             // console.log ('res.data[0].statut: ', (res.data[0].statut));
@@ -43,7 +47,11 @@ export class MenuComponent implements OnInit {
             // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
 
           })
-  
+
+          this.route.url.subscribe(url => {
+               this.pdfSrc = '/assets/Manuel_Ref_Client_Web'  + '.pdf';
+          });
+          
    }
    
 
