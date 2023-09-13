@@ -267,9 +267,7 @@ export class PartenairesComponent implements OnInit {
            this.service.getAllEmail().subscribe((res: any) => {
                this.emailBackendData = res.data;
 
-                console.log ('res.data.email: ', res.data.email )
-
-                console.log ('res.data.rEmail: ', res.data.rEmail )
+                
 
                 console.log ('this.emailBackendData: ', this.emailBackendData )    
                 
@@ -300,7 +298,7 @@ export class PartenairesComponent implements OnInit {
                                 console.log ('item.email: ',item.email )  
                                 console.log ('item.rEmail: ',item.rEmail )  
 
-                              if ( item.rEmail === 2) {
+                              if ( item.rEmail = 2) {
                                 this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
                               }         
                   }        
