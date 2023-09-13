@@ -298,9 +298,14 @@ export class PartenairesComponent implements OnInit {
                                 console.log ('item.email: ',item.email )  
                                 console.log ('item.rEmail: ',item.rEmail )  
 
-                              if ( item.rEmail = 2) {
+                              if ( item.rEmail === 2) {
                                 this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
-                              }         
+                              }  
+                              
+                              
+                              if ( parseInt(item.rEmail,10) === 2) {
+                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
+                              }    
                   }        
            })             
            
