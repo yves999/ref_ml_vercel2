@@ -348,7 +348,7 @@ router.get('/prenomAdministrateur/:id', (req, res) => {
 
     console.log(" prenomCible: "    + prenomCible); 
 
-    console.info(`[get]: Email `);
+    console.info(`[get]: getAdministrateur `);
 
     let qr = `select prenom,statut from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
 
@@ -476,11 +476,12 @@ router.post('/utilisateurCreate', (req, res) => {
     let Fonction = req.body['selectedFonction'];
     let DescriptionFonction = req.body['selectedDescriptionFonction'];
     let Statut = req.body['selectedUtilisateur'];
+    let Abonnement = req.body['selectedAbonnement'];
 
     
    
-    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email,fonction,descriptionFonction,statut) values('${Nom}','${Prenom}',
-                                  '${Identifiant}','${MotPasse}','${Email}','${Fonction}','${DescriptionFonction}','${Statut}')`;
+    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email,fonction,descriptionFonction,statut,rEmail) values('${Nom}','${Prenom}',
+                                  '${Identifiant}','${MotPasse}','${Email}','${Fonction}','${DescriptionFonction}','${Statut}','${Abonnement}')`;
 
 
     
@@ -537,10 +538,12 @@ router.put('/utilisateurUpdate/:id', (req, res) => {
     let newFonction = req.body['selectedFonction'];
     let newDescriptionFonction = req.body['selectedDescriptionFonction'];
     let newStatut = req.body['selectedUtilisateur'];
+    let newAbonnement = req.body['selectedAbonnement'];
 
   
     let qr = `UPDATE utilisateurs SET nom = '${newNom}',prenom = '${newPrenom}',identifiant = '${newIdentifiant}',motDePasse = '${newMotPasse}',       
-                email = '${newEmail}',fonction = '${newFonction}',descriptionFonction = '${newDescriptionFonction}',statut = '${newStatut}'
+                email = '${newEmail}',fonction = '${newFonction}',descriptionFonction = '${newDescriptionFonction}',statut = '${newStatut}',
+                rEmail = '${newAbonnement}'
                   WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
    
       console.log ( 'qr: ' , qr)
@@ -685,6 +688,53 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
     });
 
 });
+
+//getAbonnement
+
+router.get('/prenomAbonnement/:id', (req, res) => {
+   
+   
+    let indicateurId = req.params.id;
+    let i = 0;
+    let nomCible ='';
+    let prenomCible ='';
+
+    while (indicateurId[i] !== ',') {
+        nomCible= nomCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" nomCible: " + nomCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        prenomCible = prenomCible + indicateurId[j];
+    }
+
+    console.log(" prenomCible: "    + prenomCible); 
+
+    console.info(`[get]: getAbonnement `);
+
+    let qr = `select prenom,rEmail from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
+
+     console.log( 'qr: ',qr)
+
+    database.query(qr, (err, result) => {
+
+        if (err) { console.log(err); }
+          
+
+         console.log('data: ', result);
+
+        res.send(
+            {
+                message: 'get Email',
+                data: result
+            }
+        )
+
+    });
+});
+
 
 
    

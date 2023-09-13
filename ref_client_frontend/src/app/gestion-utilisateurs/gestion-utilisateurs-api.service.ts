@@ -105,10 +105,6 @@ getDescriptionFonction(nomCible: any,prenomCible: any): Observable<any> {
 
  }
 
-
-
-
-
 // getAdministrateur
 
 getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
@@ -120,6 +116,21 @@ getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
   return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomAdministrateur/${nomCible},${prenomCible}`);
 
  }
+
+
+// getAbonnement
+
+getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
+      
+  console.log ('nomCible: ', nomCible );
+
+  console.log ('prenomCible: ', prenomCible );
+
+  return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomAbonnement/${nomCible},${prenomCible}`);
+
+ }
+
+
 
 
  // compteurNomPrenom

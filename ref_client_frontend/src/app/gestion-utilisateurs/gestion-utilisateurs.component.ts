@@ -102,7 +102,8 @@ export class GestionUtilisateursComponent implements OnInit {
         'selectedEmail': new FormControl('', Validators.required),
         'selectedFonction': new FormControl('', Validators.required),
         'selectedDescriptionFonction': new FormControl('', Validators.required),
-        'selectedUtilisateur': new FormControl('', Validators.required)
+        'selectedUtilisateur': new FormControl('', Validators.required),
+        'selectedAbonnement': new FormControl('', Validators.required)
       });
 
      constructor(private service: GestionUtilisateursApiService  ) {}
@@ -371,6 +372,13 @@ export class GestionUtilisateursComponent implements OnInit {
                 })
 
 
+                this.service.getAbonnement(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                     this.prenomBackendData2 = res.data;                              
+                    this.utilisateursForm.controls['selectedAbonnement'].setValue(res.data[0].rEmail);                
+                 
+                 })
+
+
       }  
 
 
@@ -393,6 +401,7 @@ export class GestionUtilisateursComponent implements OnInit {
   this.utilisateursForm.controls['selectedFonction'].setValue("");
   this.utilisateursForm.controls['selectedDescriptionFonction'].setValue("");
   this.utilisateursForm.controls['selectedUtilisateur'].setValue("");
+  this.utilisateursForm.controls['selectedAbonnement'].setValue("");
 
   //  this.utilisateursForm.reset();
 
@@ -471,6 +480,11 @@ export class GestionUtilisateursComponent implements OnInit {
               if ((this.utilisateursForm.controls['selectedUtilisateur'].value != 1) && (this.utilisateursForm.controls['selectedUtilisateur'].value != 2))  {
                       alert( " La valeur de la catégorie d'utilisateur n'est ni 1 ni 2.");
                       return;
+              }
+
+              if ((this.utilisateursForm.controls['selectedAbonnement'].value != 1) && (this.utilisateursForm.controls['selectedAbonnement'].value != 2))  {
+                alert( " La valeur de la catégorie d'abonnement n'est ni 1 ni 2.");
+                return;
               }
 
 

@@ -267,7 +267,13 @@ export class PartenairesComponent implements OnInit {
            this.service.getAllEmail().subscribe((res: any) => {
                this.emailBackendData = res.data;
 
-                console.log ('this.emailBackendData: ', this.emailBackendData )                      
+                console.log ('res.data.email: ', res.data.email )
+
+                console.log ('res.data.rEmail: ', res.data.rEmail )
+
+                console.log ('this.emailBackendData: ', this.emailBackendData )    
+                
+                   
 
               
                 this.message = "Bonjour,"+ "<BR><BR><BR>"
@@ -290,8 +296,13 @@ export class PartenairesComponent implements OnInit {
                               + "L’équipe Relation Partenaire"           
 
                   for (const item of this.emailBackendData) {
-                                console.log ('item: ',item.email )  
-                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
+
+                                console.log ('item.email: ',item.email )  
+                                console.log ('item.rEmail: ',item.rEmail )  
+
+                              if ( item.rEmail === 2) {
+                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
+                              }         
                   }        
            })             
            

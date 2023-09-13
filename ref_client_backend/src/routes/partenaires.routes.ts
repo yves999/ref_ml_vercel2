@@ -158,7 +158,7 @@ router.get('/getContratPartenaire/:societeId', (request: Request, response: Resp
 
     console.info(`[get]: getAllEmail `);
   
-      let query = `select DISTINCT email from utilisateurs order by email`;
+      let query = `select DISTINCT email,rEmail from utilisateurs order by email`;
   
        console.log ('query: ', query);
   
