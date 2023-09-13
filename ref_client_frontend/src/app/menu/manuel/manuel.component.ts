@@ -2,9 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 
-
-
-
 @Component({
   selector: 'app-manuel',
   templateUrl: './manuel.component.html',
@@ -23,8 +20,7 @@ export class ManuelComponent implements OnInit {
     this.route.url.subscribe(url => {
       this.pdfSrc = '/assets/Manuel_Ref_Client_Web'  + '.pdf';
     });
-
-      
+     
 
   }
 

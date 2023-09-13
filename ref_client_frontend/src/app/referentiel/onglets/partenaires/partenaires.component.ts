@@ -17,8 +17,12 @@ export class PartenairesComponent implements OnInit {
   Chaine_T2: string = " ";
 
 
-  contrat: string = " "; 
-  partenaire: string = " "; 
+  contrat: string = ""; 
+  partenaire: string = ""; 
+  alertes: string = ""; 
+
+
+ 
 
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
 
@@ -239,12 +243,21 @@ export class PartenairesComponent implements OnInit {
 
     this.service.getContratPartenaire(this.selectedSocieteId).subscribe((res: any) => { 
 
+
+      
        this.contrat = res.data[0].societe;
        this.partenaire = res.data[0].famille;
+       this.alertes = res.data[0].alertes;
 
        console.log ('this.contrat: ', this.contrat);     
        console.log ('this.partenaire: ', this.partenaire); 
+       console.log ('this.alertes: ', this.alertes); 
        
+       if ( this.alertes === "" ||  this.alertes === " " ) {
+            
+            this.alertes = "a été modifié."
+           
+       }
 
         // this.destinataire = "yves.lohier@pole-emploi.fr"     
 
@@ -257,12 +270,23 @@ export class PartenairesComponent implements OnInit {
                 console.log ('this.emailBackendData: ', this.emailBackendData )                      
 
                 this.message = "Bonjour,"+ "<BR><BR><BR>"
-                            + "Le contrat "+ this.contrat + " ayant pour partenaire " + this.partenaire
-                            + " a été créé  ou modifié."
-                            +"<BR><BR><BR>"
+                            + "Le contrat de service "+ this.contrat + "/" + this.partenaire
+                            + " "  +  this.alertes
+                            + "<BR>"
+                            + "Nous vous invitons à vous connecter sur le site " 
+                            + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient.):'
+                            + "pour le consulter."
+                            + "<BR>"
+                            + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués,"  
+                            + "pour consulter cette application, nous vous remercions de nous contacter à pascal.durand@pole-emploi.fr,"
+                            + "nous vous en préciserons les accès."
+                            + "<BR>"
+                            + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse pascal.durand@pole-emploi.fr"
+                            + "<BR><BR><BR>"
+     
                                   
                 this.message2 =  "Cordialement, "+ "<BR>"
-                              +"L’équipe Relation Partenaire"           
+                              + "L’équipe Relation Partenaire"           
 
                   for (const item of this.emailBackendData) {
                                 console.log ('item: ',item.email )  
@@ -276,15 +300,26 @@ export class PartenairesComponent implements OnInit {
 
                     this.emailBackendData2 = res.data;
 
-                    console.log ('this.emailBackendData2: ', this.emailBackendData2 )                      
-
+                    console.log ('this.emailBackendData2: ', this.emailBackendData2 )                     
+                    
                     this.message = "Bonjour,"+ "<BR><BR><BR>"
-                                + "Le contrat "+ this.contrat + " ayant pour partenaire " + this.partenaire
-                                + " a été créé  ou modifié."
-                                +"<BR><BR><BR>"
+                            + "Le contrat de service "+ this.contrat + "/" + this.partenaire
+                            + " "  +  this.alertes
+                            + "<BR>"
+                            + "Nous vous invitons à vous connecter sur le site " 
+                            + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient.):'
+                            + "pour le consulter."
+                            + "<BR>"
+                            + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués,"  
+                            + "pour consulter cette application, nous vous remercions de nous contacter à pascal.durand@pole-emploi.fr,"
+                            + "nous vous en préciserons les accès."
+                            + "<BR>"
+                            + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse pascal.durand@pole-emploi.fr"
+                            + "<BR><BR><BR>"
+
                                       
                     this.message2 =  "Cordialement, "+ "<BR>"
-                                  +"L’équipe Relation Partenaire"           
+                                  + "L’équipe Relation Partenaire"           
 
                     for (const item2 of this.emailBackendData2) {
                                     console.log ('item2: ',item2.email )  

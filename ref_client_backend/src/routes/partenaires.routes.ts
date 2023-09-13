@@ -132,7 +132,7 @@ router.get('/getContratPartenaire/:societeId', (request: Request, response: Resp
 
    console.info(`[get]: getContratPartenaire ${societeId}`);
     
-   let query = ` SELECT famille,societe FROM Indicateurs WHERE id = ${societeId}`;       
+   let query = ` SELECT famille,societe,alertes FROM Indicateurs WHERE id = ${societeId}`;       
      
    console.log( 'query: ',query )
 
