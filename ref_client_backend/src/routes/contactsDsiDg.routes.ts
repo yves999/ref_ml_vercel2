@@ -68,6 +68,7 @@ router.put('/:contactId', (request: Request, response: Response) => {
     fonction = '${request.body['fonction']}',
     direction = '${request.body['direction']}',
     email = '${request.body['email']}',
+    abonnement = '${request.body['abonnement']}',
     telephoneMobile = '${request.body['telephoneMobile']}',
     telephoneFixe = '${request.body['telephoneFixe']}',
     probleme = '${request.body['probleme']}'
@@ -98,6 +99,7 @@ router.post('/', (request: Request, response: Response) => {
         fonction,
         direction,
         email,
+        abonnement,
         telephoneMobile,
         telephoneFixe,
         probleme,
@@ -108,12 +110,13 @@ router.post('/', (request: Request, response: Response) => {
           '${request.body['nom']}',
           '${request.body['prenom']}',
           '${request.body['fonction']}',
-          '${request.body['email']}',
           '${request.body['direction']}',
+          '${request.body['email']}',
+          '${request.body['abonnement']}',          
           '${request.body['telephoneMobile']}',
           '${request.body['telephoneFixe']}',
           '${request.body['probleme']}',
-          ${request.body['indicateurId']}
+           ${request.body['indicateurId']}
         );
   `
 
@@ -144,6 +147,37 @@ router.post('/', (request: Request, response: Response) => {
 
 });
 
+//Abonnement
+
+router.get('/abonnement', (request: Request, response: Response) => {
+
+  console.info(`[get]: abonnement `);
+
+
+  let query = ` SELECT DISTINCT nom FROM communicationdisi order by nom`;
+
+  //  console.log ('query: ', query);
+
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting all fields of communicationdisi  : ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of communicationdisi: no data retrieved`);
+    }
+
+
+    // console.log('data: ', result)
+
+    response.send({
+      message: `all fields of communicationdisi ${result} created`,
+      data: result
+    })
+
+  })
+
+});
 
 
 

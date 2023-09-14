@@ -99,6 +99,7 @@ router.post('/', (request: Request, response: Response) => {
         fonction,
         direction,
         email,
+        envoiCommunication,
         telephoneMobile,
         telephoneFixe,
         probleme,
@@ -111,6 +112,7 @@ router.post('/', (request: Request, response: Response) => {
         '${request.body['fonction']}',
         '${request.body['direction']}',
         '${request.body['email']}',
+        '${request.body['envoiCommunication']}',
         '${request.body['telephoneMobile']}',
         '${request.body['telephoneFixe']}',
         '${request.body['probleme']}',
@@ -145,6 +147,7 @@ router.post('/', (request: Request, response: Response) => {
 
 });
 
+//allFieldsCommunicationDISI
 
 router.get('/allFieldsCommunicationDISI', (request: Request, response: Response) => {
 
@@ -175,6 +178,9 @@ router.get('/allFieldsCommunicationDISI', (request: Request, response: Response)
   })
 
 });
+
+
+
 
 
 

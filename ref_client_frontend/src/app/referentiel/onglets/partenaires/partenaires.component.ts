@@ -338,11 +338,15 @@ export class PartenairesComponent implements OnInit {
                                   + "L’équipe Relation Partenaire"           
 
                     for (const item2 of this.emailBackendData2) {
-                                    console.log ('item2: ',item2.email )  
-                                    this.service.sendMail(this.expediteur,item2.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
-                     }        
-            })        
-                     
+
+                                    console.log ('item2.email: ',item2.email ) 
+                                    console.log ('item2: ',item2.abonnement ) 
+
+                             if ( item2.abonnement === "OUI") {
+                                       this.service.sendMail(this.expediteur,item2.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
+                             }        
+                     }      
+               })      
 
            alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
               "la notification concernée.")       

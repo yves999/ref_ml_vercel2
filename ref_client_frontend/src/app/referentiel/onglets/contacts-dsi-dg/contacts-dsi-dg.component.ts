@@ -34,6 +34,7 @@ T_probleme: string = "";
   I: number = 0;
   J: number = 0;
 
+  activitiesBackendData: any[] =[];  
 
 
 
@@ -67,6 +68,7 @@ T_probleme: string = "";
       "fonction",
       "direction",
       "email",
+      "abonnement",
       "telephoneMobile",
       "telephoneFixe",
       "probleme",
@@ -83,6 +85,7 @@ T_probleme: string = "";
       fonction: "",
       direction: "",
       email: "",
+      abonnement: "",
       telephoneMobile: "",
       telephoneFixe: "",
       probleme: "",
@@ -123,6 +126,13 @@ T_probleme: string = "";
     contactsData$.subscribe((contactsData: ContactPartenaireOfTable[]) => {
       this.contactsData = contactsData;
     });
+
+    this.contactsDsiDgApiService.getAbonnement().subscribe((res: any) => {
+      this.activitiesBackendData = res.data;
+    })
+
+
+
   }
 
   onClickDeleteContact() {
@@ -374,6 +384,7 @@ T_probleme: string = "";
       "fonction": "",
       "direction": "",
       "email": "",
+      "abonnement": "",
       "telephoneMobile": "",
       "telephoneFixe": "",
       "probleme": "",
@@ -399,6 +410,9 @@ T_probleme: string = "";
     return maxContactId;
   }
 
+  getSelectedActivity_3(event:any){
+    this.editingContractForm.controls['abonnement'].setValue(event.target.value);
+  }
 
 
   Apostrophe(Chaine_T: any) {

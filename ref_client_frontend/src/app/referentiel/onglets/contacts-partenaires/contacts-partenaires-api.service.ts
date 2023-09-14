@@ -76,9 +76,9 @@ export class ContactsPartenairesApiService {
     
  getAllDataCommunicationDISI(): Observable<any> {
 
-  return this.http.get(`${this.baseURL}/backend/contactsPartenaires/allFieldsCommunicationDISI`)
+     return this.http.get(`${this.baseURL}/backend/contactsPartenaires/allFieldsCommunicationDISI`)
 
-}
+  }
 
 
 

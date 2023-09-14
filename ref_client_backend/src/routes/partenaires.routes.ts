@@ -194,7 +194,7 @@ router.get('/getEmailContactsDsiDg/:societeId', (request: Request, response: Res
 
   console.info(`[get]: getEmailContactsDsiDg ${societeId}`);
    
-  let query = ` SELECT DISTINCT email FROM indicateurs,contactsdsidg WHERE indicateurId = ${societeId} order by email`;       
+  let query = ` SELECT DISTINCT email,abonnement FROM indicateurs,contactsdsidg WHERE indicateurId = ${societeId} order by email`;       
     
   console.log( 'query: ',query )
 

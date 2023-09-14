@@ -72,5 +72,13 @@ export class ContactsDsiDgApiService {
     }
 
 
+      // getAbonnement
+    
+      getAbonnement(): Observable<any> {
+
+        return this.http.get(`${this.baseURL}/backend/contactsDsiDg/abonnement`)
+
+      }
+
 
 }
