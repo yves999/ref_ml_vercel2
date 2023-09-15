@@ -283,10 +283,10 @@ export class PartenairesComponent implements OnInit {
                       + "pour le consulter."
                       + "<BR>"
                       + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués, "  
-                      + "pour consulter cette application, nous vous remercions de nous contacter à pascal.durand@pole-emploi.fr,"
+                      + "pour consulter cette application, nous vous remercions de nous contacter à ddrcrct.00622@pole-emploi.fr,"
                       + " nous vous en préciserons les accès."
                       + "<BR>"
-                      + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse pascal.durand@pole-emploi.fr"
+                      + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
                       + "<BR><BR><BR>"
      
                                   
@@ -327,10 +327,10 @@ export class PartenairesComponent implements OnInit {
                             + "pour le consulter."
                             + "<BR>"
                             + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués, "  
-                            + "pour consulter cette application, nous vous remercions de nous contacter à pascal.durand@pole-emploi.fr,"
+                            + "pour consulter cette application, nous vous remercions de nous contacter à ddrcrct.00622@pole-emploi.fr,"
                             + " nous vous en préciserons les accès."
                             + "<BR>"
-                            + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse pascal.durand@pole-emploi.fr"
+                            + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
                             + "<BR><BR><BR>"
 
                                       
@@ -340,7 +340,7 @@ export class PartenairesComponent implements OnInit {
                     for (const item2 of this.emailBackendData2) {
 
                                     console.log ('item2.email: ',item2.email ) 
-                                    console.log ('item2: ',item2.abonnement ) 
+                                    console.log ('item2.abonnement: ',item2.abonnement ) 
 
                              if ( item2.abonnement === "OUI") {
                                        this.service.sendMail(this.expediteur,item2.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
