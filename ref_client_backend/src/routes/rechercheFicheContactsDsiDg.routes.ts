@@ -188,7 +188,7 @@ router.get('/getRechercheSociete', (request: Request, response: Response) => {
 
 
 
-   let query = `SELECT nom,prenom,fonction,famille,societe,direction,email,telephoneMobile,telephoneFixe,probleme 
+   let query = `SELECT nom,prenom,fonction,famille,societe,direction,email,abonnement,telephoneMobile,telephoneFixe,probleme 
               FROM indicateurs,contactsdsidg
               WHERE indicateurs.id = contactsdsidg.indicateurId  ` + conditionWhere + `
               ORDER BY famille,societe,nom,prenom `

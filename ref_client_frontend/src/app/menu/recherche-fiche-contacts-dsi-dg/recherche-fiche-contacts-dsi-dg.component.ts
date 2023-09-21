@@ -194,7 +194,8 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
             usagers.getColumn("G").width = 30;
             usagers.getColumn("H").width = 30;
             usagers.getColumn("I").width = 30;
-            usagers.getColumn("J").width = 60;
+            usagers.getColumn("J").width = 30;
+            usagers.getColumn("K").width = 60;
        
        
             usagers.getCell('A1').value = "Nom du partenaire";
@@ -204,9 +205,10 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
             usagers.getCell('E1').value = "Fonction";
             usagers.getCell('F1').value = "Direction";
             usagers.getCell('G1').value = "Adresse e-mail";
-            usagers.getCell('H1').value = "Téléphone mobile";
-            usagers.getCell('I1').value = "Téléphone fixe";
-            usagers.getCell('J1').value = "Commentaire";   
+            usagers.getCell('H1').value = "Notification";
+            usagers.getCell('I1').value = "Téléphone mobile";
+            usagers.getCell('J1').value = "Téléphone fixe";  
+            usagers.getCell('K1').value = "Commentaire";    
        
        
        
@@ -220,6 +222,9 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
               usagers.getCell('H1').font = {bold:true};
               usagers.getCell('I1').font = {bold:true};
               usagers.getCell('J1').font = {bold:true};
+              usagers.getCell('K1').font = {bold:true};
+
+
        
               usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
               usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -231,6 +236,7 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
               usagers.getCell('H1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
               usagers.getCell('I1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
               usagers.getCell('J1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('K1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
        
        
                   let ligne = 2;
@@ -253,9 +259,10 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
                     usagers.getCell(ligne,5).value = rechercheBackendData.fonction;
                     usagers.getCell(ligne,6).value = rechercheBackendData.direction;
                     usagers.getCell(ligne,7).value = rechercheBackendData.email;
-                    usagers.getCell(ligne,8).value = rechercheBackendData.telephoneMobile;
-                    usagers.getCell(ligne,9).value = rechercheBackendData.telephoneFixe;
-                    usagers.getCell(ligne,10).value = rechercheBackendData.probleme;             
+                    usagers.getCell(ligne,8).value = rechercheBackendData.abonnement;
+                    usagers.getCell(ligne,9).value = rechercheBackendData.telephoneMobile;
+                    usagers.getCell(ligne,10).value = rechercheBackendData.telephoneFixe;
+                    usagers.getCell(ligne,11).value = rechercheBackendData.probleme;             
        
        
                     
@@ -269,6 +276,7 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
                     usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                     usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                     usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
        
                     ligne ++;
        

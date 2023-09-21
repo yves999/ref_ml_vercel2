@@ -197,6 +197,7 @@
                                 <li> <input  type="checkbox" formControlName="fonctionDsiSelect" >Fonction</li>
                                 <li> <input  type="checkbox" formControlName="directionDsiSelect" >Direction</li>
                                 <li> <input  type="checkbox" formControlName="emailDsiSelect" >Adresse e-mail</li>
+                                <li> <input  type="checkbox" formControlName="notificationDsiSelect" >Notification</li>
                                 <li> <input  type="checkbox" formControlName="telephoneMobileDsiSelect" >Téléphone mobile</li>
                                 <li> <input  type="checkbox" formControlName="telephoneFixeDsiSelect" >Téléphone fixe</li> 
                                 <li> <input  type="checkbox" formControlName="problemeDsiSelect" >Commentaire</li> 
@@ -453,6 +454,7 @@
                                 <TH  *ngIf="fonctionDsi2 === true">Fonction                                             </TH>
                                 <TH  *ngIf="directionDsi2 === true">Direction                                           </TH>
                                 <TH  *ngIf="emailDsi2 === true">Adresse e-mail                                          </TH>
+                                <TH  *ngIf="notificationDsi2 === true">Notification                                     </TH>
                                 <TH  *ngIf="telephoneMobileDsi2 === true">Téléphone mobile                              </TH>
                                 <TH  *ngIf="telephoneFixeDsi2 === true">Téléphone fixe                                  </TH>                          
                                 <TH  *ngIf="problemeDsi2 === true">Commentaire                                          </TH> 
@@ -475,6 +477,7 @@
                         <TD *ngIf="fonctionDsi2 === true">{{us.fonctionDsi}}                             </TD>
                         <TD *ngIf="directionDsi2 === true">{{us.directionDsi}}                           </TD>
                         <TD *ngIf="emailDsi2 === true">{{us.emailDsi}}                                   </TD>
+                        <TD *ngIf="notificationDsi2 === true">{{us.notificationDsi}}                     </TD>
                         <TD *ngIf="telephoneMobileDsi2 === true">{{us.telephoneMobileDsi}}               </TD>
                         <TD *ngIf="telephoneFixeDsi2 === true">{{us.telephoneFixeDsi}}                   </TD>
                         <TD *ngIf="problemeDsi2 === true">{{us.problemeDsi}}                             </TD>
@@ -502,12 +505,10 @@
     
                       <TR>                 
     
-                                <TH *ngIf="date2 === true || nature2 === true ||
-                                       fonctionDsi2 === true  || directionDsi2 === true ||
-                                       participants2 === true ||  nColibri2 === true || commentaires2 === true">Nom du partenaire</TH>
-                                <TH *ngIf="date2 === true || nature2 === true ||
-                                       fonctionDsi2 === true  || directionDsi2 === true ||
-                                       participants2 === true ||  nColibri2 === true || commentaires2 === true">Contrat de service</TH>
+                                <TH *ngIf="date2 === true || nature2 === true ||                                       
+                                       participants2 === true ||  participantsDSI2 === true || commentaires2 === true ||  nColibri2 === true ">Nom du partenaire</TH>
+                                <TH *ngIf="date2 === true || nature2 === true ||                                      
+                                       participants2 === true ||  participantsDSI2 === true || commentaires2 === true ||  nColibri2 === true ">Contrat de service</TH>
                                 <TH  *ngIf="date2 === true">Date                                                    </TH>
                                 <TH  *ngIf="nature2 === true">Nature                                                </TH>
                                 <TH  *ngIf="participants2 === true">Participant(s)                                  </TH>
@@ -521,11 +522,9 @@
                         <TR *ngFor="let us of rechercheBackendData4">     
                                    
                             <TD *ngIf="date2 === true || nature2 === true ||
-                               fonctionDsi2 === true  || directionDsi2 === true ||
-                               participants2 === true ||  nColibri2 === true || commentaires2 === true">{{us.famille}}</TD>
+                                 participants2 === true || participantsDSI2 === true || commentaires2 === true ||  nColibri2 === true">{{us.famille}}</TD>
                             <TD *ngIf="date2 === true || nature2 === true ||
-                               fonctionDsi2 === true  || directionDsi2 === true ||
-                               participants2 === true ||  nColibri2 === true || commentaires2 === true">{{us.societe}}</TD>               
+                                 participants2 === true || participantsDSI2 === true || commentaires2 === true ||  nColibri2 === true">{{us.societe}}</TD>               
                             <TD *ngIf="date2  === true">{{us.date}}                                  </TD>
                             <TD *ngIf="nature2 === true">{{us.nature}}                               </TD>
                             <TD *ngIf="participants2 === true">{{us.participants}}                   </TD>
@@ -555,11 +554,9 @@
       
                           <TR>                 
                                   <TH *ngIf="typeEngagement2 === true || conclu2 === true ||
-                                       echeance2 === true  || directionDsi2 === true ||
-                                       participants2 === true || echeance2 === true ">Nom du partenaire</TH>
+                                       echeance2 === true  || documentContractuel2 === true ">Nom du partenaire</TH>
                                   <TH *ngIf="typeEngagement2 === true || conclu2 === true ||
-                                       echeance2 === true  || directionDsi2 === true ||
-                                       participants2 === true || echeance2 === true ">Contrat de service</TH>                          
+                                       echeance2 === true  || documentContractuel2 === true ">Contrat de service</TH>                          
                                   <TH  *ngIf="typeEngagement2 === true">Contrat/Convention                      </TH>
                                   <TH  *ngIf="conclu2 === true">Conclu le                                       </TH>
                                   <TH  *ngIf="echeance2 === true">Echéance                                      </TH>
@@ -570,11 +567,9 @@
                           <TR *ngFor="let us of rechercheBackendData5">     
                                      
                              <TD *ngIf="typeEngagement2 === true || conclu2 === true ||
-                                  echeance2 === true  || directionDsi2 === true ||
-                                  participants2 === true || echeance2 === true ">{{us.famille}}</TD>
+                                  echeance2 === true  || documentContractuel2 === true ">{{us.famille}}</TD>
                              <TD *ngIf="typeEngagement2 === true || conclu2 === true ||
-                                  echeance2 === true  || directionDsi2 === true ||
-                                  participants2 === true || echeance2 === true ">{{us.societe}}</TD>                 
+                                  echeance2 === true  || documentContractuel2 === true ">{{us.societe}}</TD>                 
                              <TD *ngIf="typeEngagement2  === true">{{us.typeEngagement}}              </TD>
                              <TD *ngIf="conclu2 === true">{{us.conclu}}                               </TD>
                              <TD *ngIf="echeance2 === true">{{us.echeance}}                           </TD>

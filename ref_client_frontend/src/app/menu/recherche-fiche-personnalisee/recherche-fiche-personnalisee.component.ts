@@ -63,6 +63,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       fonctionDsi2: any;
       directionDsi2: any;
       emailDsi2: any;
+      notificationDsi2: any;
       telephoneMobileDsi2: any;
       telephoneFixeDsi2: any;
       problemeDsi2: any;
@@ -137,6 +138,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         'fonctionDsiSelect': new FormControl('', Validators.required),
         'directionDsiSelect': new FormControl('', Validators.required),
         'emailDsiSelect': new FormControl('', Validators.required),
+        'notificationDsiSelect': new FormControl('', Validators.required),
         'telephoneMobileDsiSelect': new FormControl('', Validators.required),
         'telephoneFixeDsiSelect': new FormControl('', Validators.required),
         'problemeDsiSelect': new FormControl('', Validators.required),
@@ -283,7 +285,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         let directionDsi: boolean = this.rechercheFichePersonnaliseeForm.value.directionDsiSelect;
         this.directionDsi2 = directionDsi;
         let emailDsi: boolean = this.rechercheFichePersonnaliseeForm.value.emailDsiSelect;
-        this.emailDsi2 = emailDsi;       
+        this.emailDsi2 = emailDsi;  
+        let notificationDsi: boolean = this.rechercheFichePersonnaliseeForm.value.notificationDsiSelect;
+        this.notificationDsi2 = notificationDsi;     
         let telephoneMobileDsi: boolean = this.rechercheFichePersonnaliseeForm.value.telephoneMobileDsiSelect;
         this.telephoneMobileDsi2 = telephoneMobileDsi;
         let telephoneFixeDsi: boolean = this.rechercheFichePersonnaliseeForm.value.telephoneFixeDsiSelect;
@@ -540,7 +544,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
     let directionDsi: boolean = this.rechercheFichePersonnaliseeForm.value.directionDsiSelect;
     this.directionDsi2 = directionDsi;
     let emailDsi: boolean = this.rechercheFichePersonnaliseeForm.value.emailDsiSelect;
-    this.emailDsi2 = emailDsi;       
+    this.emailDsi2 = emailDsi;
+    let notificationDsi: boolean = this.rechercheFichePersonnaliseeForm.value.notificationDsiSelect;
+    this.notificationDsi2 = notificationDsi;        
     let telephoneMobileDsi: boolean = this.rechercheFichePersonnaliseeForm.value.telephoneMobileDsiSelect;
     this.telephoneMobileDsi2 = telephoneMobileDsi;
     let telephoneFixeDsi: boolean = this.rechercheFichePersonnaliseeForm.value.telephoneFixeDsiSelect;
@@ -906,13 +912,13 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                               const largeur7 = email?100:0;
                               usagers.getColumn("G").width = largeur7;
                       
-                              const largeur8 = telephoneMobile?100:0;
+                              const largeur8 = envoiCommunication?100:0;
                               usagers.getColumn("H").width = largeur8;
                       
-                              const largeur9 = telephoneFixe?100:0;
+                              const largeur9 = telephoneMobile?100:0;
                               usagers.getColumn("I").width = largeur9;
                       
-                              const largeur10 = probleme?100:0;
+                              const largeur10 = telephoneFixe?100:0;
                               usagers.getColumn("J").width = largeur10;
 
                               const largeur11 = probleme?100:0;
@@ -1101,29 +1107,32 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
    
   
-          const largeur3 = nom?100:0;
+          const largeur3 = nomDsi?100:0;
           usagers.getColumn("C").width = largeur3;
   
-          const largeur4 = prenom?100:0;
+          const largeur4 = prenomDsi?100:0;
           usagers.getColumn("D").width = largeur4;
   
-          const largeur5 = fonction?100:0;
+          const largeur5 = fonctionDsi?100:0;
           usagers.getColumn("E").width = largeur5;
   
-          const largeur6 = direction?100:0;
+          const largeur6 = directionDsi?100:0;
           usagers.getColumn("F").width = largeur6;
   
-          const largeur7 = email?100:0;
+          const largeur7 = emailDsi?100:0;
           usagers.getColumn("G").width = largeur7;
-  
-          const largeur8 = telephoneMobile?100:0;
+
+          const largeur8 = notificationDsi?100:0;
           usagers.getColumn("H").width = largeur8;
   
-          const largeur9 = telephoneFixe?100:0;
+          const largeur9 = telephoneMobileDsi?100:0;
           usagers.getColumn("I").width = largeur9;
   
-          const largeur10 = probleme?100:0;
+          const largeur10 = telephoneFixeDsi?100:0;
           usagers.getColumn("J").width = largeur10;
+  
+          const largeur11 = problemeDsi?100:0;
+          usagers.getColumn("K").width = largeur11;
   
                                  
          
@@ -1136,7 +1145,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
           usagers.getCell('D1').font = {bold:true};
   
-          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contact Partenaire '";
+          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contact DSI/DG'";
           usagers.getCell('A4').font = {bold:true};
   
           usagers.getCell('A6').value = "Nom du partenaire";
@@ -1145,22 +1154,24 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           // Liste des rubriques d'un 'Contact partenaire'	
   
          
-              const nom9 = nom?"Nom":"";
+              const nom9 = nomDsi?"Nom":"";
               usagers.getCell('C6').value = nom9;
-              const nom10 =  prenom?"Prénom":"";
+              const nom10 =  prenomDsi?"Prénom":"";
               usagers.getCell('D6').value = nom10;
-              const nom11 = fonction?"Fonction":"";
+              const nom11 = fonctionDsi?"Fonction":"";
               usagers.getCell('E6').value = nom11;
-              const nom12 = direction?"Direction":"";
+              const nom12 = directionDsi?"Direction":"";
               usagers.getCell('F6').value = nom12;
-              const nom13 = email?"Adresse e-mail":"";
+              const nom13 = emailDsi?"Adresse e-mail":"";
               usagers.getCell('G6').value = nom13;
-              const nom14 = telephoneMobile?"Téléphone mobile":"";
+              const nom14 = notificationDsi?"Notification ":"";
               usagers.getCell('H6').value = nom14;
-              const nom15 = telephoneFixe?"Téléphone fixe":"";
+              const nom15 = telephoneMobileDsi?"Téléphone mobile":"";
               usagers.getCell('I6').value = nom15;
-              const nom16 = probleme?"Commentaire":"";
+              const nom16 = telephoneFixeDsi?"Téléphone fixe":"";
               usagers.getCell('J6').value = nom16;
+              const nom17 = problemeDsi?"Commentaire":"";
+              usagers.getCell('K6').value = nom17;
   
                 
   
@@ -1171,14 +1182,15 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getCell('B6').font = {bold:true};
           
   
-           nom?(usagers.getCell('C6').font = {bold:true}):"";
-           prenom?(usagers.getCell('D6').font = {bold:true}):"";
-           fonction?(usagers.getCell('E6').font = {bold:true}):"";
-           direction?(usagers.getCell('F6').font = {bold:true}):"";
-           email?(usagers.getCell('G6').font = {bold:true}):"";
-           telephoneMobile?(usagers.getCell('H6').font = {bold:true}):"";
-           telephoneFixe?(usagers.getCell('I6').font = {bold:true}):"";
-           probleme?(usagers.getCell('J6').font = {bold:true}):"";
+           nomDsi?(usagers.getCell('C6').font = {bold:true}):"";
+           prenomDsi?(usagers.getCell('D6').font = {bold:true}):"";
+           fonctionDsi?(usagers.getCell('E6').font = {bold:true}):"";
+           directionDsi?(usagers.getCell('F6').font = {bold:true}):"";
+           emailDsi?(usagers.getCell('G6').font = {bold:true}):"";
+           notificationDsi?(usagers.getCell('H6').font = {bold:true}):"";
+           telephoneMobileDsi?(usagers.getCell('I6').font = {bold:true}):"";
+           telephoneFixeDsi?(usagers.getCell('J6').font = {bold:true}):"";
+           problemeDsi?(usagers.getCell('K6').font = {bold:true}):"";
          
           console.log ('a4: ');
   
@@ -1187,14 +1199,15 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getCell('B6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
   
   
-          nom?(usagers.getCell('C6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          prenom?(usagers.getCell('D6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          fonction?(usagers.getCell('E6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          direction?(usagers.getCell('F6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          email?(usagers.getCell('G6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          telephoneMobile?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          telephoneFixe?(usagers.getCell('I6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-          probleme?(usagers.getCell('J6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          nomDsi?(usagers.getCell('C6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          prenomDsi?(usagers.getCell('D6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          fonctionDsi?(usagers.getCell('E6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          directionDsi?(usagers.getCell('F6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          emailDsi?(usagers.getCell('G6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          notificationDsi?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          telephoneMobileDsi?(usagers.getCell('I6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          telephoneFixeDsi?(usagers.getCell('J6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+          problemeDsi?(usagers.getCell('K6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
   
       
           
@@ -1217,22 +1230,24 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                   usagers.getCell(ligne,2).value = rechercheBackendData3.societe;
   
                   
-                  const valeur3 = nom?rechercheBackendData3.nomDsi:"";
+                  const valeur3 = nomDsi?rechercheBackendData3.nomDsi:"";
                   usagers.getCell(ligne,3).value = valeur3;
-                  const valeur4 = prenom?rechercheBackendData3.prenomDsi:"";
+                  const valeur4 = prenomDsi?rechercheBackendData3.prenomDsi:"";
                   usagers.getCell(ligne,4).value = valeur4;
-                  const valeur5 = fonction?rechercheBackendData3.fonctionDsi:"";
+                  const valeur5 = fonctionDsi?rechercheBackendData3.fonctionDsi:"";
                   usagers.getCell(ligne,5).value = valeur5;
-                  const valeur6 = direction?rechercheBackendData3.directionDsi:"";
+                  const valeur6 = directionDsi?rechercheBackendData3.directionDsi:"";
                   usagers.getCell(ligne,6).value = valeur6;
-                  const valeur7 = email?rechercheBackendData3.emailDsi:"";
+                  const valeur7 = emailDsi?rechercheBackendData3.emailDsi:"";
                   usagers.getCell(ligne,7).value = valeur7;
-                  const valeur8 = telephoneMobile?rechercheBackendData3.telephoneMobilePar:"";
+                  const valeur8 = notificationDsi?rechercheBackendData3.notificationDsi:"";
                   usagers.getCell(ligne,8).value = valeur8;
-                  const valeur9 = telephoneFixe?rechercheBackendData3.telephoneFixeDsi:"";
+                  const valeur9 = telephoneMobileDsi?rechercheBackendData3.telephoneMobilePar:"";
                   usagers.getCell(ligne,9).value = valeur9;
-                  const valeur10 = probleme?rechercheBackendData3.problemeDsi:"";
+                  const valeur10 = telephoneFixeDsi?rechercheBackendData3.telephoneFixeDsi:"";
                   usagers.getCell(ligne,10).value = valeur10;
+                  const valeur11 = problemeDsi?rechercheBackendData3.problemeDsi:"";
+                  usagers.getCell(ligne,11).value = valeur11;
   
                  
   
@@ -1247,14 +1262,15 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
   
   
-                  nom?(usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  prenom?(usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  fonction?(usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  direction?(usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  email?(usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  telephoneMobile?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  telephoneFixe?(usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
-                  probleme?(usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  nomDsi?(usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  prenomDsi?(usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  fonctionDsi?(usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  directionDsi?(usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  emailDsi?(usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  notificationDsi?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  telephoneMobileDsi?(usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  telephoneFixeDsi?(usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                  problemeDsi?(usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
   
                         
                    
@@ -1312,22 +1328,22 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
    
   
-          const largeur3 = nom?100:0;
+          const largeur3 = date?100:0;
           usagers.getColumn("C").width = largeur3;
   
-          const largeur4 = prenom?100:0;
+          const largeur4 = nature?100:0;
           usagers.getColumn("D").width = largeur4;
   
-          const largeur5 = fonction?100:0;
+          const largeur5 = participants?100:0;
           usagers.getColumn("E").width = largeur5;
   
-          const largeur6 = direction?100:0;
+          const largeur6 = participantsDSI?100:0;
           usagers.getColumn("F").width = largeur6;
   
-          const largeur7 = email?100:0;
+          const largeur7 = commentaires?100:0;
           usagers.getColumn("G").width = largeur7;
   
-          const largeur8 = telephoneMobile?100:0;
+          const largeur8 = nColibri?100:0;
           usagers.getColumn("H").width = largeur8;
   
         
@@ -1500,16 +1516,16 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
    
   
-          const largeur3 = nom?100:0;
+          const largeur3 = typeEngagement?100:0;
           usagers.getColumn("C").width = largeur3;
   
-          const largeur4 = prenom?100:0;
+          const largeur4 = conclu?100:0;
           usagers.getColumn("D").width = largeur4;
   
-          const largeur5 = fonction?100:0;
+          const largeur5 = echeance?100:0;
           usagers.getColumn("E").width = largeur5;
   
-          const largeur6 = direction?100:0;
+          const largeur6 = documentContractuel?100:0;
           usagers.getColumn("F").width = largeur6;
   
         
@@ -1670,26 +1686,25 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
    
   
-          const largeur3 = nom?100:0;
-          usagers.getColumn("C").width = largeur3;
-  
-          const largeur4 = prenom?100:0;
+          const largeur3 = origine?100:0;
+          usagers.getColumn("C").width = largeur3;  
+          const largeur4 = descriptionPhenomene?100:0;
           usagers.getColumn("D").width = largeur4;  
-          const largeur5 = fonction?100:0;
+          const largeur5 = actionProposee?100:0;
           usagers.getColumn("E").width = largeur5;  
-          const largeur6 = direction?100:0;
+          const largeur6 = responsable?100:0;
           usagers.getColumn("F").width = largeur6;  
-          const largeur7 = email?100:0;
+          const largeur7 = etat?100:0;
           usagers.getColumn("G").width = largeur7;  
-          const largeur8 = telephoneMobile?100:0;
+          const largeur8 = avancement?100:0;
           usagers.getColumn("H").width = largeur8;  
-          const largeur9 = telephoneFixe?100:0;
+          const largeur9 = closLe?100:0;
           usagers.getColumn("I").width = largeur9;  
-          const largeur10 = probleme?100:0;
+          const largeur10 = datePriseAction?100:0;
           usagers.getColumn("J").width = largeur10;
-          const largeur11 = probleme?100:0;
+          const largeur11 = echeanceInitiale?100:0;
           usagers.getColumn("K").width = largeur11;
-          const largeur12 = probleme?100:0;
+          const largeur12 = echeanceActualisee?100:0;
           usagers.getColumn("L").width = largeur12;
   
           
@@ -1883,27 +1898,27 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getColumn("B").width = 60;        
   
    
-          const largeur3 = nom?100:0;
+          const largeur3 = flux?100:0;
           usagers.getColumn("C").width = largeur3;  
-          const largeur4 = prenom?100:0;
+          const largeur4 = descriptionFlux?100:0;
           usagers.getColumn("D").width = largeur4;  
-          const largeur5 = fonction?100:0;
+          const largeur5 = typeEchange?100:0;
           usagers.getColumn("E").width = largeur5;  
-          const largeur6 = direction?100:0;
+          const largeur6 = aPreciser2?100:0;
           usagers.getColumn("F").width = largeur6;  
-          const largeur7 = email?100:0;
+          const largeur7 = frequenceEchange?100:0;
           usagers.getColumn("G").width = largeur7;  
-          const largeur8 = telephoneMobile?100:0;
+          const largeur8 = aPreciser?100:0;
           usagers.getColumn("H").width = largeur8;  
-          const largeur9 = telephoneFixe?100:0;
+          const largeur9 = sensEchange?100:0;
           usagers.getColumn("I").width = largeur9;  
-          const largeur10 = probleme?100:0;
+          const largeur10 = circuitIncident?100:0;
           usagers.getColumn("J").width = largeur10;
-          const largeur11 = probleme?100:0;
+          const largeur11 = aPreciser3?100:0;
           usagers.getColumn("K").width = largeur11;
-          const largeur12 = probleme?100:0;
+          const largeur12 = communicationDISI?100:0;
           usagers.getColumn("L").width = largeur12;
-          const largeur13 = probleme?100:0;
+          const largeur13 = nColibriDISI?100:0;
           usagers.getColumn("M").width = largeur13;
   
           
