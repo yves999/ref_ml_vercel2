@@ -588,6 +588,7 @@ export class GestionUtilisateursComponent implements OnInit {
                this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé parce qu'il existe déjà !";
                 this.onAnnuler();
           }   
+          
        });
 
 
