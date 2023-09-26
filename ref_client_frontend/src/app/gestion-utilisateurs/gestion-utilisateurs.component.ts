@@ -486,6 +486,7 @@ export class GestionUtilisateursComponent implements OnInit {
                 alert( " La valeur de la catégorie d'abonnement n'est ni 1 ni 2.");
                 return;
               }
+              
 
 
                this.Apostrophe(this.utilisateursForm.controls['selectedNom'].value);
