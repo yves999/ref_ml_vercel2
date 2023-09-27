@@ -86,7 +86,11 @@ export class GestionUtilisateursComponent implements OnInit {
 
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
   destinataire: string = " ";   
-  sujet: string = "Vos coordonnées personnelles d'identification du site 'Ref_Client'";
+
+  // sujet: string = "Vos coordonnées personnelles d'identification du site 'Ref_Client'";
+
+  sujet: string = "Accès à l'application Référentiel Partenaires";
+
   message: string | undefined ;
   message2: string | undefined ;
   message3: string | undefined ;
