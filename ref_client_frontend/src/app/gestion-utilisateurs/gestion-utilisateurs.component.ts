@@ -483,7 +483,7 @@ export class GestionUtilisateursComponent implements OnInit {
               }
 
               if ((this.utilisateursForm.controls['selectedAbonnement'].value != 1) && (this.utilisateursForm.controls['selectedAbonnement'].value != 2))  {
-                alert( " La valeur de la catégorie d'abonnement n'est ni 1 ni 2.");
+                alert( " La valeur de la notification n'est ni 1 ni 2.");
                 return;
               }
               
@@ -544,13 +544,54 @@ export class GestionUtilisateursComponent implements OnInit {
                                 // Info ("L'usager " + Utilisateur.Prenom + " " +  Utilisateur.Nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+...
 						// "son mot de passe oublié.")
 						
-                              this.message = "Bonjour,"+ '<BR><BR><BR>'
-                              + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
+                              // this.message = "Bonjour,"+ '<BR><BR><BR>'
+                              // + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
 
                               
-                              this.message2 = 
-                              '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient):'+
-                              "<BR><BR><BR>"
+
+                              this.message = "Bonjour " + prenomCible + " " + nomCible + "," 
+
+                              +  '<BR><BR><BR>'
+
+                              // + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
+
+                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires.'"
+
+                              +  '<BR><BR>'
+
+                              + "    " +   " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
+                              + '<BR><BR>'  
+                              + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>:'
+                            
+                              +   '<BR>'
+                              + "    " +  "    " +   "        -	Nom d'utlisateur : partenaireshabilitations"
+                              +   '<BR>'
+                              + "    " +  "    " +   "        -	Mot de passe : refclient "
+
+                              +  '<BR><BR>'
+
+                              + "    " +  " 2)	Saisir  votre identifiant et mot de  passe :"
+
+                              + '<BR>'
+                              + "    " +  "    " +   "        -	Identifiant : " + identifiant 
+                              + "<BR>"  
+                              + "    " +  "    " +   "        -	Mot de passe : " + motPasse 
+
+                              +  '<BR><BR><BR>'
+
+                              +  "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                              +  '<BR>'
+                              +  "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe.'"
+
+                              + '<BR><BR>'
+                              + "Cordialement, "+ "<BR>" 
+                              + "L’équipe Relation Partenaire" 
+
+
+
+                              // this.message2 = 
+                              // '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient):'+
+                              // "<BR><BR><BR>"
 
 
                               // this.message2 = 
@@ -567,10 +608,10 @@ export class GestionUtilisateursComponent implements OnInit {
 
                               // this.message2 = "<BR><BR><BR>"
 
-                              this.message3 = "- Identifiant : "+ identifiant + "<BR>"  + 
-                                              "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
-                                              "Cordialement, "+ "<BR>" +
-                                              "L’équipe Relation Partenaire" 
+                              // this.message3 = "- Identifiant : "+ identifiant + "<BR>"  + 
+                              //                 "- Mot de passe : "+ motPasse + "<BR><BR>"  + 
+                              //                 "Cordialement, "+ "<BR>" +
+                              //                 "L’équipe Relation Partenaire" 
 
                                 console.log ('this.message + this.message2 + this.message3: ', this.message + this.message2 + this.message3 );
 
@@ -678,6 +719,11 @@ export class GestionUtilisateursComponent implements OnInit {
 
         if ((this.utilisateursForm.controls['selectedUtilisateur'].value != 1) && (this.utilisateursForm.controls['selectedUtilisateur'].value != 2))  {
           alert( " La valeur de la catégorie d'utilisateur n'est ni 1 ni 2.");
+          return;
+        }
+
+        if ((this.utilisateursForm.controls['selectedAbonnement'].value != 1) && (this.utilisateursForm.controls['selectedAbonnement'].value != 2))  {
+          alert( " La valeur de la notification n'est ni 1 ni 2.");
           return;
         }
        
