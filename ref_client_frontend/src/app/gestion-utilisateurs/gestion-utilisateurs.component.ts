@@ -582,6 +582,8 @@ export class GestionUtilisateursComponent implements OnInit {
                               + '<BR>'
                               + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
                               + '<BR><BR>'
+                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à"
+                              + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                               + '<BR><BR><BR>'
                               + "Cordialement,  "
                               + "<BR>" 
