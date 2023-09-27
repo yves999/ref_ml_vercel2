@@ -566,7 +566,7 @@ export class GestionUtilisateursComponent implements OnInit {
                               + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
                               + '<BR><BR>' 
                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
-                              + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>:'
+                              + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>'
                               +   '<BR><BR>'  
                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
                               + "        -	Nom d'utlisateur : partenaireshabilitations"
