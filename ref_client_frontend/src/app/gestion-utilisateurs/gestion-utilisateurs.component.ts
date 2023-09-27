@@ -577,11 +577,11 @@ export class GestionUtilisateursComponent implements OnInit {
                               + "<BR>"  
                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
                               + "         -	Mot de passe : " + motPasse 
-                              +  '<BR><BR><BR>'
-                              +  "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
-                              +  '<BR>'
-                              +  "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
-                              + '<BR><BR>'
+                              + '<BR><BR><BR>'
+                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                              + '<BR>'
+                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                              + '<BR><BR><BR>'
                               + "Cordialement, "
                               + "<BR>" 
                               + "L’équipe Relation Partenaire" 
@@ -613,7 +613,9 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                 console.log ('this.message + this.message2 + this.message3: ', this.message + this.message2 + this.message3 );
 
-                                this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2 + this.message3).subscribe((res: any) => {})
+                                // this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2 + this.message3).subscribe((res: any) => {})
+
+                                this.service.sendMail(this.expediteur,email,this.sujet,this.message ).subscribe((res: any) => {})
                                  
                                  alert ("L'usager " + nomCible + " " + prenomCible + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
                                      "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
