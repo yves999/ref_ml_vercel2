@@ -555,11 +555,15 @@ export class GestionUtilisateursComponent implements OnInit {
 
                               // + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
 
-                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires.'"
+                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
 
                               +  '<BR><BR>'
 
-                              + "    " +   " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
+                              + "L’accès à l'application se fait en 2 temps : "
+
+                              +  '<BR><BR>'
+
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;' +   " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
                               + '<BR><BR>'  
                               + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>:'
                             
@@ -570,7 +574,7 @@ export class GestionUtilisateursComponent implements OnInit {
 
                               +  '<BR><BR>'
 
-                              + "    " +  " 2)	Saisir  votre identifiant et mot de  passe :"
+                              + "     " +  " 2)	Saisir  votre identifiant et mot de  passe :"
 
                               + '<BR>'
                               + "    " +  "    " +   "        -	Identifiant : " + identifiant 
