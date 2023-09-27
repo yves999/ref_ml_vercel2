@@ -94,7 +94,6 @@ export class ModificationMotPasseComponent implements OnInit {
 
               alert( " L'ancien mot de passe " + ancienMotPasse + "  est erroné !");
 
-
               return;           
           }
 
