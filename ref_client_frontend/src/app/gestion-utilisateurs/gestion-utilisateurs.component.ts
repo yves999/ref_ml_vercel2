@@ -563,20 +563,20 @@ export class GestionUtilisateursComponent implements OnInit {
 
                               +  '<BR><BR>'
 
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;' +   " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
                               + '<BR><BR>'  
+
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' +
                               + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>:'
-                            
-                              +   '<BR>'
-                              + "    " +  "    " +   "        -	Nom d'utlisateur : partenaireshabilitations"
-                              +   '<BR>'
-                              + "    " +  "    " +   "        -	Mot de passe : refclient "
-
-                              +  '<BR><BR>'
-
-                              + "     " +  " 2)	Saisir  votre identifiant et mot de  passe :"
-
+                              +   '<BR><BR>'  
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                              + "        -	Nom d'utlisateur : partenaireshabilitations"
                               + '<BR>'
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                              +  "        -	Mot de passe : refclient "
+                              +  '<BR><BR>'
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 2)	Saisir  votre identifiant et mot de  passe :"
+                              +   '<BR><BR>' 
                               + "    " +  "    " +   "        -	Identifiant : " + identifiant 
                               + "<BR>"  
                               + "    " +  "    " +   "        -	Mot de passe : " + motPasse 
@@ -585,7 +585,7 @@ export class GestionUtilisateursComponent implements OnInit {
 
                               +  "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
                               +  '<BR>'
-                              +  "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe.'"
+                              +  "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe."
 
                               + '<BR><BR>'
                               + "Cordialement, "+ "<BR>" 
