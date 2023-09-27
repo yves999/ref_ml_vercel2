@@ -580,13 +580,12 @@ export class GestionUtilisateursComponent implements OnInit {
                               +  '<BR><BR><BR>'
                               +  "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
                               +  '<BR>'
-                              +  "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe."
-
+                              +  "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
                               + '<BR><BR>'
-                              + "Cordialement, "+ "<BR>" 
+                              + "Cordialement, "
+                              + "<BR>" 
                               + "L’équipe Relation Partenaire" 
-
-
+                              + "<BR>" 
 
                               // this.message2 = 
                               // '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient):'+
