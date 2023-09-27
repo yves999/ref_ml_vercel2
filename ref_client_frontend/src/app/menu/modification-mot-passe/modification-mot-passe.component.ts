@@ -92,7 +92,8 @@ export class ModificationMotPasseComponent implements OnInit {
 
               // this.errormsg = " L'ancien mot de passe " + ancienMotPasse + "  est erroné !"; 
 
-              alert( " L'ancien mot de passe " + ancienMotPasse + "  est erroné !");
+              alert( " L'ancien mot de passe " + ancienMotPasse + "  est erroné !!!!!!");
+
 
               return;           
           }

@@ -586,6 +586,14 @@ export class GestionUtilisateursComponent implements OnInit {
                               + "<BR>" 
                               + "L’équipe Relation Partenaire" 
                               + "<BR>" 
+                              + "<BR>" 
+                              
+                             
+
+
+
+
+
 
                               // this.message2 = 
                               // '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient):'+
@@ -628,10 +636,10 @@ export class GestionUtilisateursComponent implements OnInit {
           }
           else {  
                this.errormsg = " L'utilisateur " + nomCible + " " + prenomCible + " " +  " ne peut pas être créé parce qu'il existe déjà !";
-                this.onAnnuler();
+                this.onAnnuler();               
+                
           }   
-          
-          
+                    
        });
 
 
