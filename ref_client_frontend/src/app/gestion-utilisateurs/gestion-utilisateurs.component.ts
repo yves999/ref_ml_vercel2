@@ -556,17 +556,12 @@ export class GestionUtilisateursComponent implements OnInit {
                               // + "Comme promis, voici vos coordonnées personnelles d'identification du site 'Ref_Client'"
 
                               + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
-
                               +  '<BR><BR>'
-
                               + "L’accès à l'application se fait en 2 temps : "
-
                               +  '<BR><BR>'
-
                               + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
-                              + '<BR><BR>'  
-
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' +
+                              + '<BR><BR>' 
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
                               + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>:'
                               +   '<BR><BR>'  
                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
@@ -576,13 +571,13 @@ export class GestionUtilisateursComponent implements OnInit {
                               +  "        -	Mot de passe : refclient "
                               +  '<BR><BR>'
                               + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 2)	Saisir  votre identifiant et mot de  passe :"
-                              +   '<BR><BR>' 
-                              + "    " +  "    " +   "        -	Identifiant : " + identifiant 
+                              +   '<BR><BR>'  
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'                              
+                              + "         -	Identifiant : " + identifiant 
                               + "<BR>"  
-                              + "    " +  "    " +   "        -	Mot de passe : " + motPasse 
-
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                              + "         -	Mot de passe : " + motPasse 
                               +  '<BR><BR><BR>'
-
                               +  "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
                               +  '<BR>'
                               +  "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe."
