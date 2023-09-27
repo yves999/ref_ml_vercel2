@@ -590,6 +590,7 @@ export class GestionUtilisateursComponent implements OnInit {
                 this.onAnnuler();
           }   
           
+          
        });
 
 
