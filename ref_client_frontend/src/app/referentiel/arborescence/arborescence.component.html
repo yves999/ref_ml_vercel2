@@ -1,31 +1,35 @@
-<h2>Sociètés par famille</h2>
+    <body>
+    
+        <h2><B>Sociètés par famille</B></h2>
 
-<mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
-  <!-- n  -->
-  <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
-    <!-- use a disabled button to provide padding for tree leaf -->
-    <!-- This node.id is the specific id of the society -->
-    <!-- TODO: Fix node.id == (selectedSocieteId$ | async) not working -->
-    <button
-      [id]="node.id"
-      mat-icon-button
-      (click)="onClickSociete($event)"
-      [ngClass]="node.id == (selectedSocieteId$ | async)? 'selectedSociete': ''">
-      <i class="fa fa-users"></i>
-    </button>
-    <p class="societeName">{{node.name}}</p>
-  </mat-tree-node>
-  <!-- This is the tree node template for expandable nodes -->
-  <mat-tree-node
-    class="famille-tree-node"
-    *matTreeNodeDef="let node; when: hasChild"
-    matTreeNodePadding>
-    <button mat-icon-button matTreeNodeToggle
-            [attr.aria-label]="'Toggle ' + node.name">
-      <mat-icon class="mat-icon-rtl-mirror">
-        {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
-      </mat-icon>
-    </button>
-    <p class="familleName">{{node.name}}</p>
-  </mat-tree-node>
-</mat-tree>
+          <mat-tree class = "couleurBleuClair" [dataSource]="dataSource" [treeControl]="treeControl">
+            <!-- n  -->
+            <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+              <!-- use a disabled button to provide padding for tree leaf -->
+              <!-- This node.id is the specific id of the society -->
+              <!-- TODO: Fix node.id == (selectedSocieteId$ | async) not working -->
+              <button
+                [id]="node.id"
+                mat-icon-button
+                (click)="onClickSociete($event)"
+                [ngClass]="node.id == (selectedSocieteId$ | async)? 'selectedSociete': ''">
+                <i class="fa fa-users"></i>
+              </button>
+              <p class="societeName"><B>{{node.name}}</B></p>
+            </mat-tree-node>
+            <!-- This is the tree node template for expandable nodes -->
+            <mat-tree-node
+              class="famille-tree-node"
+              *matTreeNodeDef="let node; when: hasChild"
+              matTreeNodePadding>
+              <button mat-icon-button matTreeNodeToggle
+                      [attr.aria-label]="'Toggle ' + node.name">
+                <mat-icon class="mat-icon-rtl-mirror">
+                  {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                </mat-icon>
+              </button>
+              <p class="familleName"><B>{{node.name}}</B></p>
+            </mat-tree-node>
+          </mat-tree>
+
+     </body>       

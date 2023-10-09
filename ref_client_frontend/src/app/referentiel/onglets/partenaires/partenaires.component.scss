@@ -17,10 +17,29 @@
       }
   }
 
-  h2,h3 {
+  // h2,h3 {
+  //   color: #0000FF;
+  //   font-weight :1000;
+  // }
+
+  h2 {
     color: #0000FF;
+    font-weight :1000;
   }
 
-  b {
-    color: #0000FF;
+  h3 {
+    color: black;
+    font-weight :1000;
+  }
+
+  // b {
+  //   color: #0000FF;
+  // }
+
+  body {
+    background-color: lightblue;
+  }
+  
+  .couleurBleuClair {
+    background-color: lightblue;
   }

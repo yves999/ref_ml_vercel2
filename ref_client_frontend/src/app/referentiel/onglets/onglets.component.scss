@@ -1,4 +1,79 @@
 .tab-content {
   margin: 1.5rem;
+ }
+
+
+
+.mat-tab-label {
+  color: blue !important;
+  font-weight: bold !important;
+  font-size: 1000px;
+  
 }
 
+
+.mat-tab-label:active {
+  color: blue !important;
+  font-weight: bold;
+  font-size: 1000px;
+  
+}
+
+.mat-tab-label-content {
+      color: blue !important;
+      font-weight: bold;
+      font-size: 1000px;
+  }
+
+ 
+
+.mat-tab-label:selected {
+
+  color: blue !important;
+  font-weight: bold;
+  font-size: 1000px;
+  
+}
+
+
+
+
+
+
+.mdc-tab--active  { color: blue  !important; font-size: 125% !important; font-weight: bold !important; }
+
+
+
+.mat-mdc-tab-group, .mat-mdc-tab-nav-bar{
+  --mat-tab-header-active-focus-label-text-color: #151414;
+  --mat-tab-header-active-label-text-color : #151414;
+  --mat-tab-header-inactive-label-text-color: rgb(0 0 0 / 60%);
+  --mat-tab-header-inactive-focus-label-text-color: rgb(236 131 218 / 60%);
+  --mat-tab-header-inactive-hover-label-text-color : rgb(236 131 218 / 60%);
+  --mdc-tab-indicator-active-indicator-color: #242022;
+  --mat-tab-header-active-hover-label-text-color: #5052c3;
+  --mat-tab-header-active-ripple-color: #c2185b;
+  --mat-tab-header-inactive-ripple-color: #232222;
+}
+
+
+::ng-deep .mat-tab-labels {
+  min-width: auto !important;
+  div {
+    border: 1px solid #fff;
+    background-color: #404040;
+      &.mat-tab-label-active {
+        // background-color: #3aafa9;
+        background-color: blue;
+        .mat-tab-label-content {
+          border: none;
+          // background-color: #3aafa9;
+          background-color: blue;
+          }
+      }
+      .mat-tab-label-content {
+        border: none;
+        color: #fff !important;
+        }
+    }
+ }

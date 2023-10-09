@@ -29,10 +29,19 @@ button[mat-icon-button] {
   & + .societeName {
     text-decoration: underline;
     font-weight: bold;
-    color: #673AB7;
+    color: #0000FF;
   }
 }
 
 h2 {
   color: #0000FF
 }
+
+body {
+  background-color: lightblue;
+}
+
+.couleurBleuClair {
+  background-color: lightblue;
+}
+
