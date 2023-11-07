@@ -126,7 +126,7 @@ export class RechercheFichePartenaireComponent implements OnInit {
             usagers.getCell('E1').value = "Contraintes";
             usagers.getCell('F1').value = "Contacts priviligiés";
             usagers.getCell('G1').value = "Principale Action";
-            usagers.getCell('H1').value = "Principales alertes";
+            usagers.getCell('H1').value = "Notification";
        
           
             usagers.getCell('A1').font = {bold:true};
