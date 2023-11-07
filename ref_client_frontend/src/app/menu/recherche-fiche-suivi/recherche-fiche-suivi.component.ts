@@ -196,7 +196,7 @@ export class RechercheFicheSuiviComponent implements OnInit {
                    const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
                    const EXCEL_EXTENSION = '.xlsx';
    
-               let excelFileName: string = "FichierContactsPartenaires";
+               let excelFileName: string = "FichierSuivi";
    
                usagers.getColumn("A").width = 60;
                usagers.getColumn("B").width = 60;
@@ -253,9 +253,9 @@ export class RechercheFicheSuiviComponent implements OnInit {
                        usagers.getCell(ligne,3).value = rechercheBackendData.date;
                        usagers.getCell(ligne,4).value = rechercheBackendData.nature;
                        usagers.getCell(ligne,5).value = rechercheBackendData.participants;
-                       usagers.getCell(ligne,6).value = rechercheBackendData.participantsDSI;  
-                       usagers.getCell(ligne,7).value = rechercheBackendData.nColibri;
-                       usagers.getCell(ligne,8).value = rechercheBackendData.commentaires; 
+                       usagers.getCell(ligne,6).value = rechercheBackendData.participantsDSI;                       
+                       usagers.getCell(ligne,7).value = rechercheBackendData.commentaires; 
+                       usagers.getCell(ligne,8).value = rechercheBackendData.nColibri;
                        
                                        
                        usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};

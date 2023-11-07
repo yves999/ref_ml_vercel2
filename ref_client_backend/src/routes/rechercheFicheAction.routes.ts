@@ -149,10 +149,11 @@ router.get('/getRechercheSociete', (request: Request, response: Response) => {
   
    console.log("  conditionWhere: " +  conditionWhere); 
 
-   let query = `SELECT famille,societe,origine,descriptionPhenomene,actionProposee,responsable,etat,avancement,datePriseAction,echeanceInitiale,echeanceActualisee 
-              FROM indicateurs,suiviactions
-              WHERE indicateurs.id = suiviactions.indicateurId  ` + conditionWhere + `
-              ORDER BY famille,societe,origine `
+   let query = `SELECT famille,societe,origine,descriptionPhenomene,actionProposee,responsable,etat,avancement,closLe,
+                 datePriseAction,echeanceInitiale,echeanceActualisee 
+                FROM indicateurs,suiviactions
+                WHERE indicateurs.id = suiviactions.indicateurId  ` + conditionWhere + `
+                ORDER BY famille,societe,origine `
 
 
     console.log( 'query: ',query )

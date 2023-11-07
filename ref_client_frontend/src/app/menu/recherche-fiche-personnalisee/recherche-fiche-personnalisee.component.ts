@@ -929,7 +929,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                               usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
                               usagers.getCell('D1').font = {bold:true};
                       
-                              usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contact Partenaire '";
+                              usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contact Partenaire'";
                               usagers.getCell('A4').font = {bold:true};
                       
                               usagers.getCell('A6').value = "Nom du partenaire";
@@ -1359,7 +1359,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
           usagers.getCell('D1').font = {bold:true};
   
-          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un  'Suivi de la relation partenariale '";
+          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un  'Suivi de la relation partenariale'";
           usagers.getCell('A4').font = {bold:true};
   
           usagers.getCell('A6').value = "Nom du partenaire";
@@ -1543,7 +1543,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
           usagers.getCell('D1').font = {bold:true};
   
-          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contrat signé ''";
+          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contrat signé'";
           usagers.getCell('A4').font = {bold:true};
   
           usagers.getCell('A6').value = "Nom du partenaire";
@@ -1716,7 +1716,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
           usagers.getCell('D1').font = {bold:true};
   
-          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Suivi des actions' '";
+          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Suivi des actions'";
           usagers.getCell('A4').font = {bold:true};
   
           usagers.getCell('A6').value = "Nom du partenaire";
@@ -1930,7 +1930,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
           usagers.getCell('D1').font = {bold:true};
   
-          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'une 'Synthèse des services''";
+          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'une 'Synthèse des services'";
           usagers.getCell('A4').font = {bold:true};
   
           usagers.getCell('A6').value = "Nom du partenaire";
