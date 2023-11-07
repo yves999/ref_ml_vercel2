@@ -758,7 +758,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                             usagers.getCell('F6').value = nom6;
                             const nom7 = principaleAction?"Principale Action":"";
                             usagers.getCell('G6').value = nom7;
-                            const nom8 = principaleAlertes?"Principales alertes":"";
+                            const nom8 = principaleAlertes?"Notification":"";
                             usagers.getCell('H6').value = nom8;
 
                                   
