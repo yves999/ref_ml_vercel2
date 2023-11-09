@@ -73,7 +73,7 @@
 
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-            <label><B>Type d'échanges</B></label>
+            <label><B>Type d'échange</B></label>
            
             &nbsp;
 
@@ -159,21 +159,35 @@
                 
                 <TH>Nom du partenaire                        </TH>
                 <TH>Contrat de service                       </TH>
-                <TH>Service délivré                          </TH>
-                <TH>Type d'échanges                          </TH>                              
-                <TH>Fréquence                                </TH>
-                <TH>Sens des échanges                        </TH>        
+                <TH>Services délivrés                        </TH>
+                <TH>Description du service                   </TH>
+                <TH>Type d'échange                           </TH>  
+                <TH>à préciser                               </TH>                              
+                <TH>Fréquence des échanges                   </TH>
+                <TH>à préciser                               </TH>
+                <TH>Sens des échanges                        </TH>    
+                <TH>Circuit incidents                        </TH>   
+                <TH>à préciser                               </TH> 
+                <TH>Communication DISI                       </TH>  
+                <TH>N° Colibri                                </TH>          
 
               </TR>            
               
               <TR *ngFor="let us of rechercheBackendData">                                    
                                                           
-                      <td>{{us.famille}}</td>
-                      <td>{{us.societe}}</td>
-                      <td>{{us.flux}}</td>
-                      <td>{{us.typeEchange}}</td>
-                      <td>{{us.frequenceEchange}}</td>
-                      <td>{{us.sensEchange}}</td>
+                      <td>{{us.famille}}             </td>
+                      <td>{{us.societe}}             </td>
+                      <td>{{us.flux}}                </td>
+                      <td>{{us.descriptionFlux}}     </td>
+                      <td>{{us.typeEchange}}         </td>
+                      <td>{{us.aPreciser2}}          </td>
+                      <td>{{us.frequenceEchange}}    </td>
+                      <td>{{us.aPreciser}}           </td>
+                      <td>{{us.sensEchange}}         </td>
+                      <td>{{us.circuitIncident}}     </td>
+                      <td>{{us.aPreciser3}}          </td>
+                      <td>{{us.communicationDISI}}   </td>
+                      <td>{{us.nColibri}}            </td>
                                                       
               </TR>     
 

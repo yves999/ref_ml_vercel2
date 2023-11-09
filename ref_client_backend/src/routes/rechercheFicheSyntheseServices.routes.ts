@@ -291,12 +291,23 @@ router.get('/getRechercheSociete/:id', (request: Request, response: Response) =>
   //               WHERE indicateurs.id = syntheseservices.indicateurId  ` + conditionWhere + `
   //               ORDER BY famille,societe,flux `
 
-      let query = `SELECT flux,typeEchange,famille,societe,frequenceEchange,sensEchange 
-      FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId
-      WHERE indicateurs.id = indicateurs.id  ` + conditionWhere + `
-      ORDER BY famille,societe,flux `
+      // let query = `SELECT flux,typeEchange,famille,societe,frequenceEchange,sensEchange 
+      // FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId
+      // WHERE indicateurs.id = indicateurs.id  ` + conditionWhere + `
+      // ORDER BY famille,societe,flux `
 
 
+   
+      let query = `     
+      SELECT DISTINCT
+             indicateurs.famille,indicateurs.societe,
+             syntheseservices.flux,syntheseservices.descriptionFlux,syntheseservices.typeEchange,syntheseservices.aPreciser2, 
+             syntheseservices.frequenceEchange,syntheseservices.aPreciser,syntheseservices.sensEchange,syntheseservices.circuitIncident,
+             syntheseservices.aPreciser3,syntheseservices.communicationDISI,syntheseservices.nColibri                                
+      FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId                                                    
+      WHERE  indicateurs.id = indicateurs.id  ` + conditionWhere + `ORDER BY famille,societe`
+
+      
 
 //    let query = `
 //      SELECT flux,typeEchange,societe,frequenceEchange,sensEchange FROM indicateurs,syntheseservices
