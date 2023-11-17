@@ -127,12 +127,28 @@ router.delete('/:contratSigneClientId', (request: Request, response: Response) =
   UPDATE contratsigneclient
   SET
     typeEngagement = '${request.body['typeEngagement']}',
-    conclu = '${request.body['conclu']}',
-    echeance = '${request.body['echeance']}',
+    conclu = DATE_FORMAT( '${request.body['conclu']}' ,"%d/%m/%Y"),
+    echeance = DATE_FORMAT( '${request.body['echeance']}' ,"%d/%m/%Y"),
     documentContractuel = '${request.body['documentContractuel']}'
   WHERE
     id = ${request.params['contratSigneClientId']};
   `
+
+
+
+
+  // let query = `
+  // UPDATE contratsigneclient
+  // SET
+  //   typeEngagement = '${request.body['typeEngagement']}',
+  //   conclu = '${request.body['conclu']}',
+  //   echeance = '${request.body['echeance']}',
+  //   documentContractuel = '${request.body['documentContractuel']}'
+  // WHERE
+  //   id = ${request.params['contratSigneClientId']};
+  // `
+
+
   console.log(`query: `, query);
 
   database.query(query, (error: QueryError, _: RowDataPacket) => {
@@ -151,24 +167,47 @@ router.post('/', (request: Request, response: Response) => {
 
   console.info(`[post]: contratSigneClient`);
 
-  let query = `
-    INSERT INTO contratsigneclient
-      (
-        typeEngagement,
-        conclu,
-        echeance,
-        documentContractuel,
-        indicateurId
-      )
-    VALUES
-        (
-          '${request.body['typeEngagement']}',
-          '${request.body['conclu']}',
-          '${request.body['echeance']}',
-          '${request.body['documentContractuel']}',
-           ${request.body['indicateurId']}
-        );
-   `
+  // let query = `
+  //   INSERT INTO contratsigneclient
+  //     (
+  //       typeEngagement,
+  //       conclu,
+  //       echeance,
+  //       documentContractuel,
+  //       indicateurId
+  //     )
+  //   VALUES
+  //       (
+  //         '${request.body['typeEngagement']}',
+  //          DATE_FORMAT( '${request.body['conclu']}' ,"%d/%m/%Y"),
+  //          DATE_FORMAT( '${request.body['echeance']}' ,"%d/%m/%Y"),
+  //         '${request.body['documentContractuel']}',
+  //          ${request.body['indicateurId']}
+  //       );
+  //  `
+
+
+ 
+
+
+   let query = `
+   INSERT INTO contratsigneclient
+     (
+       typeEngagement,
+       conclu,
+       echeance,
+       documentContractuel,
+       indicateurId
+     )
+   VALUES
+       (
+         '${request.body['typeEngagement']}',
+         '${request.body['conclu']}',
+         '${request.body['echeance']}',
+         '${request.body['documentContractuel']}',
+          ${request.body['indicateurId']}
+       );
+  `
 
    console.log(`query: `, query);
 
