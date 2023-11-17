@@ -104,7 +104,8 @@
                 <option  selected disabled value="" >Tous</option> 
          
                 <option *ngFor="let nom of rechercheFicheContratsSignesBackendData2" [value]="nom.conclu">{{nom.conclu}}</option>  
-                      
+
+                       
 
             </select>
 
@@ -119,7 +120,8 @@
                 <option  selected disabled value="" >Tous</option> 
          
                 <option *ngFor="let nom of rechercheFicheContratsSignesBackendData3" [value]="nom.echeance">{{nom.echeance}}</option>  
-                      
+
+                     
 
             </select>
 
@@ -174,8 +176,8 @@
                         <td>{{us.famille}}</td>
                         <td>{{us.societe}}</td>
                         <td>{{us.typeEngagement}}</td>
-                        <td>{{us.conclu}}</td>
-                        <td>{{us.echeance}}</td>
+                        <td>{{us.conclu | date: "dd/MM/yyyy"}}</td>
+                        <td>{{us.echeance | date: "dd/MM/yyyy"}}</td>
                         <td>{{us.documentContractuel}}</td>
                                                                       
                </tr>  

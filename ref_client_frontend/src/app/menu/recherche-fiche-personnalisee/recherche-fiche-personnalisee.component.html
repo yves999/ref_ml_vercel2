@@ -571,8 +571,8 @@
                              <TD *ngIf="typeEngagement2 === true || conclu2 === true ||
                                   echeance2 === true  || documentContractuel2 === true ">{{us.societe}}</TD>                 
                              <TD *ngIf="typeEngagement2  === true">{{us.typeEngagement}}              </TD>
-                             <TD *ngIf="conclu2 === true">{{us.conclu}}                               </TD>
-                             <TD *ngIf="echeance2 === true">{{us.echeance}}                           </TD>
+                             <TD *ngIf="conclu2 === true">{{us.conclu | date: "dd/MM/yyyy"}}                               </TD>
+                             <TD *ngIf="echeance2 === true">{{us.echeance | date: "dd/MM/yyyy"}}                           </TD>
                              <TD *ngIf="documentContractuel2 === true">{{us.documentContractuel}}     </TD>                            
                           
           
@@ -641,10 +641,10 @@
                                 <TD *ngIf="responsable2 === true">{{us.responsable}}                    </TD>
                                 <TD *ngIf="etat2  === true">{{us.etat}}                                 </TD>
                                 <TD *ngIf="avancement2 === true">{{us.avancement}}                      </TD>
-                                <TD *ngIf="closLe2 === true">{{us.closLe}}                              </TD>
-                                <TD *ngIf="datePriseAction2 === true">{{us.datePriseAction}}            </TD>
-                                <TD *ngIf="echeanceInitiale2 === true">{{us.echeanceInitiale}}          </TD> 
-                                <TD *ngIf="echeanceActualisee2 === true">{{us.echeanceActualisee}}      </TD>                            
+                                <TD *ngIf="closLe2 === true">{{us.closLe | date: "dd/MM/yyyy"}}                              </TD>
+                                <TD *ngIf="datePriseAction2 === true">{{us.datePriseAction | date: "dd/MM/yyyy"}}            </TD>
+                                <TD *ngIf="echeanceInitiale2 === true">{{us.echeanceInitiale | date: "dd/MM/yyyy"}}          </TD> 
+                                <TD *ngIf="echeanceActualisee2 === true">{{us.echeanceActualisee | date: "dd/MM/yyyy"}}      </TD>                            
             
                             </TR>     
               

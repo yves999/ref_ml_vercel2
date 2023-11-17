@@ -123,30 +123,30 @@ router.delete('/:contratSigneClientId', (request: Request, response: Response) =
 
   console.info(`[put]: contratSigneClient ${contratSigneClientId}`);
 
-  let query = `
-  UPDATE contratsigneclient
-  SET
-    typeEngagement = '${request.body['typeEngagement']}',
-    conclu = DATE_FORMAT( '${request.body['conclu']}' ,"%d/%m/%Y"),
-    echeance = DATE_FORMAT( '${request.body['echeance']}' ,"%d/%m/%Y"),
-    documentContractuel = '${request.body['documentContractuel']}'
-  WHERE
-    id = ${request.params['contratSigneClientId']};
-  `
-
-
-
-
   // let query = `
   // UPDATE contratsigneclient
   // SET
   //   typeEngagement = '${request.body['typeEngagement']}',
-  //   conclu = '${request.body['conclu']}',
-  //   echeance = '${request.body['echeance']}',
+  //   conclu = DATE_FORMAT( '${request.body['conclu']}' ,"%d/%m/%Y"),
+  //   echeance = DATE_FORMAT( '${request.body['echeance']}' ,"%d/%m/%Y"),
   //   documentContractuel = '${request.body['documentContractuel']}'
   // WHERE
   //   id = ${request.params['contratSigneClientId']};
   // `
+
+
+
+
+  let query = `
+  UPDATE contratsigneclient
+  SET
+    typeEngagement = '${request.body['typeEngagement']}',
+    conclu = '${request.body['conclu']}',
+    echeance = '${request.body['echeance']}',
+    documentContractuel = '${request.body['documentContractuel']}'
+  WHERE
+    id = ${request.params['contratSigneClientId']};
+  `
 
 
   console.log(`query: `, query);
