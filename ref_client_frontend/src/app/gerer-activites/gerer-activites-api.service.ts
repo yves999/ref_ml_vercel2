@@ -1,6 +1,6 @@
 
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient,HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { NatureDeLaRencontreInfomation } from '@sharedModels/natureDeLaRencontre.models';
@@ -64,8 +64,27 @@ export class GererActivitesApiService {
       
       //console.log ('ActivityCreate: ', ActivityCreate );
 
-      return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_2/${ActivityCreate}`);
+
+      let  params = new HttpParams()
+                                                    .set('ActivityCreate', ActivityCreate)
+
+      console.log(" params: " + params); 
+                                                   
+
+      return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_2`,{params});
+
     }
+
+
+    // compteurActivityCreate(ActivityCreate: any): Observable<any> {
+      
+    //   //console.log ('ActivityCreate: ', ActivityCreate );
+
+    //   return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_2/${ActivityCreate}`);
+    // }
+
+
+
 
 
     

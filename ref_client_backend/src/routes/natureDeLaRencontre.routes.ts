@@ -41,36 +41,77 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
 
 //  compteur Activity Create 
 
-router.get('/allFieldsNatureDeLaRencontre_2/:ActivityCreate', (req, res) => {
 
 
-  let ActivityCreate = req.params.ActivityCreate;
+router.get('/allFieldsNatureDeLaRencontre_2', (req: Request , res: Response) => {
+
+
+  let ActivityCreate =  req.query.ActivityCreate;
 
   let qr = `SELECT COUNT(*) AS Compteur FROM naturedelarencontre WHERE nom = '${ActivityCreate}'`
   
   console.log( 'qr: ',qr)
 
-  database.query(qr, (err, result) => {
-    
-      if (err) {
-          console.log(err, 'dberr');
-      }
-                 
-      console.log( 'data: ',result)
+      database.query(qr, (err, result) => {
+        
+          if (err) {
+              console.log(err, 'dberr');
+          }
+                    
+          console.log( 'data: ',result)
 
-      // if (result.length > 0) {
-     
-          res.send({
-              messages: 'compteur',
-              data:  result
-      
-          });
-      // }
-     
+          // if (result.length > 0) {
+        
+              res.send({
+                  messages: 'compteur',
+                  data:  result
+          
+              });
+          // }
+        
+
+      });
 
 });
 
 
+
+
+
+
+
+
+
+// router.get('/allFieldsNatureDeLaRencontre_2/:ActivityCreate', (req, res) => {
+
+
+//       let ActivityCreate = req.params.ActivityCreate;
+
+//       let qr = `SELECT COUNT(*) AS Compteur FROM naturedelarencontre WHERE nom = '${ActivityCreate}'`
+      
+//       console.log( 'qr: ',qr)
+
+//           database.query(qr, (err, result) => {
+            
+//               if (err) {
+//                   console.log(err, 'dberr');
+//               }
+                        
+//               console.log( 'data: ',result)
+
+//               // if (result.length > 0) {
+            
+//                   res.send({
+//                       messages: 'compteur',
+//                       data:  result
+              
+//                   });
+//               // }
+            
+
+//           });
+
+//  });
 
 
 
@@ -95,32 +136,32 @@ router.post('/', (request: Request, response: Response) => {
 
    console.log('qr: ',insertQuery)
 
-  database.query(insertQuery, (error: QueryError, result: RowDataPacket) => {
-    if (error) {
-      console.error(`[database]: on posting contact-partenaire error: ${error}`);
-    }
-  });
+      database.query(insertQuery, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on posting contact-partenaire error: ${error}`);
+        }
+      });
 
-  let lastContactIdQuery = `SELECT LAST_INSERT_ID();`
+      let lastContactIdQuery = `SELECT LAST_INSERT_ID();`
 
-  database.query(lastContactIdQuery, (error: QueryError, result: RowDataPacket) => {
-    if (error) {
-      console.error(`[database]: on getting lastContactId error: ${error}`);
-    }
+        database.query(lastContactIdQuery, (error: QueryError, result: RowDataPacket) => {
+          if (error) {
+            console.error(`[database]: on getting lastContactId error: ${error}`);
+          }
 
-    console.log( 'data: ',result)
+          console.log( 'data: ',result)
 
-    // Transform the output
-    //  [ { 'LAST_INSERT_ID()': 56 } ] => {'createdContactId': '56' }
-    // let transformedInfo: NatureDeLaRencontreInfomation = {
-    //   NatureDeLaRencontreId: Number(result[0]['LAST_INSERT_ID()'])
-    // }
+          // Transform the output
+          //  [ { 'LAST_INSERT_ID()': 56 } ] => {'createdContactId': '56' }
+          // let transformedInfo: NatureDeLaRencontreInfomation = {
+          //   NatureDeLaRencontreId: Number(result[0]['LAST_INSERT_ID()'])
+          // }
 
-    response.send({
-      message: `naturedelarencontre ${result} created`,
-      //  data: transformedInfo
-    })
-  });
+          response.send({
+            message: `naturedelarencontre ${result} created`,
+            //  data: transformedInfo
+          })
+        });
 
  });
 
@@ -157,7 +198,7 @@ router.post('/', (request: Request, response: Response) => {
  
   });
 
-});
+
 
 
 // UPDATE Nature_de_la_rencontre data
