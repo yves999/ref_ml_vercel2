@@ -199,6 +199,7 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
                     usagers.getCell(ligne,2).value = rechercheBackendData.societe;
                     usagers.getCell(ligne,3).value = rechercheBackendData.typeEngagement;
                     usagers.getCell(ligne,4).value = rechercheBackendData.conclu;
+                    // usagers.getCell(ligne,4).value = rechercheBackendData.conclu.toLocaleDateString('fr', { day: 'numeric' });
                     usagers.getCell(ligne,5).value = rechercheBackendData.echeance;
                     usagers.getCell(ligne,6).value = rechercheBackendData.documentContractuel;                      
                                     
