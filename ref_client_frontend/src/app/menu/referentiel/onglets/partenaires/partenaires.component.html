@@ -1,0 +1,337 @@
+
+
+ <!-- <h1>
+  
+        Partenaire de
+    <b>{{ selectedFamilleName$ | async }}</b>
+     -
+    <b>{{ selectedSocieteName$ | async }}</b>
+ </h1> -->
+
+ <div class="container">  
+
+
+    <form [formGroup]="partenaireForm">
+
+        <table align = "left" border = 0 width= '2000'>
+            <tr>
+                <!-- <td width= '200' >&nbsp;</td> -->
+                <td width= '20' align = "right" > <img  id="image8" src="assets/image8.png" ></td>
+                <td  width='1880' align = "left"> <h1>  
+                                                        <b>  Partenaire </b>
+                                                        <b style = "color: #0000FF">{{ selectedFamilleName$ | async }}</b>
+                                                        -
+                                                        <b style = "color: #0000FF">{{ selectedSocieteName$ | async }}</b>
+                                                   </h1></td>    
+                <!-- <td width= '200' >&nbsp;</td> 
+                <td width= '200' >&nbsp;</td>                                             -->
+            </tr>
+        </table>
+
+        <br>
+        <br>
+        <br>        
+
+        <table align = "left" border = 0 width= '2000'>
+           <tr>
+                 <td>
+                    <div *ngIf="statutBackendData[0].statut === 1">
+                            <h3 >Présentation du partenaire</h3>
+                            <textarea 
+                                    class="form-control"
+                                    formControlName="presentationDuClient"
+                                    placeholder="Présentation du client" rows=8 cols=120  READONLY> 
+                            </textarea>
+                     </div>     
+                     <div *ngIf="statutBackendData[0].statut === 2">
+                        <h3 >Présentation du partenaire</h3>
+                        <textarea 
+                                class="form-control"
+                                formControlName="presentationDuClient"
+                                placeholder="Présentation du client" rows=8 cols=120  > 
+                        </textarea>
+                      </div>   
+                  </td>
+                  <td>
+                      <div *ngIf="statutBackendData[0].statut === 1">
+                            <h3>Présentation du contrat de service</h3>
+                            <textarea
+                                    class="form-control"
+                                    formControlName="presentationContratService"
+                                    placeholder="Présentation du contrat de service" rows=8 cols=120 READONLY>
+                            </textarea>
+                      </div> 
+                      <div *ngIf="statutBackendData[0].statut === 2">
+                            <h3>Présentation du contrat de service</h3>
+                            <textarea
+                                    class="form-control"
+                                    formControlName="presentationContratService"
+                                    placeholder="Présentation du contrat de service" rows=8 cols=120 >
+                            </textarea>
+                      </div>    
+                            
+                  </td>
+           </tr>
+
+           <tr>
+                <td>
+                        <div *ngIf="statutBackendData[0].statut === 1">
+                                    <h3>Contraintes</h3>
+                                    <textarea
+                                            class="form-control"
+                                            formControlName="contraintes"
+                                            placeholder="Contraintes" rows=8 cols=120 READONLY>
+                                    </textarea>
+                            </div>     
+                            <div *ngIf="statutBackendData[0].statut === 2">
+                                <h3>Contraintes</h3>
+                                   <textarea
+                                        class="form-control"
+                                        formControlName="contraintes"
+                                        placeholder="Contraintes" rows=8 cols=120 >
+                                  </textarea>
+                            </div>   
+                </td>
+                <td>
+                    <div *ngIf="statutBackendData[0].statut === 1">
+                        <h3>Contacts priviligiés</h3>
+                        <textarea
+                                class="form-control"
+                                formControlName="contactsPrivilegies"
+                                placeholder="Contacts priviligiés" rows=8 cols=120 READONLY>
+                        </textarea>
+                    </div> 
+                    <div *ngIf="statutBackendData[0].statut === 2">
+                        <h3>Contacts priviligiés</h3>
+                        <textarea
+                                class="form-control"
+                                formControlName="contactsPrivilegies"
+                                placeholder="Contacts priviligiés" rows=8 cols=120 >
+                        </textarea>
+                    </div>   
+                        
+                </td>
+             </tr>
+
+
+
+             <tr>
+                <td>
+                           <div *ngIf="statutBackendData[0].statut === 1">
+                                    <h3>Principale Action</h3>
+                                    <textarea
+                                            class="form-control"
+                                            formControlName="principaleAction"
+                                            placeholder="Principale Action" rows=8 cols=120 READONLY>
+                                    </textarea>
+                            </div>     
+                            <div *ngIf="statutBackendData[0].statut === 2">
+                                     <h3>Principale Action</h3>
+                                     <textarea
+                                                class="form-control"
+                                                formControlName="principaleAction"
+                                                placeholder="Principale Action" rows=8 cols=120 >
+                                      </textarea>
+                            </div>   
+                </td>
+                <td>
+                    <div *ngIf="statutBackendData[0].statut === 1">
+                        <div *ngIf="statutBackendData[0].statut === 1">  
+                            <h3>Notification</h3>            
+                            <textarea
+                                class="form-control"
+                                formControlName="principalesAlertes"
+                                placeholder="Notification" rows=8 cols=120 READONLY>
+                            </textarea>
+                        </div>
+                    </div> 
+                    <div *ngIf="statutBackendData[0].statut === 2">
+                            <h3>Notification</h3>            
+                            <textarea
+                                class="form-control"
+                                formControlName="principalesAlertes"
+                                placeholder="Notification" rows=8 cols=120 >
+                            </textarea>
+                    </div>   
+                        
+                </td>
+             </tr>
+
+
+         </table>
+
+
+<!-- 
+        <div *ngIf="statutBackendData[0].statut === 1">                 
+            <h3 >Présentation du partenaire</h3>
+            <textarea 
+                class="form-control"
+                formControlName="presentationDuClient"
+                placeholder="Présentation du client" rows=4 cols=120  READONLY> 
+            </textarea>            
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 2">                 
+            <h3>Présentation du partenaire</h3>
+            <textarea 
+                class="form-control"
+                formControlName="presentationDuClient"
+                placeholder="Présentation du client" rows=4 cols=120 > 
+            </textarea>
+            <h3>Présentation du contrat de service</h3>
+            <textarea
+             class="form-control"
+             formControlName="presentationContratService"
+             placeholder="Présentation du contrat de service" rows=4 cols=120 READONLY>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 1">
+            <h3>Présentation du contrat de service</h3>
+            <textarea
+             class="form-control"
+             formControlName="presentationContratService"
+             placeholder="Présentation du contrat de service" rows=4 cols=120 READONLY>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 2">
+            <h3>Présentation du contrat de service</h3>
+            <textarea
+             class="form-control"
+             formControlName="presentationContratService"
+             placeholder="Présentation du contrat de service" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 1">
+            <h3>Contraintes</h3>
+            <textarea
+             class="form-control"
+             formControlName="contraintes"
+             placeholder="Contraintes" rows=4 cols=120 READONLY>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 2">
+            <h3>Contraintes</h3>
+            <textarea
+             class="form-control"
+             formControlName="contraintes"
+             placeholder="Contraintes" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 1">
+            <h3>Contacts priviligiés</h3>
+            <textarea
+             class="form-control"
+             formControlName="contactsPrivilegies"
+             placeholder="Contacts priviligiés" rows=4 cols=120 READONLY>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 2">
+            <h3>Contacts priviligiés</h3>
+            <textarea
+             class="form-control"
+             formControlName="contactsPrivilegies"
+             placeholder="Contacts priviligiés" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 1">
+            <h3>Principale Action</h3>
+            <textarea
+             class="form-control"
+             formControlName="principaleAction"
+             placeholder="Principale Action" rows=4 cols=120 READONLY>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 2">
+            <h3>Principale Action</h3>
+            <textarea
+             class="form-control"
+             formControlName="principaleAction"
+             placeholder="Principale Action" rows=4 cols=120>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 1">  -->
+            <!-- <h3>Principales alertes</h3> -->
+            <!-- <h3>Notification</h3>            
+            <textarea
+             class="form-control"
+             formControlName="principalesAlertes"
+             placeholder="Notification" rows=4 cols=120 READONLY>
+            </textarea>
+        </div>
+        <div *ngIf="statutBackendData[0].statut === 2"> -->
+            <!-- <h3>Principales alertes</h3> -->  
+            <!-- <h3>Notification</h3>
+            <textarea
+             class="form-control"
+             formControlName="principalesAlertes"
+             placeholder="Notification" rows=4 cols=120 >
+            </textarea>
+        </div> -->
+
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <br>
+        <br>
+        <br>
+        <br>
+
+
+
+
+        <div *ngIf="statutBackendData[0].statut === 1" class="text-center" >
+            <button type="submit" class="bouton" (click)="onClickSavePartenaire()">
+                Enregistrer la fiche
+            </button>
+        </div>
+
+        <div *ngIf="statutBackendData[0].statut === 2" class="text-center" >
+          <button type="submit" class="bouton" (click)="onClickSavePartenaire2()">
+              Enregistrer la fiche
+          </button>
+
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+          <button type="submit" class="bouton" (click)="onNotification()">
+            Notification 
+          </button>
+        </div>
+
+    </form>
+
+</div>

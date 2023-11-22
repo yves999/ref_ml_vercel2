@@ -1,0 +1,88 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { ApiResponse } from '@sharedModels/api.models';
+import { ContactPartenaire, CreatedContactPartenaireOutput } from '@sharedModels/contactPartenaire.models';
+import { catchError, map, Observable, throwError } from 'rxjs';
+import { environment } from 'src/environments/environment';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ContactsPartenairesApiService {
+
+  baseURL: string;
+
+  constructor(private http: HttpClient) {
+  
+    let BACKEND_PORT = environment.backendConfiguration.PORT;
+    let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+    // this.baseURL = `/api`;
+
+  }
+
+  getContactsOfSociete(societeId: number): Observable<ContactPartenaire[]> {
+    return this.http.get<ApiResponse<ContactPartenaire[]>>(
+      `${this.baseURL}/backend/contactsPartenaires/contactsOfSociete/${societeId}`
+    )
+      .pipe(
+        map(response => response.data),
+        catchError((error) => {
+          console.error(error);
+          return throwError(() => error);
+        })
+      )
+  }
+
+  deleteContact(contactId: number): Observable<Object>  {
+    return this.http.delete(
+      `${this.baseURL}/backend/contactsPartenaires/${contactId}`
+    )
+  }
+
+  updateContact(contactId: number, updatedContact: ContactPartenaire): Observable<Object> {
+    return this.http.put(
+      `${this.baseURL}/backend/contactsPartenaires/${contactId}`, updatedContact
+    )
+  }
+
+  createContact(newContact: ContactPartenaire): Observable<number> {
+
+    return this.http.post<ApiResponse<CreatedContactPartenaireOutput>>(
+      `${this.baseURL}/backend/contactsPartenaires`, newContact
+    )
+      .pipe(
+        map(response => response.data.createdContactId),
+        catchError((error) => {
+          console.error(error);
+          return throwError(() => error);
+        })
+      )
+  }
+
+
+    //getStatut
+
+    getStatut(identifiant: any): Observable<any> {
+
+      console.log( 'identifiantgetStatut: ',identifiant)
+      
+      return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
+    }
+
+
+    // getAllDataCommunicationDISI
+    
+ getAllDataCommunicationDISI(): Observable<any> {
+
+     return this.http.get(`${this.baseURL}/backend/contactsPartenaires/allFieldsCommunicationDISI`)
+
+  }
+
+
+
+
+
+
+}

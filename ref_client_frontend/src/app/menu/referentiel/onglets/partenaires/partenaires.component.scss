@@ -1,0 +1,45 @@
+
+
+  .bouton {
+      background-color: #0000FF;
+      border:none;
+      color: white;
+      margin: 1rem;
+      font-size: .8rem;
+      height: 30px;
+      width:200px;
+
+      &:hover {
+        background-color: white;
+        color:  #0000FF;
+        cursor: pointer;
+        border: .13rem solid #0000FF;
+      }
+  }
+
+  // h2,h3 {
+  //   color: #0000FF;
+  //   font-weight :1000;
+  // }
+
+  h2 {
+    color: #0000FF;
+    font-weight :1000;
+  }
+
+  h3 {
+    color: black;
+    font-weight :1000;
+  }
+
+  // b {
+  //   color: #0000FF;
+  // }
+
+  body {
+    background-color: lightblue;
+  }
+  
+  .couleurBleuClair {
+    background-color: lightblue;
+  }
