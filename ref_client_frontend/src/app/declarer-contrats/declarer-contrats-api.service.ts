@@ -10,7 +10,7 @@ import { ApiResponse } from '@sharedModels/api.models';
 @Injectable({
   providedIn: 'root'
 })
-export class DeclarerContratsApiService {
+export class identicateursApiService {
 
   service: any;
   baseURL: string;
@@ -31,7 +31,7 @@ export class DeclarerContratsApiService {
     // getAllDataIndicateurFamille
 
     getAllDataIndicateurFamille(): Observable<any> {
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurFamille`)
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurFamille`)
     }
 
 
@@ -42,7 +42,7 @@ export class DeclarerContratsApiService {
   
       console.log ('familleCible4: ', familleCible );
 
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur/${familleCible}`);
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateur/${familleCible}`);
      }
 
 
@@ -52,7 +52,7 @@ export class DeclarerContratsApiService {
       
       //console.log ('indicateurCible: ', indicateurCible );
 
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurPresentation/${indicateurCible}`);
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurPresentation/${indicateurCible}`);
     }
 
 
@@ -62,7 +62,7 @@ export class DeclarerContratsApiService {
         
         // //console.log ('indicateurCible_2: ', indicateurCible );
 
-        return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurInteret/${indicateurCible}`);
+        return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurInteret/${indicateurCible}`);
       }
 
   //  compteur Indicateur Create
@@ -70,7 +70,7 @@ export class DeclarerContratsApiService {
   compteurIndicateurCreate(IndicateurCreate: any): Observable<any> {
     
     //console.log ('IndicateurCreate: ', IndicateurCreate );
-    return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurCompteurCreate/${IndicateurCreate}`);
+    return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurCompteurCreate/${IndicateurCreate}`);
   }
 
 
@@ -78,7 +78,7 @@ export class DeclarerContratsApiService {
 
   createDataIndicateur(data: any): Observable<any> {
 
-    return this.http.post(`${this.baseURL}/backend/declarerContrats/indicateur`, data);
+    return this.http.post(`${this.baseURL}/backend/identicateurs/indicateur`, data);
 
   } 
 
@@ -89,9 +89,9 @@ export class DeclarerContratsApiService {
 
     console.log ('oldSociete: ', oldSociete);
 
-    return this.http.put(`${this.baseURL}/backend/declarerContrats/indicateurUpdate`, data);
+    return this.http.put(`${this.baseURL}/backend/identicateurs/indicateurUpdate`, data);
 
-    // return this.http.put(`${this.baseURL}/backend/declarerContrats/indicateurUpdate/${oldSociete}`, data);
+    // return this.http.put(`${this.baseURL}/backend/identicateurs/indicateurUpdate/${oldSociete}`, data);
 
   }
 
@@ -102,14 +102,14 @@ export class DeclarerContratsApiService {
 
       console.log("idCible_deleteData_Indicateur: ",idCible);
 
-      return this.http.delete(`${this.baseURL}/backend/declarerContrats/indicateur/${idCible}`);
+      return this.http.delete(`${this.baseURL}/backend/identicateurs/indicateur/${idCible}`);
 
    }
     
 
     // deleteData_Indicateur( societe: any): Observable<any> {
 
-    //   return this.http.delete(`${this.baseURL}/declarerContrats/indicateur/${societe}`);
+    //   return this.http.delete(`${this.baseURL}/identicateurs/indicateur/${societe}`);
 
     // }
 
@@ -120,7 +120,7 @@ export class DeclarerContratsApiService {
 
       console.log("idCible_deleteData_IndicateurContactsPartenaires: ",idCible);
 
-      return this.http.delete(`${this.baseURL}/backend/declarerContrats/contactsPartenaires/${idCible}`);
+      return this.http.delete(`${this.baseURL}/backend/identicateurs/contactsPartenaires/${idCible}`);
 
    }
 
@@ -130,7 +130,7 @@ export class DeclarerContratsApiService {
 
   console.log("idCible_deleteData_IndicateurContactsDsiDg: ",idCible);
 
-  return this.http.delete(`${this.baseURL}/backend/declarerContrats/contactsDsiDg/${idCible}`);
+  return this.http.delete(`${this.baseURL}/backend/identicateurs/contactsDsiDg/${idCible}`);
 
 }
 
@@ -141,7 +141,7 @@ export class DeclarerContratsApiService {
 
   console.log("idCible_deleteData_Suivi: ",idCible);
 
-  return this.http.delete(`${this.baseURL}/backend/declarerContrats/suivi/${idCible}`);
+  return this.http.delete(`${this.baseURL}/backend/identicateurs/suivi/${idCible}`);
 
 }
 
@@ -152,7 +152,7 @@ export class DeclarerContratsApiService {
 
   console.log("idCible_deleteData_IndicateurContratSigneClient: ",idCible);
 
-  return this.http.delete(`${this.baseURL}/backend/declarerContrats/contratSigneClient/${idCible}`);
+  return this.http.delete(`${this.baseURL}/backend/identicateurs/contratSigneClient/${idCible}`);
 
 }
 
@@ -162,7 +162,7 @@ export class DeclarerContratsApiService {
 
   console.log("idCible_deleteData_IndicateurSuiviActions: ",idCible);
 
-  return this.http.delete(`${this.baseURL}/backend/declarerContrats/suiviActions/${idCible}`);
+  return this.http.delete(`${this.baseURL}/backend/identicateurs/suiviActions/${idCible}`);
 
 }
 
@@ -172,7 +172,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
 
   console.log("idCible_deleteData_IndicateurSyntheseServices: ",idCible);
 
-  return this.http.delete(`${this.baseURL}/backend/declarerContrats/syntheseServices/${idCible}`);
+  return this.http.delete(`${this.baseURL}/backend/identicateurs/syntheseServices/${idCible}`);
 
 }
 
@@ -182,7 +182,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
 
     deleteData_Indicateur_2(data: any, societe: any): Observable<any> {
 
-      return this.http.put(`${this.baseURL}/backend/declarerContrats/indicateur/${societe}`, data);
+      return this.http.put(`${this.baseURL}/backend/identicateurs/indicateur/${societe}`, data);
 
     }
 
@@ -193,7 +193,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
       
       console.log ('indicateurCible: ', indicateurCible );
 
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur_Famille_Archive/${indicateurCible}`);
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateur_Famille_Archive/${indicateurCible}`);
     }
 
 
@@ -205,7 +205,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
 
     //console.log ('Famille_Archive_4: ', familleArchive);
 
-    return this.http.put(`${this.baseURL}/backend/declarerContrats/indicateur_Famille_Archive/${familleArchive}`, data);
+    return this.http.put(`${this.baseURL}/backend/identicateurs/indicateur_Famille_Archive/${familleArchive}`, data);
 
   }
 
@@ -218,7 +218,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
 
         console.log ('data: ', data );
 
-      return this.http.post(`${this.baseURL}/backend/declarerContrats/indicateur_2`, data);
+      return this.http.post(`${this.baseURL}/backend/identicateurs/indicateur_2`, data);
 
     } 
 
@@ -228,7 +228,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
   
       console.log ('societeCible_getIndicateursId: ', societeCible);
     
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateursId/${societeCible}`);
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateursId/${societeCible}`);
     }
     
     // get All DataContact
@@ -237,7 +237,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
   
       // console.log ('idCibleGetAllDataContact: ', idCible);
     
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurAllDataContact/${idCible}`);
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurAllDataContact/${idCible}`);
     
     }
 
@@ -250,7 +250,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
 
     console.log ("idCibleDupCreateAllDataContactsPartenaires: ",idCibleDup )
 
-    return this.http.post(`${this.baseURL}/backend/declarerContrats/ContactsPartenaires/${idCible},${idCibleDup}`,data);
+    return this.http.post(`${this.baseURL}/backend/identicateurs/ContactsPartenaires/${idCible},${idCibleDup}`,data);
  
   } 
 
@@ -263,7 +263,7 @@ createAllDataContactsDsiDg(data: any,idCible: any,idCibleDup :any): Observable<a
 
   // console.log ("idCibleDupCreateAllDataContactsDsiDg: ",idCibleDup )
 
-  return this.http.post(`${this.baseURL}/backend/declarerContrats/ContactsDsiDg/${idCible},${idCibleDup}`,data);
+  return this.http.post(`${this.baseURL}/backend/identicateurs/ContactsDsiDg/${idCible},${idCibleDup}`,data);
 
 } 
 
@@ -273,7 +273,7 @@ createAllDataContactsDsiDg(data: any,idCible: any,idCibleDup :any): Observable<a
 
 createAllDataSuivi(data: any,idCible: any,idCibleDup :any): Observable<any> {
 
-  return this.http.post(`${this.baseURL}/backend/declarerContrats/suivi/${idCible},${idCibleDup}`,data);
+  return this.http.post(`${this.baseURL}/backend/identicateurs/suivi/${idCible},${idCibleDup}`,data);
 
 } 
 
@@ -281,7 +281,7 @@ createAllDataSuivi(data: any,idCible: any,idCibleDup :any): Observable<any> {
 
 createAllDataContratSigneClient(data: any,idCible: any,idCibleDup :any): Observable<any> {
 
-  return this.http.post(`${this.baseURL}/backend/declarerContrats/contratSigneClient/${idCible},${idCibleDup}`,data);
+  return this.http.post(`${this.baseURL}/backend/identicateurs/contratSigneClient/${idCible},${idCibleDup}`,data);
 
 } 
 
@@ -295,7 +295,7 @@ createAllDataSuiviActions(data: any,idCible: any,idCibleDup :any): Observable<an
 
   console.log ("idCibleDupCreateAllDataSuiviActions: ",idCibleDup )
 
-  return this.http.post(`${this.baseURL}/backend/declarerContrats/suiviActions/${idCible},${idCibleDup}`,data);
+  return this.http.post(`${this.baseURL}/backend/identicateurs/suiviActions/${idCible},${idCibleDup}`,data);
 
 } 
 
@@ -305,7 +305,7 @@ createAllDataSuiviActions(data: any,idCible: any,idCibleDup :any): Observable<an
 
 createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observable<any> {
 
-  return this.http.post(`${this.baseURL}/backend/declarerContrats/syntheseServices/${idCible},${idCibleDup}`,data);
+  return this.http.post(`${this.baseURL}/backend/identicateurs/syntheseServices/${idCible},${idCibleDup}`,data);
 
 } 
 
@@ -319,9 +319,9 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
            
         console.log ('indCibleSelectContactsPartenaires: ', indCible);
       
-         return this.http.get(`${this.baseURL}/backend/declarerContrats/contactsPartenaires/${indCible}`);
+         return this.http.get(`${this.baseURL}/backend/identicateurs/contactsPartenaires/${indCible}`);
       
-        // return this.http.get(`${this.baseURL}/declarerContrats/contactsPartenaires/${indCible}`);
+        // return this.http.get(`${this.baseURL}/identicateurs/contactsPartenaires/${indCible}`);
       
       }   
 
@@ -331,7 +331,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
   
     //console.log ('indicateurCible: ', indicateurCible );
   
-    return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur_Compteur/${indicateurCible}`);
+    return this.http.get(`${this.baseURL}/backend/identicateurs/indicateur_Compteur/${indicateurCible}`);
   }
 
   // router.get('/indicateur_Famille/:societeCible', (req, res) => {
@@ -342,7 +342,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
     
     console.log ('societeCible_2: ', societeCible);
 
-    return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur_Famille/${societeCible}`);
+    return this.http.get(`${this.baseURL}/backend/identicateurs/indicateur_Famille/${societeCible}`);
   }
 
 
@@ -353,7 +353,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
       // //console.log ('indicateurCible: ', indicateurCible );
 
 
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur_Presentation/${indicateurCible}`);
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateur_Presentation/${indicateurCible}`);
     }
 
 
@@ -363,7 +363,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
       
       console.log ('indicateurCible_getInteret_a_suivre_le_client: ', indicateurCible );
 
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur_Interet/${indicateurCible}`);
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateur_Interet/${indicateurCible}`);
     }
 
   // getContraintes
@@ -372,7 +372,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
       
       // console.log ('indicateurCible_getContraintes: ', indicateurCible );
 
-    return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurContraintes/${indicateurCible}`);
+    return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurContraintes/${indicateurCible}`);
   }
 
 
@@ -382,7 +382,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
       
     // console.log ('indicateurCible_getContraintes: ', indicateurCible );
 
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurContacts/${indicateurCible}`);
+      return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurContacts/${indicateurCible}`);
    }
 
     // getPrincipale
@@ -391,7 +391,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
       
       // console.log ('indicateurCible_getContraintes: ', indicateurCible );
   
-        return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurPrincipale/${indicateurCible}`);
+        return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurPrincipale/${indicateurCible}`);
      }
 
       // getAlertes
@@ -400,7 +400,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
       
       // console.log ('indicateurCible_getContraintes: ', indicateurCible );
   
-        return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurAlertes/${indicateurCible}`);
+        return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurAlertes/${indicateurCible}`);
      }
 
 
@@ -412,7 +412,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
       
       // console.log ('indicateurCible_getContraintes: ', indicateurCible );
   
-        return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurId/${indicateurCible}`);
+        return this.http.get(`${this.baseURL}/backend/identicateurs/indicateurId/${indicateurCible}`);
      }
 }
 
@@ -436,7 +436,7 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
 // @Injectable({
 //   providedIn: 'root'
 // })
-// export class DeclarerContratsApiService {
+// export class identicateursApiService {
 
 //   constructor() { }
 // }
