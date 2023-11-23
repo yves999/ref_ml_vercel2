@@ -1,0 +1,419 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { PartenaireInfomation } from '@sharedModels/partenaire.models';
+import { Observable, switchMap } from 'rxjs';
+import { ReferentielInternalService } from '../../referentiel-internal.service';
+import { PartenairesApiService } from './partenaires-api.service';
+
+@Component({
+  selector: 'app-partenaires',
+  templateUrl: './partenaires.component.html',
+  styleUrls: ['./partenaires.component.scss']
+})
+export class PartenairesComponent implements OnInit {
+
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
+
+
+  contrat: string = ""; 
+  partenaire: string = ""; 
+  alertes: string = ""; 
+
+
+ 
+
+  expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+
+  // destinataire: string = " ";   
+
+  destinataire: string | undefined ; 
+
+  sujet: string = "Notification";
+  message: string | undefined ;
+  message2: string | undefined ;
+
+
+  emailBackendData: any[] =[];
+  emailBackendData2: any[] =[];
+
+  Chaine_U: string = "";
+
+  I: number = 0;
+  J: number = 0;
+
+  T_presentationDuClient: string = "";
+  T_presentationContratService: string = "";
+  T_contraintes: string = "";
+  T_contactsPrivilegies: string = "";
+  T_principaleAction: string = "";
+  T_principalesAlertes: string = "";
+
+
+
+
+  partenaireInformation: PartenaireInfomation;
+
+  selectedSocieteId: number = Infinity;
+  selectedSocieteName$!: Observable<string>;
+  selectedFamilleName$!: Observable<string>;
+
+ 
+  partenaireForm = new FormGroup({
+    'societe': new FormControl('', Validators.required),
+    'presentationDuClient': new FormControl('', Validators.required),
+    'presentationContratService': new FormControl('', Validators.required),
+    'contraintes': new FormControl('', Validators.required),
+    'contactsPrivilegies': new FormControl('', Validators.required),
+    'principaleAction': new FormControl('', Validators.required),
+    'principalesAlertes': new FormControl('', Validators.required),
+  });
+  router: any;
+
+
+  
+  identifiantEdit:  any;
+
+  statutBackendData: any[] =[];
+
+
+  constructor(
+    private service: PartenairesApiService,
+    private referentielInternalService: ReferentielInternalService,
+  ) {
+      this.referentielInternalService.selectedSocieteId$.subscribe(
+        (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
+      )
+      this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
+      this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
+      this.partenaireInformation = {
+        presentationDuClient: '',
+        interetASuivreLeClient: '',
+        contraintesDuClient: '',
+        contactsPrivilegies: '',
+        principaleAction: '', 
+        alertes: ''
+      };
+    }
+
+  ngOnInit(): void {
+
+
+    
+
+
+    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+    console.log ('identifiantEdit: ', this.identifiantEdit);
+
+    this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+      this.statutBackendData = res.data;
+
+      console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+        
+      // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
+
+    })
+
+
+    
+    
+    let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(
+      switchMap((selectedSocieteId: number) =>
+            this.service.getPartenaireInfomation(selectedSocieteId)       
+      )
+    
+    );
+
+
+
+
+
+     
+
+    partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
+      this.partenaireInformation = partenaireInformation;
+      this.partenaireForm.controls['presentationDuClient'].setValue(
+        this.partenaireInformation.presentationDuClient
+      );
+      this.partenaireForm.controls['presentationContratService'].setValue(
+        this.partenaireInformation.interetASuivreLeClient
+      );
+      this.partenaireForm.controls['contraintes'].setValue(
+        this.partenaireInformation.contraintesDuClient
+      );
+      this.partenaireForm.controls['contactsPrivilegies'].setValue(
+        this.partenaireInformation.contactsPrivilegies
+      );
+      this.partenaireForm.controls['principaleAction'].setValue(
+        this.partenaireInformation.principaleAction
+      );
+      this.partenaireForm.controls['principalesAlertes'].setValue(
+        this.partenaireInformation.alertes
+      );
+    });
+  }
+
+
+  onClickSavePartenaire() {
+    alert( " Bouton 'Enregistrer la fiche' Inactif ");
+  }  
+
+
+  onClickSavePartenaire2() {
+    
+     console.log('presentationDuClient: ', this.partenaireForm.controls['presentationDuClient'].value) 
+
+     this.T_presentationDuClient = this.partenaireForm.controls['presentationDuClient'].value;
+    
+     this.VerifNul(this.partenaireForm.controls['presentationDuClient'].value);
+     this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_U);
+     this.Apostrophe(this.partenaireForm.controls['presentationDuClient'].value);
+     this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_T);
+
+     console.log('presentationDuClient2: ', this.partenaireForm.controls['presentationDuClient'].value) 
+
+     this.T_presentationContratService = this.partenaireForm.controls['presentationContratService'].value;
+
+     this.VerifNul(this.partenaireForm.controls['presentationContratService'].value);
+     this.partenaireForm.controls['presentationContratService'].setValue(this.Chaine_U);
+     this.Apostrophe(this.partenaireForm.controls['presentationContratService'].value);
+     this.partenaireForm.controls['presentationContratService'].setValue(this.Chaine_T);
+
+     this.T_contraintes = this.partenaireForm.controls['contraintes'].value;
+
+     this.VerifNul(this.partenaireForm.controls['contraintes'].value);
+     this.partenaireForm.controls['contraintes'].setValue(this.Chaine_U);
+     this.Apostrophe(this.partenaireForm.controls['contraintes'].value);
+     this.partenaireForm.controls['contraintes'].setValue(this.Chaine_T);
+
+     this.T_contactsPrivilegies = this.partenaireForm.controls['contactsPrivilegies'].value;
+
+     this.VerifNul(this.partenaireForm.controls['contactsPrivilegies'].value);
+     this.partenaireForm.controls['contactsPrivilegies'].setValue(this.Chaine_U);
+     this.Apostrophe(this.partenaireForm.controls['contactsPrivilegies'].value);
+     this.partenaireForm.controls['contactsPrivilegies'].setValue(this.Chaine_T);
+
+
+     this.T_principaleAction = this.partenaireForm.controls['principaleAction'].value;
+
+     this.VerifNul(this.partenaireForm.controls['principaleAction'].value);
+     this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_U);
+     this.Apostrophe(this.partenaireForm.controls['principaleAction'].value);
+     this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_T);
+
+     this.T_principalesAlertes = this.partenaireForm.controls['principalesAlertes'].value;
+     
+     this.VerifNul(this.partenaireForm.controls['principalesAlertes'].value);
+     this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_U);
+     this.Apostrophe(this.partenaireForm.controls['principalesAlertes'].value);
+     this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_T);
+
+ 
+   
+    this.service.updatePartenaireInfomation(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
+
+      
+     
+        this.partenaireForm.controls['presentationDuClient'].setValue(this.T_presentationDuClient);
+       
+        this.partenaireForm.controls['presentationContratService'].setValue(this.T_presentationContratService);
+        
+        this.partenaireForm.controls['contraintes'].setValue(this.T_contraintes);
+       
+        this.partenaireForm.controls['contactsPrivilegies'].setValue(this.T_contactsPrivilegies);
+      
+        this.partenaireForm.controls['principaleAction'].setValue(this.T_principaleAction);
+       
+        this.partenaireForm.controls['principalesAlertes'].setValue(this.T_principalesAlertes);
+    
+        alert ("La fiche 'Client/Partenaire' est modifiée")
+
+    })
+  }
+
+  
+
+  onNotification() {
+
+
+    console.log ("this.selectedSocieteId: ", this.selectedSocieteId)
+
+    this.service.getContratPartenaire(this.selectedSocieteId).subscribe((res: any) => { 
+
+
+      
+       this.contrat = res.data[0].societe;
+       this.partenaire = res.data[0].famille;
+       this.alertes = res.data[0].alertes;
+
+       console.log ('this.contrat: ', this.contrat);     
+       console.log ('this.partenaire: ', this.partenaire); 
+       console.log ('this.alertes: ', this.alertes); 
+       
+       if ( this.alertes === "" ||  this.alertes === " " ) {
+            
+            this.alertes = "a été modifié."
+           
+       }
+
+        // this.destinataire = "yves.lohier@pole-emploi.fr"     
+
+
+       //  getAllEmail()
+
+           this.service.getAllEmail().subscribe((res: any) => {
+               this.emailBackendData = res.data;
+
+                
+
+                console.log ('this.emailBackendData: ', this.emailBackendData )    
+                
+                   
+
+              
+                this.message = "Bonjour,"+ "<BR><BR><BR>"
+                      + "Le contrat de service "+  this.partenaire + "/" + this.contrat
+                      + " "  +  this.alertes
+                      + "<BR>"
+                      + "Nous vous invitons à vous connecter sur le site " 
+                      + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient) '
+                      + "pour le consulter."
+                      + "<BR>"
+                      + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués, "  
+                      + "pour consulter cette application, nous vous remercions de nous contacter à ddrcrct.00622@pole-emploi.fr,"
+                      + " nous vous en préciserons les accès."
+                      + "<BR>"
+                      + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
+                      + "<BR><BR><BR>"
+     
+                                  
+                this.message2 =  "Cordialement, "+ "<BR>"
+                              + "L’équipe Relation Partenaire"           
+
+                  for (const item of this.emailBackendData) {
+
+                                console.log ('item.email: ',item.email )  
+                                console.log ('item.rEmail: ',item.rEmail )  
+
+                              if ( item.rEmail === 2) {
+                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
+                              }  
+                              
+                              
+                              if ( parseInt(item.rEmail,10) === 2) {
+                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
+                              }    
+                  }        
+           })             
+           
+         // getEmailContactsDsiDg
+
+             this.service.getEmailContactsDsiDg(this.selectedSocieteId).subscribe((res: any) => { 
+
+                    this.emailBackendData2 = res.data;
+
+                    console.log ('this.emailBackendData2: ', this.emailBackendData2 )                     
+                    
+                 
+                   this.message = "Bonjour,"+ "<BR><BR><BR>"
+                            + "Le contrat de service "+  this.partenaire + "/" + this.contrat
+                            + " "  +  this.alertes
+                            + "<BR>"
+                            + "Nous vous invitons à vous connecter sur le site " 
+                            + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient) '
+                            + "pour le consulter."
+                            + "<BR>"
+                            + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués, "  
+                            + "pour consulter cette application, nous vous remercions de nous contacter à ddrcrct.00622@pole-emploi.fr,"
+                            + " nous vous en préciserons les accès."
+                            + "<BR>"
+                            + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
+                            + "<BR><BR><BR>"
+
+                                      
+                    this.message2 =  "Cordialement, "+ "<BR>"
+                                  + "L’équipe Relation Partenaire"           
+
+                    for (const item2 of this.emailBackendData2) {
+
+                                    console.log ('item2.email: ',item2.email ) 
+                                    console.log ('item2.abonnement: ',item2.abonnement ) 
+
+                             if ( item2.abonnement === "OUI") {
+                                       this.service.sendMail(this.expediteur,item2.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
+                             }        
+                     }      
+               })      
+
+           alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
+              "la notification concernée.")       
+
+    })
+
+  }
+
+
+  Apostrophe(Chaine_T: any) {
+
+    console.log (' Chaine_T: ', Chaine_T);
+
+    this.Chaine_T2 = " ";
+    this.I = 0;
+    this.J = 0;
+
+    this.J = Chaine_T.length;
+
+    while (this.I < (this.J + 1)) {
+        if (Chaine_T.substr(this.I, 1) ===  "'") {
+              this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+        }
+        else {
+              this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+        }
+        this.I++
+    }
+
+    this.Chaine_T = this.Chaine_T2.trim()
+
+    // console.log (' Chaine_T: ', Chaine_T);
+
+    // console.log (' J: ', this.Chaine_T);
+  }
+    
+
+  VerifNul(Chaine_U: any) {
+
+    //   console.log (' Chaine_U: ', Chaine_U);
+
+    // if (Chaine_U.length === 0) {
+
+    if (Chaine_U === null) {
+
+      this.Chaine_U = " ";
+
+    }
+    else {
+
+      this.Chaine_U = Chaine_U;
+
+    }
+
+
+
+    // console.log (' this.Chaine_U: ', this.Chaine_U);
+
+  }
+
+
+
+
+
+  
+
+}
+
+
+
