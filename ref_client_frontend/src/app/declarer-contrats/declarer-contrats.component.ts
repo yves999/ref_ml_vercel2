@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { identicateursApiService } from './declarer-contrats-api.service';
+import { declarerContratsApiService } from './declarer-contrats-api.service';
 
 
 
@@ -109,7 +109,7 @@ export class DeclarerContratsComponent implements OnInit {
 
 
 
-  constructor(private service: identicateursApiService  ) {}
+  constructor(private service: declarerContratsApiService  ) {}
 
 
 
