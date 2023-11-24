@@ -38,63 +38,140 @@ router.get('/indicateurFamille', (request: Request, response: Response) => {
 
 //get Societe
 
-router.get('/indicateur/:familleCible', (req, res) => {
+router.get('/indicateur', (req: Request , res: Response) => {
+
+
+    let familleCible =  req.query.familleCible;
+
+    console.log( 'familleCible: ',familleCible)
+  
+    let qr = `select societe from indicateurs where famille = '${familleCible}' order by societe`
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
+
+
+
+
+
+
+// router.get('/indicateur/:familleCible', (req, res) => {
 
   
-    console.info(`[get]: Societe `);
+//     console.info(`[get]: Societe `);
 
-    let familleCible = req.params.familleCible;
+//     let familleCible = req.params.familleCible;
 
-    let qr = `select societe from indicateurs where famille = '${familleCible}' order by societe`;
+//     let qr = `select societe from indicateurs where famille = '${familleCible}' order by societe`;
 
-     console.log( 'qr: ',qr)
+//      console.log( 'qr: ',qr)
 
-    database.query(qr, (err, result) => {
+//     database.query(qr, (err, result) => {
 
-        if (err) { console.log(err); }
+//         if (err) { console.log(err); }
 
         
-        console.log('data: ', result);
+//         console.log('data: ', result);
 
-        res.send(
-            {
-                message: 'get Societe',
-                data: result
-            }
-        )
+//         res.send(
+//             {
+//                 message: 'get Societe',
+//                 data: result
+//             }
+//         )
 
-    });
-});
+//     });
+// });
 
 
 //get PresentationDuClient
 
-    router.get('/indicateurPresentation/:indicateurCible', (req, res) => {
-   
-        let indicateurCible = req.params.indicateurCible;
 
-        console.info(`[get]: PresentationDuClient `);
-    
-        let qr = `select presentationDuClient from indicateurs where societe = '${indicateurCible}'`;
-    
-         console.log( 'qr: ',qr)
 
+router.get('/indicateurPresentation', (req: Request , res: Response) => {
+    
+
+    let indicateurCible = req.query.indicateurCible;
+
+    console.log( 'indicateurCible: ',indicateurCible)
+  
+    let qr = `select presentationDuClient from indicateurs where societe = '${indicateurCible}'`;
+    
+    console.log( 'qr: ',qr)
+  
         database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
+
+
+
+    // router.get('/indicateurPresentation/:indicateurCible', (req, res) => {
+   
+    //     let indicateurCible = req.params.indicateurCible;
+
+    //     console.info(`[get]: PresentationDuClient `);
     
-            if (err) { console.log(err); }
+    //     let qr = `select presentationDuClient from indicateurs where societe = '${indicateurCible}'`;
+    
+    //      console.log( 'qr: ',qr)
+
+    //     database.query(qr, (err, result) => {
+    
+    //         if (err) { console.log(err); }
               
     
-             console.log('data: ', result);
+    //          console.log('data: ', result);
     
-            res.send(
-                {
-                    message: 'get Presentation_du_client',
-                    data: result
-                }
-            )
+    //         res.send(
+    //             {
+    //                 message: 'get Presentation_du_client',
+    //                 data: result
+    //             }
+    //         )
     
-        });
-    });
+    //     });
+    // });
     
 
 
@@ -102,34 +179,74 @@ router.get('/indicateur/:familleCible', (req, res) => {
 
     //get InteretASuivreLeClient
 
-    router.get('/indicateurInteret/:indicateurCible', (req, res) => {
+
+    router.get('/indicateurInteret', (req: Request , res: Response) => {
+    
+
+        let indicateurCible = req.query.indicateurCible;
+    
+        console.log( 'indicateurCible: ',indicateurCible)
+      
+        let qr = `select interetASuivreLeClient from indicateurs where societe = '${indicateurCible}'`;
+        
+        console.log( 'qr: ',qr)
+      
+            database.query(qr, (err, result) => {
+              
+                if (err) {
+                    console.log(err, 'dberr');
+                }
+                          
+                console.log( 'data: ',result)
+      
+                // if (result.length > 0) {
+              
+                    res.send({
+    
+                        messages: 'compteur',
+                        data:  result
+                
+                    });
+                // }
+              
+      
+            });
+      
+      });
+
+
+
+
+
+
+    // router.get('/indicateurInteret/:indicateurCible', (req, res) => {
 
    
-    let indicateurCible = req.params.indicateurCible;
+    //         let indicateurCible = req.params.indicateurCible;
 
-    console.info(`[get]: InteretASuivreLeClient `);
+    //         console.info(`[get]: InteretASuivreLeClient `);
 
-    let qr = `select interetASuivreLeClient from indicateurs where societe = '${indicateurCible}'`;
+    //         let qr = `select interetASuivreLeClient from indicateurs where societe = '${indicateurCible}'`;
 
-     console.log( 'qr: ',qr)
+    //         console.log( 'qr: ',qr)
 
-    database.query(qr, (err, result) => {
+    //         database.query(qr, (err, result) => {
 
-        if (err) { console.log(err); }
+    //             if (err) { console.log(err); }
 
-        
+                
 
-         console.log('data: ', result);
+    //             console.log('data: ', result);
 
-        res.send(
-            {
-                message: 'get Interet_a_suivre_le_client',
-                data: result
-            }
-        )
+    //             res.send(
+    //                 {
+    //                     message: 'get Interet_a_suivre_le_client',
+    //                     data: result
+    //                 }
+    //             )
 
-    });
-});
+    //         });
+    // });
 
 
  //get Contraintes
@@ -285,36 +402,73 @@ router.get('/indicateur/:familleCible', (req, res) => {
 
 //  compteur Indicateur Create
 
-router.get('/indicateurCompteurCreate/:IndicateurCreate', (req, res) => {
+
+router.get('/indicateurCompteurCreate', (req: Request , res: Response) => {
 
 
-    console.info(`[get]: CompteurCreate `);
-
-
-    let IndicateurCreate = req.params.IndicateurCreate;
-
-
+    let IndicateurCreate =  req.query.IndicateurCreate;
+  
     let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${IndicateurCreate}'`
     
     console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+                    messages: 'compteur',
+                    data:  result            
+                });
+            // }
+          
+  
+        });
+  
+  });
 
-    database.query(qr, (err, result) => {
+
+
+
+
+
+
+// router.get('/indicateurCompteurCreate/:IndicateurCreate', (req, res) => {
+
+
+//     console.info(`[get]: CompteurCreate `);
+
+
+//     let IndicateurCreate = req.params.IndicateurCreate;
+
+
+//     let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${IndicateurCreate}'`
+    
+//     console.log( 'qr: ',qr)
+
+//     database.query(qr, (err, result) => {
       
-        if (err) {
-            console.log(err, 'dberr');
-        }
+//         if (err) {
+//             console.log(err, 'dberr');
+//         }
                    
-        console.log('data: ', result);
+//         console.log('data: ', result);
 
        
-        res.send({
-                messages: 'compteur',
-                data:  result
-                 });
+//         res.send({
+//                 messages: 'compteur',
+//                 data:  result
+//                  });
         
-    });
+//     });
 
-});
+// });
 
 // create data indicateur
 
@@ -678,30 +832,68 @@ router.put('/indicateur/:societe', (req, res) => {
 
 // get Famille_Archive
 
-router.get('/indicateur_Famille_Archive/:indicateurCible', (req, res) => {
 
-    let indicateurCible = req.params.indicateurCible;
 
-    console.info(`[get]: Famille_Archive `);
 
-    //console.log('indicateurCible: ',  indicateurCible);
-   
+router.get('/indicateur_Famille_Archive', (req: Request , res: Response) => {
+
+
+    let indicateurCible =  req.query.indicateurCible;
+  
     let qr = `select familleArchive from indicateurs where societe= '${indicateurCible}'`;
-
-    console.log('qr: ',qr)
-
-    database.query(qr, (err, result) => {
-
-        if (err) { console.log(err); }
-        // console.log('data: ', result);
-        res.send(
-            {
-                message: 'get Famille_Archive',
-                data: result
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
             }
-        )
-    });
-});
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
+  
+
+
+
+
+// router.get('/indicateur_Famille_Archive/:indicateurCible', (req, res) => {
+
+//     let indicateurCible = req.params.indicateurCible;
+
+//     console.info(`[get]: Famille_Archive `);
+
+//     //console.log('indicateurCible: ',  indicateurCible);
+   
+//     let qr = `select familleArchive from indicateurs where societe= '${indicateurCible}'`;
+
+//     console.log('qr: ',qr)
+
+//     database.query(qr, (err, result) => {
+
+//         if (err) { console.log(err); }
+//         // console.log('data: ', result);
+//         res.send(
+//             {
+//                 message: 'get Famille_Archive',
+//                 data: result
+//             }
+//         )
+//     });
+// });
 
 // UPDATE Famille_Archive
 
@@ -798,56 +990,130 @@ router.post('/indicateur_2', (req, res) => {
 
 // get indicateurs Id
 
-router.get('/indicateursId/:indicateurCible', (req, res) => {
- 
-    let indicateurCible = req.params.indicateurCible;
 
+
+router.get('/indicateursId', (req: Request , res: Response) => {
+
+
+    let indicateurCible =  req.query.indicateurCible;
+  
     let qr = `SELECT id FROM indicateurs WHERE societe = '${indicateurCible}'`;
-
-    console.log('qr: ',qr)
-
-    database.query(qr, (err, result) => {
-
-        if (err) { console.log(err); }
-
-         console.log('data: ', result);
-
-        res.send(
-            {
-                message: 'get id indicateurs',
-                data: result
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
             }
-        )
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
 
-    });
-});
+
+
+// router.get('/indicateursId/:indicateurCible', (req, res) => {
+ 
+//     let indicateurCible = req.params.indicateurCible;
+
+//     let qr = `SELECT id FROM indicateurs WHERE societe = '${indicateurCible}'`;
+
+//     console.log('qr: ',qr)
+
+//     database.query(qr, (err, result) => {
+
+//         if (err) { console.log(err); }
+
+//          console.log('data: ', result);
+
+//         res.send(
+//             {
+//                 message: 'get id indicateurs',
+//                 data: result
+//             }
+//         )
+
+//     });
+// });
+
+// get indicateurs AllDataContact
+
+
+// router.get('/indicateurAllDataContact', (req: Request , res: Response) => {
+
+
+//     let idCible =  req.query.idCible;
+  
+//     let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
+//        FROM contactspartenaires,indicateurs WHERE contactspartenaires.indicateurId = '${idCible}'`;
+    
+//     console.log( 'qr: ',qr)
+  
+//         database.query(qr, (err, result) => {
+          
+//             if (err) {
+//                 console.log(err, 'dberr');
+//             }
+                      
+//             console.log( 'data: ',result)
+  
+//             // if (result.length > 0) {
+          
+//                 res.send({
+//                     messages: 'compteur',
+//                     data:  result
+            
+//                 });
+//             // }
+          
+  
+//         });
+  
+//   });
+
+
+// router.get('/indicateurAllDataContact/:idCible', (req, res) => {
+
+//     let idCible = req.params.idCible;
+
+//     let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
+//        FROM contactspartenaires,indicateurs WHERE contactspartenaires.indicateurId = '${idCible}'`;
+
+//     console.log('qr: ',qr);
+
+//     database.query(qr, (err, result) =>  {
+
+//         if (err) { console.log(err); }
+
+//         console.log('data: ', result);
+
+//         res.send(
+//             {
+//                 message: 'get All Data Contact',
+//                 data: result
+//             }
+//         )
+
+//     });
+// });
 
 
 
-router.get('/indicateurAllDataContact/:idCible', (req, res) => {
 
-    let idCible = req.params.idCible;
 
-    let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
-       FROM contactspartenaires,indicateurs WHERE contactspartenaires.indicateurId = '${idCible}'`;
-
-    console.log('qr: ',qr);
-
-    database.query(qr, (err, result) =>  {
-
-        if (err) { console.log(err); }
-
-        console.log('data: ', result);
-
-        res.send(
-            {
-                message: 'get All Data Contact',
-                data: result
-            }
-        )
-
-    });
-});
 
 // create contactsPartenaires (duplicata)
 
