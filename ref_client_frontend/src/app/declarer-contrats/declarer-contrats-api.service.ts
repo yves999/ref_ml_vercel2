@@ -294,7 +294,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
 
     getIndicateursId(societeCible: any): Observable<any> {      
           
-      let  params = new HttpParams().set('societeCible: any', societeCible);
+      let  params = new HttpParams().set('societeCible', societeCible)
 
       console.log(" params: " + params);                                                       
 
@@ -316,16 +316,16 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
     
     // get All DataContact
 
-    // getAllDataContact(idCible: any): Observable<any> {
+    getAllDataContact(idCible: any): Observable<any> {
       
-    //   let  params = new HttpParams().set('idCible', idCible);
+      let  params = new HttpParams().set('idCible', idCible);
 
-    //   console.log(" params: " + params); 
+      console.log(" params: " + params); 
                                                    
 
-    //   return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurAllDataContact`,{params});
+      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurAllDataContact`,{params});
 
-    // }
+    }
 
 
     // getAllDataContact(idCible: any): Observable<any> {

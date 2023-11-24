@@ -995,9 +995,9 @@ router.post('/indicateur_2', (req, res) => {
 router.get('/indicateursId', (req: Request , res: Response) => {
 
 
-    let indicateurCible =  req.query.indicateurCible;
+    let societeCible =  req.query.societeCible;
   
-    let qr = `SELECT id FROM indicateurs WHERE societe = '${indicateurCible}'`;
+    let qr = `SELECT id FROM indicateurs WHERE societe = '${societeCible}'`;
     
     console.log( 'qr: ',qr)
   
@@ -1052,37 +1052,37 @@ router.get('/indicateursId', (req: Request , res: Response) => {
 // get indicateurs AllDataContact
 
 
-// router.get('/indicateurAllDataContact', (req: Request , res: Response) => {
+router.get('/indicateurAllDataContact', (req: Request , res: Response) => {
 
 
-//     let idCible =  req.query.idCible;
+    let idCible =  req.query.idCible;
   
-//     let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
-//        FROM contactspartenaires,indicateurs WHERE contactspartenaires.indicateurId = '${idCible}'`;
+    let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
+       FROM contactspartenaires,indicateurs WHERE contactspartenaires.indicateurId = '${idCible}'`;
     
-//     console.log( 'qr: ',qr)
+    console.log( 'qr: ',qr)
   
-//         database.query(qr, (err, result) => {
+        database.query(qr, (err, result) => {
           
-//             if (err) {
-//                 console.log(err, 'dberr');
-//             }
+            if (err) {
+                console.log(err, 'dberr');
+            }
                       
-//             console.log( 'data: ',result)
+            console.log( 'data: ',result)
   
-//             // if (result.length > 0) {
+            // if (result.length > 0) {
           
-//                 res.send({
-//                     messages: 'compteur',
-//                     data:  result
+                res.send({
+                    messages: 'compteur',
+                    data:  result
             
-//                 });
-//             // }
+                });
+            // }
           
   
-//         });
+        });
   
-//   });
+  });
 
 
 // router.get('/indicateurAllDataContact/:idCible', (req, res) => {
