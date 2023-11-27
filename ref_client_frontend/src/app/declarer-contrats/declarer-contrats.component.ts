@@ -762,11 +762,91 @@ export class DeclarerContratsComponent implements OnInit {
     this.Apostrophe(indicateurToDelete);
 
 
+    console.log ("this.indicateurForm.controls['selectedFamille'].value : ", this.indicateurForm.controls['selectedFamille'].value ) ;
+
+    console.log ("this.indicateurForm.controls['familleSelect'].value : ", this.indicateurForm.controls['familleSelect'].value ) ;
 
 
+  
+    // if ( (this.indicateurForm.controls['familleSelect'].value != 'z_Archives') || (this.indicateurForm.controls['selectedFamille'].value != 'z_Archives' )) {
+
+    //     if (confirm("Confirmez-vous la suppression de la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "?")) {
+    //         this.service.deleteData_Indicateur_2(this.indicateurForm.value,indicateurCible).subscribe((res: ResultAllIndicateur) => {
+    //         this.successmsg = "'Client/Partenaire' supprimé, le 'Client/Partenaire' '" + indicateurCible_2 + "' a été inséré dans le répertoire 'z_Archives'"
+    //         this.onAnnuler();
+    //       });
+    //       alert( " 'Client/Partenaire' supprimé, le 'Client/Partenaire' '" + indicateurCible_2 + "' a été inséré dans le répertoire 'z_Archives'")
+    //     }
+    // }
+    // else {
+
+    //   if (confirm("Confirmez-vous la suppression de la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "?")) {
+          
+    //         if (confirm("Attention, la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
+    //             this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
+
+    //                 this.indicateurBackendData = res.data;
+
+    //                 console.log("idCible: ",res.data[0].id);
+
+    //                 let idCible =  res.data[0].id;
+
+    //                   this.service.deleteData_Indicateur(idCible).subscribe((res: any) => {
+    //                     this.service.deleteData_IndicateurContactsPartenaires(idCible).subscribe((res: any) => {})
+    //                     this.service.deleteData_IndicateurContactsDsiDg(idCible).subscribe((res: any) => {})
+    //                     this.service.deleteData_IndicateurSuivi(idCible).subscribe((res: any) => {})
+    //                     this.service.deleteData_IndicateurContratSigneClient(idCible).subscribe((res: any) => {})
+    //                     this.service.deleteData_IndicateurSuiviActions(idCible).subscribe((res: any) => {})
+    //                     this.service.deleteData_IndicateurSyntheseServices(idCible).subscribe((res: any) => {})
+    //                     this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  supprimée."
+    //                     this.onAnnuler();
+    //                   });
+    //             })
+    //         }
+    //   }
 
 
-    if ( this.indicateurForm.controls['familleSelect'].value != 'z_Archives' ) {
+    //   // if (confirm("Confirmez-vous la suppression de la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "?")) {
+    //   //    if (confirm("Attention, la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
+    //   //         this.service.deleteData_Indicateur(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+    //   //         this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  supprimée"
+    //   //         this.onAnnuler();
+    //   //       });
+    //   //     }
+    //   // }
+
+
+    // }
+
+
+        if ( (this.indicateurForm.controls['familleSelect'].value === 'z_Archives') || (this.indicateurForm.controls['selectedFamille'].value === 'z_Archives' )) {
+
+          if (confirm("Confirmez-vous la suppression de la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "?")) {
+          
+            if (confirm("Attention, la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
+                this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
+
+                    this.indicateurBackendData = res.data;
+
+                    console.log("idCible: ",res.data[0].id);
+
+                    let idCible =  res.data[0].id;
+
+                      this.service.deleteData_Indicateur(idCible).subscribe((res: any) => {
+                        this.service.deleteData_IndicateurContactsPartenaires(idCible).subscribe((res: any) => {})
+                        this.service.deleteData_IndicateurContactsDsiDg(idCible).subscribe((res: any) => {})
+                        this.service.deleteData_IndicateurSuivi(idCible).subscribe((res: any) => {})
+                        this.service.deleteData_IndicateurContratSigneClient(idCible).subscribe((res: any) => {})
+                        this.service.deleteData_IndicateurSuiviActions(idCible).subscribe((res: any) => {})
+                        this.service.deleteData_IndicateurSyntheseServices(idCible).subscribe((res: any) => {})
+                        this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  supprimée."
+                        this.onAnnuler();
+                      });
+                })
+            }
+          }
+    }
+    else {
 
         if (confirm("Confirmez-vous la suppression de la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "?")) {
             this.service.deleteData_Indicateur_2(this.indicateurForm.value,indicateurCible).subscribe((res: ResultAllIndicateur) => {
@@ -775,49 +855,13 @@ export class DeclarerContratsComponent implements OnInit {
           });
           alert( " 'Client/Partenaire' supprimé, le 'Client/Partenaire' '" + indicateurCible_2 + "' a été inséré dans le répertoire 'z_Archives'")
         }
-    }
-    else {
-
-      if (confirm("Confirmez-vous la suppression de la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "?")) {
-          
-            if (confirm("Attention, la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
-              this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
-
-                this.indicateurBackendData = res.data;
-
-                console.log("idCible: ",res.data[0].id);
-
-                let idCible =  res.data[0].id;
-
-                this.service.deleteData_Indicateur(idCible).subscribe((res: any) => {
-                  this.service.deleteData_IndicateurContactsPartenaires(idCible).subscribe((res: any) => {})
-                  this.service.deleteData_IndicateurContactsDsiDg(idCible).subscribe((res: any) => {})
-                  this.service.deleteData_IndicateurSuivi(idCible).subscribe((res: any) => {})
-                  this.service.deleteData_IndicateurContratSigneClient(idCible).subscribe((res: any) => {})
-                  this.service.deleteData_IndicateurSuiviActions(idCible).subscribe((res: any) => {})
-                  this.service.deleteData_IndicateurSyntheseServices(idCible).subscribe((res: any) => {})
-                  this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  supprimée."
-                  this.onAnnuler();
-              });
-
-
-
-              })
-            }
-        }
-
-
-      // if (confirm("Confirmez-vous la suppression de la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "?")) {
-      //    if (confirm("Attention, la fiche 'Client/Partenaire' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
-      //         this.service.deleteData_Indicateur(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      //         this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  supprimée"
-      //         this.onAnnuler();
-      //       });
-      //     }
-      // }
-
 
     }
+
+
+
+
+
   }
 
   onUpdate() {
