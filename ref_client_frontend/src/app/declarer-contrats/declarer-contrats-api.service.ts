@@ -46,7 +46,7 @@ export class declarerContratsApiService {
       console.log(" params: " + params); 
                                                    
 
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur/`,{params});
+      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurSociete/`,{params});
 
      }
 
@@ -58,7 +58,7 @@ export class declarerContratsApiService {
     //  }
 
 
-   // getPresentation_du_client
+   // get Presentation_du_client
 
    getPresentationDuClient(indicateurCible: any): Observable<any> {      
      
@@ -105,6 +105,8 @@ export class declarerContratsApiService {
       //   return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurInteret/${indicateurCible}`);
       // }
 
+
+      
   //  compteur Indicateur Create
 
     compteurIndicateurCreate(IndicateurCreate: any): Observable<any> {      
@@ -114,7 +116,7 @@ export class declarerContratsApiService {
       console.log(" params: " + params); 
                                                   
 
-      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurCompteurCreate/`,{params});
+      return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurCompteurCreate`,{params});
 
     }
 
@@ -250,7 +252,7 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
 
           console.log(" params: " + params);                                                       
 
-          return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur_Famille_Archive`,{params});
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurFamilleArchive`,{params});
 
     }
 
@@ -409,25 +411,53 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
  // select contactsPartenaires (duplicata)
 
 
-    selectContactsPartenaires(indCible: any): Observable<any> {
+     selectContactsPartenaires(indCible: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('indCible', indCible);
+
+          console.log(" params: " + params); 
+                                                      
+
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/contactsPartenaires`,{params});
+
+        }
+
+
+    // selectContactsPartenaires(indCible: any): Observable<any> {
 
            
-        console.log ('indCibleSelectContactsPartenaires: ', indCible);
+    //     console.log ('indCibleSelectContactsPartenaires: ', indCible);
       
-         return this.http.get(`${this.baseURL}/backend/declarerContrats/contactsPartenaires/${indCible}`);
+    //      return this.http.get(`${this.baseURL}/backend/declarerContrats/contactsPartenaires/${indCible}`);
       
-        // return this.http.get(`${this.baseURL}/declarerContrats/contactsPartenaires/${indCible}`);
+    //     // return this.http.get(`${this.baseURL}/declarerContrats/contactsPartenaires/${indCible}`);
       
-      }   
+    //   }   
 
   //  compteur Societe
 
-  compteurSociete(indicateurCible: any): Observable<any> {
+
+  compteurSociete(indicateurCible: any): Observable<any> {      
+     
+    let  params = new HttpParams().set('indicateurCible', indicateurCible);
+
+    console.log(" params: " + params); 
+                                                 
+
+    return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurCompteur`,{params});
+
+   }
+
+
+
+  // compteurSociete(indicateurCible: any): Observable<any> {
   
-    //console.log ('indicateurCible: ', indicateurCible );
+  //   //console.log ('indicateurCible: ', indicateurCible );
   
-    return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur_Compteur/${indicateurCible}`);
-  }
+  //   return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateur_Compteur/${indicateurCible}`);
+  // }
+
+
 
   // router.get('/indicateur_Famille/:societeCible', (req, res) => {
   

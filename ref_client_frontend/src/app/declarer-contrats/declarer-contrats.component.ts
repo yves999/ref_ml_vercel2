@@ -917,6 +917,10 @@ export class DeclarerContratsComponent implements OnInit {
     this.Apostrophe(this.indicateurForm.controls['selectedPresentationContrat'].value);
     this.indicateurForm.controls['selectedPresentationContrat'].setValue(this.Chaine_T);
 
+    this.Apostrophe(this.indicateurForm.controls['selectedFiche'].value);
+
+    let f =  this.Chaine_T;
+
     this.Apostrophe(oldSociete);
 
     // this.indicateurForm.value.indicateurSelect
@@ -926,12 +930,15 @@ export class DeclarerContratsComponent implements OnInit {
 
     let e =  this.indicateurForm.value.indicateurSelect;
 
+   
+
 
 
 
         if  (this.indicateurForm.value.indicateurSelect != this.indicateurForm.controls['selectedIndicateur'].value)
         {
-              if  (e.length != 0)  {
+              if  (e.length != 0)
+              {
 
                     this.service.compteurIndicateurCreate(this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
                         this.indicateurBackendData = res.data;
@@ -951,11 +958,36 @@ export class DeclarerContratsComponent implements OnInit {
               }
               else
               {
-                      this.service.updateDataIndicateur(this.indicateurForm.value,this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
-                                this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  modifiée"
+                  this.service.compteurIndicateurCreate(this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
+                    this.indicateurBackendData = res.data;
+
+                      if (res.data[0].Compteur === 0 ) {
+                            this.service.updateDataIndicateur(this.indicateurForm.value,f).subscribe((res: ResultAllIndicateur) => {
+                              this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  modifiée"
                                 this.onAnnuler();
-                      })
-              }
+                            });
+                      }
+                      else {
+                          this.errormsg = " La fiche 'Client/Partenaire'   " + indicateurCible_2 + "  ne peut pas être enregistrée parce qu'elle existe déjà !";
+                          this.onAnnuler();
+                      }
+
+                   });
+                }
+
+
+
+
+
+              // {
+              //         this.service.updateDataIndicateur(this.indicateurForm.value,this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
+              //                   this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  modifiée"
+              //                   this.onAnnuler();
+              //         })
+              // }
+
+
+
         }
         else
         {

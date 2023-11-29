@@ -38,7 +38,7 @@ router.get('/indicateurFamille', (request: Request, response: Response) => {
 
 //get Societe
 
-router.get('/indicateur', (req: Request , res: Response) => {
+router.get('/indicateurSociete', (req: Request , res: Response) => {
 
 
     let familleCible =  req.query.familleCible;
@@ -835,7 +835,7 @@ router.put('/indicateur/:societe', (req, res) => {
 
 
 
-router.get('/indicateur_Famille_Archive', (req: Request , res: Response) => {
+router.get('/indicateurFamilleArchive', (req: Request , res: Response) => {
 
 
     let indicateurCible =  req.query.indicateurCible;
@@ -1162,67 +1162,146 @@ router.get('/indicateurAllDataContact', (req: Request , res: Response) => {
 
 // get contactsPartenaires (duplicata)
 
-// return this.http.get(`${this.baseURL}/identicateurs/contactsPartenaires/${indCible}`);
-
-router.get('/contactsPartenaires/:indCible', (req, res) => {
+router.get('/contactsPartenaires', (req: Request , res: Response) => {
 
 
-    console.info(`[get]: select contactsPartenaires (duplicata) `);
+    let indCible =  req.query.indCible;
 
-    let indicateurCible = req.params.indCible;
+    console.log( 'familleCible: ',indCible)
+  
+    let qr = `SELECT  nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
+     FROM Indicateurs,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
+     And  indicateurs.id = '${indCible}' ORDER BY contactspartenaires.id`;
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
+
+
+
+
+
+// router.get('/contactsPartenaires/:indCible', (req, res) => {
+
+
+//     console.info(`[get]: select contactsPartenaires (duplicata) `);
+
+//     let indicateurCible = req.params.indCible;
 
  
-    // //console.log('createdata', Societe);
+//     // //console.log('createdata', Societe);
 
- let qr = `SELECT  nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
- FROM Indicateurs,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
- And  indicateurs.id = '${indicateurCible}' ORDER BY contactspartenaires.id`;
+//  let qr = `SELECT  nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
+//  FROM Indicateurs,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
+//  And  indicateurs.id = '${indicateurCible}' ORDER BY contactspartenaires.id`;
 
-    console.log( 'qr: ',qr)
+//     console.log( 'qr: ',qr)
 
-    database.query(qr, (err, result) => {
+//     database.query(qr, (err, result) => {
      
-        console.log('data: ', result);
+//         console.log('data: ', result);
 
-        res.send({
-            message: 'data indicateur created',
-            data:  result
-        });
-    });
+//         res.send({
+//             message: 'data indicateur created',
+//             data:  result
+//         });
+//     });
 
-});
+// });
 
 
 
 //  compteur Indicateur
 
-router.get('/indicateur_Compteur/:indicateurCible', (req, res) => {
-
+router.get('/indicateurCompteur', (req: Request , res: Response) => {
 
     console.info(`[get]: compteur Indicateur `);
 
-    let Societe = req.params.indicateurCible;
+    let indicateurCible =  req.query.indicateurCible;
 
-    let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${Societe}'`
+    console.log( 'indicateurCible: ',indicateurCible)
+  
+    let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${indicateurCible}'`
     
-     console.log ( 'qr: ' , qr)
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
 
-    database.query(qr, (err, result) => {
-      
-        if (err) {
-            console.log(err, 'dberr');
-        }
-                   
-        // console.log('data: ', result);
-       
-        res.send({
-                messages: 'compteur',
-                data:  result
-        
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
         });
-    });
+  
+  });
 
-});
+
+
+
+
+
+
+// router.get('/indicateur_Compteur/:indicateurCible', (req, res) => {
+
+
+//     console.info(`[get]: compteur Indicateur `);
+
+//     let Societe = req.params.indicateurCible;
+
+//     let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${Societe}'`
+    
+//      console.log ( 'qr: ' , qr)
+
+//     database.query(qr, (err, result) => {
+      
+//         if (err) {
+//             console.log(err, 'dberr');
+//         }
+                   
+//         // console.log('data: ', result);
+       
+//         res.send({
+//                 messages: 'compteur',
+//                 data:  result
+        
+//         });
+//     });
+
+// });
 
 
 
