@@ -17,7 +17,8 @@ import { RechercheFicheActionComponent } from './menu/recherche-fiche-action/rec
 import { RechercheFicheSyntheseServicesComponent } from './menu/recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
 import { RechercheFichePersonnaliseeComponent } from './menu/recherche-fiche-personnalisee/recherche-fiche-personnalisee.component';
 import { ModificationMotPasseComponent } from './menu/modification-mot-passe/modification-mot-passe.component';
-import {ManuelComponent } from './menu/manuel/manuel.component';
+import { ManuelComponent } from './menu/manuel/manuel.component';
+import { CommentaireComponent } from './commentaire/commentaire.component';
 
 
 const routes: Routes = [
@@ -38,7 +39,8 @@ const routes: Routes = [
   { path: 'recherche-fiche-action', component:  RechercheFicheActionComponent }, 
   { path: 'recherche-fiche-personnalisee', component:  RechercheFichePersonnaliseeComponent }, 
   { path: 'modification-mot-passe', component:  ModificationMotPasseComponent },
-  { path: 'manuel', component:  ManuelComponent }
+  { path: 'manuel', component:  ManuelComponent },
+  { path: 'commentaire', component:  CommentaireComponent }
 ];
 
 @NgModule({

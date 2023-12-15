@@ -4,6 +4,44 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
+  //getPartenaireInfomation
+
+  // router.get('/allFieldsOfPartenaire', (req: Request , res: Response) => {
+
+  //   console.info(`[get]: getPartenaireInfomation `);
+
+  //   let societeId =  req.query.societeId;
+
+  //   console.log( 'societeId: ',societeId)
+  
+  //   let qr = `
+  //           SELECT
+  //             presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
+  //             principaleAction, alertes
+  //           FROM Indicateurs
+  //           WHERE id = ${societeId};
+  //         `;      
+    
+  //   console.log( 'qr: ',qr)
+  
+  //       database.query(qr, (err, result) => {
+          
+  //           if (err) {
+  //               console.log(err, 'dberr');
+  //           }
+                      
+  //           console.log( 'data: ',result)         
+          
+  //            res.send({
+  //                   messages: 'compteur',
+  //                   data:  result            
+  //            });         
+  
+  //       });  
+  // });
+
+
+
 router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
 
      let societeId: string = request.params.societeId;
@@ -11,18 +49,8 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
    // let societeId: number = request.params.societeId;
 
     console.info(`[get]: allFieldsOfPartenaire ${societeId}`);
-
  
-  // let query = `
-  //     SELECT
-  //       presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
-  //       principaleAction, alertes
-  //     FROM Indicateurs
-  //     WHERE id = ${societeId};
-  //   `;
-
-
-
+ 
       // if  isNaN(societeId) {
           let query = `
             SELECT
@@ -30,8 +58,7 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
               principaleAction, alertes
             FROM Indicateurs
             WHERE id = ${societeId};
-          `;
-        
+          `;        
       
 
           console.log( 'query: ',query )

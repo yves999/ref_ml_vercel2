@@ -32,10 +32,6 @@ interface ActivityBackendData {
   nom:string;
 }
 
-
-
-
-
 interface FamilleBackendData {
   IDIndicateur : number;
   famille:string;
@@ -70,6 +66,7 @@ export class DeclarerContratsComponent implements OnInit {
   indicateurBackendData2: any[] =[];
 
   familleBackendData: FamilleBackendData[] =[];
+
   t_z : string = "";
   successmsg: string = "";
   errormsg: string = "";
@@ -324,13 +321,13 @@ export class DeclarerContratsComponent implements OnInit {
 
               this.indicateurForm.controls['selectedIndicateur'].setValue(indicateurCible_2);
 
-              this.service.getPresentation_du_client(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+              this.service.getPresentationClient(indicateurCible).subscribe((res: ResultAllIndicateur) => {
                 this.indicateurBackendData = res.data;
                 // console.log ('res.data: ', this.indicateurBackendData[0]);
                 this.indicateurForm.controls['selectedPresentationPartenaire'].setValue(res.data[0].presentationDuClient);
               })
 
-              this.service.getInteret_a_suivre_le_client(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+              this.service.getInteretSuivreLeClient(indicateurCible).subscribe((res: ResultAllIndicateur) => {
                 this.indicateurBackendData = res.data;
                 //  console.log ('res.data_getInteret_a_suivre_le_client: ', this.indicateurBackendData[0]);
                 this.indicateurForm.controls['selectedPresentationContrat'].setValue(res.data[0].interetASuivreLeClient);
@@ -963,7 +960,7 @@ export class DeclarerContratsComponent implements OnInit {
 
                       if (res.data[0].Compteur === 0 ) {
                             this.service.updateDataIndicateur(this.indicateurForm.value,f).subscribe((res: ResultAllIndicateur) => {
-                              this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  modifiée"
+                                this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  modifiée"
                                 this.onAnnuler();
                             });
                       }

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient,HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -52,18 +52,51 @@ export class RechercheFicheSyntheseServicesApiService {
 
     // getRecherche
 
-    getRecherche(frequence:any,type:any,famille:any,sens:any): Observable<any> {       
+  // getRechercheSynthese
 
-        console.log(" frequence: " + frequence); 
-        console.log(" type: " + type); 
-        console.log(" famille: " + famille); 
-        console.log(" sens: " + sens); 
+  getRecherche(frequence:any,type:any,famille:any,sens:any): Observable<any> {       
+
+    console.log(" famille: " + famille);                
+    console.log ("frequence: " + frequence);
+    console.log ("type: " + type);
+    console.log ("sens: " + sens);
 
 
-        // return this.http.get(`${this.baseURL}/backend/utilisateurs/compteurNomPrenomModif/${nomCible},${prenomCible},${identifiantCible},${motPasseCible}`);
+    let  params = new HttpParams()
+                      .set('famille', famille)
+                      .set('frequence', frequence)
+                      .set('type', type)
+                      .set('sens', sens);
 
-      return this.http.get(`${this.baseURL}/backend/rechercheFicheSyntheseServices/getRechercheSociete/${frequence},${type},${famille},${sens}`);
-    }
+
+    console.log(" params: " + params); 
+
+    return this.http.get(this.baseURL + '/backend/rechercheFicheSyntheseServices/getRechercheSociete',{params});
+
+  }
+
+
+
+
+
+
+
+
+
+    // getRecherche(frequence:any,type:any,famille:any,sens:any): Observable<any> {       
+
+    //     console.log(" frequence: " + frequence); 
+    //     console.log(" type: " + type); 
+    //     console.log(" famille: " + famille); 
+    //     console.log(" sens: " + sens); 
+
+
+    //     // return this.http.get(`${this.baseURL}/backend/utilisateurs/compteurNomPrenomModif/${nomCible},${prenomCible},${identifiantCible},${motPasseCible}`);
+
+    //   return this.http.get(`${this.baseURL}/backend/rechercheFicheSyntheseServices/getRechercheSociete/${frequence},${type},${famille},${sens}`);
+
+
+    // }
 
     // getRecherche(): Observable<any> {       
 

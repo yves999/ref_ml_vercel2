@@ -202,136 +202,203 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
 // return this.http.get(`${this.baseURL}/backend/rechercheFicheSyntheseServices/getRechercheSociete/${frequence},/${type},/${societe},/${sens}`);
 
 
-// getRecherche
+// getRechercheSociete
 
-router.get('/getRechercheSociete/:id', (request: Request, response: Response) => {
+router.get('/getRechercheSociete', (request: Request, response: Response) => {
 
-    let indicateurId = request.params.id;
-    let i = 0;
-    let frequence ='';
-    let type ='';
-    let famille ='';
-    let sens ='';
-
-    let conditionWhere = '';  
-
-    indicateurId =  indicateurId  + ',';
+  console.info(`[get]: getRechercheSociete`);   
   
-    console.info(`[get]: getRechercheSociete`);
+  let famille = request.query.famille; 
+  let frequence = request.query.frequence; 
+  let type = request.query.type; 
+  let sens = request.query.sens; 
 
+     
+  let conditionWhere = '';  
    
-    while (indicateurId[i] !== ',') {
-        frequence = frequence + indicateurId[i];
-        i++;
-    }
+   if (famille != '') {       
+         conditionWhere = conditionWhere + " AND famille LIKE \'%" + famille + "\%'"
+   }
 
-    console.log(" frequence: " + frequence); 
+   if (frequence != '') {       
+    conditionWhere = conditionWhere + " AND frequenceEchange LIKE \'%" + frequence + "\%'"
+   }
 
+   if (type != '') {       
+    conditionWhere = conditionWhere + " AND typeEchange LIKE \'%" + type + "\%'"
+   }
 
-  
-    let j = i + 1
+   if (sens != '') {       
+    conditionWhere = conditionWhere + " AND sensEchange LIKE \'%" + sens + "\%'"
+   }
 
-    while (indicateurId[j] !== ',') {
-        type = type + indicateurId[j];
-        j++;
-    }
-
-    console.log(" type: " + type); 
-
-     let l = j + 1
-
-    while (indicateurId[l] !== ',') {
-        famille = famille + indicateurId[l];
-        l++;
-     }
-    
-    console.log(" famille: " + famille); 
-
-     let m = l + 1
-
-    while (indicateurId[m] !== ',') {
-        sens = sens + indicateurId[m];
-        m++;
-     }
-    
-     console.log(" sens: " + sens); 
-
-
-     if (frequence != '') {       
-        conditionWhere = "AND frequenceEchange = \'" + frequence + "\'"
-     }
-
-    //  LIKE '%${indCible}%' 
-
-    //  LIKE '%${indCible}%' 
-
-     if (type != '') {       
-        conditionWhere = conditionWhere + "AND typeEchange LIKE \'%" + type + "\%'"
-     }
-
-     if (sens != '') {       
-      conditionWhere = conditionWhere + "AND sensEchange LIKE \'%" + sens + "\%'"
-     }
-
-
-     if (famille != '') {       
-      conditionWhere = conditionWhere + "AND famille LIKE \'%" + famille + "\%'"
-     }
-
-
-
-    //  let qr = `SELECT COUNT(*) AS Compteur FROM utilisateurs where nom <> '${nomCible}' and prenom <> '${prenomCible}'
-    //  and Identifiant = '${identifiantCible}' `
-
-  
-    // let query = "SELECT flux typeEchange societe frequenceEchange sensEchange FROM indicateurs syntheseservices WHERE indicateurs.id = syntheseservices.indicateurId " + conditionWhere + " ORDER BY flux; "
-
-  //  let query = `SELECT flux,typeEchange,famille,societe,frequenceEchange,sensEchange 
-  //               FROM indicateurs,syntheseservices
-  //               WHERE indicateurs.id = syntheseservices.indicateurId  ` + conditionWhere + `
-  //               ORDER BY famille,societe,flux `
-
-      // let query = `SELECT flux,typeEchange,famille,societe,frequenceEchange,sensEchange 
-      // FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId
-      // WHERE indicateurs.id = indicateurs.id  ` + conditionWhere + `
-      // ORDER BY famille,societe,flux `
 
 
    
-      let query = `     
-      SELECT DISTINCT
-             indicateurs.famille,indicateurs.societe,
-             syntheseservices.flux,syntheseservices.descriptionFlux,syntheseservices.typeEchange,syntheseservices.aPreciser2, 
-             syntheseservices.frequenceEchange,syntheseservices.aPreciser,syntheseservices.sensEchange,syntheseservices.circuitIncident,
-             syntheseservices.aPreciser3,syntheseservices.communicationDISI,syntheseservices.nColibri                                
-      FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId                                                    
-      WHERE  indicateurs.id = indicateurs.id  ` + conditionWhere + `ORDER BY famille,societe`
+   console.log("  conditionWhere: " +  conditionWhere);  
+
+     
+   let query = `     
+                  SELECT DISTINCT
+                         indicateurs.famille,indicateurs.societe,
+                         syntheseservices.flux,syntheseservices.descriptionFlux,syntheseservices.typeEchange,syntheseservices.aPreciser2, 
+                         syntheseservices.frequenceEchange,syntheseservices.aPreciser,syntheseservices.sensEchange,syntheseservices.circuitIncident,
+                         syntheseservices.aPreciser3,syntheseservices.communicationDISI,syntheseservices.nColibri                                
+                  FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId                                                    
+                  WHERE  indicateurs.id = indicateurs.id  ` + conditionWhere + `ORDER BY famille,societe`
+    
+    console.log( 'query: ',query )
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+        console.error(`[database]: on getting all fields of recherche  error: ${error}`);
+      }
+      if (result.length === 0) {
+        console.warn(`[database]: on getting all fields of recherche : no data retrieved`);
+      }
+
+      response.send({
+        message: `all fields of recherche `,
+        data: result,
+      })
+      // console.log(`data: `, result);
+
+    });
+
+ })
+
+
+
+
+
+// router.get('/getRechercheSociete/:id', (request: Request, response: Response) => {
+
+//     let indicateurId = request.params.id;
+//     let i = 0;
+//     let frequence ='';
+//     let type ='';
+//     let famille ='';
+//     let sens ='';
+
+//     let conditionWhere = '';  
+
+//     indicateurId =  indicateurId  + ',';
+  
+//     console.info(`[get]: getRechercheSociete`);
+
+   
+//     while (indicateurId[i] !== ',') {
+//         frequence = frequence + indicateurId[i];
+//         i++;
+//     }
+
+//     console.log(" frequence: " + frequence); 
+
+
+  
+//     let j = i + 1
+
+//     while (indicateurId[j] !== ',') {
+//         type = type + indicateurId[j];
+//         j++;
+//     }
+
+//     console.log(" type: " + type); 
+
+//      let l = j + 1
+
+//     while (indicateurId[l] !== ',') {
+//         famille = famille + indicateurId[l];
+//         l++;
+//      }
+    
+//     console.log(" famille: " + famille); 
+
+//      let m = l + 1
+
+//     while (indicateurId[m] !== ',') {
+//         sens = sens + indicateurId[m];
+//         m++;
+//      }
+    
+//      console.log(" sens: " + sens); 
+
+
+//      if (frequence != '') {       
+//         conditionWhere = "AND frequenceEchange = \'" + frequence + "\'"
+//      }
+
+//     //  LIKE '%${indCible}%' 
+
+//     //  LIKE '%${indCible}%' 
+
+//      if (type != '') {       
+//         conditionWhere = conditionWhere + "AND typeEchange LIKE \'%" + type + "\%'"
+//      }
+
+//      if (sens != '') {       
+//       conditionWhere = conditionWhere + "AND sensEchange LIKE \'%" + sens + "\%'"
+//      }
+
+
+//      if (famille != '') {       
+//       conditionWhere = conditionWhere + "AND famille LIKE \'%" + famille + "\%'"
+//      }
+
+
+
+//     //  let qr = `SELECT COUNT(*) AS Compteur FROM utilisateurs where nom <> '${nomCible}' and prenom <> '${prenomCible}'
+//     //  and Identifiant = '${identifiantCible}' `
+
+  
+//     // let query = "SELECT flux typeEchange societe frequenceEchange sensEchange FROM indicateurs syntheseservices WHERE indicateurs.id = syntheseservices.indicateurId " + conditionWhere + " ORDER BY flux; "
+
+//   //  let query = `SELECT flux,typeEchange,famille,societe,frequenceEchange,sensEchange 
+//   //               FROM indicateurs,syntheseservices
+//   //               WHERE indicateurs.id = syntheseservices.indicateurId  ` + conditionWhere + `
+//   //               ORDER BY famille,societe,flux `
+
+//       // let query = `SELECT flux,typeEchange,famille,societe,frequenceEchange,sensEchange 
+//       // FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId
+//       // WHERE indicateurs.id = indicateurs.id  ` + conditionWhere + `
+//       // ORDER BY famille,societe,flux `
+
+
+   
+//       let query = `     
+//       SELECT DISTINCT
+//              indicateurs.famille,indicateurs.societe,
+//              syntheseservices.flux,syntheseservices.descriptionFlux,syntheseservices.typeEchange,syntheseservices.aPreciser2, 
+//              syntheseservices.frequenceEchange,syntheseservices.aPreciser,syntheseservices.sensEchange,syntheseservices.circuitIncident,
+//              syntheseservices.aPreciser3,syntheseservices.communicationDISI,syntheseservices.nColibri                                
+//       FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId                                                    
+//       WHERE  indicateurs.id = indicateurs.id  ` + conditionWhere + `ORDER BY famille,societe`
 
       
 
-//    let query = `
-//      SELECT flux,typeEchange,societe,frequenceEchange,sensEchange FROM indicateurs,syntheseservices
-//        WHERE indicateurs.id = syntheseservices.indicateurId  ORDER BY flux `
+// //    let query = `
+// //      SELECT flux,typeEchange,societe,frequenceEchange,sensEchange FROM indicateurs,syntheseservices
+// //        WHERE indicateurs.id = syntheseservices.indicateurId  ORDER BY flux `
   
-      console.log( 'query: ',query )
+//       console.log( 'query: ',query )
   
-      database.query(query, (error: QueryError, result: RowDataPacket) => {
-        if (error) {
-          console.error(`[database]: on getting all fields of recherche  error: ${error}`);
-        }
-        if (result.length === 0) {
-          console.warn(`[database]: on getting all fields of recherche : no data retrieved`);
-        }
+//       database.query(query, (error: QueryError, result: RowDataPacket) => {
+//         if (error) {
+//           console.error(`[database]: on getting all fields of recherche  error: ${error}`);
+//         }
+//         if (result.length === 0) {
+//           console.warn(`[database]: on getting all fields of recherche : no data retrieved`);
+//         }
   
-        response.send({
-          message: `all fields of recherche `,
-          data: result,
-        })
-        // console.log(`data: `, result);
+//         response.send({
+//           message: `all fields of recherche `,
+//           data: result,
+//         })
+//         // console.log(`data: `, result);
   
-      });
+//       });
   
-  })
+//   })
 
 
 

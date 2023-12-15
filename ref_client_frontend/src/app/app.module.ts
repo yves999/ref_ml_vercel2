@@ -51,6 +51,7 @@ import { RechercheFichePersonnaliseeComponent } from './menu/recherche-fiche-per
 import { ModificationMotPasseComponent } from './menu/modification-mot-passe/modification-mot-passe.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { ManuelComponent } from './menu/manuel/manuel.component';
+import { CommentaireComponent } from './commentaire/commentaire.component';
 
 @NgModule({
   declarations: [
@@ -84,6 +85,7 @@ import { ManuelComponent } from './menu/manuel/manuel.component';
     RechercheFichePersonnaliseeComponent,
     ModificationMotPasseComponent,
     ManuelComponent,
+    CommentaireComponent,
    
     
   ],

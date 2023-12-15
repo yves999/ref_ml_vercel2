@@ -356,6 +356,11 @@ export class PartenairesComponent implements OnInit {
   }
 
 
+  onCommunication() {
+    
+  }
+
+
   Apostrophe(Chaine_T: any) {
 
     console.log (' Chaine_T: ', Chaine_T);
