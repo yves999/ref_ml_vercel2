@@ -6,6 +6,7 @@ import { Famille } from '@sharedModels/societe.models';
 import { filter, Observable } from 'rxjs';
 import { ReferentielApiService } from '../referentiel-api.service';
 import { ReferentielInternalService } from '../referentiel-internal.service';
+import { ArborescenceApiService } from './arborescence-api.service';
 
 
 interface ArborescenceNode {
@@ -21,12 +22,19 @@ interface FlatArborescenceNode {
   level: number;
 }
 
+
+
 @Component({
   selector: 'app-arborescence',
   templateUrl: './arborescence.component.html',
   styleUrls: ['./arborescence.component.scss']
 })
 export class ArborescenceComponent implements OnInit {
+
+
+  familleEdit:  any;
+  societeEdit:  any;
+
 
 
   private _transformer = (node: ArborescenceNode, level: number) => {
@@ -62,12 +70,21 @@ export class ArborescenceComponent implements OnInit {
     private referentielInternalService: ReferentielInternalService,
     private router: Router,
     private route: ActivatedRoute,
+    private service: ArborescenceApiService,
   ) {
       this.selectedSocieteId$ = this.referentielInternalService.selectedSocieteId$;
 
     }
 
   ngOnInit(): void {
+
+
+    this.familleEdit = localStorage.getItem('familleEdit');
+    this.societeEdit = localStorage.getItem('societeEdit');
+
+    console.log ('familleEdit: ', this.familleEdit);
+    console.log ('societeEdit: ', this.societeEdit);
+   
 
 
     this.route.queryParamMap.pipe(
@@ -103,18 +120,43 @@ export class ArborescenceComponent implements OnInit {
 
   onClickSociete(event: MouseEvent): void {
 
-    let target: HTMLElement = event.target as HTMLElement;
-    let clickedSocieteId: string = target.id;
+        let target: HTMLElement = event.target as HTMLElement;
+        let clickedSocieteId: string = target.id;
+        
 
-    // Update URL with the clickedSocieteId
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: {
-        selectedSocieteId: clickedSocieteId
-      },
-      queryParamsHandling: 'merge',
-      skipLocationChange: false,
-    });
+        // Update URL with the clickedSocieteId
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {
+            selectedSocieteId: clickedSocieteId
+          },
+          queryParamsHandling: 'merge',
+          skipLocationChange: false,
+        });
+
+        this.service.getFamille(clickedSocieteId).subscribe((res: any) => {
+
+          localStorage.setItem('familleEdit',  res.data[0].famille); 
+          // this.familleEdit = localStorage.getItem('familleEdit');
+          console.log ('familleEdit: ', this.familleEdit);
+    
+        })
+
+        this.service.getSociete(clickedSocieteId).subscribe((res: any) => {
+
+          localStorage.setItem('societeEdit',  res.data[0].societe); 
+          // this.societeEdit = localStorage.getItem('societeEdit');
+          console.log ('societeEdit: ', this.societeEdit);
+    
+          // window.location.reload();
+        })
+    
+    
+
+
+        console.log ('familleEdit: ', this.familleEdit);
+        console.log ('societeEdit: ', this.societeEdit);
+
   }
 
 }

@@ -41,6 +41,65 @@ let router: Router = express.Router({ mergeParams: true });
   // });
 
 
+  
+  //getFamille
+
+router.get('/getFamille/:idcible', (req, res) => {
+  
+  console.info(`[get]: Famille`);
+
+  let idcible = req.params.idcible;
+
+     let qr = ` SELECT famille FROM Indicateurs WHERE id = ${idcible}`;       
+
+   console.log( 'qr: ',qr)
+
+  database.query(qr, (err, result) => {
+
+      if (err) { console.log(err); }
+      
+      console.log('data: ', result);
+
+      res.send(
+          {
+              message: 'getFamille',
+              data: result
+          }
+      )
+
+  });
+});
+
+ 
+  //getSociete
+
+  router.get('/getSociete/:idcible', (req, res) => {
+  
+    console.info(`[get]: Societe`);
+  
+    let idcible = req.params.idcible;
+  
+       let qr = ` SELECT societe FROM Indicateurs WHERE id = ${idcible}`;       
+  
+     console.log( 'qr: ',qr)
+  
+    database.query(qr, (err, result) => {
+  
+        if (err) { console.log(err); }
+        
+        console.log('data: ', result);
+  
+        res.send(
+            {
+                message: 'getSociete',
+                data: result
+            }
+        )
+  
+    });
+  });
+
+
 
 router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
 
@@ -52,13 +111,25 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
  
  
       // if  isNaN(societeId) {
+
+
           let query = `
-            SELECT
+            SELECT famille,societe,
               presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
               principaleAction, alertes
             FROM Indicateurs
             WHERE id = ${societeId};
           `;        
+
+
+        //   let query = `
+        //   SELECT 
+        //     presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
+        //     principaleAction, alertes
+        //   FROM Indicateurs
+        //   WHERE id = ${societeId};
+        // `;        
+    
       
 
           console.log( 'query: ',query )

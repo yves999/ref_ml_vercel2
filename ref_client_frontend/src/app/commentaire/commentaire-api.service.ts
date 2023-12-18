@@ -1,11 +1,8 @@
 
-
-
 import { Injectable } from '@angular/core';
 import { HttpClient,HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
-
 
 @Injectable({
   providedIn: 'root'
@@ -39,6 +36,35 @@ getEmail(identifiantEdit: any): Observable<any> {
   return this.http.get(`${this.baseURL}/backend/commentaire/getEmail`,{params});
 
 }
+
+
+//get Nom
+
+getNom (identifiantEdit: any): Observable<any> {      
+     
+  let  params = new HttpParams().set('identifiantEdit', identifiantEdit);
+
+  console.log(" params: " + params); 
+                                              
+
+  return this.http.get(`${this.baseURL}/backend/commentaire/getNom`,{params});
+
+}
+
+//get Prenom
+
+getPrenom (identifiantEdit: any): Observable<any> {      
+     
+  let  params = new HttpParams().set('identifiantEdit', identifiantEdit);
+
+  console.log(" params: " + params); 
+                                              
+
+  return this.http.get(`${this.baseURL}/backend/commentaire/getPrenom`,{params});
+
+}
+
+
 
 // createCommentaire
 

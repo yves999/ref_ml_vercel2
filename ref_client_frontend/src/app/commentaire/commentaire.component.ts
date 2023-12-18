@@ -3,6 +3,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CommentaireApiService } from './commentaire-api.service';
+import {  Router } from '@angular/router';
 
 interface CommentaireBackendData {
   commentaire:string;
@@ -33,24 +34,24 @@ export class CommentaireComponent implements OnInit {
 
         identifiantEdit:  any;
 
+        familleEdit:  any;
 
-        
+        societeEdit:  any;
+
+               
         expediteur: string = "noreply-ph@beta.pole-emploi.fr";
         destinataire: string = " ";   
         sujet: string = "Accusé de réception de votre message";
         message: string | undefined ;
         message2: string | undefined ;
 
-
-
-
-
-
-
-
         commentaireForm = new FormGroup({
           'selectedIdentifiant': new FormControl('', Validators.required),
           'selectedEmail': new FormControl('', Validators.required),
+          'selectedNom': new FormControl('', Validators.required),
+          'selectedPrenom': new FormControl('', Validators.required),
+          'selectedFamille': new FormControl('', Validators.required),
+          'selectedSociete': new FormControl('', Validators.required),
           'selectedComment': new FormControl('', Validators.required),            
         }); 
 
@@ -62,6 +63,7 @@ export class CommentaireComponent implements OnInit {
         J: number = 0;
 
         emailT: string = "";
+  router: any;
 
 
 
@@ -77,7 +79,32 @@ export class CommentaireComponent implements OnInit {
           console.log ('identifiantEdit: ', this.identifiantEdit);
           this.commentaireForm.controls['selectedIdentifiant'].setValue(this.identifiantEdit);
 
-          //get Email
+
+          this.familleEdit = localStorage.getItem('familleEdit');
+          console.log ('familleEdit: ', this.familleEdit);
+          this.commentaireForm.controls['selectedFamille'].setValue(this.familleEdit);
+
+
+
+          this.societeEdit = localStorage.getItem('societeEdit');
+          console.log ('societeEdit: ', this.societeEdit);
+          this.commentaireForm.controls['selectedSociete'].setValue(this.societeEdit);
+
+          // this.router.navigate(['/commentaire']).then(() => { window.location.reload(); });
+          
+
+          // window.location.reload();
+
+
+
+
+
+
+
+
+
+
+//get Email
 
           this.service.getEmail(this.identifiantEdit).subscribe((res: any) => {
                   
@@ -87,7 +114,30 @@ export class CommentaireComponent implements OnInit {
 
               this.emailT = res.data[0].email;
 
-           })
+           })          
+           
+ //get Nom
+
+          this.service.getNom(this.identifiantEdit).subscribe((res: any) => {
+                  
+            this.commentaireForm.controls['selectedNom'].setValue(res.data[0].nom);
+
+            console.log ('res.data[0].nom: ', res.data[0].nom);
+
+          })
+
+ //get Prenom
+
+          this.service.getPrenom(this.identifiantEdit).subscribe((res: any) => {
+                  
+            this.commentaireForm.controls['selectedPrenom'].setValue(res.data[0].prenom);
+
+            console.log ('res.data[0].nomprenom: ', res.data[0].prenom);
+
+          })
+
+
+
 
           
           

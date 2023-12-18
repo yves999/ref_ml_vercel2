@@ -179,27 +179,29 @@ CREATE TABLE IF NOT EXISTS circuitIncident(
     nom VARCHAR(255)
 );
 
-
 CREATE TABLE IF NOT EXISTS commentaire(
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     identifiant VARCHAR(255),
-    dateComment DATE,
-    heureComment TIME,
+    dateIdentifiant DATE,
+    heureIdentifiant TIME,
+    nomIdentifiant VARCHAR(255),
+    prenomIdentifiant VARCHAR(255),
+    mailIdentifiant VARCHAR(255),
     commentaire VARCHAR(6000),
     nomPieceJointe VARCHAR(255),
     pieceJointe VARCHAR(255),
-    dateTraitement DATE,
-    suiviAction VARCHAR(255),
-    traitementPar VARCHAR(255),
-    cleDeLaFiche INT,
-    sujet VARCHAR(255),
-    reponse VARCHAR(255), 
-    idUtilisateur INT,
+    famille VARCHAR(255),
+    societe VARCHAR(255),
     identifiant2 VARCHAR(255),
-    mailUtilisateur VARCHAR(255),
-    fiche VARCHAR(255)    
+    dateIdentifiant2 DATE,
+    heureIdentifiant2 TIME,
+    nomIdentifiant2 VARCHAR(255),
+    prenomIdentifiant2 VARCHAR(255),
+    mailIdentifiant2 VARCHAR(255),
+    reponse VARCHAR(6000)  
+   
 );
-
 
 
 

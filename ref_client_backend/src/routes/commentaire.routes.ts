@@ -15,18 +15,37 @@ router.post('/createCommentaire', (req, res) => {
 
       let identifiant = req.body['selectedIdentifiant'];
 
-      let commentaire = req.body['selectedComment'];
+      let nomIdentifiant = req.body['selectedNom'];
+
+      let prenomIdentifiant = req.body['selectedPrenom'];
 
       let email = req.body['selectedEmail'];
 
+      let commentaire = req.body['selectedComment'];
 
-    console.log( 'commentaire: ',commentaire)
+      let famille = req.body['selectedFamille'];
+
+      let societe = req.body['selectedSociete'];
 
 
-    console.log( 'identifiant: ',identifiant)
+      console.log( 'identifiant: ',identifiant)
 
-    let qr = `INSERT INTO commentaire (identifiant,commentaire,dateComment,heureComment,mailUtilisateur)
-           values('${identifiant}','${commentaire}',CURDATE(),CURTIME(),'${email}')`;
+      console.log( 'nomIdentifiant: ',nomIdentifiant)
+
+      console.log( 'prenomIdentifiant: ',prenomIdentifiant)
+
+      console.log( 'commentaire: ',commentaire)
+
+      console.log( 'famille: ',famille)
+
+      console.log( 'societe: ',societe)
+
+
+  
+
+    let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,famille,societe)
+           values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
+           '${commentaire}', '${famille}', '${societe}')`;
 
     console.log( 'qr: ',qr)
 
@@ -44,10 +63,7 @@ router.post('/createCommentaire', (req, res) => {
 
 });
 
-
-
 //get Email
-
 
 router.get('/getEmail', (req: Request , res: Response) => {
 
@@ -85,66 +101,86 @@ router.get('/getEmail', (req: Request , res: Response) => {
   
   });
 
- // sendMail
 
- router.put('/mail/', (req, res) => { 
+  //get Nom
+
+router.get('/getNom', (req: Request , res: Response) => {
+
+    console.info(`[get]: get Nom `);
 
 
-    const nodeMailer = require ('nodemailer');
-    const mailHost = 'postio.beta.pole-emploi.fr';
-    const mailPort = '25';
-     
-   const config = { 
-     host: mailHost,
-     port: mailPort,
-     tls: { ciphers:'SSLv3',
-            rejectUnauthorized: false
-          }, // tls
+    let identifiantEdit =  req.query.identifiantEdit;
+
+    console.log( 'identifiantEdit: ',identifiantEdit)
   
-        secure: false,
-   } // config
- 
- 
-   // let indicateurId = req.params.id;
- 
-   console.info(`[put]: /mail `);
- 
-   // console.log("req.params.id: "  + req.params.id); 
- 
- 
- 
-     var transporter = nodeMailer.createTransport(config);
- 
- 
-     //  Envoyer le message
- 
- 
-     console.log(" req.body.from : "  + req.body.from); 
-     console.log(" req.body.to : "  + req.body.to); 
-     console.log(" req.body.subject : "  + req.body.subject); 
-     console.log(" req.body.htmlbody : "  + req.body.htmlbody); 
- 
- 
-     const message = { from: req.body.from,
-       to:  req.body.to,
-       subject:  req.body.subject,
-       html:  req.body.htmlbody
-     } // message
- 
-     console.log(" message : "  + message); 
- 
-       transporter.sendMail(message, (error: string, info: any) => {
-           if (error) {
-             console.log(error);
-             // console.log(commonFunc.maintenant() + '\t[MAIL ERROR]\t' + error + ' à ' + req.body.to + ' => ' + req.body.subject);
-             res.status(200).send({success: false})
-           } else {
-               // console.log(commonFunc.maintenant() + '\t[MAIL]\tà ' + req.body.to + ' => ' + req.body.subject);
-               res.status(200).send({success: true});
-           } // if
-       }); // transporter.sendMail
- 
- });
+    let qr = `select nom from utilisateurs where identifiant = '${identifiantEdit}'`;
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
+
+  
+  //get Prenom
+
+router.get('/getPrenom', (req: Request , res: Response) => {
+
+    console.info(`[get]: get Prenom `);
+
+
+    let identifiantEdit =  req.query.identifiantEdit;
+
+    console.log( 'identifiantEdit: ',identifiantEdit)
+  
+    let qr = `select prenom from utilisateurs where identifiant = '${identifiantEdit}'`;
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
+
+
+
 
 
 

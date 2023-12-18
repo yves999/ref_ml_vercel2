@@ -21,7 +21,7 @@ export class PartenairesComponent implements OnInit {
   partenaire: string = ""; 
   alertes: string = ""; 
 
-
+ 
  
 
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
@@ -60,8 +60,7 @@ export class PartenairesComponent implements OnInit {
   selectedFamilleName$!: Observable<string>;
 
  
-  partenaireForm = new FormGroup({
-    'societe': new FormControl('', Validators.required),
+  partenaireForm = new FormGroup({    
     'presentationDuClient': new FormControl('', Validators.required),
     'presentationContratService': new FormControl('', Validators.required),
     'contraintes': new FormControl('', Validators.required),
@@ -72,6 +71,15 @@ export class PartenairesComponent implements OnInit {
   router: any;
 
 
+  a2: any;
+  z2: any;
+
+  familleEdit:  any;
+  societeEdit:  any;
+
+  SocieteIdEdit : number | undefined;
+  
+ 
   
   identifiantEdit:  any;
 
@@ -85,9 +93,17 @@ export class PartenairesComponent implements OnInit {
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
       )
-      this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
+
       this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
-      this.partenaireInformation = {
+      this.a2 = this.selectedFamilleName$;
+
+      this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$; 
+      this.z2 = this.selectedSocieteName$;
+
+
+   
+
+      this.partenaireInformation = {        
         presentationDuClient: '',
         interetASuivreLeClient: '',
         contraintesDuClient: '',
@@ -95,21 +111,94 @@ export class PartenairesComponent implements OnInit {
         principaleAction: '', 
         alertes: ''
       };
+
+
+      console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
+
+      this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
+  
+        localStorage.setItem('familleEdit',  res.data[0].famille); 
+        // this.familleEdit = localStorage.getItem('familleEdit');
+        console.log ('familleEdit: ', this.familleEdit);
+  
+      })
+  
+      this.service.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+  
+        localStorage.setItem('societeEdit',  res.data[0].societe); 
+        // this.societeEdit = localStorage.getItem('societeEdit');
+        console.log ('societeEdit: ', this.societeEdit);
+  
+        // window.location.reload();
+      })
+  
+
+
+
     }
 
   ngOnInit(): void {
 
+    console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
+
+    this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
+
+      localStorage.setItem('familleEdit',  res.data[0].famille); 
+      // this.familleEdit = localStorage.getItem('familleEdit');
+      console.log ('familleEdit: ', this.familleEdit);
+
+    })
+
+    this.familleEdit = this.familleEdit;
+
+    this.service.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+
+      localStorage.setItem('societeEdit',  res.data[0].societe); 
+      // this.societeEdit = localStorage.getItem('societeEdit');
+      console.log ('societeEdit: ', this.societeEdit);
+
+      // window.location.reload();
+    })
+
+    this.societeEdit = this.societeEdit;
+
+    // localStorage.setItem('SocieteIdEdit',  this.selectedSocieteId); 
+    // this.familleEdit = localStorage.getItem('familleEdit');
+    // console.log ('familleEdit: ', this.familleEdit);
 
     
+    // localStorage.setItem('familleEdit',  this.a2); 
+    // this.familleEdit = localStorage.getItem('familleEdit');
+    // console.log ('familleEdit: ', this.familleEdit);
+
+    // localStorage.setItem('societeEdit', this.z2); 
+    // this.societeEdit.Edit = localStorage.getItem('societeEdit');
+    // console.log ('societeEdit: ', this.societeEdit);
+
+
 
 
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
+    this.familleEdit = localStorage.getItem('familleEdit');
+    this.societeEdit = localStorage.getItem('societeEdit');
+
+
     console.log ('identifiantEdit: ', this.identifiantEdit);
+    console.log ('familleEdit: ', this.familleEdit);
+    console.log ('societeEdit: ', this.societeEdit);
+
+
+    // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
+
+   
+
+    
 
     this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;
 
       console.log ('res.data[0].statut: ', (res.data[0].statut));
+      
 
       console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
         
@@ -135,6 +224,8 @@ export class PartenairesComponent implements OnInit {
 
     partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
       this.partenaireInformation = partenaireInformation;
+
+      
       this.partenaireForm.controls['presentationDuClient'].setValue(
         this.partenaireInformation.presentationDuClient
       );

@@ -80,6 +80,9 @@ import { IdentificationApiService } from './identification-api.service';
       });
     }
 
+
+    
+
     onAnnuler() {
       if (this.utilisateurForm.valid) {
         this.utilisateurForm.reset();
