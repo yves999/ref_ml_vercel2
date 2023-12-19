@@ -27,6 +27,53 @@
           <br>
       </div>
 
+      <form [formGroup]="commentaire2Form"> 
+
+        <TABLE BORDER=1 align="center">  
+                      <TR >
+                
+                          <TH colspan = 2>Rédigé par            </TH>
+                          <TH>Date de la rédaction              </TH>
+                          <TH>Partenaire                        </TH>
+                          <TH>Intitulé du contrat de service    </TH>
+                          <TH colspan = 2>Traité par            </TH>
+                          <TH>Date de traitement                </TH>
+                        
+                      </TR>  
+                    
+                    
+                      <tr *ngFor="let us of rechercheBackendData">
+                                
+                                
+                                <td hidden>{{us.id}}</td>
+                                <td (click)="onGo(us.id)"><u>{{us.prenomIdentifiant}}</u></td>
+                                <td (click)="onGo(us.id)">&nbsp;{{us.nomIdentifiant}}</td>
+                                <td (click)="onGo(us.id)">{{us.dateIdentifiant | date: "dd/MM/yyyy"}}</td>
+                                <td (click)="onGo(us.id)">{{us.famille}}</td>
+                                <td (click)="onGo(us.id)">{{us.societe}}</td>
+                                <td (click)="onGo(us.id)"><u>{{us.prenomIdentifiant2}}</u></td>
+                                <td (click)="onGo(us.id)">&nbsp;{{us.nomIdentifiant2}}</td>
+                                <td (click)="onGo(us.id)">{{us.dateIdentifiant2 | date: "dd/MM/yyyy"}}</td>
+                                <td>    
+                                    <button class="bouton2" (click)="onGo(us.id)"> Go </button> 
+                                </td>                                   
+                     </tr>                                                                         
+        </TABLE>
+
+      <br> 
+
+      <br>
+      <img align = "center" id="image4" src="assets/image4.png">                        
+                    
+      &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;                
+
+    <button routerLink="/menu" class="bouton" >Retour au menu</button>         
+
+</form> 
+
+
+</div>         
+
 
 
 

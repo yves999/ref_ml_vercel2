@@ -183,16 +183,8 @@ export class CommentaireComponent implements OnInit {
 
                this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
 
-              //  alert ("L'usager " + res.data[0].prenom + " " + res.data[0].nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
-              //  "son mot de passe oublié.")
-
                alert ("L'usager concerné va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
                        "l'accusé de réception de son message.")
-
-
-
-
-
 
       
         }

@@ -53,6 +53,7 @@ import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { ManuelComponent } from './menu/manuel/manuel.component';
 import { CommentaireComponent } from './commentaire/commentaire.component';
 import { Commentaire2Component } from './commentaire2/commentaire2.component';
+import { Commentaire3Component } from './commentaire3/commentaire3.component';
 
 @NgModule({
   declarations: [
@@ -88,6 +89,7 @@ import { Commentaire2Component } from './commentaire2/commentaire2.component';
     ManuelComponent,
     CommentaireComponent,
     Commentaire2Component,
+    Commentaire3Component,
    
     
   ],

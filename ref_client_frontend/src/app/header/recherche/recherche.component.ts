@@ -98,6 +98,9 @@ export class RechercheComponent implements OnInit {
 
           this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
 
+
+        
+
     
     
 
