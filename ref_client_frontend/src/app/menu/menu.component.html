@@ -127,13 +127,13 @@
    </p>   
 
    <p *ngIf="statutBackendData[0].statut === 1"  >
-        <button class="link-button" routerLink="">
+        <button type="submit" class="link-button" (click)="onCommentaire()" >
           <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gérer les commentaires&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
         </button>
    </p>   
 
    <p *ngIf="statutBackendData[0].statut === 2"  >
-      <button class="link-button" routerLink="">
+      <button class="link-button" routerLink="/commentaire2">
         <h4>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gérer les commentaires&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h4>
       </button>
    </p>

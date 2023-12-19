@@ -168,7 +168,9 @@ export class CommentaireComponent implements OnInit {
               
               
               this.message = "Bonjour,"+ "<BR><BR><BR>"
-              + "Nous avons reçu votre message."+"<BR><BR><BR>"
+              + "Merci, nous venons de réceptionner votre courrier concernant la fiche :"+ "<BR><BR>"+
+              this.familleEdit + "/"+this. societeEdit               
+              +"<BR><BR><BR>"
                      
               this.message2 =   "Cordialement, "+ "<BR>" +
                                 "L’équipe Relation Partenaire" 

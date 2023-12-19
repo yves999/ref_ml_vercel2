@@ -66,4 +66,12 @@ export class MenuComponent implements OnInit {
    }
 
 
+   onCommentaire() {
+    alert( " Bouton 'Gérer les commentaires' Inactif  ");
+   }
+
+
+
+
+
 }

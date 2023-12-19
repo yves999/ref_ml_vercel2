@@ -52,6 +52,7 @@ import { ModificationMotPasseComponent } from './menu/modification-mot-passe/mod
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { ManuelComponent } from './menu/manuel/manuel.component';
 import { CommentaireComponent } from './commentaire/commentaire.component';
+import { Commentaire2Component } from './commentaire2/commentaire2.component';
 
 @NgModule({
   declarations: [
@@ -86,6 +87,7 @@ import { CommentaireComponent } from './commentaire/commentaire.component';
     ModificationMotPasseComponent,
     ManuelComponent,
     CommentaireComponent,
+    Commentaire2Component,
    
     
   ],

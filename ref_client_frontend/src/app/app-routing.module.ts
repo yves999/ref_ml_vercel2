@@ -19,6 +19,7 @@ import { RechercheFichePersonnaliseeComponent } from './menu/recherche-fiche-per
 import { ModificationMotPasseComponent } from './menu/modification-mot-passe/modification-mot-passe.component';
 import { ManuelComponent } from './menu/manuel/manuel.component';
 import { CommentaireComponent } from './commentaire/commentaire.component';
+import { Commentaire2Component } from './commentaire2/commentaire2.component';
 
 
 const routes: Routes = [
@@ -40,7 +41,8 @@ const routes: Routes = [
   { path: 'recherche-fiche-personnalisee', component:  RechercheFichePersonnaliseeComponent }, 
   { path: 'modification-mot-passe', component:  ModificationMotPasseComponent },
   { path: 'manuel', component:  ManuelComponent },
-  { path: 'commentaire', component:  CommentaireComponent }
+  { path: 'commentaire', component:  CommentaireComponent },
+  { path: 'commentaire2', component:  Commentaire2Component }
 ];
 
 @NgModule({

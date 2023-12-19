@@ -71,32 +71,32 @@ export class RechercheComponent implements OnInit {
 
   onGo(id:any,id2:any) {
 
-    // location.reload();
+          // location.reload();
 
-    //  window.location.reload()
+          //  window.location.reload()
 
-    this.id = id;
+          this.id = id;
 
-    this.id2 = id2;
+          this.id2 = id2;
 
-    localStorage.setItem('positionArbo', this.id);  
+          localStorage.setItem('positionArbo', this.id);  
 
-    localStorage.setItem('positionOng', this.id2);  
+          localStorage.setItem('positionOng', this.id2);  
 
-    this.editPositionArbo = localStorage.getItem('positionArbo'); 
-    this.editPositionOng = localStorage.getItem('positionOng'); 
+          this.editPositionArbo = localStorage.getItem('positionArbo'); 
+          this.editPositionOng = localStorage.getItem('positionOng'); 
 
-     console.log ('editPositionArb_recherche: ', this.editPositionArbo);
+          console.log ('editPositionArb_recherche: ', this.editPositionArbo);
 
-     console.log ('editPositionOng_recherche: ', this.editPositionOng);
+          console.log ('editPositionOng_recherche: ', this.editPositionOng);
 
-    //  location.reload()
-
-
-    // this.router.navigate(['rtc/rtcs']).then(() => { window.location.reload(); });
+          //  location.reload()
 
 
-    this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
+          // this.router.navigate(['rtc/rtcs']).then(() => { window.location.reload(); });
+
+
+          this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
 
     
     

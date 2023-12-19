@@ -113,28 +113,7 @@ export class PartenairesComponent implements OnInit {
       };
 
 
-      console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
-
-      this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
-  
-        localStorage.setItem('familleEdit',  res.data[0].famille); 
-        // this.familleEdit = localStorage.getItem('familleEdit');
-        console.log ('familleEdit: ', this.familleEdit);
-  
-      })
-  
-      this.service.getSociete(this.selectedSocieteId).subscribe((res: any) => {
-  
-        localStorage.setItem('societeEdit',  res.data[0].societe); 
-        // this.societeEdit = localStorage.getItem('societeEdit');
-        console.log ('societeEdit: ', this.societeEdit);
-  
-        // window.location.reload();
-      })
-  
-
-
-
+    
     }
 
   ngOnInit(): void {
@@ -149,31 +128,17 @@ export class PartenairesComponent implements OnInit {
 
     })
 
-    this.familleEdit = this.familleEdit;
-
+   
     this.service.getSociete(this.selectedSocieteId).subscribe((res: any) => {
 
       localStorage.setItem('societeEdit',  res.data[0].societe); 
       // this.societeEdit = localStorage.getItem('societeEdit');
       console.log ('societeEdit: ', this.societeEdit);
 
-      // window.location.reload();
+     
     })
 
-    this.societeEdit = this.societeEdit;
-
-    // localStorage.setItem('SocieteIdEdit',  this.selectedSocieteId); 
-    // this.familleEdit = localStorage.getItem('familleEdit');
-    // console.log ('familleEdit: ', this.familleEdit);
-
-    
-    // localStorage.setItem('familleEdit',  this.a2); 
-    // this.familleEdit = localStorage.getItem('familleEdit');
-    // console.log ('familleEdit: ', this.familleEdit);
-
-    // localStorage.setItem('societeEdit', this.z2); 
-    // this.societeEdit.Edit = localStorage.getItem('societeEdit');
-    // console.log ('societeEdit: ', this.societeEdit);
+   
 
 
 

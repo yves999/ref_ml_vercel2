@@ -10,7 +10,7 @@ router.get('/allFieldsOfContratSigneClient/:societeId', (request: Request, respo
     let societeId: string = request.params.societeId;
 
     console.info(`[get]: allFieldsOfContratSigneClient ${societeId}`);
-;
+
 
 
 // `${this.baseURL}/contratSigneClient/allFieldsOfContratSigneClient/${societeId}`
