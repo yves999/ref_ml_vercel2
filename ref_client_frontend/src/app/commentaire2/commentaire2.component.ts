@@ -11,6 +11,7 @@ import {MatTreeNestedDataSource} from '@angular/material/tree';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
 
+
 @Component({
   selector: 'app-commentaire2',
   templateUrl: './commentaire2.component.html',
@@ -36,12 +37,16 @@ export class Commentaire2Component implements OnInit {
 
   
      id :any;
+
+     editCommentaireId:  any;
+    //  router: any;
+
  //  displayedColumns=['Partenaire','Intitulé du contrat de service','Onglet'];
 
 
   
 
-  constructor(private service: Commentaire2ApiService) { }
+  constructor(private service: Commentaire2ApiService,private router: Router) { }
 
  
   ngOnInit() { 
@@ -53,7 +58,18 @@ export class Commentaire2Component implements OnInit {
   
   }
 
-   onGo(id:any) {}
+   onGo(id:any) {
+
+        this.id = id;
+
+        localStorage.setItem('commentaireId', this.id);  
+
+        this.editCommentaireId = localStorage.getItem('commentaireId'); 
+        console.log ('editCommentaireId: ', this.editCommentaireId);
+
+        this.router.navigate(['/commentaire3'])
+
+   }
 
 } 
 

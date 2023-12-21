@@ -1,1 +1,216 @@
-<p>commentaire3 works!</p>
+
+<div class="container">
+
+    
+    <!-- errormsg -->
+
+
+  <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
+    <strong>{{errormsg}}</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+
+
+
+    <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>{{successmsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+   
+    <div>
+        <img align = "right"  id="image" src="assets/image.png" >   
+        <a routerLink="/menu" id="pole-emploi-link">
+          <img  id="pole-emploi-img" src="assets/image13.jpg" >
+        </a> 
+    </div>    
+  
+
+    <form [formGroup]="commentaireForm">
+
+
+        <BR>
+    
+            <!-- <div class=text-center>
+               <h1 >Déposer un commentaire&nbsp;&nbsp;<img  id="image6" src="assets/image6.png" ></h1>
+               <hr   width="500px;"   >        
+               <br>
+               <br>
+            </div> -->
+    
+    
+            <table align = "center" border = 0 width= '820'>
+                <tr>
+                    <td width= '200' >&nbsp;</td>
+                    <td width= '20' align = "right" > <img  id="image5" src="assets/image5.png" ></td>
+                    <td  width='460' align = "left"> <h1>&nbsp;&nbsp;&nbsp;&nbsp;Fiche d'un commentaire</h1></td>             
+                </tr>
+          </table>
+    
+    
+          <hr   width="600px;"   >
+
+
+          
+            <BR>
+            <BR>
+
+                <table border = 0 align = right width= '1600'>
+                    <tr>
+                      <td width= '1400' >&nbsp;</td>
+                      <td width= '200'>  <h4><B>(*): Champ obligatoire</B></h4>  </td>
+                    </tr>    
+                </table>   
+         
+            <BR>
+            <BR>
+    
+            
+          
+    
+            <table border = 0 align = center >
+                <!-- <tr  valign = top >
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Nom :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td  ><b><input  formControlName="selectedNom" SIZE="40" MAXLENGTH="60" placeholder="Nom (*)" READONLY></b></td> 
+                </tr>    
+                <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr>
+                <tr  valign = top >
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Prénom :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td  ><b><input  formControlName="selectedPrenom" SIZE="40" MAXLENGTH="60" placeholder="Prénom (*)" READONLY></b></td> 
+                </tr>     -->
+                <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr> 
+                <tr  valign = top >
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Partenaire :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>   
+                    <td  ><b><input type="text"  formControlName="selectedFamille" SIZE="40" MAXLENGTH="60" placeholder="Partenaire (*)" READONLY></b></td> 
+                </tr>    
+                <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr>
+                <tr  valign = top >
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Intitulé du contrat de service ou d'une fiche Client/Partenaire :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>   
+                    <td  ><b><input type="text"  formControlName="selectedSociete" SIZE="40" MAXLENGTH="60" placeholder="Intitulé du contrat de service " READONLY></b></td> 
+                </tr>    
+                <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr>
+               <tr  valign = top >
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Date d'émission :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <!-- <td  ><b><input formControlName="selectedDateEmission" SIZE="40" MAXLENGTH="60" placeholder="Date d'émission (*)" READONLY></b></td>  -->
+                    <td  ><b>{{dateEmission | date: "dd/MM/yyyy"}}</b></td> 
+                </tr>    
+                <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr>                          
+                <tr  valign = top>
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                          Commentaire :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td  width='200'>  <textarea rows = 8 cols= 120  formControlName="selectedComment"   placeholder="commentaire (*)" READONLY> </textarea></td>            
+                </tr> 
+                <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr>                 
+                <tr>
+                    <td ><img  id="image4" src="assets/image4.png"></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                         Votre réponse (*) : </h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td  width='200'>  <textarea rows = 8 cols= 120  formControlName="selectedReponse"   placeholder="Votre réponse (*)" > </textarea></td>            
+                </tr>  
+                <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr>
+               <tr  valign = top >
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Réponse le :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <!-- <td  ><b><input formControlName="selectedDateEmission" SIZE="40" MAXLENGTH="60" placeholder="Date d'émission (*)" READONLY></b></td>  -->
+                    <td  ><b>{{dateReponse | date: "dd/MM/yyyy"}}</b></td> 
+                    <td  ><b><input type="hidden"  formControlName="selectedDateReponse" SIZE="40" MAXLENGTH="60" placeholder="Date de la réponse (*)" READONLY></b></td> 
+                </tr>     
+                <!-- <tr  valign = top >
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Traité par :</h2></td>                   
+                </tr>   -->
+                <!-- <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr>  -->
+                <tr  valign = top >
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Traitée par :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td  ><b><input  formControlName="selectedNomReponse" SIZE="40" MAXLENGTH="60" placeholder="Nom (*)" READONLY></b></td> 
+                </tr>    
+                <tr  valign = top >
+                    <td ></td>
+                    <td >&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td  ><b><input  formControlName="selectedPrenomReponse" SIZE="40" MAXLENGTH="60" placeholder="Prénom (*)" READONLY></b></td> 
+                </tr>   
+            </table>
+    
+         
+        <br>
+        <br>
+        <br>
+        <br>
+ 
+ 
+ 
+        <div align = center class=text-center>  
+                 
+ 
+                <button type="submit" class="bouton" (click)="onValider()" >Valider</button>
+            
+                &nbsp;
+            
+                <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+            
+                &nbsp;
+            
+                <button routerLink="/menu" class="bouton" >Retour</button>
+
+                <!-- <button routerLink="/referentiel" class="bouton" >Retour</button> -->
+    
+        </div> 
+
+
+            
+    </form>
+
+
+
+</div>
+
+    
+
+
+
+
+
+
+<!-- <p>commentaire3 works!</p> -->

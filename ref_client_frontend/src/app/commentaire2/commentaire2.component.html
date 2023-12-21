@@ -3,7 +3,7 @@
         <div>
             <img align = "right"  id="image" src="assets/image.png" >   
             <a routerLink="/menu" id="pole-emploi-link">
-              <img  id="pole-emploi-img" src="assets/logo_pole_emploi.jpg" >
+              <img  id="pole-emploi-img" src="assets/image13.jpg" >
             </a> 
         </div> 
 
@@ -46,6 +46,7 @@
                                 
                                 
                                 <td hidden>{{us.id}}</td>
+                                <!-- <td >{{us.id}}</td> -->
                                 <td (click)="onGo(us.id)"><u>{{us.prenomIdentifiant}}</u></td>
                                 <td (click)="onGo(us.id)">&nbsp;{{us.nomIdentifiant}}</td>
                                 <td (click)="onGo(us.id)">{{us.dateIdentifiant | date: "dd/MM/yyyy"}}</td>
@@ -55,7 +56,7 @@
                                 <td (click)="onGo(us.id)">&nbsp;{{us.nomIdentifiant2}}</td>
                                 <td (click)="onGo(us.id)">{{us.dateIdentifiant2 | date: "dd/MM/yyyy"}}</td>
                                 <td>    
-                                    <button class="bouton2" (click)="onGo(us.id)"> Go </button> 
+                                   <button  class="bouton2" (click)="onGo(us.id)"> Go </button> 
                                 </td>                                   
                      </tr>                                                                         
         </TABLE>

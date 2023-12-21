@@ -26,6 +26,7 @@ export class RechercheComponent implements OnInit {
   // sub: any;
 
   activityForm = new FormGroup({
+    
     'id': new FormControl('', Validators.required),
     'famille': new FormControl('', Validators.required),
     'societe': new FormControl('', Validators.required),

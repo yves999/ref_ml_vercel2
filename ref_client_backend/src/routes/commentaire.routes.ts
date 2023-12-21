@@ -154,7 +154,7 @@ router.get('/getPrenom', (req: Request , res: Response) => {
   
     let qr = `select prenom from utilisateurs where identifiant = '${identifiantEdit}'`;
     
-    console.log( 'qr: ',qr)
+    console.log( 'qr: ',qr);
   
         database.query(qr, (err, result) => {
           

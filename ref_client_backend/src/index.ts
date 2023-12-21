@@ -28,6 +28,7 @@ import { rechercheFichePersonnaliseeRoutes } from './routes/rechercheFichePerson
 import { modificationMotPasseRoutes } from './routes/modificationMotPasse.routes';
 import { commentaireRoutes } from './routes/commentaire.routes';
 import { commentaire2Routes } from './routes/commentaire2.routes';
+import { commentaire3Routes } from './routes/commentaire3.routes';
 
 
 dotenv.config();
@@ -70,6 +71,7 @@ app.use('/backend/rechercheFichePersonnalisee',rechercheFichePersonnaliseeRoutes
 app.use('/backend/modificationMotPasse',modificationMotPasseRoutes );
 app.use('/backend/commentaire',commentaireRoutes );
 app.use('/backend/commentaire2',commentaire2Routes );
+app.use('/backend/commentaire3',commentaire3Routes );
 app.use('/backend/menu', menuRoutes );
 
 

@@ -1,15 +1,286 @@
+
+
 import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Commentaire3ApiService } from './commentaire3-api.service';
+import {  Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-commentaire3',
   templateUrl: './commentaire3.component.html',
   styleUrls: ['./commentaire3.component.scss']
 })
+
+
+
 export class Commentaire3Component implements OnInit {
 
-  constructor() { }
 
-  ngOnInit(): void {
-  }
+        commentaireBackendData: any[] =[];
+
+        successmsg: string = "";
+        errormsg: string = "";
+
+        identifiantEdit:  any;
+        editCommentaireId:  any;
+
+        familleEdit:  any;
+        societeEdit:  any;
+
+
+
+        commentaireForm = new FormGroup({
+
+          'selectedIdentifiant': new FormControl('', Validators.required),
+          'selectedEmail': new FormControl('', Validators.required),
+          'selectedNom': new FormControl('', Validators.required),
+          'selectedPrenom': new FormControl('', Validators.required),
+          'selectedmailIdentifiant': new FormControl('', Validators.required),
+          'selectedFamille': new FormControl('', Validators.required),
+          'selectedSociete': new FormControl('', Validators.required),
+          'selectedDateEmission': new FormControl('', Validators.required),  
+          'selectedComment': new FormControl('', Validators.required),  
+          'selectedReponse': new FormControl('', Validators.required),  
+          'selectedDateReponse': new FormControl('', Validators.required),          
+          'selectedNomReponse': new FormControl('', Validators.required), 
+          'selectedPrenomReponse': new FormControl('', Validators.required),  
+         
+        }); 
+
+
+        Chaine_T: string = "";
+        T2: string = "";
+
+
+        I: number = 0;
+        J: number = 0;
+
+        emailT: string = "";
+        router: any;
+
+        dateEmission: string = ""; 
+        dateReponse: string = ""; 
+
+
+        
+        expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+        destinataire: string = " ";   
+        // sujet: string = "Accusé de réception de votre message";
+        sujet: string = " ";  
+        message: string | undefined ;
+        message2: string | undefined ;
+
+
+
+
+
+
+
+      constructor(private service: Commentaire3ApiService) { }
+
+      ngOnInit(): void {
+
+              this.identifiantEdit = localStorage.getItem('identifiantEdit');
+              console.log ('identifiantEdit: ', this.identifiantEdit);
+
+            
+              this.editCommentaireId = localStorage.getItem('commentaireId'); 
+              console.log ('editCommentaireId: ', this.editCommentaireId);
+
+
+              //getInformationCommentaire
+
+              this.service.getInformationCommentaire(this.editCommentaireId).subscribe((res: any) => {
+                            
+                this.commentaireForm.controls['selectedNom'].setValue(res.data[0].nomIdentifiant);
+                console.log ('res.data[0].nomIdentifiant: ', res.data[0].nomIdentifiant);
+
+                this.commentaireForm.controls['selectedPrenom'].setValue(res.data[0].prenomIdentifiant);
+                console.log ('res.data[0].prenomIdentifiant: ', res.data[0].prenomIdentifiant);
+
+                this.commentaireForm.controls['selectedFamille'].setValue(res.data[0].famille);
+                console.log ('res.data[0].famille: ', res.data[0].famille);
+
+                this.commentaireForm.controls['selectedSociete'].setValue(res.data[0].societe);
+                console.log ('res.data[0].societe: ', res.data[0].societe);                
+
+                this.commentaireForm.controls['selectedDateEmission'].setValue(res.data[0].dateIdentifiant);
+                console.log ('res.data[0].dateIdentifiant: ', res.data[0].dateIdentifiant);
+
+                this.dateEmission = res.data[0].dateIdentifiant;
+
+                this.commentaireForm.controls['selectedComment'].setValue(res.data[0].commentaire);
+                console.log ('res.data[0].commentaire: ', res.data[0].commentaire);
+
+                this.commentaireForm.controls['selectedReponse'].setValue(res.data[0].reponse);
+                console.log ('res.data[0].reponse: ', res.data[0].reponse);
+
+                this.commentaireForm.controls['selectedDateReponse'].setValue(res.data[0].dateIdentifiant2);
+                console.log ('res.data[0].dateIdentifiant2: ', res.data[0].dateIdentifiant2);
+
+                this.dateReponse = res.data[0].dateIdentifiant2;
+
+                // this.commentaireForm.controls['selectedNomReponse'].setValue(res.data[0].nomIdentifiant2);
+                // console.log ('res.data[0].nomIdentifiant2: ', res.data[0].nomIdentifiant2);
+
+                // this.commentaireForm.controls['selectedPrenomReponse'].setValue(res.data[0].prenomIdentifiant2);
+                // console.log ('res.data[0].prenomIdentifiant2: ', res.data[0].prenomIdentifiant2);               
+                
+                // this.dateReponse = this.dateReponse;                
+
+            }) 
+
+            this.service.getInformationCommentaireIdentifiant2(this.identifiantEdit).subscribe((res2: any) => {
+              this.commentaireForm.controls['selectedNomReponse'].setValue(res2.data[0].nom);
+              console.log ('res.data[0].nom: ', res2.data[0].nom);
+        
+              this.commentaireForm.controls['selectedPrenomReponse'].setValue(res2.data[0].prenom);
+              console.log ('res.data[0].prenom: ', res2.data[0].prenom);
+            })
+
+          
+
+
+
+
+
+
+      }
+      onAnnuler() {  
+          
+        // this.commentaireForm.reset();
+
+          this.commentaireForm.controls['selectedReponse'].setValue("");
+
+      }
+
+      onValider() {
+
+        if ((this.commentaireForm.controls['selectedReponse'].value ===  null) || (this.commentaireForm.controls['selectedReponse'].value ===  '') ) {
+          alert( " Réponse manquante");
+          return;
+        }
+
+        this.Apostrophe(this.commentaireForm.controls['selectedReponse'].value);
+        this.commentaireForm.controls['selectedReponse'].setValue(this.Chaine_T);
+      
+        console.log ('this.commentaireForm.value: ', this.commentaireForm.value);
+
+        console.log ('this.editCommentaireId: ', this.editCommentaireId);
+
+        this.successmsg = "La réponse a été envoyée au destinaire concerné."
+        this.service.modifCommentaire(this.commentaireForm.value, this.editCommentaireId).subscribe((res: any) => {
+                      // this.onAnnuler();
+        })
+
+   
+        alert ("La réponse au courrier concernant la fiche présente va être envoyée au destinataire concerné.")
+
+        
+        
+        
+        // this.message = "Bonjour,"+ "<BR><BR><BR>"
+        // + "Merci, nous venons de réceptionner votre courrier concernant la fiche :"+ "<BR><BR>"+
+        // this.familleEdit + "/"+this. societeEdit               
+        // +"<BR><BR><BR>"
+               
+        // this.message2 =   "Cordialement, "+ "<BR>" +
+        //                   "L’équipe Relation Partenaire" 
+
+        //  console.log ('this.message: ', this.message +  this.message2);
+
+        //  this.destinataire = this.emailT;
+
+        //  console.log (' this.destinataire: ',  this.destinataire);
+
+        //  this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
+
+        this.service.getInformationCommentaire(this.editCommentaireId).subscribe((res: any) => {
+                            
+               
+
+          this.commentaireForm.controls['selectedFamille'].setValue(res.data[0].famille);
+          console.log ('res.data[0].famille: ', res.data[0].famille);
+
+          this.commentaireForm.controls['selectedSociete'].setValue(res.data[0].societe);
+          console.log ('res.data[0].societe: ', res.data[0].societe);   
+          
+          this.commentaireForm.controls['selectedmailIdentifiant'].setValue(res.data[0].mailIdentifiant);
+          console.log ('res.data[0].mailIdentifiant: ', res.data[0].mailIdentifiant);               
+
+          this.destinataire = res.data[0].mailIdentifiant;
+        
+          this.commentaireForm.controls['selectedReponse'].setValue(res.data[0].reponse);
+          console.log ('res.data[0].reponse: ', res.data[0].reponse);
+
+           
+            this.sujet = "Réponse à votre courrier concernant la fiche " +  res.data[0].famille +
+            "/" + res.data[0].societe;
+
+
+            this.message = res.data[0].reponse + " ";
+
+            // alert (this.sujet);
+
+            // alert (this.destinataire);
+
+            // alert (this.message);
+
+            this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message ).subscribe((res: any) => {})
+    
+          }) 
+
+    }
+
+    Apostrophe(Chaine_T: any) {
+
+    
+      this.T2 = " ";
+  
+      this.I = 0;
+      this.J = 0;
+  
+ 
+      
+  
+      this.J = Chaine_T.length;
+  
+     
+  
+      while (this.I < (this.J + 1)) {
+          if (Chaine_T.substr(this.I, 1) ===  "'") {
+                this.T2 = this.T2 + "'" + "'"
+          }
+          else {
+                this.T2 = this.T2 + Chaine_T.substr(this.I, 1)
+          }
+          this.I++
+         
+      }
+    
+   
+    
+          this.Chaine_T = this.T2.trim()
+  
+          console.log (' J: ', this.Chaine_T);
+    }
 
 }
+
+
+// import { Component, OnInit } from '@angular/core';
+
+// @Component({
+//   selector: 'app-commentaire3',
+//   templateUrl: './commentaire3.component.html',
+//   styleUrls: ['./commentaire3.component.scss']
+// })
+// export class Commentaire3Component implements OnInit {
+
+//   constructor() { }
+
+//   ngOnInit(): void {
+//   }
+
+// }

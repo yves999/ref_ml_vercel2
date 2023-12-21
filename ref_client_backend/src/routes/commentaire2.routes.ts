@@ -22,6 +22,8 @@ router.get('/getRecherche', (request: Request, response: Response) => {
 
     let query = ` SELECT * FROM commentaire`; 
 
+    console.log( 'query: ',query);
+
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
