@@ -57,6 +57,7 @@ h1 {
 } 
 
 
+
 .bouton2 {
   background-color: #0000FF;
   border: .1rem solid #0000FF;
@@ -77,6 +78,26 @@ h1 {
 
 } 
 
+
+.bouton3 {
+  background-color: red;
+  border: .1rem solid red;
+  color: white;
+  padding: .5rem;
+  margin: .5rem;
+  font-size: 12px;
+  height: 2rem;
+  width: 2rem;
+
+
+  &:hover {
+    background-color: white;
+    color:  red;
+    cursor: pointer;
+    border: .13rem solid red;
+  }
+
+} 
 
 table {
   table-layout: fixed;

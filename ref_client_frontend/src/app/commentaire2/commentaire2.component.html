@@ -38,9 +38,11 @@
                           <TH>Intitulé du contrat de service    </TH>
                           <TH colspan = 2>Traité par            </TH>
                           <TH>Date de traitement                </TH>
-                        
+                          <TH>Action                            </TH>
+                          <TH>Suppression                         </TH>
+
                       </TR>  
-                    
+                      
                     
                       <tr *ngFor="let us of rechercheBackendData">
                                 
@@ -57,7 +59,10 @@
                                 <td (click)="onGo(us.id)">{{us.dateIdentifiant2 | date: "dd/MM/yyyy"}}</td>
                                 <td>    
                                    <button  class="bouton2" (click)="onGo(us.id)"> Go </button> 
-                                </td>                                   
+                                </td>
+                                <td>    
+                                  <button  class="bouton3" (click)="onDel(us.id)"> Del </button> 
+                               </td>                                   
                      </tr>                                                                         
         </TABLE>
 

@@ -28,6 +28,8 @@ export class Commentaire3Component implements OnInit {
         familleEdit:  any;
         societeEdit:  any;
 
+        editNbFichesCommNonTraitee :any;
+
 
 
         commentaireForm = new FormGroup({
@@ -72,6 +74,9 @@ export class Commentaire3Component implements OnInit {
         message2: string | undefined ;
 
 
+        rechercheBackendData2: any;
+
+
 
 
 
@@ -81,12 +86,32 @@ export class Commentaire3Component implements OnInit {
 
       ngOnInit(): void {
 
+
               this.identifiantEdit = localStorage.getItem('identifiantEdit');
               console.log ('identifiantEdit: ', this.identifiantEdit);
 
             
               this.editCommentaireId = localStorage.getItem('commentaireId'); 
               console.log ('editCommentaireId: ', this.editCommentaireId);
+
+
+    // getRechercheNbFichesComNonTraitee
+
+
+              this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+                this.rechercheBackendData2 = res.data[0].compteur;
+                console.log ('res.data.compteur: ', res.data[0].compteur);
+          
+          
+                  localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
+          
+                  this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
+                  console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+          
+              })
+          
+
+
 
 
               //getInformationCommentaire
@@ -230,6 +255,22 @@ export class Commentaire3Component implements OnInit {
             this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message ).subscribe((res: any) => {})
     
           }) 
+
+          
+            // getRechercheNbFichesComNonTraitee
+
+
+            this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+              this.rechercheBackendData2 = res.data[0].compteur;
+              console.log ('res.data.compteur: ', res.data[0].compteur);
+
+
+                localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
+
+                this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
+                console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+
+            })
 
     }
 

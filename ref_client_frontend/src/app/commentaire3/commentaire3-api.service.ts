@@ -83,6 +83,21 @@ export class Commentaire3ApiService {
     }
 
 
+        
+      // getRechercheNbFichesCommNonTraitee
+
+
+      getRechercheNbFichesComNonTraitee(): Observable<any> {  
+
+        console.log (' getRechercheNbFichesCommNonTraitee ');
+      
+        return this.http.get(`${this.baseURL}/backend/commentaire2/getRechercheNbFichesComNonTraitee`);
+        
+      }
+
+
+
+
 }
 
 

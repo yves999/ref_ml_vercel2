@@ -23,12 +23,18 @@ export class MenuComponent implements OnInit {
  
  statutBackendData: any[] =[];
 
+
+ editNbFichesCommNonTraitee :any;
+
   constructor(private service: MenuApiService,private route: ActivatedRoute, private router: Router) {}
 
   ngOnInit(): void {
 
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
           console.log ('identifiantEdit: ', this.identifiantEdit);
+
+          this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
+          console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
 
           this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
               this.statutBackendData = res.data;

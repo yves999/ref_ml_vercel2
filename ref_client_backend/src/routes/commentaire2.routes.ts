@@ -45,6 +45,63 @@ router.get('/getRecherche', (request: Request, response: Response) => {
 
 });
 
+router.delete('/:delId', (request: Request, response: Response) => {
+
+    let delId: string = request.params.delId;
+  
+    console.info(`[delete]: commentaire2 ${delId}`);
+  
+    let query = `
+      DELETE
+      FROM commentaire
+      WHERE id = ${delId};
+    `;
+  
+    console.log(`query: `, query);
+  
+    database.query(query, (error: QueryError, _: RowDataPacket) => {
+      if (error) {
+        console.error(`[database]: on deleting ${delId} error: ${error}`);
+      }
+      response.send({
+        message: `commentaire2 ${delId} deleted`,
+      })
+    });
+  });
+
+
+  // getRechercheNbFichesComNonTraitee
+
+router.get('/getRechercheNbFichesComNonTraitee', (request: Request, response: Response) => {
+
+    console.info(`[get]: getRechercheNbFichesCommNonTraitee`);
+  
+      let query = ` SELECT count(*) as compteur FROM commentaire where dateIdentifiant2 is null `; 
+  
+      console.log( 'query: ',query);
+  
+  
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+          if (error) {
+        //   console.error(`[database]: on getting all fields of indicateurs : ${error}`);
+          }
+          if (result.length == 0) {
+        //   console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
+          }
+  
+  
+         console.log('data: ', result)
+  
+          response.send({
+              message: `all fields of indicateurs ${result} created`,
+              data: result
+          })
+  
+      })
+  
+  });
+  
+
 
 
 export { router as commentaire2Routes };

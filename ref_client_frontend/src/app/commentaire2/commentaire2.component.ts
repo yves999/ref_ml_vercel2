@@ -20,6 +20,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 export class Commentaire2Component implements OnInit {
  
    rechercheBackendData: any;
+   rechercheBackendData2: any;
 
    commentaire2Form = new FormGroup({
 
@@ -39,11 +40,8 @@ export class Commentaire2Component implements OnInit {
      id :any;
 
      editCommentaireId:  any;
-    //  router: any;
 
- //  displayedColumns=['Partenaire','Intitulé du contrat de service','Onglet'];
-
-
+     editNbFichesCommNonTraitee :any;
   
 
   constructor(private service: Commentaire2ApiService,private router: Router) { }
@@ -54,6 +52,18 @@ export class Commentaire2Component implements OnInit {
     this.service.getRecherche().subscribe((res: any) => {
       this.rechercheBackendData = res.data;
       console.log ('res.data: ', res.data);
+    })
+
+    this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+      this.rechercheBackendData2 = res.data[0].compteur;
+      console.log ('res.data.compteur: ', res.data[0].compteur);
+
+
+        localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
+
+        this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
+        console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+
     })
   
   }
@@ -70,6 +80,19 @@ export class Commentaire2Component implements OnInit {
         this.router.navigate(['/commentaire3'])
 
    }
+
+   onDel(id:any): void {
+  
+    if (confirm("Confirmez-vous la suppression ?")) {
+
+        console.log("id: ", id);
+   
+        this.service.deleteCommentaire2(id).subscribe();
+
+        this.router.navigate(['/commentaire2']).then(() => { window.location.reload(); });
+    }
+   
+  }
 
 } 
 

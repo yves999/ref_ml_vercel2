@@ -38,6 +38,8 @@ export class CommentaireComponent implements OnInit {
 
         societeEdit:  any;
 
+        editNbFichesCommNonTraitee :any;
+
                
         expediteur: string = "noreply-ph@beta.pole-emploi.fr";
         destinataire: string = " ";   
@@ -64,6 +66,7 @@ export class CommentaireComponent implements OnInit {
 
         emailT: string = "";
         router: any;
+  rechercheBackendData2: any;
 
 
 
@@ -94,6 +97,22 @@ export class CommentaireComponent implements OnInit {
           
 
           // window.location.reload();
+
+
+          // getRechercheNbFichesComNonTraitee
+          
+      this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+        this.rechercheBackendData2 = res.data[0].compteur;
+        console.log ('res.data.compteur: ', res.data[0].compteur);
+
+
+          localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
+
+          this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
+          console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+
+      })
+
 
 
 
@@ -150,6 +169,16 @@ export class CommentaireComponent implements OnInit {
 
         onValider() {
 
+              if ((this.commentaireForm.controls['selectedFamille'].value ===  null) || (this.commentaireForm.controls['selectedFamille'].value ===  '') ) {
+                alert( " Partenaire et Intitulé du contrat manquants");
+                return;
+              }
+
+              if ((this.commentaireForm.controls['selectedSociete'].value ===  null) || (this.commentaireForm.controls['selectedSociete'].value ===  '') ) {
+                alert( " Partenaire et Intitulé du contrat manquants");
+                return;
+              }
+
               if ((this.commentaireForm.controls['selectedComment'].value ===  null) || (this.commentaireForm.controls['selectedComment'].value ===  '') ) {
                 alert( " Commentaire manquant");
                 return;
@@ -185,6 +214,22 @@ export class CommentaireComponent implements OnInit {
 
                alert ("L'usager concerné va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
                        "l'accusé de réception de son message.")
+
+                                
+              // getRechercheNbFichesComNonTraitee
+
+
+                        this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+                          this.rechercheBackendData2 = res.data[0].compteur;
+                          console.log ('res.data.compteur: ', res.data[0].compteur);
+                    
+                    
+                            localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
+                    
+                            this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
+                            console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+                    
+                        })
 
       
         }

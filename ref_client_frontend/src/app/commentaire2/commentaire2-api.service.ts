@@ -27,7 +27,7 @@ export class Commentaire2ApiService {
 
   }
 
-
+  // getRecherche
 
  getRecherche(): Observable<any> {  
 
@@ -37,7 +37,39 @@ export class Commentaire2ApiService {
     
   }
 
+  // deleteCommentaire2
+
+  deleteCommentaire2(id: number): Observable<Object>  {
+
+    console.log ("id: ", id)
+
+    return this.http.delete(
+      `${this.baseURL}/backend/commentaire2/${id}`
+    )
+  }
+
+
+
+
+      // getRechercheNbFichesCommNonTraitee
+
+
+      getRechercheNbFichesComNonTraitee(): Observable<any> {  
+
+        console.log (' getRechercheNbFichesCommNonTraitee ');
+      
+        return this.http.get(`${this.baseURL}/backend/commentaire2/getRechercheNbFichesComNonTraitee`);
+        
+      }
+
+
+
+
 }
+
+
+
+
 
 
 

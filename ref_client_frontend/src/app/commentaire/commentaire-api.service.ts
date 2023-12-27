@@ -94,6 +94,18 @@ getPrenom (identifiantEdit: any): Observable<any> {
     
    }
 
+      // getRechercheNbFichesCommNonTraitee
+
+
+      getRechercheNbFichesComNonTraitee(): Observable<any> {  
+
+        console.log (' getRechercheNbFichesCommNonTraitee ');
+      
+        return this.http.get(`${this.baseURL}/backend/commentaire2/getRechercheNbFichesComNonTraitee`);
+        
+      }
+
+
 
 }
 
