@@ -54,6 +54,8 @@ export class Commentaire2Component implements OnInit {
       console.log ('res.data: ', res.data);
     })
 
+    // getRechercheNbFichesComNonTraitee
+
     this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
       this.rechercheBackendData2 = res.data[0].compteur;
       console.log ('res.data.compteur: ', res.data[0].compteur);
@@ -91,6 +93,20 @@ export class Commentaire2Component implements OnInit {
 
         this.router.navigate(['/commentaire2']).then(() => { window.location.reload(); });
     }
+
+       // getRechercheNbFichesComNonTraitee
+
+       this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+        this.rechercheBackendData2 = res.data[0].compteur;
+        console.log ('res.data.compteur: ', res.data[0].compteur);
+  
+  
+          localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
+  
+          this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
+          console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+  
+      })
    
   }
 
