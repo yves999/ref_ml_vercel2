@@ -328,23 +328,24 @@ export class PartenairesComponent implements OnInit {
                 console.log ('this.emailBackendData: ', this.emailBackendData )    
                 
                    
-
+                
               
-                this.message = "Bonjour,"+ "<BR><BR><BR>"
+                this.message = "Bonjour," + "<BR><BR><BR>"
                       + "Contrat de service " + "<B>" + this.partenaire + "</B>" + "<B>" + "/"  + "</B>" + "<B>" + this.contrat + "</B>"
+                      + "<BR>"
                       + " "  + "<B>" + this.alertes + "</B>"
                       + "<BR><BR>"
                       +  "<I>" + "Nous vous invitons à vous rendre sur le référentiel Partenaires " + "</I>" 
-                      +  "<I style = 'color: #0000FF'>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
+                      +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
                       +  "<I>" + "pour le consulter."  + "</I>" 
-                      + "<BR>"
-                      +  "<I>" + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
+                      + "<BR>><BR>"
+                      +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
                       +  "<I>" + "pour accéder au référentiel, nous vous remercions de nous contacter à " + "</I>" + "<I style = 'color: #0000FF'>"
                       +  "ddrcrct.00622@pole-emploi.fr," + "</I>" 
                       +  "<I>" + " nous vous en préciserons les accès." + "</I>" 
                       // + "<BR>"
                       // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
-                      + "<BR><BR><BR>"
+                      +  "<BR><BR><BR>"
      
                                   
                 this.message2 =  "Cordialement, "+ "<BR>"
@@ -355,16 +356,16 @@ export class PartenairesComponent implements OnInit {
                                 console.log ('item.email: ',item.email )  
                                 console.log ('item.rEmail: ',item.rEmail )  
 
-                              if ( item.rEmail === 2) {
-                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
-                              }  
+                              // if ( item.rEmail === 2) {
+                              //   this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
+                              // }  
                               
                               
-                        //       console.log (' parseInt(item.rEmail,10): ', parseInt(item.rEmail,10) )  
+                              console.log (' parseInt(item.rEmail,10): ', parseInt(item.rEmail,10) )  
 
-                        //      if ( parseInt(item.rEmail,10) === 2) {
-                        //        this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
-                        //      }    
+                             if ( parseInt(item.rEmail,10) === 2) {
+                               this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
+                             }    
                   }        
            })             
            
@@ -391,22 +392,22 @@ export class PartenairesComponent implements OnInit {
                   //           + "<BR>"
                   //           + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
                   //           + "<BR><BR><BR>"
-
-                  this.message = "Bonjour,"+ "<BR><BR><BR>"
+                  this.message = "Bonjour," + "<BR><BR><BR>"
                   + "Contrat de service " + "<B>" + this.partenaire + "</B>" + "<B>" + "/"  + "</B>" + "<B>" + this.contrat + "</B>"
+                  + "<BR>"
                   + " "  + "<B>" + this.alertes + "</B>"
                   + "<BR><BR>"
                   +  "<I>" + "Nous vous invitons à vous rendre sur le référentiel Partenaires " + "</I>" 
-                  +  "<I style = 'color: #0000FF'>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
+                  +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
                   +  "<I>" + "pour le consulter."  + "</I>" 
-                  + "<BR>"
-                  +  "<I>" + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
+                  + "<BR>><BR>"
+                  +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
                   +  "<I>" + "pour accéder au référentiel, nous vous remercions de nous contacter à " + "</I>" + "<I style = 'color: #0000FF'>"
                   +  "ddrcrct.00622@pole-emploi.fr," + "</I>" 
                   +  "<I>" + " nous vous en préciserons les accès." + "</I>" 
                   // + "<BR>"
                   // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
-                  + "<BR><BR><BR>"
+                  +  "<BR><BR><BR>"
 
                                       
                   this.message2 =  "Cordialement, "+ "<BR>"
