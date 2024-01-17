@@ -250,7 +250,7 @@ router.get('/getContratPartenaire/:societeId', (request: Request, response: Resp
                })
    })
 
-
+  //  getAllEmail
 
    router.get('/getAllEmail', (request: Request, response: Response) => {
 
