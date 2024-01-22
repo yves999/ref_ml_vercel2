@@ -180,14 +180,14 @@ export class CommentaireComponent implements OnInit {
 
 
             
-                console.log ('this.fileToLoad2: ', this.fileToLoad);   
+              //   console.log ('this.fileToLoad2: ', this.fileToLoad);   
 
 
-               this.service.uploadDataFile(this.fileToLoad).subscribe({
+              //  this.service.uploadDataFile(this.fileToLoad).subscribe({
 
-                  next: (event: any) => {}  
+              //     next: (event: any) => {}  
 
-                })   
+              //   })   
 
               if ((this.commentaireForm.controls['selectedFamille'].value ===  null) || (this.commentaireForm.controls['selectedFamille'].value ===  '') ) {
                 alert( " Partenaire et Intitulé du contrat manquants");
