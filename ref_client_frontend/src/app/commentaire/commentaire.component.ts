@@ -40,6 +40,8 @@ export class CommentaireComponent implements OnInit {
 
         editNbFichesCommNonTraitee :any;
 
+        fileLabel       = 'fileSelect';
+
                
         expediteur: string = "noreply-ph@beta.pole-emploi.fr";
         destinataire: string = " ";   
@@ -54,7 +56,8 @@ export class CommentaireComponent implements OnInit {
           'selectedPrenom': new FormControl('', Validators.required),
           'selectedFamille': new FormControl('', Validators.required),
           'selectedSociete': new FormControl('', Validators.required),
-          'selectedComment': new FormControl('', Validators.required),            
+          'selectedComment': new FormControl('', Validators.required), 
+          'selectedChoix': new FormControl('', Validators.required),           
         }); 
 
         Chaine_T: string = "";
@@ -66,17 +69,23 @@ export class CommentaireComponent implements OnInit {
 
         emailT: string = "";
         router: any;
-  rechercheBackendData2: any;
+        rechercheBackendData2: any;      
 
+        // fileToLoad: File | undefined;
 
+        fileToLoad!: File;
 
-        
+        fileSet         = false;
 
        
 
         constructor(private service: CommentaireApiService) { }
 
         ngOnInit(): void {
+
+
+          console.log ('fileLabel: ', this.fileLabel);
+      
 
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
           console.log ('identifiantEdit: ', this.identifiantEdit);
@@ -112,14 +121,6 @@ export class CommentaireComponent implements OnInit {
           console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
 
       })
-
-
-
-
-
-
-
-
 
 
 
@@ -164,10 +165,29 @@ export class CommentaireComponent implements OnInit {
         }
 
 
+        onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0]; 
+
+          console.log ('a2: ');  
         
+          console.log ('this.fileToLoad3: ', this.fileToLoad);  
+        
+        } // onFileSelect()
+
+
 
 
         onValider() {
+
+
+            
+                console.log ('this.fileToLoad2: ', this.fileToLoad);   
+
+
+               this.service.uploadDataFile(this.fileToLoad).subscribe({
+
+                  next: (event: any) => {}  
+
+                })   
 
               if ((this.commentaireForm.controls['selectedFamille'].value ===  null) || (this.commentaireForm.controls['selectedFamille'].value ===  '') ) {
                 alert( " Partenaire et Intitulé du contrat manquants");
@@ -219,7 +239,7 @@ export class CommentaireComponent implements OnInit {
               // getRechercheNbFichesComNonTraitee
 
 
-                        this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+               this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
                           this.rechercheBackendData2 = res.data[0].compteur;
                           console.log ('res.data.compteur: ', res.data[0].compteur);
                     
@@ -229,7 +249,10 @@ export class CommentaireComponent implements OnInit {
                             this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
                             console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
                     
-                        })
+                })
+
+
+               
 
       
         }
@@ -246,6 +269,11 @@ export class CommentaireComponent implements OnInit {
                 // this.commentaireForm.reset();
 
                 this.commentaireForm.controls['selectedComment'].setValue("");
+
+                this.commentaireForm.controls['selectedChoix'].setValue("");
+
+                console.log (' a: ');
+
 
         }
 

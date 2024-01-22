@@ -209,9 +209,9 @@ router.put('/allFieldsNatureDeLaRencontre_4/:oldName', (req, res) => {
   // let Nom = req.body['selectedActivity'];
   // // let newName = req.body['selectedActivity'];
   // let newName = req.body['selectedActivity'];
-   let oldName = req.params.oldName;
+  let oldName = req.params.oldName;
 
-  // console.log ( 'Nom: ' , Nom)
+  console.log ( 'oldName: ' , oldName)
 
   
   let Nom = req.body['selectedActivity'];

@@ -7,6 +7,16 @@ import { database } from '../databaseConnection';
 let router: Router = express.Router({ mergeParams: true });
 
 
+// createCommentaire
+
+// createCommentaire (data: any): Observable<any> {
+
+//     return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`, data);
+
+//   } 
+
+
+
 router.post('/createCommentaire', (req, res) => {
 
     console.info(`[post]: create data commentaire `);
@@ -178,6 +188,89 @@ router.get('/getPrenom', (req: Request , res: Response) => {
         });
   
   });
+
+
+  //  uploadDataFile Réception d'un fichier
+
+
+//   uploadDataFile(fichier: File): Observable<any> {
+//     let formData = new FormData();
+//     formData.append('file', fichier, fichier.name);
+
+//     console.log (' fichier: ', fichier);
+
+//     return this.http.post(`${this.baseURL}/backend/commentaire/upload/Data`, formData);
+
+//   }
+
+
+
+
+      // update data  Nature_de_la_rencontre
+      
+    //   updateData(data: any, oldName : string): Observable<any> {
+
+    //     return this.http.put(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_4/${oldName}`, data);
+
+    //   }
+
+// UPDATE Nature_de_la_rencontre data
+
+// router.put('/allFieldsNatureDeLaRencontre_4/:oldName', (req, res) => {     
+    
+//      let oldName = req.params.oldName;
+
+// console.log ( 'oldName: ' , oldName)
+  
+
+
+
+
+
+
+ router.post('/upload/Data/', (request: Request, response: Response) => {
+
+    console.info(`[post]: uploadDataFile Réception d'un fichier`);
+
+
+    //  let choix = request.body['selectedChoix']; 
+    //  console.log( 'choix: ', choix )
+
+    const multer = require('multer');
+
+     
+     let identifiant = request.body['selectedIdentifiant']; 
+     console.log( 'identifiant: ', identifiant )
+
+
+
+
+
+        //   let formData = request.params.formData;
+
+        //  console.log ( 'formData: ' , formData)
+
+
+        //  let fichier = request.params.fichier;
+
+        //  console.log ( 'fichier: ' , fichier)
+
+
+
+ });
+
+
+//  router.post('/upload/Data/:formData', (request: Request, response: Response) => {
+
+//       console.info(`[post]: uploadDataFile Réception d'un fichier`);
+
+//       let formData = request.params.formData;
+
+//       console.log ( 'formData: ' , formData)
+  
+  
+//    });
+  
 
 
 
