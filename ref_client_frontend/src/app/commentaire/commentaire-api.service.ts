@@ -107,16 +107,21 @@ getPrenom (identifiantEdit: any): Observable<any> {
 
 
       uploadDataFile(fichier: File): Observable<any> {
+
         let formData = new FormData();
         formData.append('file', fichier, fichier.name);
 
         // return this.http.post<any>( this.baseUrl + '/upload/Data', formData );
 
-        
+        console.log (' file: ', File);
+
+        console.log (' fichier: ', fichier);
 
         console.log (' fichier.name: ', fichier.name);
 
         console.log (' formData: ', formData);
+
+       
 
         return this.http.post(`${this.baseURL}/backend/commentaire/upload/Data`, formData);
 

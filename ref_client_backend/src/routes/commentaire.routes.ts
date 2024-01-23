@@ -228,19 +228,104 @@ router.get('/getPrenom', (req: Request , res: Response) => {
 
 
 
- router.post('/upload/Data/', (request: Request, response: Response) => {
+ router.post('/upload/Data/:formData', (req: Request, res: Response) => {
 
     console.info(`[post]: uploadDataFile Réception d'un fichier`);
+
+
+
+    const multer = require('multer');
+
+    // const MIME_TYPES = {
+    //   'image/jpg': 'jpg',
+    //   'image/jpeg': 'jpg',
+    //   'image/png': 'png'
+    // };
+
+    // console.log (' fichier.name: ', formData.name);
+
+
+
+    
+    // const storage = multer.diskStorage({
+    //   destination: (req, file, callback) => {
+    //     callback(null, 'images');
+    //   },
+    //   filename: (req, file, callback) => {
+    //     const name = file.originalname.split(' ').join('_');
+    //     const extension = MIME_TYPES[file.mimetype];
+    //     callback(null, name + Date.now() + '.' + extension);
+    //   }
+    // });
+    
+    // module.exports = multer({storage: storage}).single('image');
+
+
 
 
     //  let choix = request.body['selectedChoix']; 
     //  console.log( 'choix: ', choix )
 
-    const multer = require('multer');
+    // const multer = require('multer');
+
+    // const path  = 'D:\\ToIP-datas\\uploaded';
+    // const save  = 'D:\\ToIP-datas\\export';
+    // const load  = 'D:\\ToIP-datas'; 
+
+    
+
+    // const storage = multer.diskStorage({
+    //     destination: function (req: any, file: any, cb: (arg0: any, arg1: string) => any) {
+    //         const dir = './uploads/';
+    //         mkdirp(dir, err => cb(err, dir));
+    //     },
+    //     filename: function (req: any, file: { originalname: any; }, cb: (arg0: null, arg1: any) => void) {
+    //         cb(null, file.originalname)
+    //     }
+    // });
+
+
+
+
+
+                    // var storage =   multer.diskStorage({
+                    //     destination: function (req: any, file: any, callback: (arg0: null, arg1: string) => void) {
+                    //     callback(null, load);
+                    //     }, // destination
+                    //     filename: function (req: any, file: { originalname: any; }, callback: (arg0: null, arg1: any) => void) {
+                    //     callback(null, file.originalname);
+                    //     } // filename
+                    // }); // storage
+
+                    // var upload = multer({ storage : storage}).single('file');
+
+                    // upload(req, res, async function(err: { code: string; errno: string; syscall: string; path: string; }) {
+                    //     if (err) {
+                    //     //   console.log(commonFunc.maintenant() + '\t[UPLOAD]\tRéception\tErreur : ' + err.code + ' (' + err.errno +
+                    //     //   ') de l\'action [' + err.syscall + '] sur ' + err.path);
+                    //     return res.send([-1, err]);
+                    //     } // if
+
+                    //     // fichier = path + '\\' + req.file.filename;
+                    
+                    //     // const fichier = load + '\\' + req.file.filename;
+
+                    //     // console.log(commonFunc.maintenant() + '\t[UPLOAD]\tRéception\tRéception réussie du fichier ' + fichier);
+                    //     return res.send([1]);
+                    // }); // upload()
+
+
+
+
+      
+
+ });
+
+
 
      
-     let identifiant = request.body['selectedIdentifiant']; 
-     console.log( 'identifiant: ', identifiant )
+    //  let identifiant = request.body['selectedIdentifiant']; 
+    //  console.log( 'identifiant: ', identifiant )
 
 
 
@@ -257,7 +342,8 @@ router.get('/getPrenom', (req: Request , res: Response) => {
 
 
 
- });
+
+
 
 
 //  router.post('/upload/Data/:formData', (request: Request, response: Response) => {
@@ -270,13 +356,11 @@ router.get('/getPrenom', (req: Request , res: Response) => {
   
   
 //    });
+
+export { router as commentaireRoutes };
   
 
 
 
-
-
-
-export { router as commentaireRoutes };
 
 
