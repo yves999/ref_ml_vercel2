@@ -8,9 +8,14 @@ let router: Router = express.Router({ mergeParams: true });
 
 // const load  = "C:/uploads";
 
-const load  = "C:\\";
+// const load  = "C:\\";
 
 // const load  = "C:\\uploads";
+
+
+const load  = "C:\\Users\\iylo9390\\Angular\\ref_client_michael\\ref_client_frontend\\src\\assets";
+
+
 
 const multer = require('multer');
 
