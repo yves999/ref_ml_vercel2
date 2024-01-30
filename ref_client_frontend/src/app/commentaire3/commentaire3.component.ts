@@ -30,6 +30,8 @@ export class Commentaire3Component implements OnInit {
 
         editNbFichesCommNonTraitee :any;
 
+        identifiantChoix:  any;
+
 
 
         commentaireForm = new FormGroup({
@@ -43,6 +45,7 @@ export class Commentaire3Component implements OnInit {
           'selectedSociete': new FormControl('', Validators.required),
           'selectedDateEmission': new FormControl('', Validators.required),  
           'selectedComment': new FormControl('', Validators.required),  
+          'selectedChoix': new FormControl('', Validators.required),
           'selectedReponse': new FormControl('', Validators.required),  
           'selectedDateReponse': new FormControl('', Validators.required),          
           'selectedNomReponse': new FormControl('', Validators.required), 
@@ -85,6 +88,14 @@ export class Commentaire3Component implements OnInit {
       constructor(private service: Commentaire3ApiService) { }
 
       ngOnInit(): void {
+
+
+              // this.identifiantChoix = this.commentaireForm.controls['selectedChoix'].value;
+
+              //  console.log (' this.identifiantChoix: ',  this.identifiantChoix.value);
+
+              //  console.log (' this.identifiantChoix2: ',  this.identifiantChoix);
+
 
 
               this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -137,6 +148,11 @@ export class Commentaire3Component implements OnInit {
 
                 this.commentaireForm.controls['selectedComment'].setValue(res.data[0].commentaire);
                 console.log ('res.data[0].commentaire: ', res.data[0].commentaire);
+
+                this.commentaireForm.controls['selectedChoix'].setValue(res.data[0].nomPieceJointe);
+                console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
+
+                this.identifiantChoix = res.data[0].nomPieceJointe;
 
                 this.commentaireForm.controls['selectedReponse'].setValue(res.data[0].reponse);
                 console.log ('res.data[0].reponse: ', res.data[0].reponse);

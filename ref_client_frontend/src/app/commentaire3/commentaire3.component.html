@@ -59,7 +59,7 @@
                 <table border = 0 align = right width= '1600'>
                     <tr>
                       <td width= '1400' >&nbsp;</td>
-                      <td width= '200'>  <h4><B>(*): Champ obligatoire</B></h4>  </td>
+                      <td width= '200'>  <h4  style = 'color: #0000FF' ><B>(*): Champ obligatoire</B></h4>  </td>
                     </tr>    
                 </table>   
          
@@ -126,11 +126,39 @@
                     <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                           Commentaire :</h2></td>
                     <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                    <td  width='200'>  <textarea rows = 8 cols= 120  formControlName="selectedComment"   placeholder="commentaire (*)" READONLY> </textarea></td>            
+                    <td  width='200'>  <textarea rows = 8 cols= 120  formControlName="selectedComment"   placeholder="Commentaire (*)" READONLY> </textarea></td>            
                 </tr> 
                 <tr>
                     <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                </tr>                 
+                </tr>      
+                <tr  valign = top>
+                    <td ></td>
+                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                          Nom de la pièce jointe :</h2></td>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td  ><b><input type="text"  formControlName="selectedChoix" SIZE="40" MAXLENGTH="60" placeholder="Nom de la pièce jointe" READONLY></b>
+                    <!-- <td >&nbsp;</td> -->
+                    <!-- <td ><a id="Visualiser" style = 'color: #0000FF' href ="C:\\uploads"><b>Visualiser la Pièce Jointe...</b></a></td>  -->
+
+                         <!-- &nbsp;&nbsp; &nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="https://file:///C:/uploads/mail.tx "><b>Visualiser la Pièce Jointe...</b></a> -->
+
+
+                         <!-- &nbsp;&nbsp; &nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="https://file:///C:/uploads/{{identifiantChoix}}"><b>Visualiser la Pièce Jointe...</b></a> -->
+
+                         
+                         <!-- &nbsp;&nbsp; &nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="file:///C:/uploads/{{identifiantChoix}}" target="_blank"><b>Visualiser la Pièce Jointe...</b></a> -->
+
+                         &nbsp;&nbsp; &nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="file:///C:/{{identifiantChoix}}" target="_blank"><b>Visualiser la Pièce Jointe...</b></a>
+
+
+
+                         <!-- &nbsp;&nbsp; &nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="https://file:///C:/uploads/" & "{{selectedChoix}}" ><b>Visualiser la Pièce Jointe...</b></a> -->
+
+                    </td>              
+                </tr> 
+                <tr>
+                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                </tr> 
                 <tr>
                     <td ><img  id="image4" src="assets/image4.png"></td>
                     <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

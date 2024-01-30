@@ -42,6 +42,8 @@ export class CommentaireComponent implements OnInit {
 
         fileLabel       = 'fileSelect';
 
+       
+
                
         expediteur: string = "noreply-ph@beta.pole-emploi.fr";
         destinataire: string = " ";   
@@ -71,9 +73,9 @@ export class CommentaireComponent implements OnInit {
         router: any;
         rechercheBackendData2: any;      
 
-        // fileToLoad: File | undefined;
+        fileToLoad: File | undefined;
 
-        fileToLoad!: File;
+        // fileToLoad!: File;
 
         fileSet         = false;
 
@@ -140,9 +142,9 @@ export class CommentaireComponent implements OnInit {
 
           this.service.getNom(this.identifiantEdit).subscribe((res: any) => {
                   
-            this.commentaireForm.controls['selectedNom'].setValue(res.data[0].nom);
+              this.commentaireForm.controls['selectedNom'].setValue(res.data[0].nom);
 
-            console.log ('res.data[0].nom: ', res.data[0].nom);
+              console.log ('res.data[0].nom: ', res.data[0].nom);
 
           })
 
@@ -167,9 +169,9 @@ export class CommentaireComponent implements OnInit {
 
         onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0]; 
 
-          console.log ('a2: ');  
+          // console.log ('a2: ');  
         
-          console.log ('this.fileToLoad3: ', this.fileToLoad);  
+          console.log ('this.fileToLoad: ', this.fileToLoad);  
         
         } // onFileSelect()
 
@@ -179,16 +181,7 @@ export class CommentaireComponent implements OnInit {
         onValider() {
 
 
-            
-              //   console.log ('this.fileToLoad2: ', this.fileToLoad);   
-
-
-              //  this.service.uploadDataFile(this.fileToLoad).subscribe({
-
-              //     next: (event: any) => {}  
-
-              //   })   
-
+             
               if ((this.commentaireForm.controls['selectedFamille'].value ===  null) || (this.commentaireForm.controls['selectedFamille'].value ===  '') ) {
                 alert( " Partenaire et Intitulé du contrat manquants");
                 return;
@@ -204,8 +197,30 @@ export class CommentaireComponent implements OnInit {
                 return;
               }
 
+
+              console.log ('this.fileToLoad2: ', this.fileToLoad);   
+
+              console.log ('z ');  
+
+              
+              if (this.fileToLoad ) {
+
+
+                  this.service.uploadDataFile(this.fileToLoad).subscribe({
+
+                    next: (event: any) => {}  
+
+                  })   
+                }
+
+
+               console.log ('z2 ');  
+
+               console.log ('selectedChoix: ', this.commentaireForm.controls['selectedChoix'].value)
+              
+
               this.Apostrophe(this.commentaireForm.controls['selectedComment'].value);
-              this.commentaireForm.controls['selectedComment'].setValue(this.Chaine_T);
+              this.commentaireForm.controls['selectedComment'].setValue(this.Chaine_T);              
             
 
               this.successmsg = "La fiche 'Commentaire' concernée  est  créée"

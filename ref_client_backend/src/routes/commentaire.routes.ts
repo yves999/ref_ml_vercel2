@@ -6,6 +6,40 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
+// const load  = "C:/uploads";
+
+const load  = "C:\\";
+
+// const load  = "C:\\uploads";
+
+const multer = require('multer');
+
+var storage = multer.diskStorage({
+      destination: (req: any, file: any, callback: (arg0: null, arg1: string) => void) => {
+        callback(null, load);
+      },
+      filename: (req: any, file: { originalname: string; mimetype: string | number; }, callback: (arg0: null, arg1: string) => void) => {
+        
+        // callback(null,  Date.now() + '_' + file.originalname);
+
+        callback(null, file.originalname);
+
+      }
+    });
+
+ var upload = multer({storage: storage});
+
+
+ 
+// uploadDataFile
+
+
+ router.post('/upload/Data/', upload.single('file'),(req: Request, res: Response) => {
+
+        console.info(`[post]: uploadDataFile Réception d'un fichier`);       
+        
+ });
+
 
 // createCommentaire
 
@@ -33,29 +67,69 @@ router.post('/createCommentaire', (req, res) => {
 
       let commentaire = req.body['selectedComment'];
 
+      let choix  = req.body['selectedChoix'];   
+
       let famille = req.body['selectedFamille'];
 
       let societe = req.body['selectedSociete'];
 
 
-      console.log( 'identifiant: ',identifiant)
+      console.log( 'identifiant: ',identifiant);
 
-      console.log( 'nomIdentifiant: ',nomIdentifiant)
+      console.log( 'nomIdentifiant: ',nomIdentifiant);
 
-      console.log( 'prenomIdentifiant: ',prenomIdentifiant)
+      console.log( 'prenomIdentifiant: ',prenomIdentifiant);
 
-      console.log( 'commentaire: ',commentaire)
+      console.log( 'commentaire: ',commentaire);
 
-      console.log( 'famille: ',famille)
+      console.log( 'choix: ',choix);
 
-      console.log( 'societe: ',societe)
+      console.log( 'famille: ',famille);
+
+      console.log( 'societe: ',societe);
+
+      let i = 0;
+      let j = 0;
+  
+      let uniteCible = '';
+      let repertoireCible = '';
+      let nomPieceJointe = '';
+  
+     if (choix) {
+
+            while ( choix[i] !== "\\" ) {
+                uniteCible = uniteCible + choix[i];
+                i++;
+            }
+        
+            console.log("uniteCible: " + uniteCible); 
+        
+            j = i + 1;
+        
+            while (choix[j] !== '\\') {
+                repertoireCible = repertoireCible + choix[j];
+                j++;
+            }
+        
+            console.log("repertoireCible: " + repertoireCible);   
+
+     
+  
+            for (let l = j + 1; l < choix.length; l++ ) {
+                nomPieceJointe = nomPieceJointe + choix[l];
+            }
+        
+            console.log("nomPieceJointe: " + nomPieceJointe); 
+            
+     }
+
 
 
   
 
-    let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,famille,societe)
+    let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,nomPieceJointe,famille,societe)
            values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
-           '${commentaire}', '${famille}', '${societe}')`;
+           '${commentaire}','${nomPieceJointe}','${famille}','${societe}')`;
 
     console.log( 'qr: ',qr)
 
@@ -228,134 +302,15 @@ router.get('/getPrenom', (req: Request , res: Response) => {
 
 
 
- router.post('/upload/Data/:formData', (req: Request, res: Response) => {
-
-    console.info(`[post]: uploadDataFile Réception d'un fichier`);
-
-
-
-    const multer = require('multer');
-
-    // const MIME_TYPES = {
-    //   'image/jpg': 'jpg',
-    //   'image/jpeg': 'jpg',
-    //   'image/png': 'png'
-    // };
-
-    // console.log (' fichier.name: ', formData.name);
-
-
-
     
-    // const storage = multer.diskStorage({
-    //   destination: (req, file, callback) => {
-    //     callback(null, 'images');
-    //   },
-    //   filename: (req, file, callback) => {
-    //     const name = file.originalname.split(' ').join('_');
-    //     const extension = MIME_TYPES[file.mimetype];
-    //     callback(null, name + Date.now() + '.' + extension);
-    //   }
-    // });
-    
-    // module.exports = multer({storage: storage}).single('image');
-
-
-
-
-    //  let choix = request.body['selectedChoix']; 
-    //  console.log( 'choix: ', choix )
-
-    // const multer = require('multer');
-
-    // const path  = 'D:\\ToIP-datas\\uploaded';
-    // const save  = 'D:\\ToIP-datas\\export';
-    // const load  = 'D:\\ToIP-datas'; 
-
     
 
-    // const storage = multer.diskStorage({
-    //     destination: function (req: any, file: any, cb: (arg0: any, arg1: string) => any) {
-    //         const dir = './uploads/';
-    //         mkdirp(dir, err => cb(err, dir));
-    //     },
-    //     filename: function (req: any, file: { originalname: any; }, cb: (arg0: null, arg1: any) => void) {
-    //         cb(null, file.originalname)
-    //     }
-    // });
-
-
-
-
-
-                    // var storage =   multer.diskStorage({
-                    //     destination: function (req: any, file: any, callback: (arg0: null, arg1: string) => void) {
-                    //     callback(null, load);
-                    //     }, // destination
-                    //     filename: function (req: any, file: { originalname: any; }, callback: (arg0: null, arg1: any) => void) {
-                    //     callback(null, file.originalname);
-                    //     } // filename
-                    // }); // storage
-
-                    // var upload = multer({ storage : storage}).single('file');
-
-                    // upload(req, res, async function(err: { code: string; errno: string; syscall: string; path: string; }) {
-                    //     if (err) {
-                    //     //   console.log(commonFunc.maintenant() + '\t[UPLOAD]\tRéception\tErreur : ' + err.code + ' (' + err.errno +
-                    //     //   ') de l\'action [' + err.syscall + '] sur ' + err.path);
-                    //     return res.send([-1, err]);
-                    //     } // if
-
-                    //     // fichier = path + '\\' + req.file.filename;
-                    
-                    //     // const fichier = load + '\\' + req.file.filename;
-
-                    //     // console.log(commonFunc.maintenant() + '\t[UPLOAD]\tRéception\tRéception réussie du fichier ' + fichier);
-                    //     return res.send([1]);
-                    // }); // upload()
-
-
-
-
-      
-
- });
-
-
-
-     
-    //  let identifiant = request.body['selectedIdentifiant']; 
-    //  console.log( 'identifiant: ', identifiant )
-
-
-
-
-
-        //   let formData = request.params.formData;
-
-        //  console.log ( 'formData: ' , formData)
-
-
-        //  let fichier = request.params.fichier;
-
-        //  console.log ( 'fichier: ' , fichier)
 
 
 
 
 
 
-
-//  router.post('/upload/Data/:formData', (request: Request, response: Response) => {
-
-//       console.info(`[post]: uploadDataFile Réception d'un fichier`);
-
-//       let formData = request.params.formData;
-
-//       console.log ( 'formData: ' , formData)
-  
-  
-//    });
 
 export { router as commentaireRoutes };
   
