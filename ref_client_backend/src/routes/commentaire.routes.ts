@@ -33,7 +33,14 @@ let router: Router = express.Router({ mergeParams: true });
 const load  = "src/assets/../../../ref_client_frontend/src/assets/commentaire";
 
 
-
+const today = new Date();
+var an = today.getFullYear();
+var mo = ('0' + (today.getMonth()+1)).slice(-2);
+var jr = ('0' + today.getDate()     ).slice(-2);
+var hr = ('0' + today.getHours()    ).slice(-2);
+var mn = ('0' + today.getMinutes()  ).slice(-2);
+var sc = ('0' + today.getSeconds()  ).slice(-2);
+var ms = ('00' + today.getMilliseconds()  ).slice(-3)
 
 
 
@@ -48,7 +55,9 @@ var storage = multer.diskStorage({
         
         // callback(null,  Date.now() + '_' + file.originalname);
 
-           callback(null, file.originalname);
+        //    callback(null, file.originalname);
+
+           callback(null, an + mo + jr + hr + mn + file.originalname);
 
       }
     });
@@ -164,7 +173,9 @@ router.post('/createCommentaire', (req, res) => {
             for (let l = j + 1; l < choix.length; l++ ) {
                 nomPieceJointe = nomPieceJointe + choix[l];
             }
-        
+
+            nomPieceJointe =  an + mo + jr + hr + mn + nomPieceJointe;
+
             console.log("nomPieceJointe: " + nomPieceJointe); 
             
      }
