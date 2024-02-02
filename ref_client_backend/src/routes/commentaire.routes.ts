@@ -26,7 +26,11 @@ let router: Router = express.Router({ mergeParams: true });
 // const load  = "C:/Users/iylo9390/Angular/ref_client_michael/ref_client_frontend/src/assets/commentaire";
 
 
-const load  = "assets/../../ref_client_frontend/src/assets/commentaire";
+// const load  = "assets/../../ref_client_frontend/src/assets/commentaire";
+
+// const load  = "src/assets/..";
+
+const load  = "src/assets/../../../ref_client_frontend/src/assets/commentaire";
 
 
 
@@ -169,15 +173,15 @@ router.post('/createCommentaire', (req, res) => {
 
   
 
-    let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,nomPieceJointe,pieceJointe,famille,societe)
-           values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
-           '${commentaire}','${nomPieceJointe}','${pieceJointe}','${famille}','${societe}')`;
+    // let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,nomPieceJointe,pieceJointe,famille,societe)
+    //        values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
+    //        '${commentaire}','${nomPieceJointe}','${pieceJointe}','${famille}','${societe}')`;
 
 
            
-    // let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
-    // values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
-    // '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}','${pieceJointe}','${famille}','${societe}')`;
+    let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
+    values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
+    '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}','${pieceJointe}','${famille}','${societe}')`;
 
     console.log( 'qr: ',qr)
 
