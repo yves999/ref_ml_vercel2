@@ -32,10 +32,15 @@ export class Commentaire3Component implements OnInit {
 
         identifiantChoix:  any;
 
+        identifiantFile:  any;
+
+        identifiantId:  any;
+
 
 
         commentaireForm = new FormGroup({
 
+          'selectedId': new FormControl('', Validators.required),
           'selectedIdentifiant': new FormControl('', Validators.required),
           'selectedEmail': new FormControl('', Validators.required),
           'selectedNom': new FormControl('', Validators.required),
@@ -46,6 +51,7 @@ export class Commentaire3Component implements OnInit {
           'selectedDateEmission': new FormControl('', Validators.required),  
           'selectedComment': new FormControl('', Validators.required),  
           'selectedChoix': new FormControl('', Validators.required),
+          'selectedFile': new FormControl('', Validators.required),
           'selectedReponse': new FormControl('', Validators.required),  
           'selectedDateReponse': new FormControl('', Validators.required),          
           'selectedNomReponse': new FormControl('', Validators.required), 
@@ -129,6 +135,11 @@ export class Commentaire3Component implements OnInit {
 
               this.service.getInformationCommentaire(this.editCommentaireId).subscribe((res: any) => {
                             
+                this.commentaireForm.controls['selectedId'].setValue(res.data[0].id);
+                console.log ('res.data[0].id: ', res.data[0].id);
+
+                this.identifiantId = res.data[0].id;
+
                 this.commentaireForm.controls['selectedNom'].setValue(res.data[0].nomIdentifiant);
                 console.log ('res.data[0].nomIdentifiant: ', res.data[0].nomIdentifiant);
 
@@ -153,6 +164,11 @@ export class Commentaire3Component implements OnInit {
                 console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
 
                 this.identifiantChoix = res.data[0].nomPieceJointe;
+                
+                this.commentaireForm.controls['selectedFile'].setValue(res.data[0].nomPieceJointe);
+                console.log ('res.data[0].nomPieceJointe: ', res.data[0].pieceJointe);
+
+                this.identifiantFile = res.data[0].pieceJointe;
 
                 this.commentaireForm.controls['selectedReponse'].setValue(res.data[0].reponse);
                 console.log ('res.data[0].reponse: ', res.data[0].reponse);

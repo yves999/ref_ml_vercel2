@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS indicateurs (
     contraintesDuClient VARCHAR(1000),
     contactsPrivilegies VARCHAR(1000),
     principaleAction VARCHAR(1000),
-    alertes VARCHAR(1000)
+    alertes VARCHAR(1000),
+    nomPieceJointe VARCHAR(1000)
 );
 
 CREATE TABLE IF NOT EXISTS contactsPartenaires(
@@ -190,7 +191,7 @@ CREATE TABLE IF NOT EXISTS commentaire(
     mailIdentifiant VARCHAR(255),
     commentaire VARCHAR(6000),
     nomPieceJointe VARCHAR(255),
-    pieceJointe VARCHAR(255),
+    pieceJointe BLOB,
     famille VARCHAR(255),
     societe VARCHAR(255),
     identifiant2 VARCHAR(255),

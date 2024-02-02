@@ -68,9 +68,35 @@ getPrenom (identifiantEdit: any): Observable<any> {
 
 // createCommentaire
 
- createCommentaire (data: any): Observable<any> {
+ createCommentaire (data: any,data2: any): Observable<any> {
 
-    return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`, data);
+
+  // this.service.uploadDataFile(this.fileToLoad).subscribe({
+
+  //   next: (event: any) => {}  
+
+  // })  
+
+    //   this.service.createCommentaire(this.commentaireForm.value).subscribe((res: resultCommentaire) => {
+    //     this.onAnnuler();
+    // })
+
+     console.log ("data: ",  data)
+
+
+     console.log ("data2: ",  data2)
+
+     
+
+      let formData = new FormData();
+      formData.append('file', data2, data2.name);
+
+      console.log ("formData: ",  formData)
+
+
+  // return this.http.post<any>( this.baseUrl + '/upload/rtcData', data + formData );
+
+    return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,  data );
 
   } 
 

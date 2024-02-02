@@ -59,7 +59,9 @@ export class CommentaireComponent implements OnInit {
           'selectedFamille': new FormControl('', Validators.required),
           'selectedSociete': new FormControl('', Validators.required),
           'selectedComment': new FormControl('', Validators.required), 
+          'selectedType': new FormControl('', Validators.required),
           'selectedChoix': new FormControl('', Validators.required),           
+          'selectedFile': new FormControl('', Validators.required),   
         }); 
 
         Chaine_T: string = "";
@@ -170,8 +172,22 @@ export class CommentaireComponent implements OnInit {
         onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0]; 
 
           // console.log ('a2: ');  
+
+          
         
           console.log ('this.fileToLoad: ', this.fileToLoad);  
+
+          console.log ('this.fileToLoad.type: ', this.fileToLoad?.type);  
+
+          this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);
+
+          this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad?.type);
+
+
+
+
+
+          console.log ('selectedFile: ',  this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad));  
         
         } // onFileSelect()
 
@@ -224,7 +240,7 @@ export class CommentaireComponent implements OnInit {
             
 
               this.successmsg = "La fiche 'Commentaire' concernée  est  créée"
-              this.service.createCommentaire(this.commentaireForm.value).subscribe((res: resultCommentaire) => {
+              this.service.createCommentaire(this.commentaireForm.value,this.fileToLoad).subscribe((res: resultCommentaire) => {
                             this.onAnnuler();
               })
 

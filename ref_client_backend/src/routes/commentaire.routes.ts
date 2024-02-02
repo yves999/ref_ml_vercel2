@@ -12,8 +12,25 @@ let router: Router = express.Router({ mergeParams: true });
 
 // const load  = "C:\\uploads";
 
+// const load  = "C:/uploads";
 
-const load  = "C:\\Users\\iylo9390\\Angular\\ref_client_michael\\ref_client_frontend\\src\\assets";
+
+
+// const load  = "ref_client_frontend/uploads";
+
+
+
+// const load  = "C:\\Users\\iylo9390\\Angular\\ref_client_michael\\ref_client_frontend\\src\\assets";
+
+
+// const load  = "C:/Users/iylo9390/Angular/ref_client_michael/ref_client_frontend/src/assets/commentaire";
+
+
+const load  = "assets/../../ref_client_frontend/src/assets/commentaire";
+
+
+
+
 
 
 
@@ -27,7 +44,7 @@ var storage = multer.diskStorage({
         
         // callback(null,  Date.now() + '_' + file.originalname);
 
-        callback(null, file.originalname);
+           callback(null, file.originalname);
 
       }
     });
@@ -42,6 +59,12 @@ var storage = multer.diskStorage({
  router.post('/upload/Data/', upload.single('file'),(req: Request, res: Response) => {
 
         console.info(`[post]: uploadDataFile Réception d'un fichier`);       
+
+        console.log ("req.body: ", req.body);
+
+        console.log ("file: ", upload.single('file'));
+
+        // console.log ( req.body);
         
  });
 
@@ -58,9 +81,12 @@ var storage = multer.diskStorage({
 
 router.post('/createCommentaire', (req, res) => {
 
-    console.info(`[post]: create data commentaire `);
+    console.info(`[post]: create data commentaire `); 
   
-    // console.log(req.body, 'createdata');
+
+     console.log("req.body: ", req.body);
+
+
 
       let identifiant = req.body['selectedIdentifiant'];
 
@@ -72,7 +98,16 @@ router.post('/createCommentaire', (req, res) => {
 
       let commentaire = req.body['selectedComment'];
 
+      let typeMimePieceJointe = req.body['selectedType'];
+
+
+
       let choix  = req.body['selectedChoix'];   
+
+    //   selectedFile
+
+     let pieceJointe = req.body['selectedFile']
+
 
       let famille = req.body['selectedFamille'];
 
@@ -87,7 +122,9 @@ router.post('/createCommentaire', (req, res) => {
 
       console.log( 'commentaire: ',commentaire);
 
-      console.log( 'choix: ',choix);
+      console.log( 'choix: ', choix);
+
+      console.log( 'pieceJointe: ',pieceJointe);
 
       console.log( 'famille: ',famille);
 
@@ -132,9 +169,15 @@ router.post('/createCommentaire', (req, res) => {
 
   
 
-    let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,nomPieceJointe,famille,societe)
+    let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,nomPieceJointe,pieceJointe,famille,societe)
            values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
-           '${commentaire}','${nomPieceJointe}','${famille}','${societe}')`;
+           '${commentaire}','${nomPieceJointe}','${pieceJointe}','${famille}','${societe}')`;
+
+
+           
+    // let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
+    // values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
+    // '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}','${pieceJointe}','${famille}','${societe}')`;
 
     console.log( 'qr: ',qr)
 
