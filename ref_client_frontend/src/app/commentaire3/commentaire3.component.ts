@@ -177,7 +177,7 @@ export class Commentaire3Component implements OnInit {
                 console.log ('res.data[0].dateIdentifiant2: ', res.data[0].dateIdentifiant2);
 
                 this.dateReponse = res.data[0].dateIdentifiant2;
-                
+
 
                 // this.commentaireForm.controls['selectedNomReponse'].setValue(res.data[0].nomIdentifiant2);
                 // console.log ('res.data[0].nomIdentifiant2: ', res.data[0].nomIdentifiant2);
@@ -186,6 +186,7 @@ export class Commentaire3Component implements OnInit {
                 // console.log ('res.data[0].prenomIdentifiant2: ', res.data[0].prenomIdentifiant2);               
                 
                 // this.dateReponse = this.dateReponse;                
+                
 
             }) 
 
