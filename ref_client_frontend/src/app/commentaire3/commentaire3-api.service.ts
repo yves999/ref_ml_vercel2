@@ -35,6 +35,15 @@ export class Commentaire3ApiService {
       
       }
 
+      
+      getInformationCommentaire2(indCible: any): Observable<any> {  
+
+        console.log ('indCible: ', indCible );
+    
+        return this.http.get(`${this.baseURL}/backend/commentaire3/getInformationCommentaire2/${indCible}`);
+    
+    }
+
 
     //getInformationCommentaireIdentifiant2
 

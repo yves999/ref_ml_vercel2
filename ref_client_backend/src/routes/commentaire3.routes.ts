@@ -38,6 +38,63 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
       })
   
   });
+
+
+// getInformationCommentaire2
+
+  router.get('/getInformationCommentaire2/:indCible', (request: Request, response: Response) => {
+
+    console.info(`[get]: getRecherche`);
+
+    let indCible = request.params.indCible;
+
+    let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe  FROM commentaire WHERE id = ${indCible}`; 
+    
+    console.log( 'query: ',query);
+
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+        // if (error) {
+        // console.error(`[database]: on getting all fields of indicateurs : ${error}`);
+        // }
+        // if (result.length == 0) {
+        // console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
+        // }
+
+        if (error) {
+            console.error('Erreur lors de la requête :', error);
+            // return request.status(500).json({ error: 'Erreur interne du serveur' });
+          }
+
+          // Vérifier si le fichier existe
+    //   if (result.length === 0) {
+    //       return request.status(404).json({ error: 'Fichier non trouvé' });
+    //   }  
+
+      console.log( "result: ", result[0]);
+
+            // Définir les en-têtes de la réponse pour le téléchargement
+            response.setHeader('Content-disposition', `attachment; filename="${result[0].nomPieceJointe}"`);
+            response.setHeader('Content-type', result[0].typeMimePieceJointe);
+        
+            // Envoyer le contenu du blob directement dans la réponse
+            response.send(result[0].pieceJointe);
+ 
+
+    //    console.log('data: ', result)
+
+        // response.send({
+        //     message: `all fields of indicateurs ${result} created`,
+        //     data: result
+        // })
+
+    })
+
+});
+
+
+
+
   
   
  //getInformationCommentaireIdentifiant2

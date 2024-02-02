@@ -52,6 +52,7 @@ export class Commentaire3Component implements OnInit {
           'selectedComment': new FormControl('', Validators.required),  
           'selectedChoix': new FormControl('', Validators.required),
           'selectedFile': new FormControl('', Validators.required),
+          'selectedTypeMimePieceJointe': new FormControl('', Validators.required),
           'selectedReponse': new FormControl('', Validators.required),  
           'selectedDateReponse': new FormControl('', Validators.required),          
           'selectedNomReponse': new FormControl('', Validators.required), 
@@ -165,8 +166,8 @@ export class Commentaire3Component implements OnInit {
                 
                 this.identifiantChoix = res.data[0].nomPieceJointe;
                 
-                this.commentaireForm.controls['selectedFile'].setValue(res.data[0].nomPieceJointe);
-                console.log ('res.data[0].nomPieceJointe: ', res.data[0].pieceJointe);
+                this.commentaireForm.controls['selectedFile'].setValue(res.data[0].pieceJointe);
+                console.log ('res.data[0].pieceJointe: ', res.data[0].pieceJointe);
 
                 this.identifiantFile = res.data[0].pieceJointe;
 
@@ -186,7 +187,7 @@ export class Commentaire3Component implements OnInit {
                 // console.log ('res.data[0].prenomIdentifiant2: ', res.data[0].prenomIdentifiant2);               
                 
                 // this.dateReponse = this.dateReponse;                
-                
+
 
             }) 
 
@@ -307,6 +308,40 @@ export class Commentaire3Component implements OnInit {
             })
 
     }
+
+    onVisualiser() {
+
+
+                
+        //           // Route pour télécharger un fichier en fonction de l'ID
+
+
+        // app.get('/backend/load', (req, res) => {
+        //   const fileId = req.query.id;
+
+
+        this.service.getInformationCommentaire2(this.identifiantId).subscribe((res: any) => {
+
+          this.commentaireForm.controls['selectedChoix'].setValue(res.data[0].nomPieceJointe);
+          console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
+          
+          this.identifiantChoix = res.data[0].nomPieceJointe;
+          
+          this.commentaireForm.controls['selectedFile'].setValue(res.data[0].pieceJointe);
+          console.log ('res.data[0].pieceJointe: ', res.data[0].pieceJointe);
+
+          this.identifiantFile = res.data[0].pieceJointe;
+
+          this.commentaireForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
+          console.log ('res.data[0].typeMimePieceJointe: ', res.data[0].typeMimePieceJointe);
+
+        
+
+        })
+
+
+
+    }  
 
     Apostrophe(Chaine_T: any) {
 
