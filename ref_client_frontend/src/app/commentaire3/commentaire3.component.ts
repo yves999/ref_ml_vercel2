@@ -162,7 +162,7 @@ export class Commentaire3Component implements OnInit {
 
                 this.commentaireForm.controls['selectedChoix'].setValue(res.data[0].nomPieceJointe);
                 console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
-
+                
                 this.identifiantChoix = res.data[0].nomPieceJointe;
                 
                 this.commentaireForm.controls['selectedFile'].setValue(res.data[0].nomPieceJointe);
@@ -177,6 +177,7 @@ export class Commentaire3Component implements OnInit {
                 console.log ('res.data[0].dateIdentifiant2: ', res.data[0].dateIdentifiant2);
 
                 this.dateReponse = res.data[0].dateIdentifiant2;
+                
 
                 // this.commentaireForm.controls['selectedNomReponse'].setValue(res.data[0].nomIdentifiant2);
                 // console.log ('res.data[0].nomIdentifiant2: ', res.data[0].nomIdentifiant2);
