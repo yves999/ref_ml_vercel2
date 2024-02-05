@@ -4,6 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Commentaire3ApiService } from './commentaire3-api.service';
 import {  Router } from '@angular/router';
+import { environment } from 'src/environments/environment';
 
 
 @Component({
@@ -15,10 +16,10 @@ import {  Router } from '@angular/router';
 
 
 export class Commentaire3Component implements OnInit {
-
+ 
 
         commentaireBackendData: any[] =[];
-
+        host = environment.backendConfiguration.HOST;
         successmsg: string = "";
         errormsg: string = "";
 
