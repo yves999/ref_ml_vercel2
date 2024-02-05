@@ -113,14 +113,9 @@ router.post('/createCommentaire', (req, res) => {
 
       let typeMimePieceJointe = req.body['selectedType'];
 
-
-
-      let choix  = req.body['selectedChoix'];   
-
-    //   selectedFile
+      let choix  = req.body['selectedChoix'];      
 
      let pieceJointe = req.body['selectedFile']
-
 
       let famille = req.body['selectedFamille'];
 
