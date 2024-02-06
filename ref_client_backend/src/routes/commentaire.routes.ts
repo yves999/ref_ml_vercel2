@@ -45,6 +45,8 @@ var ms = ('00' + today.getMilliseconds()  ).slice(-3)
 
 
 
+
+
 const multer = require('multer');
 
 var storage = multer.diskStorage({
@@ -57,7 +59,9 @@ var storage = multer.diskStorage({
 
         //    callback(null, file.originalname);
 
-           callback(null, an + mo + jr + hr + mn + "_" + file.originalname);
+        //    callback(null, an + mo + jr + hr + mn + "_" + file.originalname);
+
+           callback(null, an + mo + jr +  "_" + file.originalname);
 
       }
     });
@@ -175,7 +179,9 @@ router.post('/createCommentaire', (req, res) => {
                 nomPieceJointe = nomPieceJointe + choix[l];
             }
 
-            nomPieceJointe =  an + mo + jr + hr + mn + "_" + nomPieceJointe;
+            // nomPieceJointe =  an + mo + jr + hr + mn + "_" + nomPieceJointe;
+
+            nomPieceJointe =  an + mo + jr + "_" + nomPieceJointe;
 
             console.log("nomPieceJointe: " + nomPieceJointe); 
             
