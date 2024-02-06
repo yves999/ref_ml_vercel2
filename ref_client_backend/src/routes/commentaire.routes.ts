@@ -26,13 +26,15 @@ let router: Router = express.Router({ mergeParams: true });
 // const load  = "C:/Users/iylo9390/Angular/ref_client_michael/ref_client_frontend/src/assets/commentaire";
 
 
+const load  = "assets/../../ref_client_frontend/src/assets";
+
 // const load  = "assets/../../ref_client_frontend/src/assets/commentaire";
 
 // const load  = "src/assets/..";
 
 // const load  = "src/assets/../../../ref_client_frontend/src/assets/commentaire";
 
-const load  = "src/assets/../../../ref_client_frontend/src/assets";
+// const load  = "src/assets/../../../ref_client_frontend/src/assets";
 
 
 const today = new Date();
