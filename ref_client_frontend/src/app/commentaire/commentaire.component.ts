@@ -42,7 +42,8 @@ export class CommentaireComponent implements OnInit {
 
         fileLabel       = 'fileSelect';
 
-       
+       fichier : Blob | undefined ;
+
 
                
         expediteur: string = "noreply-ph@beta.pole-emploi.fr";
@@ -61,8 +62,13 @@ export class CommentaireComponent implements OnInit {
           'selectedComment': new FormControl('', Validators.required), 
           'selectedType': new FormControl('', Validators.required),
           'selectedChoix': new FormControl('', Validators.required),           
-          'selectedFile': new FormControl('', Validators.required),   
+          'selectedFile': new FormControl('', Validators.required)
+    
         }); 
+
+
+        
+        
 
         Chaine_T: string = "";
         T2: string = "";
@@ -183,17 +189,23 @@ export class CommentaireComponent implements OnInit {
 
           console.log ('this.fileToLoad.name: ', this.fileToLoad?.name); 
 
-          // this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);
+          this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);
 
-          this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad?.text);
+                  this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad?.type);
 
-          this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad?.type);
+ 
+                 this.fichier = this.fileToLoad;
+
+                 console.log ('this.fichier: ', this.fileToLoad?.arrayBuffer);
+
+                 this.commentaireForm.controls['selectedFile'].setValue(this.fichier);
 
 
-          // console.log (this.commentaireForm.controls['selectedFile'].value(this.fileToLoad));  
+          console.log ('selectedFile: ',  this.commentaireForm.controls['selectedFile'].setValue(this.fichier));  
 
 
-          console.log ('selectedFile: ',  this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad?.text));  
+
+
         
         } // onFileSelect()
 

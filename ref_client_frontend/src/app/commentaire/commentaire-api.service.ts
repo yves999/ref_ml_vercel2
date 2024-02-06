@@ -88,10 +88,10 @@ getPrenom (identifiantEdit: any): Observable<any> {
 
      
 
-      let formData = new FormData();
-      formData.append('file', data2, data2.name);
+      // let formData = new FormData();
+      // formData.append('file', data2, data2.name);
 
-      console.log ("formData: ",  formData)
+      // console.log ("formData: ",  formData)
 
 
   // return this.http.post<any>( this.baseUrl + '/upload/rtcData', data + formData );
