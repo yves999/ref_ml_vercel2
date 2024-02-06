@@ -115,16 +115,21 @@ router.post('/createCommentaire', (req, res) => {
 
 
 
+
+
+
+
       let choix  = req.body['selectedChoix'];   
 
-    //   selectedFile
 
-     let pieceJointe = req.body['selectedFile']
+     let pieceJointe = req.body['selectedFile'];
 
 
       let famille = req.body['selectedFamille'];
 
       let societe = req.body['selectedSociete'];
+
+      console.log( 'req.body: ',req.body);
 
 
       console.log( 'identifiant: ',identifiant);
@@ -133,11 +138,13 @@ router.post('/createCommentaire', (req, res) => {
 
       console.log( 'prenomIdentifiant: ',prenomIdentifiant);
 
-      console.log( 'commentaire: ',commentaire);
+      console.log( 'commentaire: ',commentaire);    
+
+      console.log( 'typeMimePieceJointe: ', typeMimePieceJointe);  
 
       console.log( 'choix: ', choix);
 
-      console.log( 'pieceJointe: ',pieceJointe);
+      console.log( 'pieceJointe: ',pieceJointe);  
 
       console.log( 'famille: ',famille);
 

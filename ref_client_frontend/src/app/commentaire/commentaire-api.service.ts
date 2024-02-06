@@ -84,7 +84,7 @@ getPrenom (identifiantEdit: any): Observable<any> {
      console.log ("data: ",  data)
 
 
-     console.log ("data2: ",  data2)
+    //  console.log ("data2: ",  data2)
 
      
 

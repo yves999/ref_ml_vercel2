@@ -179,15 +179,19 @@ export class CommentaireComponent implements OnInit {
 
           console.log ('this.fileToLoad.type: ', this.fileToLoad?.type);  
 
+          console.log ('this.fileToLoad.comtenu: ', this.fileToLoad);  
+
+          console.log ('this.fileToLoad.name: ', this.fileToLoad?.name); 
+
           this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);
 
           this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad?.type);
 
 
+          // console.log (this.commentaireForm.controls['selectedFile'].value(this.fileToLoad));  
 
 
-
-          console.log ('selectedFile: ',  this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad));  
+          // console.log ('selectedFile: ',  this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad));  
         
         } // onFileSelect()
 
