@@ -1,9 +1,15 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators, ReactiveFormsModule  } from '@angular/forms';
+// import { FileService } from './file.service';
+
+// import { FormControl, FormGroup } from '@angular/forms'
+
 import { CommentaireApiService } from './commentaire-api.service';
 import {  Router } from '@angular/router';
+
+
 
 interface CommentaireBackendData {
   commentaire:string;
@@ -22,7 +28,14 @@ interface resultCommentaire{
   styleUrls: ['./commentaire.component.scss']
 })
 
+// @ngModule({
 
+
+//   imports: [
+
+//             ReactiveDormsModule
+//  ]
+// })
 
 
 export class CommentaireComponent implements OnInit {
@@ -44,6 +57,8 @@ export class CommentaireComponent implements OnInit {
 
        fichier : Blob | undefined ;
 
+     
+
 
                
         expediteur: string = "noreply-ph@beta.pole-emploi.fr";
@@ -60,14 +75,27 @@ export class CommentaireComponent implements OnInit {
           'selectedFamille': new FormControl('', Validators.required),
           'selectedSociete': new FormControl('', Validators.required),
           'selectedComment': new FormControl('', Validators.required), 
+          // 'selectedFile':  new Blob,
           'selectedType': new FormControl('', Validators.required),
-          'selectedChoix': new FormControl('', Validators.required),           
-          'selectedFile': new FormControl('', Validators.required)
-    
+          'selectedChoix': new FormControl('', Validators.required),
+          // 'selectedFile': new FormControl<ArrayBuffer>('', Validators.required),
+          //  'selectedFile': new FormControl<Blob>('', Validators.required),
+           'selectedFile': new FormControl('', Validators.required)  
+          //  'selectedFile': new FormControl(null)
         }); 
 
+        bioSection = new FormGroup({
+          firstName: new FormControl(''),
+
+          // lastName: new FormControl<string>(''),
+           age: new FormControl(null)
+
+        });
 
         
+        //  control = new FormControl<number>('', Validators.required);
+
+        //  let fc = new FormControl<string|null>(null);
         
 
         Chaine_T: string = "";
@@ -81,9 +109,9 @@ export class CommentaireComponent implements OnInit {
         router: any;
         rechercheBackendData2: any;      
 
-        fileToLoad: File | undefined;
+        // fileToLoad: File | undefined;
 
-        // fileToLoad!: File;
+        fileToLoad!: File;
 
         fileSet         = false;
 
@@ -173,41 +201,92 @@ export class CommentaireComponent implements OnInit {
           
 
         }
+        
+        onFileSelect3(fileData: any): void {
+          if (fileData.target.files) {
+              this.fileSet = true;
+              const fileToLoad = fileData.target.files[0];
+              
+              console.log('onFileSelect:');
+              console.log('fileToLoad.type:', fileToLoad?.type);
+              console.log('fileToLoad.name:', fileToLoad?.name);
+              console.log('fileToLoad.contenu:', fileToLoad);
+      
+              // Lecture du contenu du fichier
+              const reader = new FileReader();
+              reader.onload = (event) => {
+                  // Le contenu binaire est dans event.target.result
+
+                  // const fileContent = fileData.target.files[0] as ArrayBuffer;
+
+                  const fileContent = this.fileToLoad;
+                  
+                  // assets/20240212_sendMail.txt
+
+                  // console.log('fileContent :', fileContent );
+
+                  // Ajout du contenu binaire au formulaire
+                  this.commentaireForm.controls['selectedFile'].setValue(fileContent);
+
+                  console.log('selectedFile :', this.commentaireForm.controls['selectedFile'] );
+
+              };
+              // Lecture du fichier en tant que binaire
+              reader.readAsArrayBuffer(fileToLoad);
+      
+              this.commentaireForm.controls['selectedType'].setValue(fileToLoad?.type);
+
+              
+
+          }
+      }
+      
+      
+        
+        
+
+        onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
+        
+             console.log (' onFileSelect: ');
+             console.log(this.fileToLoad);
+                  
+              // this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad.arrayBuffer);
+
+              this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);
+
+              this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad?.type);            
+
+              // console.log ('fileToLoad: ', this.fileToLoad);
+
+              console.log ('this.fileToLoad.type: ', this.fileToLoad?.type);  
+
+              console.log ('this.fileToLoad.name: ', this.fileToLoad.name);  
+
+              console.log ('fileToLoad.contenu: ', this.fileToLoad.arrayBuffer);    
+
+              
+              
+              // const reader = new FileReader();
+
+              // let fileContent: string | null = null ;
+
+              // reader.onload = events=>{fileContent = reader.result as string};
+
+       
+
+              //  reader.readAsText(this.fileToLoad);
 
 
-        onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0]; 
+              // console.log ('fileContent: ' ,fileContent);
 
-          // console.log ('a2: ');  
+              // console.log ('fileData: ' , fileData);
+  
+              
+        
+        } 
 
           
         
-          console.log ('this.fileToLoad: ', this.fileToLoad);  
-
-          console.log ('this.fileToLoad.type: ', this.fileToLoad?.type);  
-
-          console.log ('this.fileToLoad.comtenu: ', this.fileToLoad);  
-
-          console.log ('this.fileToLoad.name: ', this.fileToLoad?.name); 
-
-          this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);
-
-                  this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad?.type);
-
- 
-                 this.fichier = this.fileToLoad;
-
-                 console.log ('this.fichier: ', this.fileToLoad?.arrayBuffer);
-
-                 this.commentaireForm.controls['selectedFile'].setValue(this.fichier);
-
-
-          console.log ('selectedFile: ',  this.commentaireForm.controls['selectedFile'].setValue(this.fichier));  
-
-
-
-
-        
-        } // onFileSelect()
 
 
 
@@ -232,9 +311,9 @@ export class CommentaireComponent implements OnInit {
               }
 
 
-              console.log ('this.fileToLoad2: ', this.fileToLoad);   
+              // console.log ('this.fileToLoad2: ', this.fileToLoad);   
 
-              console.log ('z ');  
+           
 
               
               if (this.fileToLoad ) {
@@ -247,22 +326,53 @@ export class CommentaireComponent implements OnInit {
                   })   
                 }
 
+         
+                // const fileContent: Blob =  this.service.getFileContent();
+                //     // Faites ce que vous voulez avec le contenu du fichier ici
+                //     console.log("Contenu du fichier:", fileContent);
+                 
+                
 
-               console.log ('z2 ');  
+           
 
-               console.log ('selectedChoix: ', this.commentaireForm.controls['selectedChoix'].value)
+              //  console.log ('selectedChoix: ', this.commentaireForm.controls['selectedChoix'].value)
               
 
-              this.Apostrophe(this.commentaireForm.controls['selectedComment'].value);
-              this.commentaireForm.controls['selectedComment'].setValue(this.Chaine_T);              
+              // this.Apostrophe(this.commentaireForm.controls['selectedComment'].value);
+              // this.commentaireForm.controls['selectedComment'].setValue(this.Chaine_T);              
             
 
+             console.log (' createCommentaire ')
+           
+
               this.successmsg = "La fiche 'Commentaire' concernée  est  créée"
+
               this.service.createCommentaire(this.commentaireForm.value,this.fileToLoad).subscribe((res: resultCommentaire) => {
-                            this.onAnnuler();
+                this.onAnnuler();
               })
 
-              // alert( " La fiche 'Commentaire' concernée  est  créée");      
+              // this.onAnnuler();
+
+
+    // console.log (' jf ')
+              
+              
+              // this.service.createCommentaire(this.fileToLoad,
+              //      this.commentaireForm.controls['selectedIdentifiant'].value,
+              //      this.commentaireForm.controls['selectedEmail'].value,
+              //      this.commentaireForm.controls['selectedNom'].value,
+              //      this.commentaireForm.controls['selectedPrenom'].value,
+              //      this.commentaireForm.controls['selectedFamille'].value,
+              //      this.commentaireForm.controls['selectedSociete'].value,
+              //      this.commentaireForm.controls['selectedComment'].value,
+              //      this.commentaireForm.controls['selectedType'].value,
+              //      this.commentaireForm.controls['selectedChoix'].value                    
+                
+              //   ).subscribe((res: resultCommentaire) => {
+              //               this.onAnnuler();
+              //   })
+
+              alert( " La fiche 'Commentaire' concernée  est  créée");      
               
               
               this.message = "Bonjour,"+ "<BR><BR><BR>"
@@ -273,11 +383,11 @@ export class CommentaireComponent implements OnInit {
               this.message2 =   "Cordialement, "+ "<BR>" +
                                 "L’équipe Relation Partenaire" 
 
-               console.log ('this.message: ', this.message +  this.message2);
+              //  console.log ('this.message: ', this.message +  this.message2);
 
                this.destinataire = this.emailT;
 
-               console.log (' this.destinataire: ',  this.destinataire);
+              //  console.log (' this.destinataire: ',  this.destinataire);
 
                this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
 
@@ -359,7 +469,7 @@ export class CommentaireComponent implements OnInit {
         
               this.Chaine_T = this.T2.trim()
       
-              console.log (' J: ', this.Chaine_T);
+              // console.log (' J: ', this.Chaine_T);
         } 
 
 

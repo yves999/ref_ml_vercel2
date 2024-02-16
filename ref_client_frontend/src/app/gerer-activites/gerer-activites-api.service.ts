@@ -65,8 +65,7 @@ export class GererActivitesApiService {
       //console.log ('ActivityCreate: ', ActivityCreate );
 
 
-      let  params = new HttpParams()
-                                                    .set('ActivityCreate', ActivityCreate)
+      let  params = new HttpParams().set('ActivityCreate', ActivityCreate)
 
       console.log(" params: " + params); 
                                                    

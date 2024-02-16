@@ -41,8 +41,6 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
 
 //  compteur Activity Create 
 
-
-
 router.get('/allFieldsNatureDeLaRencontre_2', (req: Request , res: Response) => {
 
 
@@ -209,6 +207,8 @@ router.put('/allFieldsNatureDeLaRencontre_4/:oldName', (req, res) => {
   // let Nom = req.body['selectedActivity'];
   // // let newName = req.body['selectedActivity'];
   // let newName = req.body['selectedActivity'];
+
+  
   let oldName = req.params.oldName;
 
   console.log ( 'oldName: ' , oldName)

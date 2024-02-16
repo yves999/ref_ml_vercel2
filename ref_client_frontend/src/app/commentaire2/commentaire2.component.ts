@@ -88,6 +88,12 @@ export class Commentaire2Component implements OnInit {
     if (confirm("Confirmez-vous la suppression ?")) {
 
         console.log("id: ", id);
+
+        // var f = myObject.GetFile("c:\\mytest.txt");
+        // f.Delete();
+
+        // var f = this.service.GetFile("c:\\mytest.txt");
+        // f.Delete();
    
         this.service.deleteCommentaire2(id).subscribe();
 

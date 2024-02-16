@@ -1,0 +1,36 @@
+ this.service.getMotPasse(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => { 
+
+
+
+
+ this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message).subscribe((res: any) => {})
+
+
+
+ // getMotPasse
+
+    getMotPasse(identifiantCible: any): Observable<any> {
+      
+      console.log ('identifiantCible: ', identifiantCible );
+
+      return this.http.get(`${this.baseURL}/identifiants/utilisateurMotPasse/${identifiantCible}`);
+
+    }
+
+
+
+ // sendMail
+
+    sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
+      
+      console.log ('expediteurCible: ', expediteurCible );
+
+      console.log ('destinataireCible: ', destinataireCible );
+
+      console.log ('sujetCible: ', sujetCible);
+
+      console.log ('messageCible: ', messageCible );
+
+      return this.http.post(`${this.baseURL}/identifiants/utilisateurSendMail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`);
+
+    }

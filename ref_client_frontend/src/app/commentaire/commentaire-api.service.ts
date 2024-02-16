@@ -65,53 +65,216 @@ getPrenom (identifiantEdit: any): Observable<any> {
 }
 
 
+// getFileContent
+
+
+getFileContent(): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    this.http.get('C:/Users/iylo9390/Angular/ref_client_michael/ref_client_backend/src/routes/20240212_Excel.txt',
+     { responseType: 'arraybuffer' })
+      .subscribe((data: ArrayBuffer) => {
+        const blob = new Blob([data], { type: 'application/octet-stream'  });
+        resolve(blob);
+      }, error => {
+        reject(error);
+      });
+  });
+}
+
+
+
+
 
 // createCommentaire
 
- createCommentaire (data: any,data2: any): Observable<any> {
 
 
-  // this.service.uploadDataFile(this.fileToLoad).subscribe({
+createCommentaire (data: any,data2: any): Observable<any> {
 
-  //   next: (event: any) => {}  
-
-  // })  
-
-    //   this.service.createCommentaire(this.commentaireForm.value).subscribe((res: resultCommentaire) => {
-    //     this.onAnnuler();
-    // })
-
-     console.log ("data: ",  data)
-
-
-    //  console.log ("data2: ",  data2)
+     console.log ("data: ",  data);
+     console.log ("data.selectedFile: ", data.selectedFile);
+     console.log ("data2: ",  data2);
 
      
 
-      // let formData = new FormData();
-      // formData.append('file', data2, data2.name);
+      
+      let fileInput =   new Blob([data2]);
 
-      // console.log ("formData: ",  formData)
+      console.log ("fileInput: ",  fileInput);
+
+      let  params = new HttpParams().set('fileInput', data2)
+   
+
+
+
+       return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,  data, {params} );
+
+      // return this.http.post(`${this.baseURL}/backend/commentaire/testCommentaire`, data);
+
+
+  } 
+
+
+
+//   createCommentaire (data: any,data2: any): Observable<any> {
+
+
+
+//     console.log ("data: ",  data);
+
+
+//     console.log ("data.selectedFile: ",  data.selectedFile);
+
+    
+
+
+//     console.log ("data2: ",  data2);
+
+    
+
+//      let formData = new FormData();
+//      formData.append('file', data2, data2.name);
+
+//      data.selectedFile = formData;
+
+//      console.log ("formData: ",  formData);
+
+//      console.log ("data.selectedFile3: ",  data.selectedFile);
+
+//      console.log ("data3: ",  data);
+
+
+  
+
+//    return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,  data );
+
+//  } 
+
+
+
+
+
+
+
+
+
+// createCommentaire JF
+
+//  createCommentaire (fileToLoad: File,   selectedIdentifiant: string,
+//     selectedEmail: string,
+//     selectedNom: string,
+//     selectedPrenom: string,
+//     selectedFamille: string,
+//     selectedSociete: string,
+//     selectedComment: string,
+//     selectedType: string,
+//     selectedChoix: string,
+//       ): Observable<any> {
+
+
+   
+//       console.log ('fileToLoad: ', fileToLoad );
+
+//       console.log ('selectedEmail: ', selectedEmail );
+
+
+
+//         let formData = new FormData();
+//         // formData.append('file', fileToLoad, fileToLoad.name);
+
+//         // formData.append('selectedIdentifiant', selectedIdentifiant); 
+//         // formData.append('selectedEmail', selectedEmail); 
+//         // formData.append('selectedNom',selectedNom ); 
+//         // formData.append('selectedPrenom',selectedPrenom ); 
+//         // formData.append('selectedFamille',selectedFamille ); 
+//         // formData.append('selectedSociete', selectedSociete); 
+//         // formData.append('selectedComment',selectedComment ); 
+//         // formData.append('selectedType',selectedType ); 
+//         // formData.append('selectedChoix',selectedChoix ); 
+
+//         formData.append('file', fileToLoad);
+
+      
+
+//       console.log (formData );
+
+  
+
+//       return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`, formData);
+
+// } 
+      
+      // let formData = new FormData();
+      // formData.append('file', data, data);
+
+
+
+
+
+      //  console.log ("formData: ",  formData)
+
+      // console.log ("data.selectedFile.Blob: ",  data.selectedFile.Blob);
+
+      // console.log ("data.selectedFile.file: ",  data.selectedFile.file);
+
+      // console.log ("data.selectedFile: ",  data.selectedFile);
+
+      // console.log ("data.selectedFile.arrayBuffer: ",  data.selectedFile.arrayBuffer);
+
+
+      // console.log ("data.selectedFile: ",  data.selectedFile);
+
+      // console.log ("data.selectedFile.name: ",  data.selectedFile.name);
+
+      // console.log ("data.selectedFile.blob: ",  data.selectedFile.blob);
+
+
+      
+      // let formData = new FormData();
+      // formData.append('file', data.selectedFile, data.selectedFile.name);
+
+      // data.selectedFile = formData;
+
+
+      // console.log ("formData: ",  formData);
+
+
+      // console.log ("data.selectedFile2: ",  data.selectedFile);
+
+      // let formData3 = new FormData();
+      // formData3.append('blob', data.selectedFile, data.selectedFile.name);
+
+      // data.selectedFile = formData3;
+
+      // console.log ("data.selectedFile3: ",  data.selectedFile);
+      
+
+      // console.log ("data: ",  data);
+      // console.log ("data3: ",  data);
 
 
   // return this.http.post<any>( this.baseUrl + '/upload/rtcData', data + formData );
 
-    return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,  data );
+    // return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,  data );
 
-  } 
+   
+
+   
+
+ 
 
 
       // sendMail
 
    sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
           
-        console.log ('expediteurCibleSendMail: ', expediteurCible );
+        // console.log ('expediteurCibleSendMail: ', expediteurCible );
 
-        console.log ('destinataireCibleSendMail: ', destinataireCible );
+        // console.log ('destinataireCibleSendMail: ', destinataireCible );
 
-        console.log ('sujetCibleSendMail: ', sujetCible);
+        // console.log ('sujetCibleSendMail: ', sujetCible);
 
-        console.log ('messageCibleSendMail: ', messageCible );
+        // console.log ('messageCibleSendMail: ', messageCible );
 
         const email = {from: expediteurCible, to: destinataireCible, subject: sujetCible, htmlbody: messageCible};
 
@@ -137,11 +300,11 @@ getPrenom (identifiantEdit: any): Observable<any> {
           let formData = new FormData();
           formData.append('file', fichier, fichier.name);
 
-          console.log (' fichier: ', fichier);
+          // console.log (' fichier: ', fichier);
 
-          console.log (' fichier.name: ', fichier.name);
+          // console.log (' fichier.name: ', fichier.name);
 
-          console.log (' formData: ', formData);      
+          // console.log (' formData: ', formData);      
 
           return this.http.post(`${this.baseURL}/backend/commentaire/upload/Data`, formData);
 
