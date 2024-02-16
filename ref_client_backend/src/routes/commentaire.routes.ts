@@ -341,7 +341,6 @@ console.log("filePath: ", filePath );
                         console.log('pieceJointe2 en binaire: ',binaryContent); // Affiche le contenu binaire sous forme de Buffer
 
 
-
                         let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
                         values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
                         '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
