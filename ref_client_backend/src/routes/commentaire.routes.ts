@@ -331,8 +331,6 @@ console.log("filePath: ", filePath );
           file.arrayBuffer().then((arrayBuffer) => {
                         const  pieceJointe = new Blob([new Uint8Array(arrayBuffer)], {type: file.type });
                         console.log("pieceJointe2: ", pieceJointe);
-                
-
 
 
                     const bufferPromise = pieceJointe.arrayBuffer();
