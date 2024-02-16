@@ -349,7 +349,6 @@ console.log("filePath: ", filePath );
                         '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
                     
                         console.log( 'qr: ',qr)
-
                         
 
                         database.query(qr, (err, result) => {
