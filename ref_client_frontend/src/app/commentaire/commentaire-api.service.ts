@@ -89,27 +89,32 @@ getFileContent(): Promise<Blob> {
 
 
 
-createCommentaire (data: any,data2: any): Observable<any> {
+createCommentaire (data: any,data2: File): Observable<any> {
 
      console.log ("data: ",  data);
-     console.log ("data.selectedFile: ", data.selectedFile);
-     console.log ("data2: ",  data2);
+    
+     let formData = new FormData();
+     formData.append('file', data2, data2.name);
 
+    
+     console.log ("formData: ",  formData);
+
+    
      
+     
+    // let  params = new HttpParams().set('formData', formData);
+  
 
       
-      let fileInput =   new Blob([data2]);
-
-      console.log ("fileInput: ",  fileInput);
-
-      let  params = new HttpParams().set('fileInput', data2)
    
 
+       return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,data);
 
+      //  return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,data);
 
-       return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,  data, {params} );
+      //  return this.http.post(`${this.baseURL}/backend/commentaire/testCommentaire`, formData, data);
 
-      // return this.http.post(`${this.baseURL}/backend/commentaire/testCommentaire`, data);
+      //  return this.http.post(`${this.baseURL}/backend/commentaire/testCommentaire`, formData);
 
 
   } 

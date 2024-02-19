@@ -74,14 +74,10 @@ export class CommentaireComponent implements OnInit {
           'selectedPrenom': new FormControl('', Validators.required),
           'selectedFamille': new FormControl('', Validators.required),
           'selectedSociete': new FormControl('', Validators.required),
-          'selectedComment': new FormControl('', Validators.required), 
-          // 'selectedFile':  new Blob,
+          'selectedComment': new FormControl('', Validators.required),          
           'selectedType': new FormControl('', Validators.required),
-          'selectedChoix': new FormControl('', Validators.required),
-          // 'selectedFile': new FormControl<ArrayBuffer>('', Validators.required),
-          //  'selectedFile': new FormControl<Blob>('', Validators.required),
-           'selectedFile': new FormControl('', Validators.required)  
-          //  'selectedFile': new FormControl(null)
+          'selectedChoix': new FormControl('', Validators.required)
+         
         }); 
 
         bioSection = new FormGroup({
@@ -195,91 +191,19 @@ export class CommentaireComponent implements OnInit {
           })
 
 
-
-
-          
-          
-
         }
-        
-        onFileSelect3(fileData: any): void {
-          if (fileData.target.files) {
-              this.fileSet = true;
-              const fileToLoad = fileData.target.files[0];
-              
-              console.log('onFileSelect:');
-              console.log('fileToLoad.type:', fileToLoad?.type);
-              console.log('fileToLoad.name:', fileToLoad?.name);
-              console.log('fileToLoad.contenu:', fileToLoad);
-      
-              // Lecture du contenu du fichier
-              const reader = new FileReader();
-              reader.onload = (event) => {
-                  // Le contenu binaire est dans event.target.result
-
-                  // const fileContent = fileData.target.files[0] as ArrayBuffer;
-
-                  const fileContent = this.fileToLoad;
-                  
-                  // assets/20240212_sendMail.txt
-
-                  // console.log('fileContent :', fileContent );
-
-                  // Ajout du contenu binaire au formulaire
-                  this.commentaireForm.controls['selectedFile'].setValue(fileContent);
-
-                  console.log('selectedFile :', this.commentaireForm.controls['selectedFile'] );
-
-              };
-              // Lecture du fichier en tant que binaire
-              reader.readAsArrayBuffer(fileToLoad);
-      
-              this.commentaireForm.controls['selectedType'].setValue(fileToLoad?.type);
-
-              
-
-          }
-      }
-      
-      
-        
-        
+               
+     
 
         onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
         
              console.log (' onFileSelect: ');
              console.log(this.fileToLoad);
                   
-              // this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad.arrayBuffer);
+          
 
-              this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);
+              // this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);       
 
-              this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad?.type);            
-
-              // console.log ('fileToLoad: ', this.fileToLoad);
-
-              console.log ('this.fileToLoad.type: ', this.fileToLoad?.type);  
-
-              console.log ('this.fileToLoad.name: ', this.fileToLoad.name);  
-
-              console.log ('fileToLoad.contenu: ', this.fileToLoad.arrayBuffer);    
-
-              
-              
-              // const reader = new FileReader();
-
-              // let fileContent: string | null = null ;
-
-              // reader.onload = events=>{fileContent = reader.result as string};
-
-       
-
-              //  reader.readAsText(this.fileToLoad);
-
-
-              // console.log ('fileContent: ' ,fileContent);
-
-              // console.log ('fileData: ' , fileData);
   
               
         
@@ -311,7 +235,6 @@ export class CommentaireComponent implements OnInit {
               }
 
 
-              // console.log ('this.fileToLoad2: ', this.fileToLoad);   
 
            
 
@@ -321,25 +244,22 @@ export class CommentaireComponent implements OnInit {
 
                   this.service.uploadDataFile(this.fileToLoad).subscribe({
 
-                    next: (event: any) => {}  
+                    next: (res: any) => {
+
+
+                        console.log ('file_uploadDataFile: ', res.data);
+
+                      
+
+                    }  
+
+                    
 
                   })   
                 }
 
          
-                // const fileContent: Blob =  this.service.getFileContent();
-                //     // Faites ce que vous voulez avec le contenu du fichier ici
-                //     console.log("Contenu du fichier:", fileContent);
-                 
-                
-
-           
-
-              //  console.log ('selectedChoix: ', this.commentaireForm.controls['selectedChoix'].value)
-              
-
-              // this.Apostrophe(this.commentaireForm.controls['selectedComment'].value);
-              // this.commentaireForm.controls['selectedComment'].setValue(this.Chaine_T);              
+                     
             
 
              console.log (' createCommentaire ')
@@ -351,26 +271,7 @@ export class CommentaireComponent implements OnInit {
                 this.onAnnuler();
               })
 
-              // this.onAnnuler();
-
-
-    // console.log (' jf ')
-              
-              
-              // this.service.createCommentaire(this.fileToLoad,
-              //      this.commentaireForm.controls['selectedIdentifiant'].value,
-              //      this.commentaireForm.controls['selectedEmail'].value,
-              //      this.commentaireForm.controls['selectedNom'].value,
-              //      this.commentaireForm.controls['selectedPrenom'].value,
-              //      this.commentaireForm.controls['selectedFamille'].value,
-              //      this.commentaireForm.controls['selectedSociete'].value,
-              //      this.commentaireForm.controls['selectedComment'].value,
-              //      this.commentaireForm.controls['selectedType'].value,
-              //      this.commentaireForm.controls['selectedChoix'].value                    
-                
-              //   ).subscribe((res: resultCommentaire) => {
-              //               this.onAnnuler();
-              //   })
+          
 
               alert( " La fiche 'Commentaire' concernée  est  créée");      
               
