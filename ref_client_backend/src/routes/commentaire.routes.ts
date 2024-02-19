@@ -345,8 +345,7 @@ console.log("filePath: ", filePath );
                         values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
                         '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
                     
-                        console.log( 'qr: ',qr)
-                        
+                        console.log( 'qr: ',qr)                        
 
                         database.query(qr, (err, result) => {
                     
