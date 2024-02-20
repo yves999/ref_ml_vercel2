@@ -91,176 +91,16 @@ getFileContent(): Promise<Blob> {
 
 createCommentaire (data: any,data2: File): Observable<any> {
 
-     console.log ("data: ",  data);
-    
-     let formData = new FormData();
-     formData.append('file', data2, data2.name);
-
-    
-     console.log ("formData: ",  formData);
-
-    
-     
-     
-    // let  params = new HttpParams().set('formData', formData);
-  
-
+     console.log ("data: ",  data); 
       
    
 
        return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,data);
 
-      //  return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,data);
-
-      //  return this.http.post(`${this.baseURL}/backend/commentaire/testCommentaire`, formData, data);
-
-      //  return this.http.post(`${this.baseURL}/backend/commentaire/testCommentaire`, formData);
-
 
   } 
 
 
-
-//   createCommentaire (data: any,data2: any): Observable<any> {
-
-
-
-//     console.log ("data: ",  data);
-
-
-//     console.log ("data.selectedFile: ",  data.selectedFile);
-
-    
-
-
-//     console.log ("data2: ",  data2);
-
-    
-
-//      let formData = new FormData();
-//      formData.append('file', data2, data2.name);
-
-//      data.selectedFile = formData;
-
-//      console.log ("formData: ",  formData);
-
-//      console.log ("data.selectedFile3: ",  data.selectedFile);
-
-//      console.log ("data3: ",  data);
-
-
-  
-
-//    return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,  data );
-
-//  } 
-
-
-
-
-
-
-
-
-
-// createCommentaire JF
-
-//  createCommentaire (fileToLoad: File,   selectedIdentifiant: string,
-//     selectedEmail: string,
-//     selectedNom: string,
-//     selectedPrenom: string,
-//     selectedFamille: string,
-//     selectedSociete: string,
-//     selectedComment: string,
-//     selectedType: string,
-//     selectedChoix: string,
-//       ): Observable<any> {
-
-
-   
-//       console.log ('fileToLoad: ', fileToLoad );
-
-//       console.log ('selectedEmail: ', selectedEmail );
-
-
-
-//         let formData = new FormData();
-//         // formData.append('file', fileToLoad, fileToLoad.name);
-
-//         // formData.append('selectedIdentifiant', selectedIdentifiant); 
-//         // formData.append('selectedEmail', selectedEmail); 
-//         // formData.append('selectedNom',selectedNom ); 
-//         // formData.append('selectedPrenom',selectedPrenom ); 
-//         // formData.append('selectedFamille',selectedFamille ); 
-//         // formData.append('selectedSociete', selectedSociete); 
-//         // formData.append('selectedComment',selectedComment ); 
-//         // formData.append('selectedType',selectedType ); 
-//         // formData.append('selectedChoix',selectedChoix ); 
-
-//         formData.append('file', fileToLoad);
-
-      
-
-//       console.log (formData );
-
-  
-
-//       return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`, formData);
-
-// } 
-      
-      // let formData = new FormData();
-      // formData.append('file', data, data);
-
-
-
-
-
-      //  console.log ("formData: ",  formData)
-
-      // console.log ("data.selectedFile.Blob: ",  data.selectedFile.Blob);
-
-      // console.log ("data.selectedFile.file: ",  data.selectedFile.file);
-
-      // console.log ("data.selectedFile: ",  data.selectedFile);
-
-      // console.log ("data.selectedFile.arrayBuffer: ",  data.selectedFile.arrayBuffer);
-
-
-      // console.log ("data.selectedFile: ",  data.selectedFile);
-
-      // console.log ("data.selectedFile.name: ",  data.selectedFile.name);
-
-      // console.log ("data.selectedFile.blob: ",  data.selectedFile.blob);
-
-
-      
-      // let formData = new FormData();
-      // formData.append('file', data.selectedFile, data.selectedFile.name);
-
-      // data.selectedFile = formData;
-
-
-      // console.log ("formData: ",  formData);
-
-
-      // console.log ("data.selectedFile2: ",  data.selectedFile);
-
-      // let formData3 = new FormData();
-      // formData3.append('blob', data.selectedFile, data.selectedFile.name);
-
-      // data.selectedFile = formData3;
-
-      // console.log ("data.selectedFile3: ",  data.selectedFile);
-      
-
-      // console.log ("data: ",  data);
-      // console.log ("data3: ",  data);
-
-
-  // return this.http.post<any>( this.baseUrl + '/upload/rtcData', data + formData );
-
-    // return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,  data );
 
    
 
@@ -323,20 +163,3 @@ createCommentaire (data: any,data2: File): Observable<any> {
 
 
 
-
-
-
-
-
-
-
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class CommentaireApiService {
-
-//   constructor() { }
-// }

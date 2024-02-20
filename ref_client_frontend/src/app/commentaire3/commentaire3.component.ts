@@ -63,6 +63,7 @@ export class Commentaire3Component implements OnInit {
 
 
         Chaine_T: string = "";
+        Chaine_U: string = "";
         T2: string = "";
 
 
@@ -223,14 +224,30 @@ export class Commentaire3Component implements OnInit {
           return;
         }
 
+        this.VerifNul(this.commentaireForm.controls['selectedReponse'].value);
+        this.commentaireForm.controls['selectedReponse'].setValue(this.Chaine_U);
         this.Apostrophe(this.commentaireForm.controls['selectedReponse'].value);
         this.commentaireForm.controls['selectedReponse'].setValue(this.Chaine_T);
+
+        this.VerifNul(this.commentaireForm.controls['selectedNomReponse'].value);
+        this.commentaireForm.controls['selectedNomReponse'].setValue(this.Chaine_U);
+        this.Apostrophe(this.commentaireForm.controls['selectedNomReponse'].value);
+        this.commentaireForm.controls['selectedNomReponse'].setValue(this.Chaine_T);
+        
+        this.VerifNul(this.commentaireForm.controls['selectedPrenomReponse'].value);
+        this.commentaireForm.controls['selectedPrenomReponse'].setValue(this.Chaine_U);
+        this.Apostrophe(this.commentaireForm.controls['selectedPrenomReponse'].value);
+        this.commentaireForm.controls['selectedPrenomReponse'].setValue(this.Chaine_T);
+
+
+
       
         console.log ('this.commentaireForm.value: ', this.commentaireForm.value);
 
         console.log ('this.editCommentaireId: ', this.editCommentaireId);
 
         this.successmsg = "La réponse a été envoyée au destinaire concerné."
+
         this.service.modifCommentaire(this.commentaireForm.value, this.editCommentaireId).subscribe((res: any) => {
                       // this.onAnnuler();
         })
@@ -334,31 +351,24 @@ export class Commentaire3Component implements OnInit {
           this.identifiantFile = res.data[0].pieceJointe;
 
           this.commentaireForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
-          console.log ('res.data[0].typeMimePieceJointe: ', res.data[0].typeMimePieceJointe);
-
-        
+          console.log ('res.data[0].typeMimePieceJointe: ', res.data[0].typeMimePieceJointe);        
 
         })
-
-
-
     }  
 
-    Apostrophe(Chaine_T: any) {
 
+
+    // Place dans une chaine de caractères deux guillemets à la place d'une
+
+    Apostrophe(Chaine_T: any) {
     
       this.T2 = " ";
   
       this.I = 0;
       this.J = 0;
   
- 
-      
-  
       this.J = Chaine_T.length;
-  
-     
-  
+       
       while (this.I < (this.J + 1)) {
           if (Chaine_T.substr(this.I, 1) ===  "'") {
                 this.T2 = this.T2 + "'" + "'"
@@ -366,32 +376,40 @@ export class Commentaire3Component implements OnInit {
           else {
                 this.T2 = this.T2 + Chaine_T.substr(this.I, 1)
           }
-          this.I++
-         
-      }
-    
-   
+          this.I++         
+      }     
     
           this.Chaine_T = this.T2.trim()
   
           console.log (' J: ', this.Chaine_T);
     }
 
+            
+        // Vérifie si une chaine de caractères est vide
+
+        VerifNul(Chaine_U: any) {
+
+          //   console.log (' Chaine_U: ', Chaine_U);
+
+          // if (Chaine_U.length === 0) {
+
+          if (Chaine_U === null) {
+
+            this.Chaine_U = " ";
+
+          }
+          else {
+
+            this.Chaine_U = Chaine_U;
+
+          }
+
+        // console.log (' this.Chaine_U: ', this.Chaine_U);
+
+        }
+
 }
 
 
-// import { Component, OnInit } from '@angular/core';
 
-// @Component({
-//   selector: 'app-commentaire3',
-//   templateUrl: './commentaire3.component.html',
-//   styleUrls: ['./commentaire3.component.scss']
-// })
-// export class Commentaire3Component implements OnInit {
 
-//   constructor() { }
-
-//   ngOnInit(): void {
-//   }
-
-// }

@@ -28,14 +28,6 @@ interface resultCommentaire{
   styleUrls: ['./commentaire.component.scss']
 })
 
-// @ngModule({
-
-
-//   imports: [
-
-//             ReactiveDormsModule
-//  ]
-// })
 
 
 export class CommentaireComponent implements OnInit {
@@ -55,7 +47,7 @@ export class CommentaireComponent implements OnInit {
 
         fileLabel       = 'fileSelect';
 
-       fichier : Blob | undefined ;
+        fichier : Blob | undefined ;
 
      
 
@@ -80,21 +72,15 @@ export class CommentaireComponent implements OnInit {
          
         }); 
 
-        bioSection = new FormGroup({
-          firstName: new FormControl(''),
-
-          // lastName: new FormControl<string>(''),
-           age: new FormControl(null)
-
-        });
 
         
-        //  control = new FormControl<number>('', Validators.required);
-
-        //  let fc = new FormControl<string|null>(null);
         
 
         Chaine_T: string = "";
+
+        Chaine_U: string = "";
+
+
         T2: string = "";
  
 
@@ -136,17 +122,10 @@ export class CommentaireComponent implements OnInit {
           console.log ('societeEdit: ', this.societeEdit);
           this.commentaireForm.controls['selectedSociete'].setValue(this.societeEdit);
 
-          // this.router.navigate(['/commentaire']).then(() => { window.location.reload(); });
           
-
-          // window.location.reload();
-
-
-          // getRechercheNbFichesComNonTraitee
-          
-      this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
-        this.rechercheBackendData2 = res.data[0].compteur;
-        console.log ('res.data.compteur: ', res.data[0].compteur);
+          this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+          this.rechercheBackendData2 = res.data[0].compteur;
+          console.log ('res.data.compteur: ', res.data[0].compteur);
 
 
           localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
@@ -199,20 +178,8 @@ export class CommentaireComponent implements OnInit {
         
              console.log (' onFileSelect: ');
              console.log(this.fileToLoad);
-                  
-          
 
-              // this.commentaireForm.controls['selectedFile'].setValue(this.fileToLoad);       
-
-  
-              
-        
         } 
-
-          
-        
-
-
 
 
         onValider() {
@@ -234,9 +201,52 @@ export class CommentaireComponent implements OnInit {
                 return;
               }
 
+              this.VerifNul(this.commentaireForm.controls['selectedIdentifiant'].value);
+              this.commentaireForm.controls['selectedIdentifiant'].setValue(this.Chaine_U);
+              this.Apostrophe(this.commentaireForm.controls['selectedIdentifiant'].value);
+              this.commentaireForm.controls['selectedIdentifiant'].setValue(this.Chaine_T);
+
+              this.VerifNul(this.commentaireForm.controls['selectedEmail'].value);
+              this.commentaireForm.controls['selectedEmail'].setValue(this.Chaine_U);
+              this.Apostrophe(this.commentaireForm.controls['selectedEmail'].value);
+              this.commentaireForm.controls['selectedEmail'].setValue(this.Chaine_T);
+
+              this.VerifNul(this.commentaireForm.controls['selectedNom'].value);
+              this.commentaireForm.controls['selectedNom'].setValue(this.Chaine_U);
+              this.Apostrophe(this.commentaireForm.controls['selectedNom'].value);
+              this.commentaireForm.controls['selectedNom'].setValue(this.Chaine_T);
+
+              this.VerifNul(this.commentaireForm.controls['selectedPrenom'].value);
+              this.commentaireForm.controls['selectedPrenom'].setValue(this.Chaine_U);
+              this.Apostrophe(this.commentaireForm.controls['selectedPrenom'].value);
+              this.commentaireForm.controls['selectedPrenom'].setValue(this.Chaine_T);
+
+              this.VerifNul(this.commentaireForm.controls['selectedFamille'].value);
+              this.commentaireForm.controls['selectedFamille'].setValue(this.Chaine_U);
+              this.Apostrophe(this.commentaireForm.controls['selectedFamille'].value);
+              this.commentaireForm.controls['selectedFamille'].setValue(this.Chaine_T);
+              
+              this.VerifNul(this.commentaireForm.controls['selectedSociete'].value);
+              this.commentaireForm.controls['selectedSociete'].setValue(this.Chaine_U);
+              this.Apostrophe(this.commentaireForm.controls['selectedSociete'].value);
+              this.commentaireForm.controls['selectedSociete'].setValue(this.Chaine_T);
+
+              this.VerifNul(this.commentaireForm.controls['selectedComment'].value);
+              this.commentaireForm.controls['selectedComment'].setValue(this.Chaine_U);
+              this.Apostrophe(this.commentaireForm.controls['selectedComment'].value);
+              this.commentaireForm.controls['selectedComment'].setValue(this.Chaine_T);
+
+              this.VerifNul(this.commentaireForm.controls['selectedType'].value);
+              this.commentaireForm.controls['selectedType'].setValue(this.Chaine_U);
+              this.Apostrophe(this.commentaireForm.controls['selectedType'].value);
+              this.commentaireForm.controls['selectedType'].setValue(this.Chaine_T);
 
 
-           
+              // this.VerifNul(this.commentaireForm.controls['selectedChoix'].value);
+              // this.commentaireForm.controls['selectedChoix'].setValue(this.Chaine_U);
+              // this.Apostrophe(this.commentaireForm.controls['selectedChoix'].value);
+              // this.commentaireForm.controls['selectedChoix'].setValue(this.Chaine_T);
+
 
               
               if (this.fileToLoad ) {
@@ -246,15 +256,8 @@ export class CommentaireComponent implements OnInit {
 
                     next: (res: any) => {
 
-
                         console.log ('file_uploadDataFile: ', res.data);
-
-                      
-
                     }  
-
-                    
-
                   })   
                 }
 
@@ -338,23 +341,17 @@ export class CommentaireComponent implements OnInit {
         }
 
 
-
+        
+        // Place dans une chaine de caractères deux guillemets à la place d'une
 
         Apostrophe(Chaine_T: any) {
-
     
-          this.T2 = " ";
-      
+          this.T2 = " ";      
           this.I = 0;
           this.J = 0;
       
-     
-          
-      
           this.J = Chaine_T.length;
-      
-         
-      
+     
           while (this.I < (this.J + 1)) {
               if (Chaine_T.substr(this.I, 1) ===  "'") {
                     this.T2 = this.T2 + "'" + "'"
@@ -365,13 +362,38 @@ export class CommentaireComponent implements OnInit {
               this.I++
              
           }
-        
-       
-        
               this.Chaine_T = this.T2.trim()
       
               // console.log (' J: ', this.Chaine_T);
         } 
+
+// Vérifie si une chaine de caractères est vide
+
+VerifNul(Chaine_U: any) {
+
+  //   console.log (' Chaine_U: ', Chaine_U);
+
+  // if (Chaine_U.length === 0) {
+
+  if (Chaine_U === null) {
+
+    this.Chaine_U = " ";
+
+  }
+  else {
+
+    this.Chaine_U = Chaine_U;
+
+  }
+
+ // console.log (' this.Chaine_U: ', this.Chaine_U);
+
+}
+
+
+
+
+        
 
 
 

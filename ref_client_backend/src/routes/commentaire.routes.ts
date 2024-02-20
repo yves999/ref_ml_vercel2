@@ -14,24 +14,13 @@ import { fileURLToPath } from 'url';
 
 // import {readFileSync} from 'file-system';
 
-
-
-
-
-
-
-
 // import Blob from 'cross-blob';
+
+
 
 let router: Router = express.Router({ mergeParams: true });
 
-// const load  = "C:/uploads";
 
-// const load  = "C:\\";
-
-// const load  = "C:\\uploads";
-
-// const load  = "C:/uploads";
 
 
 
@@ -45,15 +34,6 @@ let router: Router = express.Router({ mergeParams: true });
 // const load  = "C:/Users/iylo9390/Angular/ref_client_michael/ref_client_frontend/src/assets/commentaire";
 
 
-// const load  = "assets/../../ref_client_frontend/src/assets";
-
-// const load  = "assets/../../ref_client_frontend/src/assets/commentaire";
-
-// const load  = "src/assets/..";
-
-// const load  = "src/assets/../../../ref_client_frontend/src/assets/commentaire";
-
-// const load  = "src/assets/../../../ref_client_frontend/src/assets";
 
 // const load  = "src/../../ref_client_frontend/src/assets";
 
@@ -61,16 +41,9 @@ let router: Router = express.Router({ mergeParams: true });
 
 // const load  = "ref_client_backend/../ref_client_frontend/src/assets";
 
-//  const load  = "src/..";
-
-// const load  = "ref_client_backend";
-
-// href ="/assets/Manuel_Ref_Client_Web.pdf"
-
-
 // const load  = "src/../../ref_client_frontend/src/assets/commentaire";
 
- const load  = "src";
+//  const load  = "src";
 
 //  let  pieceJointe = new Blob([ 'world'], {type: 'text/plain'});
 
@@ -142,37 +115,24 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 //         console.log(`[post]: uploadDataFile Réception d'un fichier`);       
 
-// // 
-//         // let file =upload.single('file');
 
-//         // console.log ("file_upload: ",file);
-
-//         console.log ("req.body: ", req.body);
-
-//         // console.log ("file: ",'file');
-
-//         // res.json('file')
-
-//         // let file = req.file.buffer;
         
 //  });
 
 
-// let uploadSingle = upload.single('file');
+// /upload/Data/
 
  router.post('/upload/Data/',  upload.single('file'), (req: Request, res: Response) => {
 
 
+    console.info(`[post]: uploadDataFile Réception d'un fichier`);     
 
-    console.info(`[post]: uploadDataFile Réception d'un fichier`);
-
-     
 
      file3 = req.file?.buffer ;
 
      console.log("file_buffer: ", file3);
 
-
+     
 
         
  });
@@ -180,82 +140,13 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 
 
-
-
 // createCommentaire
 
-// createCommentaire (data: any): Observable<any> {
-
-//     return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`, data);
-
-//   } 
-
-
-// router.post('/createCommentaire/:fileInput', (req, res) => {
-
-
-
-// RG
- 
-// router.post('/createCommentaire', upload.single('file'), (req, res) => {
 
     
+router.post('/createCommentaire', (req, res) => {    
 
-//     let identifiant = req.body['selectedIdentifiant'];
-//     let nomIdentifiant = req.body['selectedNom'];
-//     let prenomIdentifiant = req.body['selectedPrenom'];
-//     let email = req.body['selectedEmail'];
-//     let commentaire = req.body['selectedComment'];
-//     let typeMimePieceJointe = req.body['selectedType'];
-//     let choix  = req.body['selectedChoix'];
-//     let famille = req.body['selectedFamille'];
-//     let societe = req.body['selectedSociete'];
-
-//     // Récupérer les informations du fichier uploadé
-//     const nomPieceJointe = req.file.originalname;
-//     const typeMimePieceJointe = req.file.mimetype;
-//     const fileContent = req.file.buffer;
-
-//     // Créer un objet Blob à partir du contenu binaire
-
-//     const blob = new Blob([fileContent], { type: typeMimePieceJointe });
-//     const bufferPromise = blob.arrayBuffer();
-
-//     bufferPromise.then(buffer => {
-//         const binaryContent = Buffer.from(buffer);
-//         let binaryContentHexa = binaryContent.toString('hex');
-//         console.log('pieceJointe2 en binaire: ',binaryContent); // Affiche le contenu binaire sous forme de Buffer
-
-//         let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
-//         values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
-//         '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
-
-//         console.log( 'qr: ',qr)
-
-//         database.query(qr, (err, result) => {
-//             console.log('data: ', result);
-
-//             res.send({
-//                 message: 'data commentaire created',
-//                 data: result
-//             });
-//         });
-
-//     }).catch(error => {
-//             console.error('Une erreur s\'est produite lors de la récupération du contenu binaire du Blob :', error);
-//     });
-// });
-
-// router.post('/createCommentaire/:fileInput', (req, res) => {
-
-// router.post('/createCommentaire',upload.single('file'), (req, res) => {
-
-    
-router.post('/createCommentaire', (req, res) => {
-
-    
-
-    console.info(`[post]: create data commentaire `);
+      console.info(`[post]: create data commentaire `);
 
       console.log( 'req.body: ',req.body);
 
@@ -340,8 +231,6 @@ if (choix) {
 
 // let pieceJointe = req.file?.buffer ;
 
-// file2
-
 // let pieceJointe = file3 ;
 
 console.log("pieceJointe: ", file3);
@@ -355,7 +244,7 @@ let binaryContentHexa = file3.toString('hex');
 
         database.query(qr, (err, result) => {
                             
-            // //console.log('Result:', result)
+            console.log('err:', err)
                             
             console.log('data: ', result);
                                 
@@ -370,21 +259,86 @@ let binaryContentHexa = file3.toString('hex');
  });
 
 
+// createCommentaire
+
+
+
+// router.post('/createCommentaire', (req, res) => {
+
+//     console.info(`[post]: create data commentaire `);
+
+//       console.log( 'req.body: ',req.body);
+
+//       let identifiant = req.body['selectedIdentifiant'];
+
+//       let nomIdentifiant = req.body['selectedNom'];
+
+//       let prenomIdentifiant = req.body['selectedPrenom'];
+
+//       let email = req.body['selectedEmail'];
+
+//       let commentaire = req.body['selectedComment'];
+
+//       let typeMimePieceJointe = req.body['selectedType'];
+
+//       let choix  = req.body['selectedChoix'];  
+
+//       let famille = req.body['selectedFamille'];
+
+//       let societe = req.body['selectedSociete'];
+
+
+
+// let i = 0;
+// let j = 0;                
+
+// let uniteCible = '';
+// let repertoireCible = '';
+// let nomPieceJointe = '';
+
+// if (choix) {
+
+//         while ( choix[i] !== "\\" ) {
+//             uniteCible = uniteCible + choix[i];
+//             i++;
+//         }
+    
+//         console.log("uniteCible: " + uniteCible); 
+    
+//         j = i + 1;
+    
+//         while (choix[j] !== '\\') {
+//             repertoireCible = repertoireCible + choix[j];
+//             j++;
+//         }
+    
+//         console.log("repertoireCible: " + repertoireCible);   
+
+
+
+//         for (let l = j + 1; l < choix.length; l++ ) {
+//             nomPieceJointe = nomPieceJointe + choix[l];
+//         }
+
+//         // nomPieceJointe =  an + mo + jr + hr + mn + "_" + nomPieceJointe;
+
+//         nomPieceJointe =  an + mo + jr + "_" + nomPieceJointe;
+
+//         console.log("nomPieceJointe: " + nomPieceJointe); 
+        
+// }
+
+
 
 // const filePath = "src/" + nomPieceJointe;
 
 
 // console.log("filePath: ", filePath );
 
-//  text/plain ,  application/msword et application/vnd.ms-excel
-
-// if ((typeMimePieceJointe === "text/plain") || (typeMimePieceJointe === "application/msword") ||
-//     (typeMimePieceJointe === "application/vnd.ms-excel")) {
 
 
-
- // Lecture du contenu du fichier
-//   fs.readFile(filePath, (err, data) => {
+// // Lecture du contenu du fichier
+// fs.readFile(filePath, (err, data) => {
 
 //         if (err) {
 //             console.error('Erreur lors de la lecture du fichier :', err);
@@ -392,7 +346,7 @@ let binaryContentHexa = file3.toString('hex');
 //         }
 
 //         // Création de l'objet File
-//         const file = new File([data], filePath, { type: typeMimePieceJointe });
+//         const file = new File([data], filePath, { type: 'text/plain' });
 
 //         // Vous pouvez maintenant utiliser 'file' comme un objet File contenant le contenu du fichier
 //         console.log('Fichier créé :', file);
@@ -404,13 +358,11 @@ let binaryContentHexa = file3.toString('hex');
 //             console.log("file: ", file);
             
 
-            
-
-            
-
-//           file.arrayBuffer().then((arrayBuffer) => {
+//             file.arrayBuffer().then((arrayBuffer) => {
 //                         const  pieceJointe = new Blob([new Uint8Array(arrayBuffer)], {type: file.type });
 //                         console.log("pieceJointe2: ", pieceJointe);
+                
+
 
 
 //                     const bufferPromise = pieceJointe.arrayBuffer();
@@ -421,17 +373,16 @@ let binaryContentHexa = file3.toString('hex');
 //                         console.log('pieceJointe2 en binaire: ',binaryContent); // Affiche le contenu binaire sous forme de Buffer
 
 
+
 //                         let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
 //                         values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
 //                         '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
                     
-//                         console.log( 'qr: ',qr)                        
+//                         console.log( 'qr: ',qr)
 
 //                         database.query(qr, (err, result) => {
                     
 //                             // //console.log('Result:', result)
-
-//                             if (err) { console.log ("err2: " , err); }
                     
 //                             console.log('data: ', result);
                     
@@ -445,156 +396,35 @@ let binaryContentHexa = file3.toString('hex');
 //                             console.error('Une erreur s\'est produite lors de la récupération du contenu binaire du Blob :', error);
 //                     });
 
-//            });   
+//        });   
                 
-    
+// });
 
-
-// application/vnd.openxmlformats-officedocument.presentationml.presentation
-
-    // if (typeMimePieceJointe === "application/vnd.openxmlformats-officedocument.presentationml.presentation") 
-    // {
-
-
-
-    //     // Lecture du contenu du fichier
-    //     fs.readFile(filePath, (err, data) => {
-
-    //         if (err) {
-    //             console.error('Erreur lors de la lecture du fichier :', err);
-    //             return;
-    //         }
-
-    //         // Création de l'objet File
-    //         const file = new File([data], filePath, {type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
-
-    //         // Vous pouvez maintenant utiliser 'file' comme un objet File contenant le contenu du fichier
-    //         console.log('Fichier créé :', file);
-
-
-    //             //  const file = new File(['hello', ' ', 'world'], 'hello_world.txt', {type: 'text/plain'});         
-
-                
-    //             console.log("file: ", file);
-                
-
-    //             file.arrayBuffer().then((arrayBuffer) => {
-    //                         const  pieceJointe = new Blob([new Uint8Array(arrayBuffer)], {type: file.type });
-    //                         console.log("pieceJointe2: ", pieceJointe);
-                    
-
-
-
-    //                     const bufferPromise = pieceJointe.arrayBuffer();
-
-    //                     bufferPromise.then(buffer => {
-    //                         const binaryContent = Buffer.from(buffer);
-    //                         let binaryContentHexa = binaryContent.toString('hex');
-    //                         console.log('pieceJointe2 en binaire: ',binaryContent); // Affiche le contenu binaire sous forme de Buffer
-
-
-
-    //                         let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
-    //                         values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
-    //                         '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
-                        
-    //                         console.log( 'qr: ',qr)
-
-    //                         database.query(qr, (err, result) => {
-                        
-    //                             // //console.log('Result:', result)
-                        
-    //                             console.log('data: ', result);
-                        
-    //                             res.send({
-    //                                 message: 'data commentaire created',
-    //                                 data: result
-    //                             });
-    //                         });
-
-    //                     }).catch(error => {
-    //                             console.error('Une erreur s\'est produite lors de la récupération du contenu binaire du Blob :', error);
-    //                     });
-
-    //     });   
-                    
-    //  });
-    // }
                
 
-    // application/pdf
-
-    
-    // if (typeMimePieceJointe === "application/pdf") 
-    // {
 
 
+//                 console.log( 'identifiant: ',identifiant);
 
-    //     // Lecture du contenu du fichier
-    //     const fileContent = fs.readFileSync(filePath, 'binary');
-       
+//                 console.log( 'nomIdentifiant: ',nomIdentifiant);
 
-    //         // Création de l'objet File
-    //         // Création de l'objet File
-    //         const file = new File([fileContent], filePath, { type: 'application/pdf' });
-           
-    //         // Vous pouvez maintenant utiliser 'file' comme un objet File contenant le contenu du fichier
-    //         console.log('Fichier créé :', file);
+//                 console.log( 'prenomIdentifiant: ',prenomIdentifiant);
 
+//                 console.log( 'commentaire: ',commentaire);    
 
-    //             //  const file = new File(['hello', ' ', 'world'], 'hello_world.txt', {type: 'text/plain'});         
+//                 console.log( 'typeMimePieceJointe: ', typeMimePieceJointe);  
 
-                
-    //             console.log("file: ", file);
-                
+//                 console.log( 'choix: ', choix);             
 
-    //             file.arrayBuffer().then((arrayBuffer) => {
-    //                         const  pieceJointe = new Blob([new Uint8Array(arrayBuffer)], {type: file.type });
-    //                         console.log("pieceJointe2: ", pieceJointe);
-                    
+//                 console.log( 'famille: ', famille);
 
-
-
-    //                     const bufferPromise = pieceJointe.arrayBuffer();
-
-    //                     bufferPromise.then(buffer => {
-    //                         const binaryContent = Buffer.from(buffer);
-    //                         let binaryContentHexa = binaryContent.toString('hex');
-    //                         console.log('pieceJointe2 en binaire: ',binaryContent); // Affiche le contenu binaire sous forme de Buffer
-
-
-
-    //                         let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
-    //                         values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
-    //                         '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
-                        
-    //                         console.log( 'qr: ',qr)
-
-    //                         database.query(qr, (err, result) => {
-                        
-    //                             // //console.log('Result:', result)
-                        
-    //                             console.log('data: ', result);
-                        
-    //                             res.send({
-    //                                 message: 'data commentaire created',
-    //                                 data: result
-    //                             });
-    //                         });
-
-    //                     }).catch(error => {
-    //                             console.error('Une erreur s\'est produite lors de la récupération du contenu binaire du Blob :', error);
-    //                     });
-
-          
-                    
-    //  });
-    // }
-               
-
+//                 console.log( 'societe: ', societe);
 
 
  
+
+// });
+
 
 
 

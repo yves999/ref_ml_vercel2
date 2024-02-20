@@ -1082,38 +1082,10 @@ export class DeclarerContratsComponent implements OnInit {
   }
 
 
-  Apostrophe(Chaine_T: any) {
+// Place dans une chaine de caractères deux guillemets à la place d'une
 
-    // console.log (' Chaine_T: ', Chaine_T);
-
-
-    // this.Chaine_T2 = " ";
-    // this.I = 0;
-    // this.J = 0;
-
-    // this.J = Chaine_T.length;
-
-
-
-    // while (this.I < (this.J + 1)) {
-    //     if (Chaine_T.substr(this.I, 1) ===  "'") {
-    //           this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
-    //     }
-    //     else {
-    //           this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
-    //     }
-    //     this.I++
-    // }
-
-
-
-    // this.Chaine_T = this.Chaine_T2.trim()
-
-
-    // console.log (' Chaine_T: ', this.Chaine_T);
-
-    // console.log (' J: ',  this.J);
-
+  Apostrophe(Chaine_T: any) {   
+    
 
     this.Chaine_T2 = " ";
     this.I = 0;
@@ -1141,11 +1113,10 @@ export class DeclarerContratsComponent implements OnInit {
 
   //   console.log (' J: ',  this.J);
 
-
-
-
 }
 
+
+// Vérifie si une chaine de caractères est vide
 
  VerifNul(Chaine_U: any) {
 
@@ -1163,8 +1134,6 @@ export class DeclarerContratsComponent implements OnInit {
       this.Chaine_U = Chaine_U;
 
     }
-
-
 
     // console.log (' this.Chaine_U: ', this.Chaine_U);
 
