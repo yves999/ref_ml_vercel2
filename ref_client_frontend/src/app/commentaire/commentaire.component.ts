@@ -178,6 +178,7 @@ export class CommentaireComponent implements OnInit {
         
              console.log (' onFileSelect: ');
              console.log(this.fileToLoad);
+             this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
 
         } 
 
@@ -335,7 +336,7 @@ export class CommentaireComponent implements OnInit {
 
                 this.commentaireForm.controls['selectedChoix'].setValue("");
 
-                console.log (' a: ');
+               
 
 
         }

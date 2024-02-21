@@ -20,6 +20,7 @@
                 <td  width='1880' align = "left"> <h1>  
                                                         <b>  Partenaire </b>
                                                         <b style = "color: #0000FF">{{ selectedFamilleName$ | async }}</b>
+                                                        
                                                         -
                                                         <b style = "color: #0000FF">{{ selectedSocieteName$ | async }}</b>
                                                    </h1></td>    
@@ -152,10 +153,19 @@
                                 formControlName="principalesAlertes"
                                 placeholder="Notification" rows=8 cols=120 >
                             </textarea>
-                    </div>   
-                        
+                    </div>                           
                 </td>
              </tr>
+             <tr>
+                <td>
+                           <div *ngIf="statutBackendData[0].statut === 1">
+                                    <h3>Pièce Jointe</h3>                                 
+                            </div>     
+                            <div *ngIf="statutBackendData[0].statut === 2">
+                                     <h3>Pièce Jointe</h3>                                     
+                            </div>   
+                </td>
+            </tr>   
 
 
          </table>

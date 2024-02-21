@@ -5,6 +5,13 @@ import { PartenaireInfomation } from '@sharedModels/partenaire.models';
 import { Observable, switchMap } from 'rxjs';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 import { PartenairesApiService } from './partenaires-api.service';
+import { ReactiveFormsModule } from '@angular/forms';
+
+
+  imports: [
+    ReactiveFormsModule
+  ]
+
 
 @Component({
   selector: 'app-partenaires',
