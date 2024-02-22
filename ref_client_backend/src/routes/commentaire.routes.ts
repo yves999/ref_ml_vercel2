@@ -131,6 +131,7 @@ const upload = multer({ storage: multer.memoryStorage() });
 
     console.info(`[post]: uploadDataFile Réception d'un fichier`);     
 
+     file3 = null;
 
      file3 = req.file?.buffer ;
 

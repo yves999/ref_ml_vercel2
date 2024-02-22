@@ -173,6 +173,20 @@
                                         (change)="onFileSelect($event)" ></b> 
                             </div>   
                 </td>
+                <td>
+                    <div *ngIf="statutBackendData[0].statut === 1">
+                             <h3>Pièce Jointe</h3> 
+                                 <!-- &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                                <b><input type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix"
+                                      (change)="onFileSelect($event)" READONLY ></b>                                   -->
+                     </div>     
+                     <div *ngIf="statutBackendData[0].statut === 2">
+                              <h3>Pièce Jointe</h3>     
+                              &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                               <b><input type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix"
+                                 (change)="onFileSelect($event)" ></b> 
+                     </div>   
+              </td>
                
              </tr>
              <tr  valign = top >
