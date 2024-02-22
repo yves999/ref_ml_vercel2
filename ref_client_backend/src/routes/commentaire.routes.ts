@@ -48,8 +48,12 @@ let router: Router = express.Router({ mergeParams: true });
 //  let  pieceJointe = new Blob([ 'world'], {type: 'text/plain'});
 
 
-let file3 : any;
+// let file3 : any;
 
+let file3 : any = null;
+
+
+let Chaine_T: string = "";
 
 
 
@@ -241,6 +245,8 @@ let binaryContentHexa = file3.toString('hex');
         '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
                             
         console.log( 'qr: ',qr)
+
+        file3  = null;
 
         database.query(qr, (err, result) => {
                             

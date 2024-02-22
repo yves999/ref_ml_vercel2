@@ -8,9 +8,9 @@ import { PartenairesApiService } from './partenaires-api.service';
 import { ReactiveFormsModule } from '@angular/forms';
 
 
-  imports: [
-    ReactiveFormsModule
-  ]
+  // imports: [
+  //   ReactiveFormsModule
+  // ]
 
 
 @Component({

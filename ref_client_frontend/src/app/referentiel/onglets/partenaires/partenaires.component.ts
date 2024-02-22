@@ -16,10 +16,16 @@ export class PartenairesComponent implements OnInit {
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
+  fileLabel       = 'fileSelect';
+
 
   contrat: string = ""; 
   partenaire: string = ""; 
   alertes: string = ""; 
+
+  fileToLoad!: File;
+
+  fileSet = false;
 
  
  
@@ -67,6 +73,7 @@ export class PartenairesComponent implements OnInit {
     'contactsPrivilegies': new FormControl('', Validators.required),
     'principaleAction': new FormControl('', Validators.required),
     'principalesAlertes': new FormControl('', Validators.required),
+    'selectedChoix': new FormControl('', Validators.required)
   });
   router: any;
 
@@ -433,9 +440,13 @@ export class PartenairesComponent implements OnInit {
   }
 
 
-  onCommunication() {
-    
-  }
+  onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
+        
+    console.log (' onFileSelect: ');
+    console.log(this.fileToLoad);
+   
+
+} 
 
 
   Apostrophe(Chaine_T: any) {

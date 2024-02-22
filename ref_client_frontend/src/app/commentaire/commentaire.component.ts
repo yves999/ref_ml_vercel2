@@ -95,7 +95,7 @@ export class CommentaireComponent implements OnInit {
 
         fileToLoad!: File;
 
-        fileSet         = false;
+        fileSet = false;
 
        
 

@@ -157,6 +157,28 @@
                 </td>
              </tr>
 
+       
+             <tr>
+                <td>
+                           <div *ngIf="statutBackendData[0].statut === 1">
+                                    <h3>Pièce Jointe</h3> 
+                                        <!-- &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                                       <b><input type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix"
+                                             (change)="onFileSelect($event)" READONLY ></b>                                   -->
+                            </div>     
+                            <div *ngIf="statutBackendData[0].statut === 2">
+                                     <h3>Pièce Jointe</h3>     
+                                     &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                                      <b><input type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix"
+                                        (change)="onFileSelect($event)" ></b> 
+                            </div>   
+                </td>
+               
+             </tr>
+             <tr  valign = top >
+               <td  ><b><input type="text" formControlName="selectedChoix" SIZE="40" MAXLENGTH="60" placeholder="Pièce Jointe" READONLY></b></td> 
+            </tr>  
+
 
          </table>
 
