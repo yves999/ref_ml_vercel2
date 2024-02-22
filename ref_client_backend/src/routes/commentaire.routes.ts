@@ -250,7 +250,7 @@ let binaryContentHexa = file3.toString('hex');
 
         database.query(qr, (err, result) => {
                             
-            console.log('err:', err)
+            console.log('err2:', err)
                             
             console.log('data: ', result);
                                 
