@@ -272,18 +272,21 @@ export class CommentaireComponent implements OnInit {
 
 
                       this.service.uploadDataFile(this.fileToLoad).subscribe
-                      ( (res: any) => {  
+                      ({next: (res: any) => {  
 
                             console.log ('file_uploadDataFile: ', res.data);
                         }  
-                      )   
-               
-                      this.successmsg = "La fiche 'Commentaire' concernée  est  créée"
+                      })   
 
-                      this.service.createCommentaire(this.commentaireForm.value,this.fileToLoad).subscribe
-                      ((res: resultCommentaire) => {
-                        this.onAnnuler();
-                      })
+                      if (this.fileToLoad ) {
+               
+                          this.successmsg = "La fiche 'Commentaire' concernée  est  créée"
+
+                          this.service.createCommentaire(this.commentaireForm.value,this.fileToLoad).subscribe
+                          ((res: resultCommentaire) => {
+                            this.onAnnuler();
+                          })
+                       }    
               }
           
 
