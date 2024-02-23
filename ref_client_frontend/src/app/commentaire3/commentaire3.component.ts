@@ -168,10 +168,10 @@ export class Commentaire3Component implements OnInit {
                 
                 this.identifiantChoix = res.data[0].nomPieceJointe;
                 
-                this.commentaireForm.controls['selectedFile'].setValue(res.data[0].pieceJointe);
-                console.log ('res.data[0].pieceJointe: ', res.data[0].pieceJointe);
+                // this.commentaireForm.controls['selectedFile'].setValue(res.data[0].pieceJointe);
+                // console.log ('res.data[0].pieceJointe: ', res.data[0].pieceJointe);
 
-                this.identifiantFile = res.data[0].pieceJointe;
+                // this.identifiantFile = res.data[0].pieceJointe;
 
                 this.commentaireForm.controls['selectedReponse'].setValue(res.data[0].reponse);
                 console.log ('res.data[0].reponse: ', res.data[0].reponse);

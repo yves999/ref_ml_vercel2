@@ -14,7 +14,11 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
 
       let indCible = request.params.indCible;
   
-      let query = ` SELECT * FROM commentaire WHERE id = '${indCible}'`; 
+    //   let query = ` SELECT * FROM commentaire WHERE id = '${indCible}'`; 
+    
+    let query = ` SELECT  id,nomIdentifiant,prenomIdentifiant,famille,societe,
+                          dateIdentifiant,commentaire,nomPieceJointe,reponse,dateIdentifiant2
+                           FROM commentaire WHERE id = '${indCible}'`; 
       
       console.log( 'query: ',query);
   
@@ -64,7 +68,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
         if (error) {
             console.error('Erreur lors de la requête :', error);
             // return request.status(500).json({ error: 'Erreur interne du serveur' });
-          }
+        }
 
           // Vérifier si le fichier existe
     //   if (result.length === 0) {

@@ -68,7 +68,9 @@ export class CommentaireComponent implements OnInit {
           'selectedSociete': new FormControl('', Validators.required),
           'selectedComment': new FormControl('', Validators.required),          
           'selectedType': new FormControl('', Validators.required),
-          'selectedChoix': new FormControl('', Validators.required)
+          'selectedChoix': new FormControl('', Validators.required),
+          'selectedFile': new FormControl('', Validators.required)
+          
          
         }); 
 
@@ -97,14 +99,19 @@ export class CommentaireComponent implements OnInit {
 
         fileSet = false;
 
+      
+
        
 
         constructor(private service: CommentaireApiService) { }
 
         ngOnInit(): void {
 
+          
+
 
           console.log ('fileLabel: ', this.fileLabel);
+
       
 
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -335,6 +342,9 @@ export class CommentaireComponent implements OnInit {
                 this.commentaireForm.controls['selectedComment'].setValue("");
 
                 this.commentaireForm.controls['selectedChoix'].setValue("");
+
+                this.commentaireForm.controls['selectedFile'].setValue("");
+
 
                
 

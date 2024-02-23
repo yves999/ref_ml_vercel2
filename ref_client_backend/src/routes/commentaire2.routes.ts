@@ -20,7 +20,11 @@ router.get('/getRecherche', (request: Request, response: Response) => {
 
   console.info(`[get]: getRecherche`);
 
-    let query = ` SELECT * FROM commentaire`; 
+    // let query = ` SELECT * FROM commentaire`; 
+
+    let query = ` SELECT  id,nomIdentifiant,prenomIdentifiant,famille,societe,
+                          dateIdentifiant,commentaire,nomPieceJointe,reponse,dateIdentifiant2
+                           FROM commentaire `; 
 
     console.log( 'query: ',query);
 

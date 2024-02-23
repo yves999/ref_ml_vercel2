@@ -18,6 +18,8 @@ import { fileURLToPath } from 'url';
 
 
 
+
+
 let router: Router = express.Router({ mergeParams: true });
 
 
@@ -48,12 +50,26 @@ let router: Router = express.Router({ mergeParams: true });
 //  let  pieceJointe = new Blob([ 'world'], {type: 'text/plain'});
 
 
-// let file3 : any;
 
-let file3 : any = null;
+// let buffer: Buffer = Buffer.from("hello", "utf-8");
+
+// let buffer: Buffer = null;
+
+let file2 : any;
+
+let file3 : any;
+
+
+
+// let file3 : any = null;
+
+
+
 
 
 let Chaine_T: string = "";
+
+
 
 
 
@@ -131,9 +147,33 @@ const upload = multer({ storage: multer.memoryStorage() });
 
     console.info(`[post]: uploadDataFile Réception d'un fichier`);     
 
+
+    let buffer: Buffer = Buffer.from("", "utf-8");
+
+// Utilisation du buffer...
+
+// Pour remettre à null le buffer
+     
+
+
+
+    // Utilisation du buffer...
+
+     // Pour remettre à null le buffer
+     
+
+     file2   = req.file;
+
      file3 = null;
 
      file3 = req.file?.buffer ;
+
+
+    
+     
+     console.log("file2: ", file2);
+
+     console.log("file3: ", file3);
 
      console.log("file_buffer: ", file3);
 
@@ -248,6 +288,8 @@ let binaryContentHexa = file3.toString('hex');
         console.log( 'qr: ',qr)
 
         file3  = null;
+
+     
 
         database.query(qr, (err, result) => {
                             
