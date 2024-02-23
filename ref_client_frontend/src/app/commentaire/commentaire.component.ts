@@ -190,6 +190,13 @@ export class CommentaireComponent implements OnInit {
              this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad.type);             
             //  fileData.target.files[0].arrayBuffer = null;
 
+            this.service.uploadDataFile(this.fileToLoad).subscribe
+            ( (res: any) => {  
+
+                  console.log ('file_uploadDataFile: ', res.data);
+              }  
+            )   
+
         } 
 
 
@@ -270,15 +277,20 @@ export class CommentaireComponent implements OnInit {
                       //   }  
                       // })   
 
+                     
+                      // console.log ('file_uploadDataFile: ');
 
-                      this.service.uploadDataFile(this.fileToLoad).subscribe
-                      ( (res: any) => {  
 
-                            console.log ('file_uploadDataFile: ', res.data);
-                        }  
-                      )   
+                      // this.service.uploadDataFile(this.fileToLoad).subscribe
+                      // ( (res: any) => {  
 
-                      if (this.fileToLoad ) {
+                      //       console.log ('file_uploadDataFile: ', res.data);
+                      //   }  
+                      // )   
+
+
+
+                      // if (this.fileToLoad ) {
                
                           this.successmsg = "La fiche 'Commentaire' concernée  est  créée"
 
@@ -286,7 +298,7 @@ export class CommentaireComponent implements OnInit {
                           ((res: resultCommentaire) => {
                             this.onAnnuler();
                           })
-                       }    
+                      //  }    
               }
           
 
