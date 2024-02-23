@@ -272,11 +272,11 @@ export class CommentaireComponent implements OnInit {
 
 
                       this.service.uploadDataFile(this.fileToLoad).subscribe
-                      ({next: (res: any) => {  
+                      ( (res: any) => {  
 
                             console.log ('file_uploadDataFile: ', res.data);
                         }  
-                      })   
+                      )   
 
                       if (this.fileToLoad ) {
                
