@@ -68,8 +68,8 @@ export class CommentaireComponent implements OnInit {
           'selectedSociete': new FormControl('', Validators.required),
           'selectedComment': new FormControl('', Validators.required),          
           'selectedType': new FormControl('', Validators.required),
-          'selectedChoix': new FormControl('', Validators.required),
-          'selectedFile': new FormControl('', Validators.required)
+          'selectedChoix': new FormControl('', Validators.required)
+        
           
          
         }); 
@@ -184,8 +184,11 @@ export class CommentaireComponent implements OnInit {
         onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
         
              console.log (' onFileSelect: ');
-             console.log(this.fileToLoad);
-             this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
+             console.log('this.fileToLoad:', this.fileToLoad  );
+             console.log('this.fileToLoad.size :', this.fileToLoad.size  );
+
+             this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad.type);             
+            //  fileData.target.files[0].arrayBuffer = null;
 
         } 
 
@@ -260,28 +263,28 @@ export class CommentaireComponent implements OnInit {
               if (this.fileToLoad ) {
 
 
-                  this.service.uploadDataFile(this.fileToLoad).subscribe({
+                      // this.service.uploadDataFile(this.fileToLoad).subscribe
+                      // ({next: (res: any) => {  
 
-                    next: (res: any) => {
+                      //       console.log ('file_uploadDataFile: ', res.data);
+                      //   }  
+                      // })   
 
-                        console.log ('file_uploadDataFile: ', res.data);
-                    }  
-                  })   
-                }
 
-         
-                     
-            
+                      this.service.uploadDataFile(this.fileToLoad).subscribe
+                      ( (res: any) => {  
 
-             console.log (' createCommentaire ')
-           
+                            console.log ('file_uploadDataFile: ', res.data);
+                        }  
+                      )   
+               
+                      this.successmsg = "La fiche 'Commentaire' concernée  est  créée"
 
-              this.successmsg = "La fiche 'Commentaire' concernée  est  créée"
-
-              this.service.createCommentaire(this.commentaireForm.value,this.fileToLoad).subscribe((res: resultCommentaire) => {
-                this.onAnnuler();
-              })
-
+                      this.service.createCommentaire(this.commentaireForm.value,this.fileToLoad).subscribe
+                      ((res: resultCommentaire) => {
+                        this.onAnnuler();
+                      })
+              }
           
 
               alert( " La fiche 'Commentaire' concernée  est  créée");      
@@ -342,8 +345,6 @@ export class CommentaireComponent implements OnInit {
                 this.commentaireForm.controls['selectedComment'].setValue("");
 
                 this.commentaireForm.controls['selectedChoix'].setValue("");
-
-                this.commentaireForm.controls['selectedFile'].setValue("");
 
 
                

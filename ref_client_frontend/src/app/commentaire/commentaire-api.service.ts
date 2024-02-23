@@ -145,7 +145,7 @@ createCommentaire (data: any,data2: File): Observable<any> {
           let formData = new FormData();
           formData.append('file', fichier, fichier.name);
 
-          // console.log (' fichier: ', fichier);
+            console.log (' fichier_uploadDataFile: ', fichier);
 
           // console.log (' fichier.name: ', fichier.name);
 
