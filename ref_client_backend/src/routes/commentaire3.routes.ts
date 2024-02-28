@@ -17,7 +17,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
     //   let query = ` SELECT * FROM commentaire WHERE id = '${indCible}'`; 
     
     let query = ` SELECT  id,nomIdentifiant,prenomIdentifiant,famille,societe,
-                          dateIdentifiant,commentaire,nomPieceJointe,reponse,dateIdentifiant2
+                          dateIdentifiant,commentaire,nomPieceJointe,reponse,dateIdentifiant2,mailIdentifiant
                            FROM commentaire WHERE id = '${indCible}'`; 
       
       console.log( 'query: ',query);
