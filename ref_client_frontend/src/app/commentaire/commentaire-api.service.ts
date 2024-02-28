@@ -139,6 +139,7 @@ createCommentaire (data: any,data2: File): Observable<any> {
         
       }
 
+      // uploadDataFile()
 
       uploadDataFile(fichier: File): Observable<any> {
 

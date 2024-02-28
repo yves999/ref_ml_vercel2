@@ -27,6 +27,8 @@ export class Commentaire3ApiService {
 
   }
 
+  // getInformationCommentaire
+
       getInformationCommentaire(indCible: any): Observable<any> {  
 
           console.log ('indCible: ', indCible );
@@ -35,14 +37,15 @@ export class Commentaire3ApiService {
       
       }
 
+      // getInformationCommentaire2
       
-      getInformationCommentaire2(indCible: any): Observable<any> {  
+      // getInformationCommentaire2(indCible: any): Observable<any> {  
 
-        console.log ('indCible: ', indCible );
+      //   console.log ('indCible: ', indCible );
     
-        return this.http.get(`${this.baseURL}/backend/commentaire3/getInformationCommentaire2/${indCible}`);
+      //   return this.http.get(`${this.baseURL}/backend/commentaire3/getInformationCommentaire2/${indCible}`);
     
-    }
+      // }
 
 
     //getInformationCommentaireIdentifiant2

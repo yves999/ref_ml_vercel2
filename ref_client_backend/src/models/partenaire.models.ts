@@ -5,4 +5,6 @@ export interface PartenaireInfomation {
     contactsPrivilegies: string
     principaleAction: string
     alertes: string
+    nomPieceJointe : string 
+    typeMimePieceJointe:string 
 }

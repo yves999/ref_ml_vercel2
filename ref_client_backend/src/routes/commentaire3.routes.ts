@@ -48,11 +48,11 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
 
   router.get('/getInformationCommentaire2/:indCible', (request: Request, response: Response) => {
 
-    console.info(`[get]: getRecherche`);
+    console.info(`[get]: getInformationCommentaire2`);
 
     let indCible = request.params.indCible;
 
-    let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe  FROM commentaire WHERE id = ${indCible}`; 
+    let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM commentaire WHERE id = ${indCible}`; 
     
     console.log( 'query: ',query);
 

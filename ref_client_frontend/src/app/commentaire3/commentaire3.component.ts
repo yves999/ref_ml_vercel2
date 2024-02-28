@@ -199,16 +199,12 @@ export class Commentaire3Component implements OnInit {
         
               this.commentaireForm.controls['selectedPrenomReponse'].setValue(res2.data[0].prenom);
               console.log ('res.data[0].prenom: ', res2.data[0].prenom);
-            })
-
-          
-
-
-
-
+            })       
 
 
       }
+
+      
       onAnnuler() {  
           
         // this.commentaireForm.reset();
@@ -327,34 +323,37 @@ export class Commentaire3Component implements OnInit {
 
     }
 
-    onVisualiser() {
+    // onVisualiser() {
 
 
                 
-        //           // Route pour télécharger un fichier en fonction de l'ID
+    //     //           // Route pour télécharger un fichier en fonction de l'ID
 
 
-        // app.get('/backend/load', (req, res) => {
-        //   const fileId = req.query.id;
+    //     // app.get('/backend/load', (req, res) => {
+    //     //   const fileId = req.query.id;
 
+    //     console.log ('onVisualiser');
 
-        this.service.getInformationCommentaire2(this.identifiantId).subscribe((res: any) => {
+    //     this.service.getInformationCommentaire2(this.identifiantId).subscribe((res: any) => {
 
-          this.commentaireForm.controls['selectedChoix'].setValue(res.data[0].nomPieceJointe);
-          console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
+    //       console.log ('onVisualiser2 ');
+
+    //       this.commentaireForm.controls['selectedChoix'].setValue(res.data[0].nomPieceJointe);
+    //       console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
           
-          this.identifiantChoix = res.data[0].nomPieceJointe;
+    //       this.identifiantChoix = res.data[0].nomPieceJointe;
           
-          this.commentaireForm.controls['selectedFile'].setValue(res.data[0].pieceJointe);
-          console.log ('res.data[0].pieceJointe: ', res.data[0].pieceJointe);
+    //       this.commentaireForm.controls['selectedFile'].setValue(res.data[0].pieceJointe);
+    //       console.log ('res.data[0].pieceJointe: ', res.data[0].pieceJointe);
 
-          this.identifiantFile = res.data[0].pieceJointe;
+    //       this.identifiantFile = res.data[0].pieceJointe;
 
-          this.commentaireForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
-          console.log ('res.data[0].typeMimePieceJointe: ', res.data[0].typeMimePieceJointe);        
+    //       this.commentaireForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
+    //       console.log ('res.data[0].typeMimePieceJointe: ', res.data[0].typeMimePieceJointe);        
 
-        })
-    }  
+    //     })
+    // }  
 
 
 

@@ -4,6 +4,38 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
+let file3 : any;
+
+
+const multer = require('multer');
+
+const upload = multer({ storage: multer.memoryStorage() });
+
+// /upload/Data/
+
+router.post('/upload/Data/',  upload.single('file'), (req: Request, res: Response) => {
+
+
+  console.info(`[post]: uploadDataFile Réception d'un fichier`);          
+   
+   file3 = null;
+
+   file3 = req.file?.buffer ;   
+   
+   console.log("file3: ", file3);
+
+   console.log("file_buffer: ", file3);
+
+   
+
+      
+});
+
+
+
+
+
+
   //getPartenaireInfomation
 
   // router.get('/allFieldsOfPartenaire', (req: Request , res: Response) => {
@@ -70,6 +102,83 @@ router.get('/getFamille/:idcible', (req, res) => {
   });
 });
 
+
+  //getFamille2
+
+  router.get('/getFamille2/:idcible', (request: Request, response: Response) => {
+      
+
+    console.info(`[get]: getInformationPartenaire`);
+  
+    let idcible = request.params.idcible;
+  
+
+
+      let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
+    
+      console.log( 'query: ',query);
+
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+   
+
+        if (error) {
+            console.error('Erreur lors de la requête :', error);
+            
+        }  
+
+         console.log( "result: ", result[0]);
+
+            // Définir les en-têtes de la réponse pour le téléchargement
+         response.setHeader('Content-disposition', `attachment; filename="${result[0].nomPieceJointe}"`);
+         response.setHeader('Content-type', result[0].typeMimePieceJointe);
+        
+            // Envoyer le contenu du blob directement dans la réponse
+         response.send(result[0].pieceJointe);
+
+   });
+
+}); 
+
+
+
+  //getInformationPartenaire
+
+  router.get('/getInformationPartenaire/:idcible', (request: Request, response: Response) => {
+      
+
+    console.info(`[get]: getInformationPartenaire`);
+  
+    let idcible = request.params.idcible;
+  
+
+
+      let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
+    
+      console.log( 'query: ',query);
+
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+   
+
+        if (error) {
+            console.error('Erreur lors de la requête :', error);
+            
+        }  
+
+         console.log( "result: ", result[0]);
+
+            // Définir les en-têtes de la réponse pour le téléchargement
+         response.setHeader('Content-disposition', `attachment; filename="${result[0].nomPieceJointe}"`);
+         response.setHeader('Content-type', result[0].typeMimePieceJointe);
+        
+            // Envoyer le contenu du blob directement dans la réponse
+         response.send(result[0].pieceJointe);
+
+   });
+
+}); 
+
+
+
  
   //getSociete
 
@@ -116,7 +225,7 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
           let query = `
             SELECT famille,societe,
               presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
-              principaleAction, alertes
+              principaleAction,alertes,nomPieceJointe,typeMimePieceJointe
             FROM Indicateurs
             WHERE id = ${societeId};
           `;        
@@ -160,6 +269,11 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
 
   console.info(`[put]: fieldsOfPartenaire ${societeId}`);
 
+
+  console.log("pieceJointe: ", file3);
+  let binaryContentHexa = file3.toString('hex');
+
+
   let query = `
   UPDATE indicateurs
   SET
@@ -168,7 +282,10 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
     contraintesDuClient = '${request.body['contraintes']}',
     contactsPrivilegies = '${request.body['contactsPrivilegies']}',
     principaleAction = '${request.body['principaleAction']}',
-    alertes = '${request.body['principalesAlertes']}'
+    alertes = '${request.body['principalesAlertes']}',
+    nomPieceJointe = '${request.body['selectedChoix2']}',
+    typeMimePieceJointe = '${request.body['selectedType']}',
+    pieceJointe = 0x${binaryContentHexa}
   WHERE
     id = ${request.params['societeId']};
   `
@@ -250,36 +367,7 @@ router.get('/getContratPartenaire/:societeId', (request: Request, response: Resp
                })
    })
 
-  //  getAllEmail
-
-   router.get('/getAllEmail', (request: Request, response: Response) => {
-
-    console.info(`[get]: getAllEmail `);
-  
-      let query = `select DISTINCT email,rEmail from utilisateurs order by email`;
-  
-       console.log ('query: ', query);
-  
-  
-      database.query(query, (error: QueryError, result: RowDataPacket) => {
-          if (error) {
-          console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
-          }
-          if (result.length == 0) {
-          console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
-          }
-  
-  
-          console.log('data: ', result)
-  
-          response.send({
-              message: `all fields of utilisateurs ${result} created`,
-              data: result
-          })
-  
-      })
-
-    })    
+ 
 
 
     //getEmailContactsDsiDg
@@ -314,8 +402,44 @@ router.get('/getEmailContactsDsiDg/:societeId', (request: Request, response: Res
 }) 
 
 
-    
 
+
+
+
+  //  getAllEmail
+
+  router.get('/getAllEmail', (request: Request, response: Response) => {
+
+    console.info(`[get]: getAllEmail `);
+  
+      let query = `select DISTINCT email,rEmail from utilisateurs order by email`;
+  
+       console.log ('query: ', query);
+  
+  
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+          if (error) {
+          console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
+          }
+          if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
+          }
+  
+  
+          console.log('data: ', result)
+  
+          response.send({
+              message: `all fields of utilisateurs ${result} created`,
+              data: result
+          })
+  
+      })
+
+    })    
+
+
+
+    
 });
 
 

@@ -145,31 +145,13 @@ const upload = multer({ storage: multer.memoryStorage() });
  router.post('/upload/Data/',  upload.single('file'), (req: Request, res: Response) => {
 
 
-    console.info(`[post]: uploadDataFile Réception d'un fichier`);     
-
-
-    let buffer: Buffer = Buffer.from("", "utf-8");
-
-// Utilisation du buffer...
-
-// Pour remettre à null le buffer
-     
-
-
-
-    // Utilisation du buffer...
-
-     // Pour remettre à null le buffer
-     
+    console.info(`[post]: uploadDataFile Réception d'un fichier`);          
 
      file2   = req.file;
 
      file3 = null;
 
      file3 = req.file?.buffer ;
-
-
-    
      
      console.log("file2: ", file2);
 
@@ -186,8 +168,6 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 
 // createCommentaire
-
-
     
 router.post('/createCommentaire', (req, res) => {    
 

@@ -6,6 +6,8 @@ import { Observable, switchMap } from 'rxjs';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 import { PartenairesApiService } from './partenaires-api.service';
 
+import { environment } from 'src/environments/environment';
+
 @Component({
   selector: 'app-partenaires',
   templateUrl: './partenaires.component.html',
@@ -55,7 +57,8 @@ export class PartenairesComponent implements OnInit {
   T_contactsPrivilegies: string = "";
   T_principaleAction: string = "";
   T_principalesAlertes: string = "";
-
+  T_selectedChoix2: string = "";
+  T_selectedType : string = "";
 
 
 
@@ -65,15 +68,17 @@ export class PartenairesComponent implements OnInit {
   selectedSocieteName$!: Observable<string>;
   selectedFamilleName$!: Observable<string>;
 
- 
   partenaireForm = new FormGroup({    
-    'presentationDuClient': new FormControl('', Validators.required),
+    
+ 'presentationDuClient': new FormControl('', Validators.required),
     'presentationContratService': new FormControl('', Validators.required),
     'contraintes': new FormControl('', Validators.required),
     'contactsPrivilegies': new FormControl('', Validators.required),
     'principaleAction': new FormControl('', Validators.required),
     'principalesAlertes': new FormControl('', Validators.required),
-    'selectedChoix': new FormControl('', Validators.required)
+    'selectedChoix': new FormControl('', Validators.required),
+    'selectedChoix2': new FormControl('', Validators.required),
+    'selectedType': new FormControl('', Validators.required),
   });
   router: any;
 
@@ -91,6 +96,8 @@ export class PartenairesComponent implements OnInit {
   identifiantEdit:  any;
 
   statutBackendData: any[] =[];
+
+  host = environment.backendConfiguration.HOST;
 
 
   constructor(
@@ -116,7 +123,10 @@ export class PartenairesComponent implements OnInit {
         contraintesDuClient: '',
         contactsPrivilegies: '',
         principaleAction: '', 
-        alertes: ''
+        alertes: '',
+        nomPieceJointe : '',
+        typeMimePieceJointe: ''
+        
       };
 
 
@@ -124,6 +134,9 @@ export class PartenairesComponent implements OnInit {
     }
 
   ngOnInit(): void {
+
+
+    
 
     console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
 
@@ -184,8 +197,7 @@ export class PartenairesComponent implements OnInit {
     let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
             this.service.getPartenaireInfomation(selectedSocieteId)       
-      )
-    
+      )    
     );
 
 
@@ -215,6 +227,12 @@ export class PartenairesComponent implements OnInit {
       );
       this.partenaireForm.controls['principalesAlertes'].setValue(
         this.partenaireInformation.alertes
+      );
+      this.partenaireForm.controls['selectedChoix2'].setValue(
+        this.partenaireInformation.nomPieceJointe
+      );
+      this.partenaireForm.controls['selectedType'].setValue(
+        this.partenaireInformation.typeMimePieceJointe
       );
     });
   }
@@ -274,6 +292,20 @@ export class PartenairesComponent implements OnInit {
      this.Apostrophe(this.partenaireForm.controls['principalesAlertes'].value);
      this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_T);
 
+     this.T_selectedChoix2 = this.partenaireForm.controls['selectedChoix2'].value;
+
+     this.VerifNul(this.partenaireForm.controls['selectedChoix2'].value);
+     this.partenaireForm.controls['selectedChoix2'].setValue(this.Chaine_U);
+     this.Apostrophe(this.partenaireForm.controls['selectedChoix2'].value);
+     this.partenaireForm.controls['selectedChoix2'].setValue(this.Chaine_T);
+
+     this.T_selectedType = this.partenaireForm.controls['selectedType'].value;
+     
+     this.VerifNul(this.partenaireForm.controls['selectedType'].value);
+     this.partenaireForm.controls['selectedType'].setValue(this.Chaine_U);
+     this.Apostrophe(this.partenaireForm.controls['selectedType'].value);
+     this.partenaireForm.controls['selectedType'].setValue(this.Chaine_T);
+
  
    
     this.service.updatePartenaireInfomation(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
@@ -291,6 +323,15 @@ export class PartenairesComponent implements OnInit {
         this.partenaireForm.controls['principaleAction'].setValue(this.T_principaleAction);
        
         this.partenaireForm.controls['principalesAlertes'].setValue(this.T_principalesAlertes);
+
+        this.partenaireForm.controls['selectedChoix'].setValue('');
+     
+        this.partenaireForm.controls['selectedChoix2'].setValue(this.T_selectedChoix2);
+
+        this.partenaireForm.controls['selectedType'].setValue(this.T_selectedType);
+
+
+
     
         alert ("La fiche 'Client/Partenaire' est modifiée")
 
@@ -444,9 +485,85 @@ export class PartenairesComponent implements OnInit {
         
     console.log (' onFileSelect: ');
     console.log(this.fileToLoad);
+
+    this.partenaireForm.controls['selectedChoix2'].setValue(this.fileToLoad.name);
+
+    this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
+
+    this.service.uploadDataFile(this.fileToLoad).subscribe
+    ( (res: any) => {  
+
+          console.log ('file_uploadDataFile: ', res.data);
+      }  
+    )    
+
+  } 
+
+
+//   onVisualiser() {
+                
+//     // Route pour télécharger un fichier en fonction de l'ID
+
+//       console.log ('onVisualiser');
+
+
+//     //   this.service.getInformationPartenaire().subscribe((res: any) => {
+
+//     //   // this.service.getInformationPartenaire(this.selectedSocieteId).subscribe((res: any) => {
+
+ 
    
 
-} 
+//     //    console.log ('onVisualiser2');  
+
+//     //   // this.partenaireForm.controls['selectedChoix2'].setValue(res.data[0].nomPieceJointe);
+//     //   // console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
+      
+//     //   // this.partenaireForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
+//     //   // console.log ('res.data[0].typeMimePieceJointe: ', res.data[0].typeMimePieceJointe);        
+
+//     // })
+
+//     // this.service.getFamille2(this.selectedSocieteId).subscribe((res: any) => {
+
+
+//     //   console.log ('onVisualiser2');  
+  
+      
+  
+//     // })
+
+
+//     // console.log ('onVisualiser3');  
+
+
+
+//  }  
+
+
+//  onNotification2() {
+
+
+//   this.service.getFamille2(this.selectedSocieteId).subscribe((res: any) => {
+
+
+//     console.log ('onVisualiser2');  
+
+//     // localStorage.setItem('familleEdit',  res.data[0].famille); 
+//     // // this.familleEdit = localStorage.getItem('familleEdit');
+//     // console.log ('familleEdit: ', this.familleEdit);
+
+//   })
+
+
+
+//  }  
+
+
+effacer() {
+  this.partenaireForm.controls['selectedChoix2'].setValue('');
+}
+
 
 
   Apostrophe(Chaine_T: any) {

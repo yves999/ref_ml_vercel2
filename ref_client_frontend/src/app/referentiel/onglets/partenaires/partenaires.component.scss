@@ -32,9 +32,15 @@
     font-weight :1000;
   }
 
-  // b {
-  //   color: #0000FF;
-  // }
+  h4 {
+    color: black;
+    font-weight :1000;
+  }
+
+  b {
+    color: #0000FF;
+    font-weight :1000;
+  }
 
   body {
     background-color: lightblue;
@@ -43,3 +49,20 @@
   .couleurBleuClair {
     background-color: lightblue;
   }
+
+  .bouton2 {
+    background-color: #0000FF;
+    border: .1rem solid #0000FF;
+    color: white;
+    padding: .2rem;
+    margin: .5rem;
+    font-size: 12px;
+    height: 1.2rem;
+    width: 10rem;
+    &:hover {
+      background-color: white;
+      color:  #0000FF;
+      cursor: pointer;
+      border: .13rem solid #0000FF;
+    }
+}

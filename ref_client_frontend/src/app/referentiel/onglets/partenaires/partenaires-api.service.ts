@@ -1,6 +1,6 @@
 
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { PartenaireInfomation } from '@sharedModels/partenaire.models';
@@ -32,6 +32,8 @@ export class PartenairesApiService {
 
   }
 
+  // getPartenaireInfomation
+
   getPartenaireInfomation(societeId: number): Observable<PartenaireInfomation> {
     return this.http.get<ApiResponse<PartenaireInfomation>>(
       `${this.baseURL}/backend/partenaires/allFieldsOfPartenaire/${societeId}`
@@ -45,9 +47,16 @@ export class PartenairesApiService {
       )
   }
 
+
+  // updatePartenaireInfomation
+
   updatePartenaireInfomation(
     partenaireInformation: PartenaireInfomation,
     societeId : number): Observable<Object> {
+
+      console.log( 'societeId: ',societeId)      
+
+
     return this.http.put(
       `${this.baseURL}/backend/partenaires/fieldsOfPartenaire/${societeId}`, partenaireInformation
     )
@@ -59,6 +68,24 @@ export class PartenairesApiService {
 
       console.log( 'idcible: ',idcible)      
       return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
+
+}
+
+getFamille2(idcible: any): Observable<any> {
+
+  console.log( 'idcible: ',idcible)      
+  
+    // return this.http.get(`${this.baseURL}/backend/partenaires/getInformationPartenaire/${indCible}`);
+  return this.http.get(`${this.baseURL}/backend/partenaires/getFamille2/${idcible}`);
+
+}
+
+
+getInformationPartenaire(idcible: any): Observable<any> {
+
+    console.log( 'idcible: ',idcible)      
+    
+    return this.http.get(`${this.baseURL}/backend/partenaires/getInformationPartenaire/${idcible}`);
 
 }
 
@@ -96,11 +123,7 @@ export class PartenairesApiService {
     }
 
 
-    // getAllEmail()
-
-    getAllEmail(): Observable<any> {
-      return this.http.get(`${this.baseURL}/backend/partenaires/getAllEmail`)
-    }
+  
 
      // getEmailContactsDsiDg
 
@@ -111,9 +134,6 @@ export class PartenairesApiService {
           return this.http.get(`${this.baseURL}/backend/partenaires/getEmailContactsDsiDg/${identifiantCible}`);
 
       }
-
-
-
 
 
     
@@ -139,6 +159,35 @@ export class PartenairesApiService {
       return this.http.put( this.baseURL + '/backend/identifiants/mail/', email);
 
     }
+
+   
+      // uploadDataFile()
+
+      uploadDataFile(fichier: File): Observable<any> {
+
+        let formData = new FormData();
+        formData.append('file', fichier, fichier.name);
+
+          console.log (' fichier_uploadDataFile: ', fichier);
+
+        // console.log (' fichier.name: ', fichier.name);
+
+        // console.log (' formData: ', formData);      
+
+        return this.http.post(`${this.baseURL}/backend/partenaires/upload/Data`, formData);
+
+    } // uploadDataFile()
+
+    
+
+
+      // getAllEmail()
+
+      getAllEmail(): Observable<any> {
+        return this.http.get(`${this.baseURL}/backend/partenaires/getAllEmail`)
+      }
+
+
 
 
 
