@@ -23,7 +23,8 @@ router.get('/getRecherche', (request: Request, response: Response) => {
     // let query = ` SELECT * FROM commentaire`; 
 
     let query = ` SELECT  id,nomIdentifiant,prenomIdentifiant,famille,societe,
-                          dateIdentifiant,commentaire,nomPieceJointe,reponse,dateIdentifiant2
+                          dateIdentifiant,commentaire,nomPieceJointe,reponse,dateIdentifiant2,
+                          nomIdentifiant2,prenomIdentifiant2
                            FROM commentaire `; 
 
     console.log( 'query: ',query);
