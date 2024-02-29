@@ -271,7 +271,14 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
 
 
   console.log("pieceJointe: ", file3);
-  let binaryContentHexa = file3.toString('hex');
+
+  let binaryContentHexa = null; 
+
+  if (request.body['selectedChoix2']) {
+
+     binaryContentHexa = file3.toString('hex');
+  }
+    
 
 
   let query = `
@@ -304,6 +311,37 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
  });
 
 });
+
+router.put('/fieldsOfPartenaire2/:societeId', (request: Request, response: Response) => {
+
+      let societeId = request.params['societeId'];
+
+      console.info(`[put]: fieldsOfPartenaire2 ${societeId}`);
+
+      let query = `
+      UPDATE indicateurs
+      SET
+        nomPieceJointe = null,
+        typeMimePieceJointe = null,
+        pieceJointe = null
+      WHERE
+        id = ${request.params['societeId']};  `
+
+      console.log( 'query: ',query ) 
+
+      database.query(query, (error: QueryError, _: RowDataPacket) => {
+      if (error) {
+        console.error(`[database]: on updating fields of partenaire ${societeId} error: ${error}`);
+      }
+      response.send({
+        message: `fields of partenaire ${societeId} updated`,
+      })
+    });
+
+});
+
+
+
 
 
 
