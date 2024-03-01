@@ -327,7 +327,7 @@ router.put('/fieldsOfPartenaire2/:societeId', (request: Request, response: Respo
       WHERE
         id = ${request.params['societeId']};  `
 
-      console.log( 'query: ',query ) 
+      console.log( 'query: ',query ) ;
 
       database.query(query, (error: QueryError, _: RowDataPacket) => {
       if (error) {

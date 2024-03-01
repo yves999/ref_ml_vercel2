@@ -68,7 +68,7 @@ export class PartenairesApiService {
     partenaireInformation: PartenaireInfomation,
     societeId : number): Observable<Object> {
 
-      console.log( 'societeId: ',societeId)      
+      console.log( 'societeId: ',societeId)  ;    
 
 
     return this.http.put(

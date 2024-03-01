@@ -562,11 +562,10 @@ export class PartenairesComponent implements OnInit {
 
 effacer() {
 
-  // fileData.target.files[0] = '';
 
   this.partenaireForm.controls['selectedChoix'].setValue('');
   this.partenaireForm.controls['selectedChoix2'].setValue('');
-
+  this.partenaireForm.controls['selectedType'].setValue('');
   
   this.service.updatePartenaireInfomation2(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
   }) 
