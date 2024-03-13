@@ -205,6 +205,17 @@ CREATE TABLE IF NOT EXISTS commentaire(
 );
 
 
+CREATE TABLE IF NOT EXISTS commentairepj(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    idCommentaire INT,
+    typeMimePieceJointe VARCHAR(255),
+    nomPieceJointe VARCHAR(255),
+    pieceJointe LONGBLOB,    
+    FOREIGN KEY (idCommentaire) REFERENCES commentaire(id)
+);
+
+
+
 
 
 

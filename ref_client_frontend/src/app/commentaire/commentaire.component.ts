@@ -580,22 +580,38 @@ getSelectedCommentairePj(event:any){
         }
         
         onAfficher() {  
+
+            
           
-                this.service.getMaxCommentaire().subscribe( (res: any) =>
-                {
+                // this.service.getMaxCommentaire().subscribe( (res: any) =>
+                // {
 
-                    console.log ('getMaxCommentaire4 ');
-                      this.idCommentaire = res.data[0].max2; 
+                //     console.log ('getMaxCommentaire4 ');
+                //       this.idCommentaire = res.data[0].max2; 
 
-                      console.log ('this.idCommentaire: ', this.idCommentaire); 
+                //       console.log ('this.idCommentaire: ', this.idCommentaire); 
 
-                      this.service.allFieldsCommentairePj(this.idCommentaire).subscribe((res:  any) => {
-                          this.commentairePjBackendData = res.data;
-                          console.log ('this.idCommentaire_getMaxCommentaire4: ', this.idCommentaire); 
-                          console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
-                          console.log('res.data: ',  res.data);
-                        })
-                 })
+                //       this.service.allFieldsCommentairePj(this.idCommentaire).subscribe((res:  any) => {
+                //           this.commentairePjBackendData = res.data;
+                //           console.log ('this.idCommentaire_getMaxCommentaire4: ', this.idCommentaire); 
+                //           console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
+                //           console.log('res.data: ',  res.data);
+                //         })
+                //  })
+
+
+                
+                console.log ('this.idCommentaire: ', this.idCommentaire); 
+
+                this.service.allFieldsCommentairePj(this.idCommentaire).subscribe((res:  any) => {
+                    this.commentairePjBackendData = res.data;
+                    console.log ('this.idCommentaire_getMaxCommentaire4: ', this.idCommentaire); 
+                    console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
+                    console.log('res.data: ',  res.data);
+                  })
+         
+
+                 
 
                  alert( "Utilisez la liste déroulante pour les afficher ");
          }
