@@ -273,6 +273,8 @@ export class Commentaire3Component implements OnInit {
           
         // this.commentaireForm.reset();
 
+          this.commentaireForm.controls['selectedCommentairePj'].setValue("");
+
           this.commentaireForm.controls['selectedReponse'].setValue("");
 
       }
