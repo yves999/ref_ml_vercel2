@@ -13,6 +13,7 @@ export class CommentaireApiService {
 
   service: any;
   baseURL: string;
+  formData: any;
 
   constructor(private http: HttpClient) {
   
@@ -22,6 +23,63 @@ export class CommentaireApiService {
     this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
   }
+
+
+   // deleteCommentairePj
+
+   deleteCommentairePj( idCommentaire: any): Observable<any> {
+
+        console.log ('idCommentaire: ', idCommentaire );
+
+        return this.http.delete(`${this.baseURL}/backend/commentaire/deleteCommentairePj/${idCommentaire}`);
+
+  }
+
+
+
+  // getRecherchCommentaireIdPj
+
+  getRecherchCommentaireIdPj(commentaireNomPj:any,idCommentaire:any): Observable<any> {       
+
+    console.log(" commentaireNomPj: " + commentaireNomPj); 
+    console.log(" idCommentaire: " + idCommentaire); 
+  
+  
+    let  params = new HttpParams()
+    .set('commentaireNomPj', commentaireNomPj)
+    .set('idCommentaire', idCommentaire)
+  
+  
+    console.log(" params: " + params); 
+  
+    return this.http.get(this.baseURL + '/backend/commentaire/getRecherchCommentaireIdPj',{params});
+  
+    
+  
+  }
+  
+
+
+  
+// allFieldsCommentairePj
+
+allFieldsCommentairePj(indCible: any): Observable<any> {
+
+  console.log(" indCible_allFieldsCommentairePj: " + indCible);
+
+
+  let  params = new HttpParams().set('indCible', indCible);
+
+  console.log(" params_allFieldsCommentairePj: " + params); 
+                                              
+
+  return this.http.get(`${this.baseURL}/backend/commentaire/allFieldsCommentairePj`,{params});
+
+
+
+  // return this.http.get(`${this.baseURL}/backend/commentaire/allFieldsCommentairePj/${indCible}`)
+
+}
 
   
 //get Email
@@ -64,22 +122,34 @@ getPrenom (identifiantEdit: any): Observable<any> {
 
 }
 
+//getMaxCommentaire
+
+getMaxCommentaire (): Observable<any> {      
+
+  console.log ("getMaxCommentaireDataApi  ");   
+
+  return this.http.get(`${this.baseURL}/backend/commentaire/getMaxCommentaire`);
+
+}
+
+
+
 
 // getFileContent
 
 
-getFileContent(): Promise<Blob> {
-  return new Promise((resolve, reject) => {
-    this.http.get('C:/Users/iylo9390/Angular/ref_client_michael/ref_client_backend/src/routes/20240212_Excel.txt',
-     { responseType: 'arraybuffer' })
-      .subscribe((data: ArrayBuffer) => {
-        const blob = new Blob([data], { type: 'application/octet-stream'  });
-        resolve(blob);
-      }, error => {
-        reject(error);
-      });
-  });
-}
+// getFileContent(): Promise<Blob> {
+//   return new Promise((resolve, reject) => {
+//     this.http.get('C:/Users/iylo9390/Angular/ref_client_michael/ref_client_backend/src/routes/20240212_Excel.txt',
+//      { responseType: 'arraybuffer' })
+//       .subscribe((data: ArrayBuffer) => {
+//         const blob = new Blob([data], { type: 'application/octet-stream'  });
+//         resolve(blob);
+//       }, error => {
+//         reject(error);
+//       });
+//   });
+// }
 
 
 
@@ -87,26 +157,85 @@ getFileContent(): Promise<Blob> {
 
 // createCommentaire
 
+createCommentaire (data: any): Observable<any> {
 
-
-createCommentaire (data: any,data2: File): Observable<any> {
-
-     console.log ("data: ",  data); 
-      
+     console.log ("createCommentaireDataApi : ",  data);    
    
 
        return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire`,data);
 
+} 
 
-  } 
 
 
+// createCommentaire22 (fichier: File,data: any): Observable<any> {
+
+//   // console.log ("createCommentaire22DataApi : ",  data);    
+
+
+//   //  console.log ("createCommentaire22FichierApi : ",  fichier);  
+
+//    let formData = new FormData();
+//    formData.append('file', fichier, fichier.name);
 
    
 
-   
+//     // Ajoutez les données du formulaire
+//     // formData.append('field1', this.formData.field1);
+//     // formData.append('field2', this.formData.field2);
+
+
+//     // Ajoutez les données du formulaire
+//     // formData.append('field', this.formData.data);
+
+
+//     formData.append('field', data);
+  
+
+
+    
+
+
+
+//   //  return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire22`,formData,data);
+
+//    return this.http.post(`${this.baseURL}/backend/commentaire/createCommentaire22/${data}`,formData);
+
+// } 
+
+
+
+// createCommentairePj
+
+
+createCommentairePj (fichier: File,data: any): Observable<any> {
+
+  console.log ("createCommentaire22DataApi : ",  data);    
+
+
+   console.log ("createCommentaire22FichierApi : ",  fichier);  
+
+   let formData = new FormData();
+   formData.append('file', fichier, fichier.name);
 
  
+   return this.http.post(`${this.baseURL}/backend/commentaire/createCommentairePj/${data}`,formData);
+
+} 
+
+
+
+
+// createCommentairePj
+
+// createCommentairePj (data: any): Observable<any> {
+
+//     console.log ("createCommentairePjDataApi: ",  data);  
+
+//     return this.http.post(`${this.baseURL}/backend/commentaire/createCommentairePj`,data);
+
+// } 
+
 
 
       // sendMail
@@ -146,7 +275,7 @@ createCommentaire (data: any,data2: File): Observable<any> {
           let formData = new FormData();
           formData.append('file', fichier, fichier.name);
 
-            console.log (' fichier_uploadDataFile: ', fichier);
+            console.log (' uploadDataFileFichierApi: ', fichier);
 
           // console.log (' fichier.name: ', fichier.name);
 

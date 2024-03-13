@@ -16,7 +16,11 @@ import { environment } from 'src/environments/environment';
 
 
 export class Commentaire3Component implements OnInit {
- 
+
+       
+        commentairePjBackendData: any[] =[];
+
+        commentairePjBackendData2: any[] =[];
 
         commentaireBackendData: any[] =[];
         host = environment.backendConfiguration.HOST;
@@ -25,6 +29,7 @@ export class Commentaire3Component implements OnInit {
 
         identifiantEdit:  any;
         editCommentaireId:  any;
+        commentaireIdPj:  any;
 
         familleEdit:  any;
         societeEdit:  any;
@@ -36,6 +41,8 @@ export class Commentaire3Component implements OnInit {
         identifiantFile:  any;
 
         identifiantId:  any;
+
+        commentaireNomPj : any;
 
 
 
@@ -58,6 +65,7 @@ export class Commentaire3Component implements OnInit {
           'selectedDateReponse': new FormControl('', Validators.required),          
           'selectedNomReponse': new FormControl('', Validators.required), 
           'selectedPrenomReponse': new FormControl('', Validators.required),  
+          'selectedCommentairePj': new FormControl('', Validators.required)
          
         }); 
 
@@ -105,6 +113,7 @@ export class Commentaire3Component implements OnInit {
 
               //  console.log (' this.identifiantChoix2: ',  this.identifiantChoix);
 
+              // allFieldsCommentairePj
 
 
               this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -113,6 +122,13 @@ export class Commentaire3Component implements OnInit {
             
               this.editCommentaireId = localStorage.getItem('commentaireId'); 
               console.log ('editCommentaireId: ', this.editCommentaireId);
+
+
+              
+             this.service.allFieldsCommentairePj(this.editCommentaireId).subscribe((res:  any) => {
+                 this.commentairePjBackendData = res.data;
+               //  console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
+             })
 
 
     // getRechercheNbFichesComNonTraitee
@@ -201,8 +217,56 @@ export class Commentaire3Component implements OnInit {
               console.log ('res.data[0].prenom: ', res2.data[0].prenom);
             })       
 
+            this.commentaireNomPj =  this.commentaireForm.controls['selectedCommentairePj'];
+
+            console.log (' this.commentaireNomPj : ',  this.commentaireNomPj);
+   
+            //  this.service.getRecherchCommentaireIdPj( this.commentaireNomPj,  this.editCommentaireId).subscribe((res: any) => {
+            //          this.commentairePjBackendData = res.data;
+                     
+            //         this.commentaireIdPj =  res.data[0].id;
+                     
+            //          console.log ('this.commentaireIdPj: ', this.commentaireIdPj);
+            //  })
+
 
       }
+
+
+      // getSelectedCommentairePj(event:any){
+      //   this.commentaireForm.controls['selectedCommentairePj'].setValue(event.target.value);
+       
+      // }
+
+      
+      getSelectedCommentairePj(event:any){
+
+        this.commentaireForm.controls['selectedCommentairePj'].setValue(event.target.value);
+         console.log ('this.editCommentaireId: ', this.editCommentaireId);
+
+         this.commentaireNomPj =  this.commentaireForm.controls['selectedCommentairePj'].value; 
+
+         this.VerifNul(this.commentaireNomPj);
+         this.commentaireNomPj  = this.Chaine_U;
+         this.Apostrophe(this.commentaireNomPj);
+         this.commentaireNomPj  = this.Chaine_T;
+
+
+
+         console.log (' this.commentaireNomPj : ',  this.commentaireNomPj);
+
+              this.service.getRecherchCommentaireIdPj( this.commentaireNomPj,  this.editCommentaireId).subscribe((res: any) => {
+                     this.commentairePjBackendData2 = res.data;
+
+                      console.log ('this.commentairePjBackendData2: ', this.commentairePjBackendData2);
+                     
+                      this.commentaireIdPj =  res.data[0].id;
+                     
+                      console.log ('this.commentaireIdPj: ', this.commentaireIdPj);
+             })
+       
+      }
+
 
       
       onAnnuler() {  
@@ -380,7 +444,7 @@ export class Commentaire3Component implements OnInit {
     
           this.Chaine_T = this.T2.trim()
   
-          console.log (' J: ', this.Chaine_T);
+          console.log (' this.Chaine_T: ', this.Chaine_T);
     }
 
             

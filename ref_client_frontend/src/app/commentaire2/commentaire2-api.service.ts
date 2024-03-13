@@ -48,7 +48,16 @@ export class Commentaire2ApiService {
     )
   }
 
+  // deleteCommentaire2Pj
 
+  deleteCommentaire2Pj(id: number): Observable<Object>  {
+
+    console.log ("id: ", id)
+
+    return this.http.delete(
+      `${this.baseURL}/backend/commentaire2/deleteCommentaire2Pj/${id}`
+    )
+  }
 
 
       // getRechercheNbFichesCommNonTraitee

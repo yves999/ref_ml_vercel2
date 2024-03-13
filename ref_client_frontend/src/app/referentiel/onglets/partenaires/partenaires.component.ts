@@ -563,20 +563,20 @@ export class PartenairesComponent implements OnInit {
 effacer() {
 
 
-  this.partenaireForm.controls['selectedChoix'].setValue('');
-  this.partenaireForm.controls['selectedChoix2'].setValue('');
-  this.partenaireForm.controls['selectedType'].setValue('');
-  
-  this.service.updatePartenaireInfomation2(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
-  }) 
+      this.partenaireForm.controls['selectedChoix'].setValue('');
+      this.partenaireForm.controls['selectedChoix2'].setValue('');
+      this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
+      
+      this.service.updatePartenaireInfomation2(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
+      }) 
 
-  
-  this.service.uploadDataFile(this.fileToLoad).subscribe
-  ( (res: any) => {  
+      
+      this.service.uploadDataFile(this.fileToLoad).subscribe
+      ( (res: any) => {  
 
-        console.log ('file_uploadDataFile: ', res.data);
-    }  
-  )   
+            console.log ('file_uploadDataFile: ', res.data);
+        }  
+      )   
 }
 
 

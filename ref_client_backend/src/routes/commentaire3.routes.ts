@@ -4,6 +4,43 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
+
+
+
+// allFieldsCommentairePj
+
+router.get('/allFieldsCommentairePj/:indCible', (request: Request, response: Response) => {
+
+        console.info(`[get]: allFieldsCommentairePj `);
+
+        let indCible = request.params.indCible;
+
+        let query = ` SELECT nomPieceJointe FROM commentairepj WHERE idCommentaire = '${indCible}' order by nomPieceJointe`;
+        
+
+         console.log ('query: ', query);
+
+
+        database.query(query, (error: QueryError, result: RowDataPacket) => {
+            if (error) {
+            console.error(`[database]: on getting all fields of commentairepj : ${error}`);
+            }
+            if (result.length == 0) {
+            console.warn(`[database]: on getting all fields of commentairepj: no data retrieved`);
+            }
+            // console.log('data: ', result)
+
+            response.send({
+            message: `all fields of ncommentairepj  ${result} created`,
+            data: result
+            })
+
+  })
+});
+
+
+
+
 // getInformationCommentaire
 
 // return this.http.get(`${this.baseURL}/backend/commentaire3/getInformationCommentaire/${indCible}`);
@@ -53,7 +90,10 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
 
     let indCible = request.params.indCible;
 
-    let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM commentaire WHERE id = ${indCible}`; 
+    // let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM commentaire WHERE id = ${indCible}`; 
+
+    let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM commentairepj WHERE id = ${indCible}`; 
+ 
     
     console.log( 'query: ',query);
 
@@ -76,7 +116,15 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
     //       return request.status(404).json({ error: 'Fichier non trouvé' });
     //   }  
 
-      console.log( "result: ", result[0]);
+    //   console.log( "result: ", result[0]);
+
+      console.log( "result: ", result);
+
+    //   console.log( "result[0].pieceJointe: ", result[0].pieceJointe);
+
+    //   console.log( "result[1].pieceJointe: ", result[1].pieceJointe);
+
+   
 
             // Définir les en-têtes de la réponse pour le téléchargement
             response.setHeader('Content-disposition', `attachment; filename="${result[0].nomPieceJointe}"`);
@@ -84,18 +132,61 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
         
             // Envoyer le contenu du blob directement dans la réponse
             response.send(result[0].pieceJointe);
- 
 
-    //    console.log('data: ', result)
-
-        // response.send({
-        //     message: `all fields of indicateurs ${result} created`,
-        //     data: result
-        // })
+          
 
     })
 
 });
+
+
+ // getRecherchCommentaireIdPj
+
+ router.get('/getRecherchCommentaireIdPj', (request: Request, response: Response) => {
+
+    console.info(`[get]: getRecherchCommentaireIdPj`);   
+
+    // let identifiantEdit =  req.query.identifiantEdit;
+    
+   
+
+    let commentaireNomPj = request.query.commentaireNomPj; 
+
+    let idCommentaire = request.query.idCommentaire; 
+
+    console.log("  commentaireNomPj: " +  commentaireNomPj);  
+
+    console.log("  idCommentaire: " +  idCommentaire);  
+
+
+  
+
+       
+     let query = ` SELECT id FROM commentairepj                                               
+                    WHERE idCommentaire = '${idCommentaire}' AND  nomPieceJointe = '${commentaireNomPj}'   ` 
+      
+      console.log( 'query: ',query )
+  
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of getRecherchCommentaireIdPj  error: ${error}`);
+        }
+        if (result.length === 0) {
+          console.warn(`[database]: on getting all fields of getRecherchCommentaireIdPj : no data retrieved`);
+        }
+  
+        response.send({
+          message: `all fields of getRecherchCommentaireIdPj `,
+          data: result,
+        })
+        // console.log(`data: `, result);
+  
+      });
+  
+    })
+
+
+
 
 
 

@@ -27,6 +27,60 @@ export class Commentaire3ApiService {
 
   }
 
+
+  
+// allFieldsCommentairePj
+
+allFieldsCommentairePj(indCible: any): Observable<any> {
+
+  return this.http.get(`${this.baseURL}/backend/commentaire3/allFieldsCommentairePj/${indCible}`)
+
+}
+
+
+// getRecherchCommentaireIdPj
+
+
+
+// getRecherchCommentaireIdPj(commentaireNomPj:any): Observable<any> {       
+
+//   console.log(" commentaireNomPj: " + commentaireNomPj); 
+//   // console.log(" idCommentaire: " + idCommentaire); 
+
+
+//   // let  params = new HttpParams()
+//   // .set('commentaireNomPj', commentaireNomPj)
+//   // .set('idCommentaire', idCommentaire)
+
+
+//   // console.log(" params: " + params); 
+
+//   // return this.http.get(this.baseURL + '/backend/commentaire3/getRecherchCommentaireIdPj',{params});
+
+//   return this.http.get(this.baseURL + '/backend/commentaire3/getRecherchCommentaireIdPj');
+
+// }
+
+
+getRecherchCommentaireIdPj(commentaireNomPj:any,idCommentaire:any): Observable<any> {       
+
+  console.log(" commentaireNomPj: " + commentaireNomPj); 
+  console.log(" idCommentaire: " + idCommentaire); 
+
+
+  let  params = new HttpParams()
+  .set('commentaireNomPj', commentaireNomPj)
+  .set('idCommentaire', idCommentaire)
+
+
+  console.log(" params: " + params); 
+
+  return this.http.get(this.baseURL + '/backend/commentaire3/getRecherchCommentaireIdPj',{params});
+
+  // return this.http.get(this.baseURL + '/backend/commentaire3/getRecherchCommentaireIdPj');
+
+}
+
   // getInformationCommentaire
 
       getInformationCommentaire(indCible: any): Observable<any> {  

@@ -5,6 +5,9 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
+
+// allFieldsNatureDeLaRencontre
+
 router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Response) => {
 
   console.info(`[get]: allFieldsNatureDeLaRencontre `);
@@ -76,7 +79,7 @@ router.get('/allFieldsNatureDeLaRencontre_2', (req: Request , res: Response) => 
 
 
 
-
+// router.get('/allFieldsNatureDeLaRencontre_2/:ActivityCreate', (req, res) => {
 
 
 

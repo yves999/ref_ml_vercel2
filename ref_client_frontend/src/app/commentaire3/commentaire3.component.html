@@ -134,9 +134,17 @@
                 <tr  valign = top>
                     <td ></td>
                     <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                          Nom de la pièce jointe :</h2></td>
+                          Nom des pièces jointes :</h2></td>
                     <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                    <td  ><b><input type="text"  formControlName="selectedChoix" SIZE="40" MAXLENGTH="60" placeholder="Nom de la pièce jointe" READONLY></b>
+
+                    <!-- <td  ><b><input type="text"  formControlName="selectedChoix" SIZE="40" MAXLENGTH="60" placeholder="Nom de la pièce jointe" READONLY></b> -->
+
+                        <td  >   <select formControlName="selectedCommentairePj"  id="selectedCommentairePj" (change)="getSelectedCommentairePj($event) ">         
+                                     <option  selected disabled value="" >Faites votre sélection</option>                        
+                                     <option *ngFor="let nomCommentairePj of commentairePjBackendData" [value]="nomCommentairePj.nomPieceJointe">
+                                        {{nomCommentairePj.nomPieceJointe}}</option> 
+                                  </select>
+                        
                     <!-- <td >&nbsp;</td> -->
                     <!-- <td ><a id="Visualiser" style = 'color: #0000FF' href ="C:\\uploads"><b>Visualiser la Pièce Jointe...</b></a></td>  -->
 
@@ -165,7 +173,9 @@
 
                            <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a href="https://{{host}}/backend/commentaire3/getInformationCommentaire2/{{identifiantId}}" target="_blank"><b>Visualiser la pièce jointe...</b></a> -->
 
-                           &nbsp;&nbsp;&nbsp;&nbsp; <a href="//{{host}}/backend/commentaire3/getInformationCommentaire2/{{identifiantId}}" target="_blank"><b>Visualiser la pièce jointe...</b></a>
+                           <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a href="//{{host}}/backend/commentaire3/getInformationCommentaire2/{{identifiantId}}" target="_blank"><b>Visualiser la pièce jointe...</b></a> -->
+
+                           &nbsp;&nbsp;&nbsp;&nbsp; <a href="//{{host}}/backend/commentaire3/getInformationCommentaire2/{{commentaireIdPj}}" target="_blank"><b>Visualiser la pièce jointe...</b></a>
 
              
                          <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a href="http://localhost/backend/commentaire3/getInformationCommentaire2/{{identifiantId}}" ><b>Visualiser la pièce jointe...</b></a> -->

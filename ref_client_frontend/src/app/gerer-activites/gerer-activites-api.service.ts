@@ -52,6 +52,8 @@ export class GererActivitesApiService {
 
 //  }
 
+// getAllDataNatureDeLaRencontre
+
     getAllDataNatureDeLaRencontre(): Observable<any> {
 
         return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre`)

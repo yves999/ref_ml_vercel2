@@ -50,6 +50,8 @@ router.get('/getRecherche', (request: Request, response: Response) => {
 
 });
 
+
+
 router.delete('/:delId', (request: Request, response: Response) => {
 
     let delId: string = request.params.delId;
@@ -61,7 +63,19 @@ router.delete('/:delId', (request: Request, response: Response) => {
       FROM commentaire
       WHERE id = ${delId};
     `;
-  
+
+
+  //   let query = `
+  //   DELETE
+  //            FROM commentaire
+  //         WHERE id = ${delId}
+  //   UNION
+  //   DELETE
+  //            FROM commentairepj
+  //         WHERE idCommentaire = ${delId}
+  // `;
+
+
     console.log(`query: `, query);
   
     database.query(query, (error: QueryError, _: RowDataPacket) => {
@@ -73,6 +87,34 @@ router.delete('/:delId', (request: Request, response: Response) => {
       })
     });
   });
+
+  // deleteCommentaire2Pj
+
+  
+router.delete('/deleteCommentaire2Pj/:delId', (request: Request, response: Response) => {
+
+  let delId: string = request.params.delId;
+
+  console.info(`[delete]: commentaire2 ${delId}`);
+
+  let query = `
+    DELETE
+          FROM commentairepj
+           WHERE idCommentaire = ${delId}
+  `;
+
+  console.log(`query: `, query);
+
+      database.query(query, (error: QueryError, _: RowDataPacket) => {
+            if (error) {
+              console.error(`[database]: on deleting ${delId} error: ${error}`);
+            }
+            response.send({
+              message: `commentaire2 ${delId} deleted`,
+            })
+      });
+      
+});
 
 
   // getRechercheNbFichesComNonTraitee

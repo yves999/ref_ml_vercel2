@@ -71,7 +71,7 @@
                 <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     Identifiant :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>   
-                <td  ><b><input type="text"  formControlName="selectedIdentifiant" SIZE="40" MAXLENGTH="60" placeholder="Identifiant (*)" READONLY></b></td> 
+                <td ><b><input type="text"  formControlName="selectedIdentifiant" SIZE="20"  placeholder="Identifiant (*)" READONLY></b></td> 
             </tr>    
             <tr>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
@@ -91,7 +91,7 @@
                 <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     Intitulé du contrat de service ou d'une fiche Client/Partenaire :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>   
-                <td  ><b><input type="text"  formControlName="selectedSociete" SIZE="40" MAXLENGTH="60" placeholder="Intitulé du contrat de service " READONLY></b></td> 
+                <td  ><b><input type="text"  formControlName="selectedSociete" SIZE="10" MAXLENGTH="40" placeholder="Intitulé du contrat de service " READONLY></b></td> 
             </tr>    
             <tr>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
@@ -131,7 +131,7 @@
                 <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                       Votre commentaire (*):</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                <td  width='200'>  <textarea rows = 16 cols= 120  formControlName="selectedComment"   placeholder="Votre commentaire (*)"> </textarea></td>            
+                <td >  <textarea rows = 16 cols= 80  formControlName="selectedComment"   placeholder="Votre commentaire (*)"> </textarea></td>            
             </tr>    
             <tr>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
@@ -139,9 +139,32 @@
             <tr  valign = top >
                     <td ></td>
                     <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        Vous pouvez ajouter une pièce jointe :</h2></td>
+                        Vous pouvez ajouter une ou plusieurs pièces jointes :</h2></td>
                     <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>               
-                    <td  ><b><input type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix" (change)="onFileSelect($event)" ></b></td> 
+                    <!-- <td  ><b><input type="file"  id="{{fileLabel}}" name="file" formControlName="selectedChoix" multiple
+                          (change)="onFileSelect($event)" ></b>
+                    </td>  -->
+                    <td  ><input style="color:'0000FF'" type="file"  id="{{fileLabel}}" name="file" formControlName="selectedChoix" multiple
+                        (change)="onFileSelect($event)" >
+                   </td> 
+                    <td>    
+                         
+                          <select formControlName="selectedCommentairePj"  id="selectedCommentairePj" (change)="getSelectedCommentairePj($event) ">
+                              <!-- <select formControlName="selectedCommentairePj"  id="selectedCommentairePj" > -->
+                                  <option  selected disabled value="" >Faites votre sélection</option>        
+                                  <option *ngFor="let nomCommentairePj of commentairePjBackendData"
+                                     [value]="nomCommentairePj.nomPieceJointe">{{nomCommentairePj.nomPieceJointe}}</option> 
+                               </select>                                
+   
+                          &nbsp;&nbsp;&nbsp;&nbsp; <a href="//{{host}}/backend/commentaire3/getInformationCommentaire2/{{commentaireIdPj}}" target="_blank"><b>Visualiser la pièce jointe...</b></a>
+                          &nbsp;&nbsp; <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>
+
+                         
+
+                      </td>      
+
+
+
             </tr>    
             <tr>
                     <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
@@ -177,6 +200,10 @@
  
                  
  
+                <button type="submit" class="bouton" (click)="onAfficher()" >Afficher les pièces jointes</button>
+            
+                &nbsp;
+
                 <button type="submit" class="bouton" (click)="onValider()" >Valider</button>
             
                 &nbsp;

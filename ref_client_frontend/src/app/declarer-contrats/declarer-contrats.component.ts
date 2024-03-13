@@ -116,11 +116,7 @@ export class DeclarerContratsComponent implements OnInit {
          console.log ('familleCible: ', familleCible )
 
 
-        this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllFamille) => {
-          this.familleBackendData = res.data;
-
-           console.log ('this.familleBackendData: ', this.familleBackendData )
-        })
+      
 
         
 
@@ -141,6 +137,13 @@ export class DeclarerContratsComponent implements OnInit {
 
           console.log ('this.indicateurBackendData: ', this.indicateurBackendData )
 
+        })
+
+
+        this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllFamille) => {
+          this.familleBackendData = res.data;
+
+           console.log ('this.familleBackendData: ', this.familleBackendData )
         })
 
         // console.log ('familleCible: ', familleCible )

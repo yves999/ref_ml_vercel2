@@ -1,6 +1,6 @@
 
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core'
 import { FormControl, FormGroup, Validators, ReactiveFormsModule  } from '@angular/forms';
 // import { FileService } from './file.service';
 
@@ -8,6 +8,8 @@ import { FormControl, FormGroup, Validators, ReactiveFormsModule  } from '@angul
 
 import { CommentaireApiService } from './commentaire-api.service';
 import {  Router } from '@angular/router';
+import { timeStamp } from 'console';
+import { environment } from 'src/environments/environment';
 
 
 
@@ -34,6 +36,8 @@ export class CommentaireComponent implements OnInit {
 
         commentaireBackendData: CommentaireBackendData[] =[];
 
+        host = environment.backendConfiguration.HOST;
+
         successmsg: string = "";
         errormsg: string = "";
 
@@ -48,6 +52,13 @@ export class CommentaireComponent implements OnInit {
         fileLabel       = 'fileSelect';
 
         fichier : Blob | undefined ;
+
+        commentaireNomPj : any;
+
+
+        commentairePjBackendData: any[] =[];
+
+      
 
      
 
@@ -68,8 +79,9 @@ export class CommentaireComponent implements OnInit {
           'selectedSociete': new FormControl('', Validators.required),
           'selectedComment': new FormControl('', Validators.required),          
           'selectedType': new FormControl('', Validators.required),
-          'selectedChoix': new FormControl('', Validators.required)
-        
+          'selectedChoix': new FormControl('', Validators.required),
+          'selectedId': new FormControl('', Validators.required),
+          'selectedCommentairePj': new FormControl('', Validators.required)       
           
          
         }); 
@@ -84,6 +96,11 @@ export class CommentaireComponent implements OnInit {
 
 
         T2: string = "";
+
+
+        idCommentaire: any;
+
+        commentaireIdPj: any;
  
 
         I: number = 0;
@@ -93,9 +110,19 @@ export class CommentaireComponent implements OnInit {
         router: any;
         rechercheBackendData2: any;      
 
+
+
+
         // fileToLoad: File | undefined;
 
         fileToLoad!: File;
+
+        fileToLoad2: any[] =[];
+
+
+        
+
+        bFileToLoad: boolean | undefined;
 
         fileSet = false;
 
@@ -107,9 +134,7 @@ export class CommentaireComponent implements OnInit {
 
         ngOnInit(): void {
 
-          
-
-
+        
           console.log ('fileLabel: ', this.fileLabel);
 
       
@@ -139,6 +164,9 @@ export class CommentaireComponent implements OnInit {
 
           this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
           console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+
+
+          
 
       })
 
@@ -181,26 +209,49 @@ export class CommentaireComponent implements OnInit {
                
      
 
-        onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
+        // onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
+
+         onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad2 = fileData.target.files;   
         
              console.log (' onFileSelect: ');
-             console.log('this.fileToLoad:', this.fileToLoad  );
-             console.log('this.fileToLoad.size :', this.fileToLoad.size  );
 
-             this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad.type);             
+          
+
+            //  console.log('this.fileToLoad.name:', this.fileToLoad.name  );
+            //  console.log('this.fileToLoad.type:', this.fileToLoad.type  );
+            //  console.log('this.fileToLoad.size :', this.fileToLoad.size  );
+
+            //  this.commentaireForm.controls['selectedType'].setValue(this.fileToLoad.type);             
             //  fileData.target.files[0].arrayBuffer = null;
 
-            this.service.uploadDataFile(this.fileToLoad).subscribe
-            ( (res: any) => {  
+            // this.service.uploadDataFile(this.fileToLoad).subscribe
+            // ( (res: any) => {  
 
-                  console.log ('file_uploadDataFile: ', res.data);
-              }  
-            )   
+            //       console.log ('file_uploadDataFile: ', res.data);
+            //   }  
+            // )   
+
+            // this.fileToLoad2 =  fileData.target.files;
+
+
+            console.log('this.fileToLoad2:', this.fileToLoad2  );
+
+            if (this.fileToLoad2) {
+              for (let i = 0; i < this.fileToLoad2.length; i++) {
+                const file = this.fileToLoad2[i];
+                console.log('Nom du fichier:', file.name);
+                console.log('Taille du fichier:', file.size, 'octets');
+                console.log('Type MIME du fichier:', file.type);
+                // Vous pouvez effectuer d'autres opérations sur le fichier ici
+              }
+            }
 
         } 
 
+        
 
-        onValider() {
+
+          onValider () {
 
 
              
@@ -266,41 +317,115 @@ export class CommentaireComponent implements OnInit {
               // this.commentaireForm.controls['selectedChoix'].setValue(this.Chaine_T);
 
 
-              
-              if (this.fileToLoad ) {
+         
 
 
-                      // this.service.uploadDataFile(this.fileToLoad).subscribe
-                      // ({next: (res: any) => {  
+          console.log (' onValider: ');
 
-                      //       console.log ('file_uploadDataFile: ', res.data);
-                      //   }  
-                      // })   
+          console.log('this.fileToLoad2:', this.fileToLoad2  );
 
-                     
-                      // console.log ('file_uploadDataFile: ');
+          if (this.fileToLoad2 ) {
+
+             console.log ('createCommentaire: ');
+                                        
+              this.service.createCommentaire(this.commentaireForm.value).subscribe(async(res: resultCommentaire) => {
+
+                  console.log ('createCommentaire2 ');
+
+                  console.log ('getMaxCommentaire ');
+
+                   this.service.getMaxCommentaire().subscribe( (res: any) =>
+                   {
+
+                        console.log ('getMaxCommentaire2 ');
+
+                        this.idCommentaire = res.data[0].max2; 
+
+                        console.log ('this.idCommentaire: ', this.idCommentaire);                      
+
+                        console.log ('createCommentairePj ');
+
+                        this.commentaireForm.controls['selectedId'].setValue(this.idCommentaire);
 
 
-                      // this.service.uploadDataFile(this.fileToLoad).subscribe
-                      // ( (res: any) => {  
+                                        
+                        for (let i = 0; i < this.fileToLoad2.length; i++) 
 
-                      //       console.log ('file_uploadDataFile: ', res.data);
-                      //   }  
-                      // )   
+                        {
+
+                              const file = this.fileToLoad2[i];
+                            
+                              console.log('i:', i);
+                              console.log('Nom du fichier:', file.name);
+                              console.log('Taille du fichier:', file.size, 'octets');
+                              console.log('Type MIME du fichier:', file.type);
+
+                              
+                                console.log ('createCommentairePj ');
 
 
 
-                      // if (this.fileToLoad ) {
+                                this.service.createCommentairePj(file, this.idCommentaire).subscribe
+                                ((res: resultCommentaire) => {
+
+                                    console.log ('createCommentairePj2');
+                                    this.onAnnuler();
+                                })
+
+                          }
+
+                          // console.log ('allFieldsCommentairePj');     
+
+                          // console.log ('this.idCommentaire_allFieldsCommentairePj: ', this.idCommentaire); 
+
+                          // this.service.allFieldsCommentairePj(this.idCommentaire).subscribe((res:  any) => {
+
+                          //     console.log ('allFieldsCommentairePj2');   
+
+                          //     this.commentairePjBackendData = res.data;
+                          //     console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
+                          //     console.log('res.data: ',  res.data);
+
+                          //  })                           
+                          
+                   })
+
+
                
-                          this.successmsg = "La fiche 'Commentaire' concernée  est  créée"
+              })
 
-                          this.service.createCommentaire(this.commentaireForm.value,this.fileToLoad).subscribe
-                          ((res: resultCommentaire) => {
-                            this.onAnnuler();
-                          })
-                      //  }    
-              }
-          
+           
+
+
+
+
+          }
+
+
+          // this.service.getMaxCommentaire().subscribe( (res: any) =>
+          // {
+
+          //      console.log ('getMaxCommentaire4 ');
+          //       this.idCommentaire = res.data[0].max2; 
+
+          //       console.log ('this.idCommentaire: ', this.idCommentaire); 
+
+          //       this.service.allFieldsCommentairePj(this.idCommentaire).subscribe((res:  any) => {
+          //            this.commentairePjBackendData = res.data;
+          //            console.log ('this.idCommentaire_getMaxCommentaire4: ', this.idCommentaire); 
+          //            console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
+          //            console.log('res.data: ',  res.data);
+          //         })
+          //  })
+
+
+        
+
+
+
+
+
+
 
               alert( " La fiche 'Commentaire' concernée  est  créée");      
               
@@ -337,36 +462,143 @@ export class CommentaireComponent implements OnInit {
                     
                             this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
                             console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+
+
+                        
+
+
+                            
                     
                 })
+
+                
 
 
                
 
       
-        }
+    }
 
+
+    // getSelectedCommentairePj(event:any){
+
+    //   this.commentaireForm.controls['selectedCommentairePj'].setValue(event.target.value);
+    //    console.log ('this.idCommentaire: ', this.idCommentaire);
+
+    //    this.commentaireNomPj =  this.commentaireForm.controls['selectedCommentairePj'].value; 
+
+    //    this.VerifNul(this.commentaireNomPj);
+    //    this.commentaireNomPj  = this.Chaine_U;
+    //    this.Apostrophe(this.commentaireNomPj);
+    //    this.commentaireNomPj  = this.Chaine_T;
+
+
+
+    //    console.log (' this.commentaireNomPj : ',  this.commentaireNomPj);
+
+    //         this.service.getRecherchCommentaireIdPj( this.commentaireNomPj,  this.idCommentaire).subscribe((res: any) => {
+    //               //  this.commentairePjBackendData2 = res.data;
+
+    //               //   console.log ('this.commentairePjBackendData2: ', this.commentairePjBackendData2);
+                   
+    //                 this.commentaireIdPj =  res.data[0].id;
+                   
+    //                 console.log ('this.commentaireIdPj: ', this.commentaireIdPj);
+    //        })
+     
+    //  }
+
+
+    effacer() {
+      this.service.deleteCommentairePj(this.idCommentaire).subscribe((res: any) => {  
+
+                this.onAnnuler();                
+
+                let idCom = 0;
+
+                this.service.allFieldsCommentairePj(idCom).subscribe((res:  any) => {
+                  this.commentairePjBackendData = res.data;
+                  console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
+                  console.log('res.data: ',  res.data);
+               })
+
+               alert( "Toutes les pièces jointes ont été effacées");
+             
+
+      });
+   }
+
+
+
+
+getSelectedCommentairePj(event:any){
+
+ 
+
+   
+
+  this.commentaireForm.controls['selectedCommentairePj'].setValue(event.target.value);
+   console.log ('this.idCommentaire: ', this.idCommentaire);
+
+   this.commentaireNomPj =  this.commentaireForm.controls['selectedCommentairePj'].value; 
+
+   this.VerifNul(this.commentaireNomPj);
+   this.commentaireNomPj  = this.Chaine_U;
+   this.Apostrophe(this.commentaireNomPj);
+   this.commentaireNomPj  = this.Chaine_T;
+
+
+
+   console.log (' this.commentaireNomPj : ',  this.commentaireNomPj);
+
+      this.service.getRecherchCommentaireIdPj( this.commentaireNomPj,  this.idCommentaire).subscribe((res: any) => {
+              //  this.commentairePjBackendData2 = res.data;
+
+              //   console.log ('this.commentairePjBackendData2: ', this.commentairePjBackendData2);
+               
+                this.commentaireIdPj =  res.data[0].id;
+               
+                console.log ('this.commentaireIdPj: ', this.commentaireIdPj);
+       })
+ 
+ }
+    
         
-
-
-
-
       
 
         onAnnuler() {  
           
                 // this.commentaireForm.reset();
 
+                this.commentaireForm.controls['selectedCommentairePj'].setValue("");
+
                 this.commentaireForm.controls['selectedComment'].setValue("");
 
                 this.commentaireForm.controls['selectedChoix'].setValue("");
 
 
-               
-
-
         }
+        
+        onAfficher() {  
+          
+                this.service.getMaxCommentaire().subscribe( (res: any) =>
+                {
 
+                    console.log ('getMaxCommentaire4 ');
+                      this.idCommentaire = res.data[0].max2; 
+
+                      console.log ('this.idCommentaire: ', this.idCommentaire); 
+
+                      this.service.allFieldsCommentairePj(this.idCommentaire).subscribe((res:  any) => {
+                          this.commentairePjBackendData = res.data;
+                          console.log ('this.idCommentaire_getMaxCommentaire4: ', this.idCommentaire); 
+                          console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
+                          console.log('res.data: ',  res.data);
+                        })
+                 })
+
+                 alert( "Utilisez la liste déroulante pour les afficher ");
+         }
 
         
         // Place dans une chaine de caractères deux guillemets à la place d'une
@@ -416,15 +648,6 @@ VerifNul(Chaine_U: any) {
  // console.log (' this.Chaine_U: ', this.Chaine_U);
 
 }
-
-
-
-
-        
-
-
-
-      
 
 
 

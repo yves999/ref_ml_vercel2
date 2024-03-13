@@ -16,8 +16,7 @@ import { fileURLToPath } from 'url';
 
 // import Blob from 'cross-blob';
 
-
-
+ 
 
 
 let router: Router = express.Router({ mergeParams: true });
@@ -59,6 +58,16 @@ let file2 : any;
 
 let file3 : any;
 
+let file3Nom : any;
+
+let file3Type : any;
+
+let file4 : any;
+
+let file4Nom : any;
+
+let file4Type : any;
+
 
 
 // let file3 : any = null;
@@ -69,10 +78,161 @@ let file3 : any;
 
 let Chaine_T: string = "";
 
+// let Chaine_T: string;
+
+
+ // Place dans une chaine de caractères deux guillemets à la place d'une
+
+//  function  Apostrophe(Chaine_T: any) {
+    
+//     let T2 = " ";
+
+//      let I = 0;
+//      let J = 0;
+
+//     J = Chaine_T.length;
+     
+//     while (I < (J + 1)) {
+//         if (Chaine_T.substr(I, 1) ===  "'") {
+//               T2 = T2 + "'" + "'"
+//         }
+//         else {
+//               T2 = T2 + Chaine_T.substr(I, 1)
+//         }
+//         I++         
+//     }     
+  
+//         Chaine_T = T2.trim()
+
+//         console.log (' Chaine_T: ', Chaine_T);
+//   }
+
+
+// deleteCommentairePj
+
+router.delete('/deleteCommentairePj/:idCommentaire', (req: Request, res: Response) => { 
+
+
+    console.info(`deleteCommentairePj`);
+
+    let idCommentaire = req.params.idCommentaire;
+
+      console.log ('idCommentairePj: ', idCommentaire)
+
+      let qr = `DELETE FROM commentairepj  WHERE idCommentaire = '${idCommentaire}'`;
+
+      console.log('qr: ',qr);
+
+      database.query(qr, (err, result) => {
+    
+            if (err) { console.log(err); }
+    
+            res.send({
+                message: 'deleteCommentairePj',
+            });
+      });
+ 
+  });
 
 
 
 
+
+ // getRecherchCommentaireIdPj
+
+ router.get('/getRecherchCommentaireIdPj', (request: Request, response: Response) => {
+
+    console.info(`[get]: getRecherchCommentaireIdPj`);   
+
+    // let identifiantEdit =  req.query.identifiantEdit;
+
+    let commentaireNomPj = request.query.commentaireNomPj; 
+
+    let idCommentaire = request.query.idCommentaire; 
+
+    console.log("  commentaireNomPj: " +  commentaireNomPj);  
+
+    console.log("  idCommentaire: " +  idCommentaire);  
+
+
+  
+
+       
+     let query = ` SELECT id FROM commentairepj                                               
+                    WHERE idCommentaire = '${idCommentaire}' AND  nomPieceJointe = '${commentaireNomPj}'   ` 
+      
+      console.log( 'query: ',query )
+  
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of getRecherchCommentaireIdPj  error: ${error}`);
+        }
+        if (result.length === 0) {
+          console.warn(`[database]: on getting all fields of getRecherchCommentaireIdPj : no data retrieved`);
+        }
+  
+        response.send({
+          message: `all fields of getRecherchCommentaireIdPj `,
+          data: result,
+        })
+        // console.log(`data: `, result);
+  
+      });
+  
+    })
+
+
+
+
+
+
+// allFieldsCommentairePj
+
+// router.get('/allFieldsCommentairePj/:indCible', (request: Request, response: Response) => {
+
+ router.get('/allFieldsCommentairePj', (request: Request, response: Response) => {
+
+    console.info(`[get]: allFieldsCommentairePj `);
+
+  
+
+    // let indCible = request.params.indCible;
+
+    let indCible = request.query.indCible;
+
+    console.log('indCible: ', indCible)
+
+    
+
+    let query = ` SELECT nomPieceJointe FROM commentairepj WHERE idCommentaire = '${indCible}' order by nomPieceJointe`;    
+
+     console.log ('query: ', query);
+
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+        console.error(`[database]: on getting all fields of commentairepj : ${error}`);
+        }
+        if (result.length == 0) {
+        console.warn(`[database]: on getting all fields of commentairepj: no data retrieved`);
+        }
+        console.log('data_allFieldsCommentairePj: ', result)
+
+        response.send({
+           message: `all fields of ncommentairepj  ${result} created`,
+           data: result
+        })
+
+})
+});
+
+
+
+function Apostrophe (texte : any ) : string {
+
+    return texte.replace("'","''")
+  
+  } // fonction
 
 
 const today = new Date();
@@ -140,6 +300,54 @@ const upload = multer({ storage: multer.memoryStorage() });
 //  });
 
 
+
+
+ // getRecherchCommentaireIdPj
+
+ router.get('/getRecherchCommentaireIdPj', (request: Request, response: Response) => {
+
+    console.info(`[get]: getRecherchCommentaireIdPj`);   
+
+    // let identifiantEdit =  req.query.identifiantEdit;
+    
+   
+
+    let commentaireNomPj = request.query.commentaireNomPj; 
+
+    let idCommentaire = request.query.idCommentaire; 
+
+    console.log("  commentaireNomPj: " +  commentaireNomPj);  
+
+    console.log("  idCommentaire: " +  idCommentaire);  
+
+
+  
+
+       
+     let query = ` SELECT id FROM commentairepj                                               
+                    WHERE idCommentaire = '${idCommentaire}' AND  nomPieceJointe = '${commentaireNomPj}'   ` 
+      
+      console.log( 'query: ',query )
+  
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of getRecherchCommentaireIdPj  error: ${error}`);
+        }
+        if (result.length === 0) {
+          console.warn(`[database]: on getting all fields of getRecherchCommentaireIdPj : no data retrieved`);
+        }
+  
+        response.send({
+          message: `all fields of getRecherchCommentaireIdPj `,
+          data: result,
+        })
+        // console.log(`data: `, result);
+  
+      });
+  
+    })
+
+
 // /upload/Data/
 
  router.post('/upload/Data/',  upload.single('file'), (req: Request, res: Response) => {
@@ -152,12 +360,45 @@ const upload = multer({ storage: multer.memoryStorage() });
      file3 = null;
 
      file3 = req.file?.buffer ;
+
+    //  file3Nom = req.file?.filename ;
+
+     file3Nom = req.file?.originalname ;
+
+     
+
+
+
+     file3Type = req.file?.mimetype ;
      
      console.log("file2: ", file2);
 
      console.log("file3: ", file3);
 
-     console.log("file_buffer: ", file3);
+     console.log("file3_buffer: ", file3);
+
+     console.log("file3Nom: ", file3Nom);
+
+     console.log("file3Type: ", file3Type);
+                            
+     res.send({
+                    message: 'uploadDataFile created'
+                    
+                });
+    
+
+        // database.query(file3Nom, (err, result) => {
+                            
+        //     console.log('err2:', err)
+                            
+        //     console.log('data: ', result);
+                                
+        //     res.send({
+        //                 message: 'data upload commentaire created',
+        //                 data: result
+        //             });
+        // });
+    
 
      
 
@@ -165,6 +406,107 @@ const upload = multer({ storage: multer.memoryStorage() });
  });
 
 
+ 
+
+// createCommentaire22
+    
+router.post('/createCommentaire22/:data', upload.single('file'), (req, res) => {    
+
+    console.info(`[post]: create data commentaire22`);
+
+    let data= req.params.data;
+
+     file4 = req.file?.buffer ;  
+
+     file4Nom = req.file?.originalname ;
+
+     file4Type = req.file?.mimetype ;
+
+    file4Type = req.file?.mimetype ;
+
+    console.log("data: ", data);  
+
+    console.log("file4: ", file4);
+
+    console.log("file4_buffer: ", file4);
+
+    console.log("file4Nom: ", file4Nom);
+
+    console.log("file4Type: ", file4Type);
+
+    console.log( 'req.body: ',req.body);
+
+    let identifiant = req.body['selectedIdentifiant'];
+
+    let nomIdentifiant = req.body['selectedNom'];
+
+    let prenomIdentifiant = req.body['selectedPrenom'];
+
+    let email = req.body['selectedEmail'];
+
+    let commentaire = req.body['selectedComment'];
+
+  //   let typeMimePieceJointe = req.body['selectedType'];
+
+    let typeMimePieceJointe = file3Type;
+
+  //   let choix  = req.body['selectedChoix'];  
+
+    let nomPieceJointe  = file3Nom;  
+
+    // Apostrophe(nomPieceJointe);
+    // nomPieceJointe  = Chaine_T;
+
+    nomPieceJointe  = Apostrophe(nomPieceJointe);
+
+    let famille = req.body['selectedFamille'];
+
+    let societe = req.body['selectedSociete'];
+
+    
+    console.log( 'identifiant: ',identifiant);
+
+    console.log( 'nomIdentifiant: ',nomIdentifiant);
+
+    console.log( 'prenomIdentifiant: ',prenomIdentifiant);
+
+    console.log( 'commentaire: ',commentaire);    
+
+    console.log( 'typeMimePieceJointe: ', typeMimePieceJointe);  
+
+    console.log( 'nomPieceJointe: ', nomPieceJointe);             
+
+    console.log( 'famille: ', famille);
+
+    console.log( 'societe: ', societe);
+
+
+  console.log("pieceJointe: ", file3);
+  let binaryContentHexa = file3.toString('hex');
+
+   let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
+      values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
+      '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
+                          
+      console.log( 'qr: ',qr)
+
+      // file3  = null;
+
+      database.query(qr, (err, result) => {
+                          
+          console.log('err2:', err)
+                          
+          console.log('data: ', result);
+                              
+          res.send({
+                      message: 'data commentaire created',
+                      data: result
+                  });
+      });
+
+   
+
+});
 
 
 // createCommentaire
@@ -185,9 +527,13 @@ router.post('/createCommentaire', (req, res) => {
 
       let commentaire = req.body['selectedComment'];
 
-      let typeMimePieceJointe = req.body['selectedType'];
+    //   let typeMimePieceJointe = req.body['selectedType'];
 
-      let choix  = req.body['selectedChoix'];  
+    //   let typeMimePieceJointe = file3Type;
+
+    //   let choix  = req.body['selectedChoix'];  
+
+    //   let nomPieceJointe  = file3Nom;  
 
       let famille = req.body['selectedFamille'];
 
@@ -202,9 +548,9 @@ router.post('/createCommentaire', (req, res) => {
 
       console.log( 'commentaire: ',commentaire);    
 
-      console.log( 'typeMimePieceJointe: ', typeMimePieceJointe);  
+    //   console.log( 'typeMimePieceJointe: ', typeMimePieceJointe);  
 
-      console.log( 'choix: ', choix);             
+    //   console.log( 'nomPieceJointe: ', nomPieceJointe);             
 
       console.log( 'famille: ', famille);
 
@@ -213,44 +559,44 @@ router.post('/createCommentaire', (req, res) => {
 
 
 
-let i = 0;
-let j = 0;                
+// let i = 0;
+// let j = 0;                
 
-let uniteCible = '';
-let repertoireCible = '';
-let nomPieceJointe = '';
+// let uniteCible = '';
+// let repertoireCible = '';
+// let nomPieceJointe = '';
 
-if (choix) {
+// if (choix) {
 
-        while ( choix[i] !== "\\" ) {
-            uniteCible = uniteCible + choix[i];
-            i++;
-        }
+//         while ( choix[i] !== "\\" ) {
+//             uniteCible = uniteCible + choix[i];
+//             i++;
+//         }
     
-        console.log("uniteCible: " + uniteCible); 
+//         console.log("uniteCible: " + uniteCible); 
     
-        j = i + 1;
+//         j = i + 1;
     
-        while (choix[j] !== '\\') {
-            repertoireCible = repertoireCible + choix[j];
-            j++;
-        }
+//         while (choix[j] !== '\\') {
+//             repertoireCible = repertoireCible + choix[j];
+//             j++;
+//         }
     
-        console.log("repertoireCible: " + repertoireCible);   
+//         console.log("repertoireCible: " + repertoireCible);   
 
 
 
-        for (let l = j + 1; l < choix.length; l++ ) {
-            nomPieceJointe = nomPieceJointe + choix[l];
-        }
+//         for (let l = j + 1; l < choix.length; l++ ) {
+//             nomPieceJointe = nomPieceJointe + choix[l];
+//         }
 
-        // nomPieceJointe =  an + mo + jr + hr + mn + "_" + nomPieceJointe;
+//         // nomPieceJointe =  an + mo + jr + hr + mn + "_" + nomPieceJointe;
 
-        nomPieceJointe =  an + mo + jr + "_" + nomPieceJointe;
+//         nomPieceJointe =  an + mo + jr + "_" + nomPieceJointe;
 
-        console.log("nomPieceJointe: " + nomPieceJointe); 
+//         console.log("nomPieceJointe: " + nomPieceJointe); 
         
-}
+// }
 
 
 
@@ -258,18 +604,21 @@ if (choix) {
 
 // let pieceJointe = file3 ;
 
-console.log("pieceJointe: ", file3);
-let binaryContentHexa = file3.toString('hex');
+    // console.log("pieceJointe: ", file3);
+    // let binaryContentHexa = file3.toString('hex');
 
-     let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
+    //  let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
+    //     values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
+    //     '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
+
+
+        let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,famille,societe)
         values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
-        '${commentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa},'${famille}','${societe}')`;
+        '${commentaire}','${famille}','${societe}')`;
                             
         console.log( 'qr: ',qr)
 
-        file3  = null;
-
-     
+        // file3  = null;
 
         database.query(qr, (err, result) => {
                             
@@ -286,6 +635,8 @@ let binaryContentHexa = file3.toString('hex');
      
  
  });
+
+ 
 
 
 // createCommentaire
@@ -457,6 +808,152 @@ let binaryContentHexa = file3.toString('hex');
 
 
 
+// createCommentairePj
+    
+// router.post('/createCommentairePj', (req, res) => {    
+
+//     console.info(`[post]: create data commentairePj `);
+
+//     console.log( 'req.body: ',req.body);      
+   
+
+//     let idCommentaire = req.body['selectedId'];
+
+//     console.log("idCommentaire: ", idCommentaire);
+
+
+
+//     // let typeMimePieceJointe = req.body['selectedType'];
+
+//     let typeMimePieceJointe = file3Type;
+
+//     console.log("typeMimePieceJointe: ", typeMimePieceJointe);
+
+
+
+//     // let choix  = req.body['selectedChoix'];     
+
+//     let nomPieceJointe  = file3Nom;  
+
+//     console.log("nomPieceJointe: ", nomPieceJointe);
+
+
+
+//     console.log("pieceJointe: ", file3);
+//     let binaryContentHexa = file3.toString('hex');
+
+
+
+//       let qr = `INSERT INTO commentairepj (idCommentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe)
+//             values('${idCommentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa})`;
+                          
+//       console.log( 'qr: ',qr)
+
+//       file3  = null;     
+
+//       database.query(qr, (err, result) => {
+                          
+//           console.log('err2:', err)
+                          
+//           console.log('data: ', result);  
+                              
+//           res.send({
+//                       message: 'data commentairepj created',
+//                       data: result
+//                   });
+//       });
+
+   
+
+// });
+
+
+
+// createCommentairePj
+    
+router.post('/createCommentairePj/:data',upload.single('file'),(req, res) => {    
+
+    console.info(`[post]: create data commentairePj `);
+
+    // console.log( 'req.body: ',req.body);      
+   
+
+    let idCommentaire = req.params.data;;
+
+    console.log("idCommentaire: ", idCommentaire);
+
+//     file4 = req.file?.buffer ;  
+
+//     file4Nom = req.file?.originalname ;
+
+//     file4Type = req.file?.mimetype ;
+
+//    file4Type = req.file?.mimetype ;
+
+   
+
+//    console.log("file4: ", file4);
+
+//    console.log("file4_buffer: ", file4);
+
+//    console.log("file4Nom: ", file4Nom);
+
+//    console.log("file4Type: ", file4Type);
+
+
+
+    // let typeMimePieceJointe = req.body['selectedType'];
+
+    let typeMimePieceJointe = req.file?.mimetype ;
+
+    console.log("typeMimePieceJointe: ", typeMimePieceJointe);
+
+
+
+    // let choix  = req.body['selectedChoix'];     
+
+   
+
+    let nomPieceJointe  = req.file?.originalname;   
+
+    nomPieceJointe  = Apostrophe(nomPieceJointe);
+
+ 
+
+    console.log("nomPieceJointe: ", nomPieceJointe);
+
+
+    console.log("pieceJointe: ", req.file?.buffer);
+    let binaryContentHexa = req.file?.buffer.toString('hex');
+
+
+
+      let qr = `INSERT INTO commentairepj (idCommentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe)
+            values('${idCommentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa})`;
+                          
+      console.log( 'qr: ',qr)
+
+      // file3  = null;     
+
+      database.query(qr, (err, result) => {
+                          
+          console.log('err2:', err)
+                          
+          console.log('data: ', result);  
+                              
+          res.send({
+                      message: 'data commentairepj created',
+                      data: result
+                  });
+      });
+
+      
+   
+   
+
+});
+
+
 
 
 
@@ -578,6 +1075,40 @@ router.get('/getPrenom', (req: Request , res: Response) => {
   
   });
 
+  
+//getMaxCommentaire
+
+router.get('/getMaxCommentaire', (req: Request , res: Response) => {
+
+    console.info(`[get]: getMaxCommentaire`);
+    
+    let qr = `select max(id) as max2 from commentaire`;
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+                    messages: 'maxCommentaire',
+                    data:  result            
+                });
+            // }
+          
+  
+        });
+  
+  });
+
+
+
 
   //  uploadDataFile Réception d'un fichier
 
@@ -633,4 +1164,5 @@ export { router as commentaireRoutes };
 
 
 
+ 
 

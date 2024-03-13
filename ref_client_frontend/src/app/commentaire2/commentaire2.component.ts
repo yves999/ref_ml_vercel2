@@ -97,6 +97,8 @@ export class Commentaire2Component implements OnInit {
    
         this.service.deleteCommentaire2(id).subscribe();
 
+        this.service.deleteCommentaire2Pj(id).subscribe();
+
         this.router.navigate(['/commentaire2']).then(() => { window.location.reload(); });
     }
 
