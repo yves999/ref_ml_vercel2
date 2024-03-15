@@ -37,23 +37,22 @@ export class CommentaireApiService {
 
 
 
-  // getRecherchCommentaireIdPj
+  // getRecherchCommentaireIdPjfieldsOfPartenaire2
 
   getRecherchCommentaireIdPj(commentaireNomPj:any,idCommentaire:any): Observable<any> {       
 
-    console.log(" commentaireNomPj: " + commentaireNomPj); 
-    console.log(" idCommentaire: " + idCommentaire); 
-  
-  
-    let  params = new HttpParams()
-    .set('commentaireNomPj', commentaireNomPj)
-    .set('idCommentaire', idCommentaire)
-  
-  
-    console.log(" params: " + params); 
-  
-    return this.http.get(this.baseURL + '/backend/commentaire/getRecherchCommentaireIdPj',{params});
-  
+        console.log(" commentaireNomPj: " + commentaireNomPj); 
+        console.log(" idCommentaire: " + idCommentaire); 
+      
+      
+        let  params = new HttpParams()
+        .set('commentaireNomPj', commentaireNomPj)
+        .set('idCommentaire', idCommentaire)
+      
+      
+        console.log(" params: " + params); 
+      
+        return this.http.get(this.baseURL + '/backend/commentaire/getRecherchCommentaireIdPj',{params});      
     
   
   }
@@ -203,10 +202,7 @@ createCommentaire (data: any): Observable<any> {
 
 // } 
 
-
-
 // createCommentairePj
-
 
 createCommentairePj (fichier: File,data: any): Observable<any> {
 

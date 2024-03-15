@@ -71,19 +71,17 @@ export class CommentaireComponent implements OnInit {
         message2: string | undefined ;
 
         commentaireForm = new FormGroup({
-          'selectedIdentifiant': new FormControl('', Validators.required),
-          'selectedEmail': new FormControl('', Validators.required),
-          'selectedNom': new FormControl('', Validators.required),
-          'selectedPrenom': new FormControl('', Validators.required),
-          'selectedFamille': new FormControl('', Validators.required),
-          'selectedSociete': new FormControl('', Validators.required),
-          'selectedComment': new FormControl('', Validators.required),          
-          'selectedType': new FormControl('', Validators.required),
-          'selectedChoix': new FormControl('', Validators.required),
-          'selectedId': new FormControl('', Validators.required),
-          'selectedCommentairePj': new FormControl('', Validators.required)       
-          
-         
+              'selectedIdentifiant': new FormControl('', Validators.required),
+              'selectedEmail': new FormControl('', Validators.required),
+              'selectedNom': new FormControl('', Validators.required),
+              'selectedPrenom': new FormControl('', Validators.required),
+              'selectedFamille': new FormControl('', Validators.required),
+              'selectedSociete': new FormControl('', Validators.required),
+              'selectedComment': new FormControl('', Validators.required),          
+              'selectedType': new FormControl('', Validators.required),
+              'selectedChoix': new FormControl('', Validators.required),
+              'selectedId': new FormControl('', Validators.required),
+              'selectedCommentairePj': new FormControl('', Validators.required)          
         }); 
 
 
@@ -328,7 +326,7 @@ export class CommentaireComponent implements OnInit {
 
              console.log ('createCommentaire: ');
                                         
-              this.service.createCommentaire(this.commentaireForm.value).subscribe(async(res: resultCommentaire) => {
+              this.service.createCommentaire(this.commentaireForm.value).subscribe((res: resultCommentaire) => {
 
                   console.log ('createCommentaire2 ');
 
@@ -389,15 +387,8 @@ export class CommentaireComponent implements OnInit {
                           //  })                           
                           
                    })
-
-
                
-              })
-
-           
-
-
-
+              })         
 
           }
 
@@ -522,6 +513,8 @@ export class CommentaireComponent implements OnInit {
                   console.log('res.data: ',  res.data);
                })
 
+               this.commentaireIdPj =  null;
+
                alert( "Toutes les pièces jointes ont été effacées");
              
 
@@ -541,6 +534,8 @@ getSelectedCommentairePj(event:any){
    console.log ('this.idCommentaire: ', this.idCommentaire);
 
    this.commentaireNomPj =  this.commentaireForm.controls['selectedCommentairePj'].value; 
+
+  //  this.commentaireNomPj =  event.target.value; 
 
    this.VerifNul(this.commentaireNomPj);
    this.commentaireNomPj  = this.Chaine_U;

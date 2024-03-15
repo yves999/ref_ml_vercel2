@@ -32,6 +32,56 @@ export class PartenairesApiService {
 
   }
 
+
+
+  
+  // getRecherchIndicateursIdPj
+
+ getRecherchIndicateursIdPj(indicateursNomPj:any,idIndicateurs:any): Observable<any> {       
+
+  console.log(" indicateursNomPj: " + indicateursNomPj); 
+  console.log("idIndicateurs: " + idIndicateurs); 
+
+
+  let  params = new HttpParams()
+  .set('indicateursNomPj', indicateursNomPj)
+  .set('idIndicateurs', idIndicateurs)
+
+
+  console.log(" params: " + params); 
+
+  return this.http.get(this.baseURL + '/backend/partenaires/getRecherchIndicateursIdPj',{params});   
+}
+
+
+// createIndicateursPj
+
+    createIndicateursPj (fichier: File,data: any): Observable<any> {
+
+        console.log ("createIndicateursPjApi : ",  data);   
+
+        let formData = new FormData();
+        formData.append('file', fichier, fichier.name);
+
+        return this.http.post(`${this.baseURL}/backend/partenaires/createIndicateursPj/${data}`,formData);
+
+    } 
+
+
+ // allFieldsIndicateursPj
+
+allFieldsIndicateursPj(indCible: any): Observable<any> {
+
+  console.log(" indCible_allFieldsIndicateursPj: " + indCible);
+
+  let  params = new HttpParams().set('indCible', indCible);
+
+  console.log(" params_allFieldsIndicateursPj: " + params);                                               
+
+  return this.http.get(`${this.baseURL}/backend/partenaires/allFieldsIndicateursPj`,{params});
+
+}
+
   // getPartenaireInfomation
 
   getPartenaireInfomation(societeId: number): Observable<PartenaireInfomation> {
@@ -56,7 +106,6 @@ export class PartenairesApiService {
 
       console.log( 'societeId: ',societeId)      
 
-
     return this.http.put(
       `${this.baseURL}/backend/partenaires/fieldsOfPartenaire/${societeId}`, partenaireInformation
     )
@@ -64,15 +113,15 @@ export class PartenairesApiService {
 
   // updatePartenaireInfomation2
 
-  updatePartenaireInfomation2(
-    partenaireInformation: PartenaireInfomation,
+  deletePartenaireInfomation2(
+   
     societeId : number): Observable<Object> {
 
-      console.log( 'societeId: ',societeId)  ;    
+      console.log( 'societeId_ deletePartenaireInfomation2Api: ',societeId)  ;    
 
 
-    return this.http.put(
-      `${this.baseURL}/backend/partenaires/fieldsOfPartenaire2/${societeId}`, partenaireInformation
+    return this.http.delete(
+      `${this.baseURL}/backend/partenaires/fieldsOfPartenaire2/${societeId}`
     )
   }
 

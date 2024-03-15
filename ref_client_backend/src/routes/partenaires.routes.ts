@@ -11,6 +11,138 @@ const multer = require('multer');
 
 const upload = multer({ storage: multer.memoryStorage() });
 
+// Apostrophe
+
+function Apostrophe (texte : any ) : string {
+
+  return texte.replace("'","''")
+
+} // fonction
+
+
+
+ // getRecherchIndicateursIdPj
+
+ router.get('/getRecherchIndicateursIdPj', (request: Request, response: Response) => {
+
+  console.info(`[get]: getRecherchIndicateursIdPj`);   
+
+  let indicateursNomPj = request.query.indicateursNomPj; 
+
+  let idIndicateurs = request.query.idIndicateurs; 
+
+   console.log("indicateursNomPj: " +  indicateursNomPj);  
+
+    console.log("idIndicateurs: " +  idIndicateurs);    
+
+     
+   let query = ` SELECT id FROM indicateurspj                                               
+                  WHERE idIndicateurs = '${idIndicateurs}' AND  nomPieceJointe = '${indicateursNomPj}'   ` 
+    
+    console.log( 'query: ',query )
+
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+
+          if (error) {
+            console.error(`[database]: on getting all fields of getRecherchIndicateursIdPj error: ${error}`);
+          }
+          if (result.length === 0) {
+            console.warn(`[database]: on getting all fields ogetRecherchIndicateursIdPj : no data retrieved`);
+          }
+    
+          response.send({
+            message: `all fields of getRecherchIndicateursIdPj `,
+            data: result,
+          })
+          // console.log(`data: `, result);
+    
+      });
+
+})
+
+
+// allFieldsIndicateursPj
+
+router.get('/allFieldsIndicateursPj', (request: Request, response: Response) => {
+
+  console.info(`[get]: allFieldsIndicateursPj `);
+
+  let indCible = request.query.indCible;
+
+  console.log('indCible: ', indCible)
+
+  let query = ` SELECT nomPieceJointe FROM indicateurspj WHERE idIndicateurs = '${indCible}' order by nomPieceJointe`;    
+
+   console.log ('query: ', query);
+
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+      console.error(`[database]: on getting all fields of indicateurspj : ${error}`);
+      }
+      if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of indicateurspj: no data retrieved`);
+      }
+      console.log('data_allFieldsIndicateursPj: ', result)
+
+      response.send({
+         message: `all fields of indicateurspj  ${result} created`,
+         data: result
+      })
+   })
+});
+
+
+
+
+
+
+
+
+
+// createIndicateursPj
+    
+router.post('/createIndicateursPj/:data',upload.single('file'),(req, res) => {    
+
+  console.info(`[post]: createIndicateursPj `);   
+
+  let idIndicateurs = req.params.data;
+
+  console.log("idIndicateurs: ", idIndicateurs);
+
+  let typeMimePieceJointe = req.file?.mimetype ;
+
+  console.log("typeMimePieceJointe: ", typeMimePieceJointe);
+
+  let nomPieceJointe  = req.file?.originalname;   
+
+  nomPieceJointe  = Apostrophe(nomPieceJointe);
+
+  console.log("nomPieceJointe: ", nomPieceJointe);
+
+  console.log("pieceJointe: ", req.file?.buffer);
+  let binaryContentHexa = req.file?.buffer.toString('hex');
+
+  let qr = `INSERT INTO indicateurspj (idIndicateurs,typeMimePieceJointe,nomPieceJointe,pieceJointe)
+          values('${idIndicateurs}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa})`;
+                        
+  console.log( 'qr: ',qr)
+ 
+  database.query(qr, (err, result) => {
+                        
+        console.log('err2:', err)
+                        
+        console.log('data: ', result);  
+                            
+        res.send({
+                    message: 'data indicateurspj created',
+                    data: result
+                });
+    });
+
+});
+
+
 // /upload/Data/
 
 router.post('/upload/Data/',  upload.single('file'), (req: Request, res: Response) => {
@@ -115,6 +247,8 @@ router.get('/getFamille/:idcible', (req, res) => {
 
 
       let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
+
+      // let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurspj WHERE idIndicateurs = ${idcible}`; 
     
       console.log( 'query: ',query);
 
@@ -152,7 +286,10 @@ router.get('/getFamille/:idcible', (req, res) => {
   
 
 
-      let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
+      // let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
+
+      let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurspj WHERE id = ${idcible}`; 
+    
     
       console.log( 'query: ',query);
 
@@ -281,6 +418,23 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
     
 
 
+  // let query = `
+  // UPDATE indicateurs
+  // SET
+  //   presentationDuClient = '${request.body['presentationDuClient']}',
+  //   interetASuivreLeClient = '${request.body['presentationContratService']}',
+  //   contraintesDuClient = '${request.body['contraintes']}',
+  //   contactsPrivilegies = '${request.body['contactsPrivilegies']}',
+  //   principaleAction = '${request.body['principaleAction']}',
+  //   alertes = '${request.body['principalesAlertes']}',
+  //   nomPieceJointe = '${request.body['selectedChoix2']}',
+  //   typeMimePieceJointe = '${request.body['selectedType']}',
+  //   pieceJointe = 0x${binaryContentHexa}
+  // WHERE
+  //   id = ${request.params['societeId']};
+  // `
+
+
   let query = `
   UPDATE indicateurs
   SET
@@ -289,10 +443,7 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
     contraintesDuClient = '${request.body['contraintes']}',
     contactsPrivilegies = '${request.body['contactsPrivilegies']}',
     principaleAction = '${request.body['principaleAction']}',
-    alertes = '${request.body['principalesAlertes']}',
-    nomPieceJointe = '${request.body['selectedChoix2']}',
-    typeMimePieceJointe = '${request.body['selectedType']}',
-    pieceJointe = 0x${binaryContentHexa}
+    alertes = '${request.body['principalesAlertes']}'   
   WHERE
     id = ${request.params['societeId']};
   `
@@ -312,20 +463,27 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
 
 });
 
-router.put('/fieldsOfPartenaire2/:societeId', (request: Request, response: Response) => {
+// fieldsOfPartenaire2
+
+router.delete('/fieldsOfPartenaire2/:societeId', (request: Request, response: Response) => {
 
       let societeId = request.params['societeId'];
 
-      console.info(`[put]: fieldsOfPartenaire2 ${societeId}`);
+      console.info(`[delete]: fieldsOfPartenaire2 ${societeId}`);
 
-      let query = `
-      UPDATE indicateurs
-      SET
-        nomPieceJointe = null,
-        typeMimePieceJointe = null,
-        pieceJointe = null
-      WHERE
-        id = ${request.params['societeId']};  `
+      // let query = `
+      // UPDATE indicateurs
+      // SET
+      //   nomPieceJointe = null,
+      //   typeMimePieceJointe = null,
+      //   pieceJointe = null
+      // WHERE
+      //   id = ${request.params['societeId']};  `
+
+            
+      let query= `DELETE FROM indicateurspj WHERE idIndicateurs = '${societeId}'`;
+
+
 
       console.log( 'query: ',query ) ;
 

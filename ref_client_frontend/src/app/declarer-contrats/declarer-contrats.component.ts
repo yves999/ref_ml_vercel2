@@ -832,7 +832,8 @@ export class DeclarerContratsComponent implements OnInit {
 
                     let idCible =  res.data[0].id;
 
-                      this.service.deleteData_Indicateur(idCible).subscribe((res: any) => {
+                      this.service.deleteIndicateur(idCible).subscribe((res: any) => {  
+                        this.service.deleteIndicateursPj(idCible).subscribe((res: any) => {})                      
                         this.service.deleteData_IndicateurContactsPartenaires(idCible).subscribe((res: any) => {})
                         this.service.deleteData_IndicateurContactsDsiDg(idCible).subscribe((res: any) => {})
                         this.service.deleteData_IndicateurSuivi(idCible).subscribe((res: any) => {})
@@ -842,6 +843,9 @@ export class DeclarerContratsComponent implements OnInit {
                         this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  supprimée."
                         this.onAnnuler();
                       });
+                      this.service.deleteIndicateur(idCible).subscribe((res: any) => {});
+
+                      
                 })
             }
           }

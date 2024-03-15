@@ -753,10 +753,11 @@ router.put('/indicateurUpdate', (req, res) => {
    
    });
 
+   
 // DELETE indicateur  
 
 
-router.delete('/indicateur/:idCible', (req, res) => { 
+router.delete('/deleteIndicateur/:idCible', (req, res) => { 
    
      
     console.info(`[delete]: DELETE id indicateur`);
@@ -783,6 +784,37 @@ router.delete('/indicateur/:idCible', (req, res) => {
            });
     });
 });
+
+   
+//  deleteIndicateursPj
+
+
+router.delete('/deleteIndicateursPj/:idCible', (req, res) => {    
+     
+    console.info(`[delete]: deleteIndicateursPj`);
+
+    let idCible= req.params.idCible;
+
+    console.log ('idCible: ', idCible)
+
+    let qr = `DELETE FROM indicateurspj WHERE idIndicateurs = '${idCible}'`;
+
+
+    console.log ( 'qr: ' , qr)
+
+    database.query(qr, (err, result) => {
+   
+           if (err) { console.log(err); }
+
+           console.log('data: ', result);
+   
+           res.send({
+               message: 'data deleteIndicateursPj',
+               data: result
+           });
+    });
+});
+   
 
 
 

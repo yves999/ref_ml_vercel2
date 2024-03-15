@@ -216,7 +216,14 @@ CREATE TABLE IF NOT EXISTS commentairepj(
 
 
 
-
+CREATE TABLE IF NOT EXISTS indicateurspj(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    idIndicateurs INT,
+    typeMimePieceJointe VARCHAR(255),
+    nomPieceJointe VARCHAR(255),
+    pieceJointe LONGBLOB,    
+    FOREIGN KEY (idIndicateurs) REFERENCES indicateurs(id)
+);
 
 
 

@@ -16,9 +16,9 @@
         <table align = "left" border = 0 width= '2000'>
             <tr>
                 <!-- <td width= '200' >&nbsp;</td> -->
-                <td width= '20' align = "right" > <img  id="image8" src="assets/image8.png" ></td>
-                <td  width='1880' align = "left"> <h1>  
-                                                        <b>  Partenaire </b>
+                <td width= '20' align = "right" > <img  id="image8" src="assets/image8.png" > </td>
+                <td  width='1880' align = "left">  <h1>  
+                                                        <b style = "color: #000000">&nbsp;&nbsp;  Partenaire </b>
                                                         <b style = "color: #0000FF">{{ selectedFamilleName$ | async }}</b>
                                                         -
                                                         <b style = "color: #0000FF">{{ selectedSocieteName$ | async }}</b>
@@ -162,33 +162,40 @@
                 <td>
                            <!-- &nbsp; &nbsp; &nbsp; &nbsp; -->
                            <div *ngIf="statutBackendData[0].statut === 1">
-                                    <h3>Pièce Jointe</h3> 
+                                      <!-- <h3>Pièce(s) Jointe(s)</h3>  -->
+                                      <h3>Pièces Jointes</h3> 
                                     <!-- &nbsp;&nbsp;&nbsp;&nbsp; -->
                                      <!-- <a href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" target="_blank">Visualiser la pièce jointe...</a>   -->
                                      <h4>  
                                         &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-                                       <a style="color:'0000FF' "  href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" target="_blank" >Visualiser la pièce jointe</a>
+                                       <!-- <a style="color:'0000FF' "  href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" target="_blank" >Visualiser la pièce jointe</a> -->
+                                       <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                                       target="_blank" >Visualiser la pièce jointe</a>
                                      </h4>
                                      
                                      <!-- <a href="//{{host}}/backend/partenaires/getFamille2/{{selectedSocieteId}}" target="_blank">Visualiser la pièce jointe...</a>  -->
                                     
                             </div>     
                             <div *ngIf="statutBackendData[0].statut === 2">
-                                     <h3>Pièce Jointe</h3> 
+                                     <!-- <h3>Pièce(s) Jointe(s)</h3>  -->
+                                     <h3>Pièces Jointes</h3> 
                                      <h4>     
                                         &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-                                           <b><input style="color:'0000FF'" type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix" 
+                                           <b><input style="color:'0000FF'" type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix" multiple
                                                 (change)="onFileSelect($event)" ></b> 
                                              &nbsp; &nbsp; &nbsp; &nbsp;
-                                            <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" target="_blank" >Visualiser la pièce jointe</a>
-
+                                            <!-- <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" target="_blank" >Visualiser la pièce jointe</a> -->
+                                            <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                                            target="_blank" >Visualiser la pièce jointe</a>
                                             &nbsp; &nbsp; &nbsp; &nbsp;
 
                                             <!-- <a href="#" (click)="effacer()" target="_self">Effacer la pièce jointe</a> -->
 
                                             <!-- <a href="//{{host}}/referentiel?selectedSocieteId={{selectedSocieteId}}" (click)="effacer()" target="_self">Effacer la pièce jointe</a> -->
 
-                                            <button class="bouton2" (click)="effacer()" target="_self" >Effacer la pièce jointe</button>
+                                            <!-- <button class="bouton2" (click)="effacer()" target="_self" >Effacer la ou les pièce(s) jointe(s)</button> -->
+
+                                            <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>
 
 
 
@@ -215,10 +222,23 @@
                              <h3>Pièce Jointe</h3>                                
                      </div>      -->
                      <!-- <div *ngIf="statutBackendData[0].statut === 2"> -->
-                              <h3>Pièce Jointe</h3> 
+                               <!-- <h3>Pièce(s) Jointe(s)</h3>  -->
+                               <h3>Pièces Jointes</h3> 
                               <h4>      
                                     &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-                                    <b><input type="text" formControlName="selectedChoix2" SIZE="100 " MAXLENGTH="60" placeholder="Pièce Jointe" READONLY></b> 
+                                    <!-- <b><input type="text" formControlName="selectedChoix2" SIZE="100 " MAXLENGTH="60" placeholder="Pièce Jointe" READONLY></b>  -->
+
+                                    <select formControlName="selectedIndicateursPj"  id="selectedIndicateursPj" (change)="getSelectedIndicateursPj($event) ">
+                                        <option  selected disabled value="" >Faites votre sélection</option>        
+                                        <option *ngFor="let nomIndicateursPj of indicateursPjBackendData"
+                                           [value]="nomIndicateursPj.nomPieceJointe">{{nomIndicateursPj.nomPieceJointe}}</option> 
+                                     </select>
+      
+
+
+
+
+
                               </h4> 
                      <!-- </div>    -->
                 </td>
@@ -384,6 +404,10 @@
                 Enregistrer la fiche
             </button>
 
+            &nbsp;
+              <button type="submit" class="bouton" (click)="onAfficher()" >Afficher les pièces jointes</button>  
+            &nbsp;
+
 
 
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -415,6 +439,13 @@
                 Enregistrer la fiche
             </button>       
 
+            &nbsp;
+                <!-- <button type="submit" class="bouton" (click)="onAfficher()" >Afficher la ou les pièce(s) jointe(s)</button>   -->
+                <button type="submit" class="bouton" (click)="onAfficher()" >Afficher les pièces jointes</button> 
+            &nbsp;
+
+
+
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -440,7 +471,7 @@
 
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <!-- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -->
 
           <button type="submit" class="bouton" (click)="onNotification()">
             Notification 

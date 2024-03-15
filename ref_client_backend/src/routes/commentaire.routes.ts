@@ -163,23 +163,24 @@ router.delete('/deleteCommentairePj/:idCommentaire', (req: Request, res: Respons
       
       console.log( 'query: ',query )
   
-      database.query(query, (error: QueryError, result: RowDataPacket) => {
-        if (error) {
-          console.error(`[database]: on getting all fields of getRecherchCommentaireIdPj  error: ${error}`);
-        }
-        if (result.length === 0) {
-          console.warn(`[database]: on getting all fields of getRecherchCommentaireIdPj : no data retrieved`);
-        }
+        database.query(query, (error: QueryError, result: RowDataPacket) => {
+
+            if (error) {
+              console.error(`[database]: on getting all fields of getRecherchCommentaireIdPj  error: ${error}`);
+            }
+            if (result.length === 0) {
+              console.warn(`[database]: on getting all fields of getRecherchCommentaireIdPj : no data retrieved`);
+            }
+      
+            response.send({
+              message: `all fields of getRecherchCommentaireIdPj `,
+              data: result,
+            })
+            // console.log(`data: `, result);
+      
+        });
   
-        response.send({
-          message: `all fields of getRecherchCommentaireIdPj `,
-          data: result,
-        })
-        // console.log(`data: `, result);
-  
-      });
-  
-    })
+ })
 
 
 
@@ -190,7 +191,7 @@ router.delete('/deleteCommentairePj/:idCommentaire', (req: Request, res: Respons
 
 // router.get('/allFieldsCommentairePj/:indCible', (request: Request, response: Response) => {
 
- router.get('/allFieldsCommentairePj', (request: Request, response: Response) => {
+router.get('/allFieldsCommentairePj', (request: Request, response: Response) => {
 
     console.info(`[get]: allFieldsCommentairePj `);
 
@@ -219,11 +220,10 @@ router.delete('/deleteCommentairePj/:idCommentaire', (req: Request, res: Respons
         console.log('data_allFieldsCommentairePj: ', result)
 
         response.send({
-           message: `all fields of ncommentairepj  ${result} created`,
+           message: `all fields of commentairepj  ${result} created`,
            data: result
         })
-
-})
+     })
 });
 
 
@@ -878,7 +878,7 @@ router.post('/createCommentairePj/:data',upload.single('file'),(req, res) => {
     // console.log( 'req.body: ',req.body);      
    
 
-    let idCommentaire = req.params.data;;
+    let idCommentaire = req.params.data;
 
     console.log("idCommentaire: ", idCommentaire);
 

@@ -181,13 +181,29 @@ export class declarerContratsApiService {
 
     // delete Data Indicateur
 
-    deleteData_Indicateur( idCible: any): Observable<any> {
+    deleteIndicateur( idCible: any): Observable<any> {
 
       console.log("idCible_deleteData_Indicateur: ",idCible);
 
-      return this.http.delete(`${this.baseURL}/backend/declarerContrats/indicateur/${idCible}`);
+      return this.http.delete(`${this.baseURL}/backend/declarerContrats/deleteIndicateur/${idCible}`);
 
    }
+
+    // deleteIndicateursPj
+
+
+    deleteIndicateursPj( idCible: any): Observable<any> {
+
+      console.log("idCible_deleteIndicateursPj: ",idCible);
+
+      return this.http.delete(`${this.baseURL}/backend/declarerContrats/deleteIndicateursPj/${idCible}`);
+
+   }
+
+
+
+
+
     
 
     // deleteData_Indicateur( societe: any): Observable<any> {

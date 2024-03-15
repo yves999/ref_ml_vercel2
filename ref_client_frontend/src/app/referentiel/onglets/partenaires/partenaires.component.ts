@@ -13,6 +13,8 @@ import { environment } from 'src/environments/environment';
   templateUrl: './partenaires.component.html',
   styleUrls: ['./partenaires.component.scss']
 })
+
+
 export class PartenairesComponent implements OnInit {
 
   Chaine_T: string = "";
@@ -26,6 +28,8 @@ export class PartenairesComponent implements OnInit {
   alertes: string = ""; 
 
   fileToLoad!: File;
+  fileToLoad2: any[] =[];
+
 
   fileSet = false;
 
@@ -79,6 +83,7 @@ export class PartenairesComponent implements OnInit {
     'selectedChoix': new FormControl('', Validators.required),
     'selectedChoix2': new FormControl('', Validators.required),
     'selectedType': new FormControl('', Validators.required),
+    'selectedIndicateursPj': new FormControl('', Validators.required)   
   });
   router: any;
 
@@ -91,11 +96,16 @@ export class PartenairesComponent implements OnInit {
 
   SocieteIdEdit : number | undefined;
   
- 
+  indicateursIdPj:  any; 
   
   identifiantEdit:  any;
 
   statutBackendData: any[] =[];
+
+  indicateursPjBackendData: any[] =[];
+  indicateursPjBackendData2: any[] =[];
+
+  indicateursNomPj : any;
 
   host = environment.backendConfiguration.HOST;
 
@@ -130,10 +140,31 @@ export class PartenairesComponent implements OnInit {
       };
 
 
+            
+          let idInd = 0;
+
+          this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+            this.indicateursPjBackendData = res.data;
+            console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+            console.log('res.data: ',  res.data);
+          })
+
+
+
     
     }
 
   ngOnInit(): void {
+
+
+
+    let idInd = 0;
+
+    this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+      this.indicateursPjBackendData = res.data;
+      console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+      console.log('res.data: ',  res.data);
+    })
 
 
     
@@ -196,7 +227,7 @@ export class PartenairesComponent implements OnInit {
     
     let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
-            this.service.getPartenaireInfomation(selectedSocieteId)       
+            this.service.getPartenaireInfomation(selectedSocieteId)              
       )    
     );
 
@@ -234,6 +265,21 @@ export class PartenairesComponent implements OnInit {
       this.partenaireForm.controls['selectedType'].setValue(
         this.partenaireInformation.typeMimePieceJointe
       );
+
+      let idInd = 0; 
+
+      this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+        this.indicateursPjBackendData = res.data;
+        console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+        console.log('res.data: ',  res.data);
+        this.onAnnuler(); 
+        this.indicateursIdPj =  null;
+      })
+
+      this.indicateursIdPj =  null;
+      this.onAnnuler(); 
+
+
     });
   }
 
@@ -309,8 +355,6 @@ export class PartenairesComponent implements OnInit {
  
    
     this.service.updatePartenaireInfomation(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
-
-      
      
         this.partenaireForm.controls['presentationDuClient'].setValue(this.T_presentationDuClient);
        
@@ -324,11 +368,39 @@ export class PartenairesComponent implements OnInit {
        
         this.partenaireForm.controls['principalesAlertes'].setValue(this.T_principalesAlertes);
 
-        this.partenaireForm.controls['selectedChoix'].setValue('');
+        // this.partenaireForm.controls['selectedChoix'].setValue('');
      
-        this.partenaireForm.controls['selectedChoix2'].setValue(this.T_selectedChoix2);
+        // this.partenaireForm.controls['selectedChoix2'].setValue(this.T_selectedChoix2);
 
-        this.partenaireForm.controls['selectedType'].setValue(this.T_selectedType);
+        // this.partenaireForm.controls['selectedType'].setValue(this.T_selectedType);
+
+        console.log ('onClickSavePartenaire2');
+
+        console.log('this.fileToLoad2:', this.fileToLoad2  );
+
+        if (this.fileToLoad2 ) {                                          
+           
+                      console.log ('onClickSavePartenaire22 ');
+                                                     
+                      for (let i = 0; i < this.fileToLoad2.length; i++) 
+                      {
+                            const file = this.fileToLoad2[i];
+
+                            console.log('i:', i);
+                            console.log('Nom du fichier:', file.name);
+                            console.log('Taille du fichier:', file.size, 'octets');
+                            console.log('Type MIME du fichier:', file.type);
+                            
+                            console.log ('onClickSavePartenaire23');
+
+                            this.service.createIndicateursPj(file, this.selectedSocieteId).subscribe
+                              ((res: any) => {
+
+                                  console.log ('createIndicateursPj');
+                                  this.onAnnuler();
+                              })
+                        }   
+         }            
 
 
 
@@ -481,23 +553,44 @@ export class PartenairesComponent implements OnInit {
   }
 
 
-  onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
+  // onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
+        
+  //       console.log (' onFileSelect: ');
+  //       console.log(this.fileToLoad);
+
+  //       this.partenaireForm.controls['selectedChoix2'].setValue(this.fileToLoad.name);
+
+  //       this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
+
+  //       this.service.uploadDataFile(this.fileToLoad).subscribe
+  //       ( (res: any) => {  
+
+  //             console.log ('file_uploadDataFile: ', res.data);
+  //         }  
+  //       )    
+
+  // } 
+
+
+
+  onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad2 = fileData.target.files;   
         
     console.log (' onFileSelect: ');
-    console.log(this.fileToLoad);
 
-    this.partenaireForm.controls['selectedChoix2'].setValue(this.fileToLoad.name);
 
-    this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
+    console.log('this.fileToLoad2:', this.fileToLoad2  );
 
-    this.service.uploadDataFile(this.fileToLoad).subscribe
-    ( (res: any) => {  
+    if (this.fileToLoad2) {
+      for (let i = 0; i < this.fileToLoad2.length; i++) {
+        const file = this.fileToLoad2[i];
+        console.log('Nom du fichier:', file.name);
+        console.log('Taille du fichier:', file.size, 'octets');
+        console.log('Type MIME du fichier:', file.type);
+       
+      }
+    }
 
-          console.log ('file_uploadDataFile: ', res.data);
-      }  
-    )    
-
-  } 
+} 
 
 
 //   onVisualiser() {
@@ -565,18 +658,107 @@ effacer() {
 
       this.partenaireForm.controls['selectedChoix'].setValue('');
       this.partenaireForm.controls['selectedChoix2'].setValue('');
-      this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
+      // this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
+
+      this.partenaireForm.controls['selectedType'].setValue('');
+
+
       
-      this.service.updatePartenaireInfomation2(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
+      
+      this.service.deletePartenaireInfomation2(this.selectedSocieteId).subscribe(() => { 
+
+                console.log ('this.selectedSocieteIdEffacer: ', this.selectedSocieteId );
+
+
+              this.onAnnuler();                
+
+              let idInd = 0;
+
+              this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+                this.indicateursPjBackendData = res.data;
+                console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+                console.log('res.data: ',  res.data);
+              })
+
+            this.indicateursIdPj =  null;
+
+            alert( "Toutes les pièces jointes ont été effacées");
+     
+
+
+
+
       }) 
 
-      
-      this.service.uploadDataFile(this.fileToLoad).subscribe
-      ( (res: any) => {  
 
-            console.log ('file_uploadDataFile: ', res.data);
-        }  
-      )   
+
+      
+      // this.service.uploadDataFile(this.fileToLoad).subscribe
+      // ( (res: any) => {  
+
+      //       console.log ('file_uploadDataFile: ', res.data);
+      //   }  
+      // )   
+}
+
+// onAfficher
+
+onAfficher() {  
+                              
+  console.log ('this.selectedSocieteId: ', this.selectedSocieteId); 
+
+  this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+      this.indicateursPjBackendData = res.data;
+      console.log ('this.selectedSocieteId_onAfficher: ', this.selectedSocieteId); 
+      console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+      console.log('res.data: ',  res.data);
+    })    
+
+   alert( "Utilisez la liste déroulante pour les afficher ");
+}
+
+
+getSelectedIndicateursPj(event:any){
+
+  this.partenaireForm.controls['selectedIndicateursPj'].setValue(event.target.value);
+   console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
+
+ //  this.indicateursNomPj =  this.partenaireForm.controls['selectedPartenairePj'].value; 
+
+   this.indicateursNomPj =  event.target.value; 
+
+   this.VerifNul(this.indicateursNomPj);
+   this.indicateursNomPj  = this.Chaine_U;
+   this.Apostrophe(this.indicateursNomPj);
+   this.indicateursNomPj  = this.Chaine_T;
+
+
+
+   console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
+
+  this.service.getRecherchIndicateursIdPj( this.indicateursNomPj,  this.selectedSocieteId).subscribe((res: any) => {
+               this.indicateursPjBackendData2 = res.data;
+
+                console.log ('this.IndicateursPjBackendData2: ', this.indicateursPjBackendData2);
+               
+                this.indicateursIdPj =  res.data[0].id;
+               
+                console.log ('this.indicateursIdPj: ', this.indicateursIdPj);
+       })
+ 
+ }
+
+ 
+ onAnnuler() {  
+          
+  // this.commentaireForm.reset();
+
+    this.partenaireForm.controls['selectedChoix'].setValue("");      
+    this.partenaireForm.controls['selectedChoix2'].setValue("");
+    this.partenaireForm.controls['selectedIndicateursPj'].setValue("");      
+
+
+
 }
 
 

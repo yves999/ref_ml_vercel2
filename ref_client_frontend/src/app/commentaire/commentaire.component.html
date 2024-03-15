@@ -146,7 +146,7 @@
                     </td>  -->
                     <td  ><input style="color:'0000FF'" type="file"  id="{{fileLabel}}" name="file" formControlName="selectedChoix" multiple
                         (change)="onFileSelect($event)" >
-                   </td> 
+                    </td> 
                     <td>    
                          
                           <select formControlName="selectedCommentairePj"  id="selectedCommentairePj" (change)="getSelectedCommentairePj($event) ">
@@ -154,7 +154,7 @@
                                   <option  selected disabled value="" >Faites votre sélection</option>        
                                   <option *ngFor="let nomCommentairePj of commentairePjBackendData"
                                      [value]="nomCommentairePj.nomPieceJointe">{{nomCommentairePj.nomPieceJointe}}</option> 
-                               </select>                                
+                          </select>                                
    
                           &nbsp;&nbsp;&nbsp;&nbsp; <a href="//{{host}}/backend/commentaire3/getInformationCommentaire2/{{commentaireIdPj}}" target="_blank"><b>Visualiser la pièce jointe...</b></a>
                           &nbsp;&nbsp; <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>
