@@ -857,10 +857,8 @@ export class DeclarerContratsComponent implements OnInit {
 
                       this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  supprimée."
 
-                      this.onAnnuler();                   
-                     
-                      
-
+                      this.onAnnuler();                  
+                  
                       
                 })
             }
