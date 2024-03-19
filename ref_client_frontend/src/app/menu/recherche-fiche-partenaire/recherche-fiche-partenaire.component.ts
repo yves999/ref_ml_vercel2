@@ -185,11 +185,9 @@ export class RechercheFichePartenaireComponent implements OnInit {
                   /*Save Excel File*/
 
                 workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
-                const blob = new Blob([data], { type: EXCEL_TYPE });
-                saveAs(blob, excelFileName + EXCEL_EXTENSION);
-
-               
-             });
+                      const blob = new Blob([data], { type: EXCEL_TYPE });
+                      saveAs(blob, excelFileName + EXCEL_EXTENSION);               
+               });
 
           })
               
