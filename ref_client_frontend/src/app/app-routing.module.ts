@@ -21,6 +21,8 @@ import { ManuelComponent } from './menu/manuel/manuel.component';
 import { CommentaireComponent } from './commentaire/commentaire.component';
 import { Commentaire2Component } from './commentaire2/commentaire2.component';
 import { Commentaire3Component } from './commentaire3/commentaire3.component';
+import { ExportdonneesComponent} from './menu/exportdonnees/exportdonnees.component';
+
 
 
 
@@ -45,7 +47,9 @@ const routes: Routes = [
   { path: 'manuel', component:  ManuelComponent },
   { path: 'commentaire', component:  CommentaireComponent },
   { path: 'commentaire2', component:  Commentaire2Component },
-  { path: 'commentaire3', component:  Commentaire3Component }
+  { path: 'commentaire3', component:  Commentaire3Component },
+  { path: 'exportdonnees', component:  ExportdonneesComponent }
+
 ];
 
 @NgModule({
