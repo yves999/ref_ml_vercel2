@@ -93,10 +93,12 @@ import { ExportdonneescontratComponent } from './menu/exportdonnees/exportdonnee
     Commentaire2Component,
     Commentaire3Component,
     ExportdonneesComponent,
-    ExportdonneescontratComponent,
+    ExportdonneescontratComponent
    
     
   ],
+
+
   imports: [
     AppRoutingModule,
     BrowserModule,
