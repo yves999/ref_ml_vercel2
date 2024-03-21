@@ -55,6 +55,7 @@ import { CommentaireComponent } from './commentaire/commentaire.component';
 import { Commentaire2Component } from './commentaire2/commentaire2.component';
 import { Commentaire3Component } from './commentaire3/commentaire3.component';
 import { ExportdonneesComponent } from './menu/exportdonnees/exportdonnees.component';
+import { ExportdonneescontratComponent } from './menu/exportdonnees/exportdonneescontrat/exportdonneescontrat.component';
 
 @NgModule({
   declarations: [
@@ -92,6 +93,7 @@ import { ExportdonneesComponent } from './menu/exportdonnees/exportdonnees.compo
     Commentaire2Component,
     Commentaire3Component,
     ExportdonneesComponent,
+    ExportdonneescontratComponent,
    
     
   ],

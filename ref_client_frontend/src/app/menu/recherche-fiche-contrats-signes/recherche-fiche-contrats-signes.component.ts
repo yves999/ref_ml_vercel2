@@ -11,6 +11,8 @@ import  { saveAs } from 'file-saver'
   templateUrl: './recherche-fiche-contrats-signes.component.html',
   styleUrls: ['./recherche-fiche-contrats-signes.component.scss']
 })
+
+
 export class RechercheFicheContratsSignesComponent implements OnInit {
 
   successmsg: string = "";
@@ -136,6 +138,7 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
 
 
         this.service.getRecherche(typeEngagement_T,conclu_T,echeance_T,famille_T).subscribe((res: any) => {
+          
             this.rechercheBackendData = res.data;
             console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
             console.log ('res.data: ', res.data);
