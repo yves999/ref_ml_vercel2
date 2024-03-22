@@ -23,6 +23,9 @@ import { Commentaire2Component } from './commentaire2/commentaire2.component';
 import { Commentaire3Component } from './commentaire3/commentaire3.component';
 import { ExportdonneesComponent} from './menu/exportdonnees/exportdonnees.component';
 import { ExportdonneescontratComponent} from './menu/exportdonnees/exportdonneescontrat/exportdonneescontrat.component';
+import { ExportdonneesindicateurComponent} from './menu/exportdonnees/exportdonneesindicateur/exportdonneesindicateur.component';
+
+
 
 
 
@@ -50,7 +53,8 @@ const routes: Routes = [
   { path: 'commentaire2', component:  Commentaire2Component },
   { path: 'commentaire3', component:  Commentaire3Component },
   { path: 'exportdonnees', component:  ExportdonneesComponent },
-  { path: 'exportdonneescontrat', component:  ExportdonneescontratComponent }
+  { path: 'exportdonneescontrat', component:  ExportdonneescontratComponent },
+  { path: 'exportdonneesindicateur', component:  ExportdonneesindicateurComponent }
 
 ];
 

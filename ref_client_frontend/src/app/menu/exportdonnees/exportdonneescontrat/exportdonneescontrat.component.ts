@@ -58,7 +58,7 @@ export class ExportdonneescontratComponent implements OnInit {
             const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
             const EXCEL_EXTENSION = '.xlsx';
 
-            let excelFileName: string = "FichierContratSigne";
+            let excelFileName: string = "fichierContratSigne";
 
             usagers.getColumn("A").width = 30;
             usagers.getColumn("B").width = 30;
