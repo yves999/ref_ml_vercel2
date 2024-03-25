@@ -664,31 +664,28 @@ effacer() {
 
 
       
-      
-      this.service.deletePartenaireInfomation2(this.selectedSocieteId).subscribe(() => { 
+      if (confirm("Confirmez-vous l'effacement ?")) {
+          this.service.deletePartenaireInfomation2(this.selectedSocieteId).subscribe(() => { 
 
-                console.log ('this.selectedSocieteIdEffacer: ', this.selectedSocieteId );
-
-
-              this.onAnnuler();                
-
-              let idInd = 0;
-
-              this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
-                this.indicateursPjBackendData = res.data;
-                console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-                console.log('res.data: ',  res.data);
-              })
-
-            this.indicateursIdPj =  null;
-
-            alert( "Toutes les pièces jointes ont été effacées");
-     
+                    console.log ('this.selectedSocieteIdEffacer: ', this.selectedSocieteId );
 
 
+                  this.onAnnuler();                
 
+                  let idInd = 0;
 
-      }) 
+                  this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+                    this.indicateursPjBackendData = res.data;
+                    console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+                    console.log('res.data: ',  res.data);
+                  })
+
+                this.indicateursIdPj =  null;
+
+                alert( "Toutes les pièces jointes ont été effacées"); 
+
+          }) 
+        }   
 
 
 

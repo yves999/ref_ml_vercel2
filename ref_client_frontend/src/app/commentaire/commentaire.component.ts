@@ -501,24 +501,25 @@ export class CommentaireComponent implements OnInit {
 
 
     effacer() {
-      this.service.deleteCommentairePj(this.idCommentaire).subscribe((res: any) => {  
+      if (confirm("Confirmez-vous l'effacement ?")) {
+          this.service.deleteCommentairePj(this.idCommentaire).subscribe((res: any) => {  
 
-                this.onAnnuler();                
+                    this.onAnnuler();                
 
-                let idCom = 0;
+                    let idCom = 0;
 
-                this.service.allFieldsCommentairePj(idCom).subscribe((res:  any) => {
-                  this.commentairePjBackendData = res.data;
-                  console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
-                  console.log('res.data: ',  res.data);
-               })
+                    this.service.allFieldsCommentairePj(idCom).subscribe((res:  any) => {
+                      this.commentairePjBackendData = res.data;
+                      console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
+                      console.log('res.data: ',  res.data);
+                  })
 
-               this.commentaireIdPj =  null;
+                  this.commentaireIdPj =  null;
 
-               alert( "Toutes les pièces jointes ont été effacées");
-             
+                  alert( "Toutes les pièces jointes ont été effacées");             
 
-      });
+          });
+      }     
    }
 
 
