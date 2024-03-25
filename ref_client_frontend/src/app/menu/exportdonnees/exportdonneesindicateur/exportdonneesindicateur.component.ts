@@ -1,25 +1,6 @@
 
 
 
-
-// import { Component, OnInit } from '@angular/core';
-
-// @Component({
-//   selector: 'app-exportdonneesindicateur',
-//   templateUrl: './exportdonneesindicateur.component.html',
-//   styleUrls: ['./exportdonneesindicateur.component.scss']
-// })
-// export class ExportdonneesindicateurComponent implements OnInit {
-
-//   constructor() { }
-
-//   ngOnInit(): void {
-//   }
-
-// }
-
-
-
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ExportdonneesindicateurApiService } from './exportdonneesindicateur-api.service';
@@ -28,7 +9,7 @@ import  { saveAs } from 'file-saver'
 
 
 @Component({
-  selector: 'app-exportdonneescontrat',
+  selector: 'app-exportdonneesindicateur',
   templateUrl: './exportdonneesindicateur.component.html',
   styleUrls: ['./exportdonneesindicateur.component.scss']
 })

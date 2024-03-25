@@ -1,0 +1,109 @@
+<!-- <p>exportdonneescontactspartenaires works!</p> -->
+
+
+<div class="container">
+
+    <div>
+        <img align = "right"  id="image" src="assets/image.png" >   
+        <a routerLink="/menu" id="pole-emploi-link">
+          <img  id="pole-emploi-img" src="assets/image13.jpg" >
+        </a> 
+    </div>  
+
+
+     <div class=text-center> 
+            <table align = "center" border = 0 width= '1480'>
+                 <tr>
+                     <td width= '140' >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                     <td width= '80' align = "right" > <img  id="image8" src="assets/image8.png" >&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                     <td  width='600' align = "left"> <h1>Exportation des données de la Table 'contactsPartenaires' en fichier 'Excel'</h1></td>                                     
+                 </tr>
+             </table>
+             <hr   width="810px"   >
+             <br>
+             <br>
+             <br>
+      </div>
+
+      
+      <br>
+      <br>
+
+      <div class=text-center> 
+
+          <img align = "center" id="image4" src="assets/image4.png">                        
+                      
+          &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;
+
+         <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+   
+          &nbsp;
+     
+          
+         <!-- <button routerLink="/menu" class="bouton" >Retour</button> -->
+
+         <button routerLink="/exportdonnees" class="bouton" >Retour</button>
+   
+      </div>
+
+     <br>
+     <br>     
+
+     <TABLE BORDER=1 align="center">  
+ 
+        <TR>                 
+          
+            <TH>id                             </TH>
+            <TH>indicateurId                   </TH>
+            <TH>nom                            </TH>
+            <TH>prenom                         </TH>
+            <TH>fonction                       </TH>
+            <TH>direction                      </TH>
+            <TH>email                          </TH>              
+            <TH>telephoneMobile                </TH>
+            <TH>telephoneFixe                  </TH>
+            <TH>probleme                       </TH>
+            <TH>envoiCommunication             </TH>
+                                   
+                           
+        </TR>          
+
+
+        <tr *ngFor="let us of this.rechercheBackendData">     
+          
+                 <td>{{us.id  }}</td>
+                 <td>{{us.indicateurId  }}</td>
+                 <td>{{us.nom}}</td>
+                 <td>{{us.prenom}}</td>
+                 <td>{{us.fonction}}</td>
+                 <td>{{us.direction}}</td>
+                 <td>{{us.email}}</td>
+                 <td>{{us.telephoneMobile}}</td>
+                 <td>{{us.telephoneFixe}}</td>
+                 <td>{{us.probleme}}</td>
+                 <td>{{us.envoiCommunication}}</td>
+             
+                                                               
+        </tr>  
+
+  </TABLE>
+
+
+
+
+
+
+ </div>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <p>exportdonneesindicateur works!</p> -->
