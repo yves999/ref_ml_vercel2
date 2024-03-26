@@ -25,7 +25,10 @@ import { ExportdonneesComponent} from './menu/exportdonnees/exportdonnees.compon
 import { ExportdonneescontratComponent} from './menu/exportdonnees/exportdonneescontrat/exportdonneescontrat.component';
 import { ExportdonneesindicateurComponent} from './menu/exportdonnees/exportdonneesindicateur/exportdonneesindicateur.component';
 import { ExportdonneescontactspartenairesComponent } from './menu/exportdonnees/exportdonneescontactspartenaires/exportdonneescontactspartenaires.component';
-
+import { ExportdonneescontactsdsidgComponent } from './menu/exportdonnees/exportdonneescontactsdsidg/exportdonneescontactsdsidg.component';
+import { ExportdonneessuiviComponent } from './menu/exportdonnees/exportdonneessuivi/exportdonneessuivi.component';
+import { ExportdonneessuiviactionsComponent } from './menu/exportdonnees/exportdonneessuiviactions/exportdonneessuiviactions.component';
+import { ExportdonneessyntheseservicesComponent } from './menu/exportdonnees/exportdonneessyntheseservices/exportdonneessyntheseservices.component';
 
 
 
@@ -56,7 +59,12 @@ const routes: Routes = [
   { path: 'exportdonnees', component:  ExportdonneesComponent },
   { path: 'exportdonneescontrat', component:  ExportdonneescontratComponent },
   { path: 'exportdonneesindicateur', component:  ExportdonneesindicateurComponent },
-  { path: 'exportdonneescontactspartenaires', component:  ExportdonneescontactspartenairesComponent }
+  { path: 'exportdonneescontactspartenaires', component:  ExportdonneescontactspartenairesComponent },
+  { path: 'exportdonneescontactsdsidg', component:  ExportdonneescontactsdsidgComponent },
+  { path: 'exportdonneessuivi', component:  ExportdonneessuiviComponent },
+  { path: 'exportdonneessuiviactions', component:  ExportdonneessuiviactionsComponent },
+  { path: 'exportdonneessyntheseservices', component:  ExportdonneessyntheseservicesComponent }
+
 
 ];
 

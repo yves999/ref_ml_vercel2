@@ -32,6 +32,10 @@ import { commentaire3Routes } from './routes/commentaire3.routes';
 import { exportDonneesContratRoutes } from './routes/exportDonneesContrat.routes';
 import { exportDonneesIndicateurRoutes } from './routes/exportDonneesIndicateur.routes';
 import { exportDonneesContactsPartenairesRoutes } from './routes/exportDonneesContactsPartenaires.routes';
+import { exportDonneesContactsDsiDgRoutes } from './routes/exportDonneesContactsDsiDg.routes';
+import { exportDonneesSuiviRoutes } from './routes/exportDonneesSuivi.routes';
+import { exportDonneesSuiviActionsRoutes } from './routes/exportDonneesSuiviActions.routes';
+import { exportDonneesSyntheseServicesRoutes } from './routes/exportDonneesSyntheseServices.routes';
 
 
 
@@ -80,6 +84,10 @@ app.use('/backend/menu', menuRoutes );
 app.use('/backend/exportDonneesContrat', exportDonneesContratRoutes );
 app.use('/backend/exportDonneesIndicateur', exportDonneesIndicateurRoutes );
 app.use('/backend/exportDonneesContactsPartenaires', exportDonneesContactsPartenairesRoutes);
+app.use('/backend/exportDonneesContactsDsiDg', exportDonneesContactsDsiDgRoutes);
+app.use('/backend/exportDonneesSuivi', exportDonneesSuiviRoutes);
+app.use('/backend/exportDonneesSuiviActions', exportDonneesSuiviActionsRoutes);
+app.use('/backend/exportDonneesSyntheseServices', exportDonneesSyntheseServicesRoutes);
 
 
 app.listen(BACKEND_PORT, () => {

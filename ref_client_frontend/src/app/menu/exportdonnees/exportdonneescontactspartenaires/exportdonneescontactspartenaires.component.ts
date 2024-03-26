@@ -1,22 +1,3 @@
-// import { Component, OnInit } from '@angular/core';
-
-// @Component({
-//   selector: 'app-exportdonneescontactspartenaires',
-//   templateUrl: './exportdonneescontactspartenaires.component.html',
-//   styleUrls: ['./exportdonneescontactspartenaires.component.scss']
-// })
-// export class ExportdonneescontactspartenairesComponent implements OnInit {
-
-//   constructor() { }
-
-//   ngOnInit(): void {
-//   }
-
-// }
-
-
-
-
 
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';

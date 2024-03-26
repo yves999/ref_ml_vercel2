@@ -1,0 +1,193 @@
+// import { Component, OnInit } from '@angular/core';
+
+// @Component({
+//   selector: 'app-exportdonneescontactsdsidg',
+//   templateUrl: './exportdonneescontactsdsidg.component.html',
+//   styleUrls: ['./exportdonneescontactsdsidg.component.scss']
+// })
+// export class ExportdonneescontactsdsidgComponent implements OnInit {
+
+//   constructor() { }
+
+//   ngOnInit(): void {
+//   }
+
+// }
+
+
+
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { ExportdonneescontactsdsidgApiService } from './exportdonneescontactsdsidg-api.service';
+import * as Excel from 'exceljs'
+import  { saveAs } from 'file-saver'
+
+
+@Component({
+  selector: 'app-exportdonneescontactsdsidg',
+  templateUrl: './exportdonneescontactsdsidg.component.html',
+  styleUrls: ['./exportdonneescontactsdsidg.component.scss']
+})
+
+
+export class ExportdonneescontactsdsidgComponent implements OnInit {
+
+
+
+  rechercheFicheContactsDsiDgBackendData: any[] =[];
+  rechercheFicheContactsDsiDgBackendData2: any[] =[];
+  rechercheFicheContactsDsiDgBackendData3: any[] =[];
+  rechercheFicheContactsDsiDgBackendData4: any[] =[];
+  rechercheFicheContactsDsiDgBackendData5: any[] =[];
+
+  rechercheBackendData: any[] =[];  
+  rechercheBackendData2: any[] =[];
+
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
+
+  T: string = "";
+  T2: string = " ";
+
+  I: number = 0;
+  J: number = 0; 
+
+  constructor(private service: ExportdonneescontactsdsidgApiService) { }
+
+  ngOnInit(): void {  }
+
+  onExcel():void {
+        this.service.getRecherche().subscribe((res: any) => {
+
+            this.rechercheBackendData = res.data;
+            console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+            console.log ('res.data: ', res.data);        
+            
+            
+            // Création du workbook Excel
+
+            const workbook = new Excel.Workbook();
+
+            //  const worksheet = workbook.addWorksheet(sheetName);
+
+            const usagers  = workbook.addWorksheet('Usagers');
+            const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+            const EXCEL_EXTENSION = '.xlsx';
+
+            let excelFileName: string = "fichierContactsDsiDg";
+
+
+            usagers.getColumn("A").width = 30;
+            usagers.getColumn("B").width = 30;
+            usagers.getColumn("C").width = 60;
+            usagers.getColumn("D").width = 60;
+            usagers.getColumn("E").width = 100;
+            usagers.getColumn("F").width = 100;
+            usagers.getColumn("G").width = 100;
+            usagers.getColumn("H").width = 100;
+            usagers.getColumn("I").width = 100;
+            usagers.getColumn("J").width = 100;
+            usagers.getColumn("K").width = 30;
+           
+
+      
+
+
+            usagers.getCell('A1').value = "id";
+            usagers.getCell('B1').value = "indicateurId";
+            usagers.getCell('C1').value = "nom";
+            usagers.getCell('D1').value = "prenom";
+            usagers.getCell('E1').value = "fonction";
+            usagers.getCell('F1').value = "direction";
+            usagers.getCell('G1').value = "email";
+            usagers.getCell('H1').value = "telephoneMobile";
+            usagers.getCell('I1').value = "telephoneFixe";
+            usagers.getCell('J1').value = "probleme";
+            usagers.getCell('K1').value = "abonnement";    
+        
+
+
+            usagers.getCell('A1').font = {bold:true};
+            usagers.getCell('B1').font = {bold:true};
+            usagers.getCell('C1').font = {bold:true};
+            usagers.getCell('D1').font = {bold:true};
+            usagers.getCell('E1').font = {bold:true};
+            usagers.getCell('F1').font = {bold:true};
+            usagers.getCell('G1').font = {bold:true};
+            usagers.getCell('H1').font = {bold:true};
+            usagers.getCell('I1').font = {bold:true};
+            usagers.getCell('J1').font = {bold:true};
+            usagers.getCell('K1').font = {bold:true};
+          
+            let ligne = 2;
+
+            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+
+        
+            this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+                              
+                  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+      
+                  usagers.getCell(ligne,1).value = rechercheBackendData.id;
+                  usagers.getCell(ligne,2).value = rechercheBackendData.indicateurId;
+                  usagers.getCell(ligne,3).value = rechercheBackendData.nom;
+                  usagers.getCell(ligne,4).value = rechercheBackendData.prenom;
+                  usagers.getCell(ligne,5).value = rechercheBackendData.fonction;
+                  usagers.getCell(ligne,6).value = rechercheBackendData.direction;                  
+                  usagers.getCell(ligne,7).value = rechercheBackendData.email;
+                  usagers.getCell(ligne,8).value = rechercheBackendData.telephoneMobile;
+                  usagers.getCell(ligne,9).value = rechercheBackendData.telephoneFixe;
+                  usagers.getCell(ligne,10).value = rechercheBackendData.probleme;
+                  usagers.getCell(ligne,11).value = rechercheBackendData.abonnement;
+                             
+   
+                                  
+                  usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};   
+                  usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  
+                  ligne ++;
+                  
+ 
+            });
+            
+                       /*Save Excel File*/
+                      workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+                        const blob = new Blob([data], { type: EXCEL_TYPE });
+                        saveAs(blob, excelFileName + EXCEL_EXTENSION);
+                     });    
+
+        })
+   }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
