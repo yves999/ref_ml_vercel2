@@ -3,7 +3,7 @@
 // @Injectable({
 //   providedIn: 'root'
 // })
-// export class OperationsexcelApiService {
+// export class operationexcelApiService {
 
 //   constructor() { }
 // }
@@ -22,7 +22,7 @@ import { environment } from 'src/environments/environment';
 })
 
 
-export class OperationsexcelApiService {
+export class operationexcelApiService {
 
   service: any;
   baseURL: string;

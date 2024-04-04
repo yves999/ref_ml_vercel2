@@ -3,24 +3,9 @@ import { Component, OnInit } from '@angular/core';
 import * as XLSX from 'xlsx';
 import * as fs from 'fs';
 import { exit } from 'process';
-import { OperationsexcelApiService } from './operationexcel-api.service';
+import { operationexcelApiService } from './operationexcel-api.service';
 import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
-
-
-// const fs= require('fs')
-
-// interface Item {
-//   id: number;
-//   name: string;
-//   // Autres champs communs
-// }
-
-// let array1: Item[] = [
-//   { id: 1, name: 'Item 1' },
-//   { id: 2, name: 'Item 2' },
-//   { id: 3, name: 'Item 3' }
-// ];
 
 
 
@@ -33,7 +18,6 @@ import  { saveAs } from 'file-saver'
 
 
 
-
 export class OperationexcelComponent implements OnInit {
 
   arrayData: any[] = [];
@@ -41,7 +25,6 @@ export class OperationexcelComponent implements OnInit {
   arrayData2: any[] = [];
 
   arrayMerge: any[] = [];
-
 
 
   excelData: any[][] = [];
@@ -59,7 +42,7 @@ export class OperationexcelComponent implements OnInit {
 
 
 
-     constructor(private service: OperationsexcelApiService) { }
+     constructor(private service: operationexcelApiService) { }
 
     ngOnInit(): void {
 
@@ -292,7 +275,7 @@ export class OperationexcelComponent implements OnInit {
                   this.service.createArrayMerge(this.arrayData2[i].ident,this.arrayData2[i].name).subscribe
                   ((res: any) => { })  
 
-                  
+
 
                 }
 
@@ -480,7 +463,7 @@ export class OperationexcelComponent implements OnInit {
 
 
 
-// export class OperationsexcelComponent implements OnInit {
+// export class operationexcelComponent implements OnInit {
 
 //   constructor() { }
 

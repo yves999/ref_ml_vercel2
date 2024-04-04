@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { OperationsexcelApiService } from './operationexcel-api.service';
+import { operationexcelApiService } from './operationexcel-api.service';
 
-describe('OperationsexcelApiService', () => {
-  let service: OperationsexcelApiService;
+describe('operationexcelApiService', () => {
+  let service: operationexcelApiService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(OperationsexcelApiService);
+    service = TestBed.inject(operationexcelApiService);
   });
 
   it('should be created', () => {

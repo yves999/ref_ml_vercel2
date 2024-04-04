@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { OperationexcelComponent } from './operationexcel.component';
 
-describe('OperationsexcelComponent', () => {
+describe('operationexcelComponent', () => {
   let component: OperationexcelComponent;
   let fixture: ComponentFixture<OperationexcelComponent>;
 
