@@ -292,6 +292,8 @@ export class OperationexcelComponent implements OnInit {
                   this.service.createArrayMerge(this.arrayData2[i].ident,this.arrayData2[i].name).subscribe
                   ((res: any) => { })  
 
+                  
+
                 }
 
             })

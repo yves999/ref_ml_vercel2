@@ -226,4 +226,27 @@ CREATE TABLE IF NOT EXISTS indicateurspj(
 );
 
 
+CREATE TABLE IF NOT EXISTS array(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ident int,
+    name VARCHAR(255)
+);
+
+
+
+CREATE TABLE IF NOT EXISTS array2(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ident int,
+    name VARCHAR(255)
+);
+
+
+CREATE TABLE IF NOT EXISTS arraymerge(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ident int,
+    name VARCHAR(255)
+);
+
+
+
 
