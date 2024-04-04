@@ -359,14 +359,14 @@ export class CommentaireComponent implements OnInit {
                               console.log('Type MIME du fichier:', file.type);
 
                               
-                                console.log ('createCommentairePj ');
+                                // console.log ('createCommentairePj ');
 
 
 
                                 this.service.createCommentairePj(file, this.idCommentaire).subscribe
                                 ((res: resultCommentaire) => {
 
-                                    console.log ('createCommentairePj2');
+                                    // console.log ('createCommentairePj2');
                                     this.onAnnuler();
                                 })
 
