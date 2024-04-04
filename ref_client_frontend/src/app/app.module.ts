@@ -62,6 +62,8 @@ import { ExportdonneescontactsdsidgComponent } from './menu/exportdonnees/export
 import { ExportdonneessuiviComponent } from './menu/exportdonnees/exportdonneessuivi/exportdonneessuivi.component';
 import { ExportdonneessuiviactionsComponent } from './menu/exportdonnees/exportdonneessuiviactions/exportdonneessuiviactions.component';
 import { ExportdonneessyntheseservicesComponent } from './menu/exportdonnees/exportdonneessyntheseservices/exportdonneessyntheseservices.component';
+import { OperationexcelComponent } from './menu/operationexcel/operationexcel.component';
+import { Operationexcel2Component } from './menu/operationexcel2/operationexcel2.component';
 
 @NgModule({
   declarations: [
@@ -105,7 +107,9 @@ import { ExportdonneessyntheseservicesComponent } from './menu/exportdonnees/exp
     ExportdonneescontactsdsidgComponent,
     ExportdonneessuiviComponent,
     ExportdonneessuiviactionsComponent,    
-    ExportdonneessyntheseservicesComponent
+    ExportdonneessyntheseservicesComponent,
+    OperationexcelComponent,
+    Operationexcel2Component
    
     
   ],

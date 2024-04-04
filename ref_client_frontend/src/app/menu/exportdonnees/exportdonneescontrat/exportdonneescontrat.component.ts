@@ -7,6 +7,8 @@ import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
 
 
+
+
 @Component({
   selector: 'app-exportdonneescontrat',
   templateUrl: './exportdonneescontrat.component.html',
@@ -114,13 +116,14 @@ export class ExportdonneescontratComponent implements OnInit {
                       workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
                         const blob = new Blob([data], { type: EXCEL_TYPE });
                         saveAs(blob, excelFileName + EXCEL_EXTENSION);
-                     });    
-
-
-
+                      });    
 
         })
    }
+
+ 
+
+
 }
 
 

@@ -29,7 +29,8 @@ import { ExportdonneescontactsdsidgComponent } from './menu/exportdonnees/export
 import { ExportdonneessuiviComponent } from './menu/exportdonnees/exportdonneessuivi/exportdonneessuivi.component';
 import { ExportdonneessuiviactionsComponent } from './menu/exportdonnees/exportdonneessuiviactions/exportdonneessuiviactions.component';
 import { ExportdonneessyntheseservicesComponent } from './menu/exportdonnees/exportdonneessyntheseservices/exportdonneessyntheseservices.component';
-
+import { OperationexcelComponent } from './menu/operationexcel/operationexcel.component';
+import { Operationexcel2Component } from './menu/operationexcel2/operationexcel2.component';
 
 
 
@@ -63,7 +64,10 @@ const routes: Routes = [
   { path: 'exportdonneescontactsdsidg', component:  ExportdonneescontactsdsidgComponent },
   { path: 'exportdonneessuivi', component:  ExportdonneessuiviComponent },
   { path: 'exportdonneessuiviactions', component:  ExportdonneessuiviactionsComponent },
-  { path: 'exportdonneessyntheseservices', component:  ExportdonneessyntheseservicesComponent }
+  { path: 'exportdonneessyntheseservices', component:  ExportdonneessyntheseservicesComponent },
+  { path: 'operationexcel', component:  OperationexcelComponent },
+  { path: 'operationexcel2', component:  Operationexcel2Component }
+  
 
 
 ];

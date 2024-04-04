@@ -5,6 +5,10 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ModificationMotPasseApiService } from './modification-mot-passe-api.service';
 
+import * as XLSX from 'xlsx';
+// import * as fs from 'fs';
+
+// const fs = require('fs');
 
 
 
@@ -21,6 +25,8 @@ export class ModificationMotPasseComponent implements OnInit {
   errormsg: string = "";
 
   identifiantEdit:  any;
+
+ 
 
   modificationMotPasseForm = new FormGroup({
     'selectedAncienMotPasse': new FormControl('', Validators.required),
@@ -115,5 +121,34 @@ export class ModificationMotPasseComponent implements OnInit {
     this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].setValue("");    
    
   }
+
+
+  onExcel():void {
+
+          // Définir le chemin du fichier Excel
+
+      // const filePath: string = 'C:\Mes Sites\Ref_client\Bases\Sites.xlsx';
+
+      // const fs = require('fs');
+
+
+      // console.log('onExcel');
+
+
+
+      // // Lire le contenu du fichier Excel
+      // const fileContent: Buffer = fs.readFileSync(filePath);
+
+      // // Convertir le contenu du fichier Excel en tableau de données
+      // const workbook: XLSX.WorkBook = XLSX.read(fileContent, { type: 'buffer' });
+      // const sheetName: string = workbook.SheetNames[0];
+      // const worksheet: XLSX.WorkSheet = workbook.Sheets[sheetName];
+      // const jsonData: any[] = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+      // // Afficher les données importées
+      // console.log(jsonData);
+
+
+        }  
 
 }

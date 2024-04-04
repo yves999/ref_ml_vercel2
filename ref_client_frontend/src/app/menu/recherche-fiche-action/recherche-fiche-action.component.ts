@@ -5,6 +5,11 @@ import { RechercheFicheSuiviApiService } from './recherche-fiche-action-api.serv
 import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
 
+import * as fs from 'fs';
+
+import * as XLSX from 'xlsx';
+
+
 
 // import { Component, OnInit } from '@angular/core';
 // import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -286,6 +291,9 @@ export class RechercheFicheActionComponent implements OnInit {
         }
              
 
+
+        
+
             Apostrophe(Chaine_T: any) {
                     
               this.T2 = " ";
@@ -309,6 +317,7 @@ export class RechercheFicheActionComponent implements OnInit {
               console.log (' J: ', this.Chaine_T);
           
             } 
+
 
                   
    }

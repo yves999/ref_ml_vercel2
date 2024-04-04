@@ -198,7 +198,19 @@
           
       &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/exportdonnees" id="Gestion"><b>Exportation des données</b></a>      
       
-    </p>     
+    </p>    
+    
+    <p align = "center" *ngIf="statutBackendData[0].statut === 2">
+          
+      &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/operationexcel" id="Gestion"><b>Opérations avec des fichiers 'excel'</b> </a>      
+      
+    </p>  
+    <p align = "center" *ngIf="statutBackendData[0].statut === 2" hidden>
+          
+      &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/operationexcel2" id="Gestion"><b>Opérations2 avec des fichiers 'excel'</b></a>      
+      
+    </p>  
+
 
 
     
