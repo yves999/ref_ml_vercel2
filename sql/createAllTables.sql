@@ -248,5 +248,42 @@ CREATE TABLE IF NOT EXISTS arraymerge(
 );
 
 
+CREATE TABLE IF NOT EXISTS sites(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codeSitePhysique VARCHAR(255),
+    codeUnite VARCHAR(255)
+);
+
+
+CREATE TABLE IF NOT EXISTS ep(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    groupementFiltre VARCHAR(255),
+    region VARCHAR(255),
+    agence VARCHAR(255),
+    nomenclature VARCHAR(255),
+    idAgence VARCHAR(255),
+    nDeSerie VARCHAR(255),
+    modelePlayer VARCHAR(255),
+    modeleEcran VARCHAR(255),
+    nDeSerie2 VARCHAR(255)
+);
+
+
+
+CREATE TABLE IF NOT EXISTS epR(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    groupementFiltre VARCHAR(255),
+    region VARCHAR(255),
+    agence VARCHAR(255),
+    nomenclature VARCHAR(255),
+    idAgence VARCHAR(255),
+    nDeSerie VARCHAR(255),
+    modelePlayer VARCHAR(255),
+    modeleEcran VARCHAR(255),
+    nDeSerie2 VARCHAR(255),   
+    codeSitePhysique VARCHAR(255)
+);
+
+
 
 

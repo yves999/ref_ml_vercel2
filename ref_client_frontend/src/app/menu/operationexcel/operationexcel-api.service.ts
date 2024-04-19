@@ -1,13 +1,3 @@
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class operationexcelApiService {
-
-//   constructor() { }
-// }
-
 
 
 import { Injectable } from '@angular/core';
@@ -62,7 +52,7 @@ export class operationexcelApiService {
     } 
 
 
-      // createArray
+      // createArray2
 
       createArray2(identArray: any, nameArray: any): Observable<any> {
 

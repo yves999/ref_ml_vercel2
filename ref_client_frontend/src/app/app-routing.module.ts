@@ -31,6 +31,8 @@ import { ExportdonneessuiviactionsComponent } from './menu/exportdonnees/exportd
 import { ExportdonneessyntheseservicesComponent } from './menu/exportdonnees/exportdonneessyntheseservices/exportdonneessyntheseservices.component';
 import { OperationexcelComponent } from './menu/operationexcel/operationexcel.component';
 import { Operationexcel2Component } from './menu/operationexcel2/operationexcel2.component';
+import { Operationexcel3Component } from './menu/operationexcel3/operationexcel3.component';
+import { Operationexcel4Component } from './menu/operationexcel4/operationexcel4.component';
 
 
 
@@ -66,7 +68,9 @@ const routes: Routes = [
   { path: 'exportdonneessuiviactions', component:  ExportdonneessuiviactionsComponent },
   { path: 'exportdonneessyntheseservices', component:  ExportdonneessyntheseservicesComponent },
   { path: 'operationexcel', component:  OperationexcelComponent },
-  { path: 'operationexcel2', component:  Operationexcel2Component }
+  { path: 'operationexcel2', component:  Operationexcel2Component },
+  { path: 'operationexcel3', component:  Operationexcel3Component },
+  { path: 'operationexcel4', component:  Operationexcel4Component }
   
 
 

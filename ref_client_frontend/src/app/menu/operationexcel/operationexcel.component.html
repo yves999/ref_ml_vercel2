@@ -1,5 +1,3 @@
-<!-- <p>operationexcel works!</p> -->
-
 <div class="container"> 
 
       <div>
@@ -47,7 +45,7 @@
           </tbody>
       </table>
         
-        <BR>
+      <br>
         
       <p align = "center" >
           <input type="file" id="selectedExcel2" (change)="importExcel2($event)">
@@ -89,8 +87,8 @@
             <button type="submit" class="bouton" (click)="onMerge()" >Fusion</button>
 
             &nbsp; 
-<!-- 
-            <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+
+            <!-- <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
             
             &nbsp; -->
         
@@ -113,9 +111,17 @@
         
         </TR>          
 
+        <tr *ngFor="let d of this.arMerge">     
+          
+  
+          <td>{{d.ident}}</td>
+          <td>{{d.name}}</td>
+                                                                  
+        </tr>
 
         <tr *ngFor="let us of this.arrayMerge">     
           
+                <!-- <td>{{us.id}}</td> -->
                 <td>{{us.ident}}</td>
                 <td>{{us.name}}</td>
                                                                         

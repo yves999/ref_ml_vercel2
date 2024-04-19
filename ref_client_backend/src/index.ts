@@ -37,6 +37,7 @@ import { exportDonneesSuiviRoutes } from './routes/exportDonneesSuivi.routes';
 import { exportDonneesSuiviActionsRoutes } from './routes/exportDonneesSuiviActions.routes';
 import { exportDonneesSyntheseServicesRoutes } from './routes/exportDonneesSyntheseServices.routes';
 import { operationExcelRoutes } from './routes/operationExcel.routes';
+import { operationExcel3Routes } from './routes/operationExcel3.routes';
 
 
 
@@ -91,6 +92,7 @@ app.use('/backend/exportDonneesSuivi', exportDonneesSuiviRoutes);
 app.use('/backend/exportDonneesSuiviActions', exportDonneesSuiviActionsRoutes);
 app.use('/backend/exportDonneesSyntheseServices', exportDonneesSyntheseServicesRoutes);
 app.use('/backend/operationExcel', operationExcelRoutes);
+app.use('/backend/operationExcel3', operationExcel3Routes);
 
 
 
