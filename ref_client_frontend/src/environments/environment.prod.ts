@@ -3,7 +3,7 @@ export const environment = {
   qualification: false,
   development: false,
   backendConfiguration: {
-    "HOST": "partenaires-habilitations.beta.pole-emploi.fr",
+    "HOST": "partenaires-habilitations.beta.francetravail.fr",
     "PORT": 80
 
   }
