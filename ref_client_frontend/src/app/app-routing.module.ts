@@ -38,7 +38,8 @@ import { Operationexcel4Component } from './menu/operationexcel4/operationexcel4
 
 
 const routes: Routes = [
-  { path: 'identification', component:  IdentificationComponent },
+  // { path: 'identification', component:  IdentificationComponent },
+  { path: 'identification', component:  MenuComponent },
   { path: 'declarer-contrats', component:  DeclarerContratsComponent },
   { path: 'gerer-activites', component:  GererActivitesComponent },
   { path: 'referentiel', component: ReferentielComponent },
