@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { LoginInfomation } from '@sharedModels/login.model';
 import { jwtDecode } from 'jwt-decode';
 import { LoginApiService } from './login-api.service';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +24,9 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private service: LoginApiService,
-    private router:Router
+    private router:Router,
+    private http: HttpClient
+
   )  {
     this.loginInformation = {
       identifiant: '',     
@@ -32,7 +35,16 @@ export class LoginComponent implements OnInit {
     this.errorMessage = '';
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void { 
+
+     
+    
+
+
+
+
+
+  }
 
     utilisateurForm = new FormGroup({
       'identifiant': new FormControl('', Validators.required)     
@@ -42,25 +54,45 @@ export class LoginComponent implements OnInit {
     
 
     onValider() {
+
+            this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr', { observe: 'response' }).subscribe((response: { headers: any; }) => {
+
+                  // Accédez aux en-têtes HTTP de la réponse
+
+                  const headers = response.headers;
+
+                  // Lisez le header X-Forwarded-Login
+
+                  const forwardedLogin = headers.get('X-Forwarded-Login');
+
+                  // Affichez le header dans la console ou effectuez d'autres traitements
+
+                  console.log('X-Forwarded-Login: ', forwardedLogin);
+
+            });
+
       
-      this.service.checkUtilisateurExistance(this.utilisateurForm.value)
-        .subscribe((utilisateurExists: Boolean) => {
-        if (utilisateurExists) {
+             this.service.checkUtilisateurExistance(this.utilisateurForm.value)
 
-          localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value);   
+                  .subscribe((utilisateurExists: Boolean) => {
+                  if (utilisateurExists) {
 
-          this.identifiantEdit = localStorage.getItem('identifiantEdit');
+                    localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value);   
+
+                    this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
 
-          console.log ('identifiantEdit: ', this.identifiantEdit);
-      
-          this.router.navigate(['/menu']);
-        } else {
-          this.errorMessage = `
-            Vous n'êtes pas habilité pour vous connecter sur l'application 'Ref_Client'
-          `;
-        }
-      });
+                    console.log ('identifiantEdit: ', this.identifiantEdit);
+                
+                    this.router.navigate(['/menu']);
+                  } else {
+                    this.errorMessage = `
+                      Vous n'êtes pas habilité pour vous connecter sur l'application 'Ref_Client'
+                    `;
+                  }
+
+            });
+
     }
 
 
