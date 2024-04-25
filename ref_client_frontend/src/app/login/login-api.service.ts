@@ -1,0 +1,68 @@
+
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+
+import { catchError, map, Observable, throwError } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { ApiResponse } from '@sharedModels/api.models';
+
+
+const httpOptions = { headers : new HttpHeaders({'Content-Type' : 'application/json' }) };
+
+@Injectable({
+  providedIn: 'root'
+})
+
+export class LoginApiService { 
+
+  service: any;
+  baseURL: string;
+
+  constructor(private http: HttpClient) {
+
+    let BACKEND_PORT = environment.backendConfiguration.PORT;
+    let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+  }
+
+  checkUtilisateurExistance(data:any): Observable<Boolean> {
+
+    // Initialize Params Object
+    let params = new HttpParams();
+
+    // Begin assigning parameters
+    params = params.append('identifiant', data.identifiant);
+    
+
+    return this.http.get<ApiResponse<Boolean>>(
+      `${ this.baseURL}/backend/login/utilisateurExists`,
+      { params: params }
+    )
+    .pipe(
+      map(response => response.data),
+      catchError((error) => {
+        console.error(error);
+        return throwError(() => error);
+      })
+    )
+  }
+
+}
+
+
+
+
+
+
+
+// import { Injectable } from '@angular/core';
+
+// @Injectable({
+//   providedIn: 'root'
+// })
+// export class LoginApiService {
+
+//   constructor() { }
+// }

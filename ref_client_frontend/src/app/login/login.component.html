@@ -1,0 +1,107 @@
+
+
+
+<div class="login-container">
+
+    <div> 
+
+      <br>
+       
+      <img align = "right"  id="image" src="assets/image.png" >
+      <h1 align="left"> Authentification </h1>
+     
+    
+    </div> 
+
+
+   
+
+    <br>
+
+    <div align="left" >
+      <a href ="mailto:pascal.durand@pole-emploi.fr&amp;cc=sandrine.fevrier-sayde@pole-emploi.fr;rachid.mir@pole-emploi.fr "> Ecrivez nous...</a>
+    </div>    
+    
+    <br>
+ 
+    <div
+      *ngIf="errorMessage"
+      class="alert alert-warning alert-dismissible fade show"
+      role="alert">
+      <strong>{{errorMessage}}</strong>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close">
+      </button>
+    </div> 
+
+    <form class="utilisateur-form" [formGroup]="utilisateurForm" (ngSubmit)="onValider()">
+      <img  id="pole-emploi-img" src="assets/image13.jpg" >   
+        
+
+      <h1>Référentiel 'Partenaires'</h1>
+
+      <hr   width="500px;"   >  
+           
+    
+      <img align = "left"  id="image2" src="assets/image2.png" >
+
+
+      <br>
+      <br>
+
+
+
+        <!-- <div class=text-center>   -->
+        <div >      
+             &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;
+            <!-- <img align = "center" id="image4" src="assets/image4.png">&nbsp; -->
+            <label><B>&nbsp; &nbsp; &nbsp; &nbsp; Login </B></label>           
+             &nbsp;
+
+             <!-- <pe-auth [type]="type" formControlName="identifiant" [mode]="mode" [defaultRoute]="defaultRoute" [errorRoute]="errorRoute" 
+             [onConnect]="onConnect"></pe-auth> -->
+
+             <input type="text" class="form-control" formControlName="identifiant" 
+                placeholder="Entrez votre identifiant" >
+
+
+                <!-- <div class="centre">
+                  <pe-auth [type]="type" [mode]="mode" [defaultRoute]="defaultRoute" [errorRoute]="errorRoute" 
+                      [onConnect]="onConnect"></pe-auth>
+                </div> -->
+
+
+
+        </div>
+
+
+        <br>
+        <br>
+      
+     
+      <div class="buttons">
+       
+        <button
+          type="submit"
+          class="bouton"
+          (click)="onValider()">
+           Connexion
+        </button>
+      </div>
+
+      <br>
+      <br>
+
+    </form>
+  </div>
+
+
+
+
+
+
+
+<!-- <p>login works!</p> -->

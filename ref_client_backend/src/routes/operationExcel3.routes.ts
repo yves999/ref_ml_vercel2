@@ -296,7 +296,4 @@ router.get('/getRecherche', (request: Request, response: Response) => {
 
 
 
-
-
-
 export { router as operationExcel3Routes };
