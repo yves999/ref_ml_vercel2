@@ -59,23 +59,54 @@ export class LoginComponent implements OnInit {
             //     { observe: 'response' }).subscribe((response: { headers: any; }) => {
 
                   
-            this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
-               { observe: 'response' }).subscribe((response: { headers: any; }) => {
+            // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
+            //    { observe: 'response' }).subscribe((response: { headers: any; }) => {
 
 
-                  // Accédez aux en-têtes HTTP de la réponse
+            //       // Accédez aux en-têtes HTTP de la réponse
 
-                  const headers = response.headers;
+            //       const headers = response.headers;
 
-                  // Lisez le header X-Forwarded-Login
+            //       // Lisez le header X-Forwarded-Login
 
-                  const forwardedLogin = headers.get('X-Forwarded-Login');
+            //       const forwardedLogin = headers.get('X-Forwarded-Login');
 
-                  // Affichez le header dans la console ou effectuez d'autres traitements
+            //       // Affichez le header dans la console ou effectuez d'autres traitements
 
-                  console.log('X-Forwarded-Login: ', forwardedLogin);
+            //       console.log('X-Forwarded-Login: ', forwardedLogin);
 
-            });
+            // });
+
+
+            this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr').subscribe(
+              (response) => {
+                // Accéder aux en-têtes de la réponse
+                const headers: HttpHeaders = response.headers;
+                
+                // Lire un en-tête spécifique
+                const contentType = headers.get('Content-Type');
+        
+                console.log('contentType: ', contentType);
+        
+        
+               // Lisez le header X-Forwarded-Login
+        
+                          const forwardedLogin = headers.get('X-Forwarded-Login');
+        
+               // Affichez le header dans la console ou effectuez d'autres traitements
+        
+                          console.log('X-Forwarded-Login: ', forwardedLogin);
+              },
+              (error) => {
+                console.error('Une erreur s\'est produite :', error);
+              }
+          );
+
+
+
+
+
+
 
       
              this.service.checkUtilisateurExistance(this.utilisateurForm.value)
