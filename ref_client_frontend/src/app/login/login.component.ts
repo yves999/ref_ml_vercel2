@@ -51,11 +51,17 @@ export class LoginComponent implements OnInit {
     });
 
 
-    
+   
 
     onValider() {
 
-            this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr', { observe: 'response' }).subscribe((response: { headers: any; }) => {
+            // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr',
+            //     { observe: 'response' }).subscribe((response: { headers: any; }) => {
+
+                  
+            this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
+               { observe: 'response' }).subscribe((response: { headers: any; }) => {
+
 
                   // Accédez aux en-têtes HTTP de la réponse
 
@@ -73,8 +79,8 @@ export class LoginComponent implements OnInit {
 
       
              this.service.checkUtilisateurExistance(this.utilisateurForm.value)
-
                   .subscribe((utilisateurExists: Boolean) => {
+
                   if (utilisateurExists) {
 
                     localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value);   
@@ -82,7 +88,7 @@ export class LoginComponent implements OnInit {
                     this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
 
-                    console.log ('identifiantEdit: ', this.identifiantEdit);
+                    console.log ('identifiantEdit2: ', this.identifiantEdit);
                 
                     this.router.navigate(['/menu']);
                   } else {
@@ -91,7 +97,7 @@ export class LoginComponent implements OnInit {
                     `;
                   }
 
-            });
+             });
 
     }
 
