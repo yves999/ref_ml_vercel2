@@ -38,7 +38,55 @@ export class LoginComponent implements OnInit {
   ngOnInit(): void { 
 
      
-    
+          this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
+             { observe: 'response' }).subscribe((response: { headers: any; }) => {           
+
+
+            // Accédez aux en-têtes HTTP de la réponse
+            // const headers = response.headers;
+
+            // Accéder aux en-têtes de la réponse
+            const headers: HttpHeaders = response.headers;
+
+            // Lire un en-tête spécifique
+            const contentType = headers.get('Content-Type');        
+            console.log('contentType: ', contentType);
+
+            // Lisez le header X-Forwarded-Login
+            const forwardedLogin = headers.get('X-Forwarded-Login');
+
+            // Affichez le header dans la console ou effectuez d'autres traitements
+
+            console.log('X-Forwarded-Login: ', forwardedLogin);
+
+      });
+
+
+      
+          //   this.http.get<any>('https://localhost:4200/identification').subscribe(
+          //     (response) => {
+          //       // Accéder aux en-têtes de la réponse
+          //       const headers: HttpHeaders = response.headers;
+                
+          //       // Lire un en-tête spécifique
+          //       const contentType = headers.get('Content-Type');
+        
+          //       console.log('contentType: ', contentType);
+        
+        
+          //      // Lisez le header X-Forwarded-Login
+        
+          //                 const forwardedLogin = headers.get('X-Forwarded-Login');
+        
+          //      // Affichez le header dans la console ou effectuez d'autres traitements
+        
+          //                 console.log('X-Forwarded-Login: ', forwardedLogin);
+          //     },
+          //     (error) => {
+          //       console.error('Une erreur s\'est produite :', error);
+          //     }
+          // );
+
 
 
 
@@ -55,12 +103,16 @@ export class LoginComponent implements OnInit {
 
     onValider() {
 
-            // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr',
-            //     { observe: 'response' }).subscribe((response: { headers: any; }) => {
 
-                  
+      
             // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
             //    { observe: 'response' }).subscribe((response: { headers: any; }) => {
+
+            // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr',
+            // { observe: 'response' }).subscribe((response: { headers: any; }) => {           
+
+            // this.http.get<any>('http://localhost:4200/identification',
+            //     { observe: 'response' }).subscribe((response: { headers: any; }) => {           
 
 
             //       // Accédez aux en-têtes HTTP de la réponse
@@ -78,29 +130,29 @@ export class LoginComponent implements OnInit {
             // });
 
 
-            this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr').subscribe(
-              (response) => {
-                // Accéder aux en-têtes de la réponse
-                const headers: HttpHeaders = response.headers;
+          //   this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr').subscribe(
+          //     (response) => {
+          //       // Accéder aux en-têtes de la réponse
+          //       const headers: HttpHeaders = response.headers;
                 
-                // Lire un en-tête spécifique
-                const contentType = headers.get('Content-Type');
+          //       // Lire un en-tête spécifique
+          //       const contentType = headers.get('Content-Type');
         
-                console.log('contentType: ', contentType);
+          //       console.log('contentType: ', contentType);
         
         
-               // Lisez le header X-Forwarded-Login
+          //      // Lisez le header X-Forwarded-Login
         
-                          const forwardedLogin = headers.get('X-Forwarded-Login');
+          //                 const forwardedLogin = headers.get('X-Forwarded-Login');
         
-               // Affichez le header dans la console ou effectuez d'autres traitements
+          //      // Affichez le header dans la console ou effectuez d'autres traitements
         
-                          console.log('X-Forwarded-Login: ', forwardedLogin);
-              },
-              (error) => {
-                console.error('Une erreur s\'est produite :', error);
-              }
-          );
+          //                 console.log('X-Forwarded-Login: ', forwardedLogin);
+          //     },
+          //     (error) => {
+          //       console.error('Une erreur s\'est produite :', error);
+          //     }
+          // );
 
 
 
