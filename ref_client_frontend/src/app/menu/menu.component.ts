@@ -17,11 +17,17 @@ export class MenuComponent implements OnInit {
 
   pdfSrc: string | undefined;
 
+   nom: string | undefined;
+
+  prenom : string | undefined;
+
   // statutBackendData: any;
 
 
  
  statutBackendData: any[] =[];
+
+ nomPrenomBackendData: any[] =[];
 
 
  editNbFichesCommNonTraitee :any;
@@ -53,6 +59,27 @@ export class MenuComponent implements OnInit {
             // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
 
           })
+
+           //getNomPrenom
+
+
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {
+            this.nomPrenomBackendData = res.data;
+
+            console.log ('res.data[0].nom: ', (res.data[0].nom));
+            this.nom = (res.data[0].nom);
+
+            console.log ('res.data[0].prenom: ', (res.data[0].prenom));
+            this.prenom = (res.data[0].prenom);          
+
+
+
+        })
+
+
+
+
+
 
           this.route.url.subscribe(url => {
                this.pdfSrc = '/assets/Manuel_Ref_Client_Web'  + '.pdf';
