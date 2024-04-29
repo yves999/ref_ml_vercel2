@@ -38,21 +38,45 @@ export class LoginComponent implements OnInit {
      
           console.log ("constructor");
 
+          const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
+
+
           this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
+          // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr',  
             { observe: 'response' }).subscribe((response: { headers: any; }) => {           
 
             // Accédez aux en-têtes HTTP de la réponse
             // const headers = response.headers;
 
             // Accéder aux en-têtes de la réponse
+
+
+            // const headers: HttpHeaders = response.headers;
+
+
             const headers: HttpHeaders = response.headers;
 
+
+            // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) }; 
+            
+            
+            // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/html' }) };  
+                      
+
+
+
             // Lire un en-tête spécifique
-            const contentType = headers.get('Content-Type');        
-            console.log('contentType: ', contentType);
+
+            // const contentType = headers.get('Content-Type');        
+            // console.log('contentType: ', contentType);
+
+            // const contentType: any | null = headers.get('Content-Type');        
+            // console.log('contentType: ', contentType);
+
 
             // Lisez le header X-Forwarded-Login
-            const forwardedLogin = headers.get('X-Forwarded-Login');
+            // const forwardedLogin = headers.get('X-Forwarded-Login');
+            const forwardedLogin: any | null = headers.get('X-Forwarded-Login');
 
             // Affichez le header dans la console ou effectuez d'autres traitements
 
@@ -62,10 +86,12 @@ export class LoginComponent implements OnInit {
 
          console.log ("constructor2");
 
+        // this.utilisateurForm.controls['identifiant'].setValue("e");
+
 
       //  this.utilisateurForm.controls['identifiant'].setValue("IPDU4060");
 
-      //  this.utilisateurForm.controls['identifiant'].setValue("z");
+    //   this.utilisateurForm.controls['identifiant'].setValue("z");
 
       //  const bouton = document.getElementById('onValiderSelect');
 
