@@ -120,22 +120,22 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void { 
 
-              const bouton = document.getElementById('onValiderSelect');
+              // const bouton = document.getElementById('onValiderSelect');
 
-              // Vérifiez si le bouton existe
-              if (bouton) {
-                  // Créez un événement de clic
-                  const clicEvent = new MouseEvent('click', {
-                      bubbles: true,
-                      cancelable: true,
-                      view: window
-                  });
+              // // Vérifiez si le bouton existe
+              // if (bouton) {
+              //     // Créez un événement de clic
+              //     const clicEvent = new MouseEvent('click', {
+              //         bubbles: true,
+              //         cancelable: true,
+              //         view: window
+              //     });
 
-                  // Déclenchez l'événement de clic sur le bouton
-                  bouton.dispatchEvent(clicEvent);
-              } else {
-                  console.error('Le bouton spécifié est introuvable.');
-              }
+              //     // Déclenchez l'événement de clic sur le bouton
+              //     bouton.dispatchEvent(clicEvent);
+              // } else {
+              //     console.error('Le bouton spécifié est introuvable.');
+              // }
 
 
               this.getDataFromURL();
@@ -257,6 +257,29 @@ export class LoginComponent implements OnInit {
                           console.log('X-Forwarded-Login: ', forwardedLogin);
 
                           this.utilisateurForm.controls['identifiant'].setValue(forwardedLogin);
+
+
+                          const bouton = document.getElementById('onValiderSelect');
+
+                          // Vérifiez si le bouton existe
+                          if (bouton) {
+                              // Créez un événement de clic
+                              const clicEvent = new MouseEvent('click', {
+                                  bubbles: true,
+                                  cancelable: true,
+                                  view: window
+                              });
+            
+                              // Déclenchez l'événement de clic sur le bouton
+                              bouton.dispatchEvent(clicEvent);
+                          } else {
+                              console.error('Le bouton spécifié est introuvable.');
+                          }
+
+
+
+
+
 
         // Si vous avez besoin d'accéder à des en-têtes spécifiques, vous pouvez les récupérer comme ceci :
         // const contentType = response.headers.get('Content-Type');
