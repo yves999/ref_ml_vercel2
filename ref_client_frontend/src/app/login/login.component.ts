@@ -41,52 +41,52 @@ export class LoginComponent implements OnInit {
           // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
 
 
-          this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
-          // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr',  
-            { observe: 'response' }).subscribe((response: { headers: any; }) => {           
+        //   this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
+        //   // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr',  
+        //     { observe: 'response' }).subscribe((response: { headers: any; }) => {           
 
 
-              console.log ("constructor2");
+        //       console.log ("constructor2");
 
 
-            // Accédez aux en-têtes HTTP de la réponse
-            // const headers = response.headers;
+        //     // Accédez aux en-têtes HTTP de la réponse
+        //     // const headers = response.headers;
 
-            // Accéder aux en-têtes de la réponse
-
-
-            // const headers: HttpHeaders = response.headers;
+        //     // Accéder aux en-têtes de la réponse
 
 
-            // const headers: HttpHeaders = response.headers;
+        //     // const headers: HttpHeaders = response.headers;
 
 
-            // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) }; 
+        //     // const headers: HttpHeaders = response.headers;
+
+
+        //     // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) }; 
             
             
-            // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/html' }) };  
+        //     // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/html' }) };  
                       
 
 
 
-            // Lire un en-tête spécifique
+        //     // Lire un en-tête spécifique
 
-            // const contentType = headers.get('Content-Type');        
-            // console.log('contentType: ', contentType);
+        //     // const contentType = headers.get('Content-Type');        
+        //     // console.log('contentType: ', contentType);
 
-            // const contentType: any | null = headers.get('Content-Type');        
-            // console.log('contentType: ', contentType);
+        //     // const contentType: any | null = headers.get('Content-Type');        
+        //     // console.log('contentType: ', contentType);
 
 
-            // Lisez le header X-Forwarded-Login
-            // const forwardedLogin = headers.get('X-Forwarded-Login');
-            // const forwardedLogin: any | null = headers.get('X-Forwarded-Login');
+        //     // Lisez le header X-Forwarded-Login
+        //     // const forwardedLogin = headers.get('X-Forwarded-Login');
+        //     // const forwardedLogin: any | null = headers.get('X-Forwarded-Login');
 
-            // Affichez le header dans la console ou effectuez d'autres traitements
+        //     // Affichez le header dans la console ou effectuez d'autres traitements
 
-            // console.log('X-Forwarded-Login: ', forwardedLogin);
+        //     // console.log('X-Forwarded-Login: ', forwardedLogin);
 
-         });
+        //  });
 
          console.log ("constructor3");
 
@@ -136,6 +136,13 @@ export class LoginComponent implements OnInit {
               } else {
                   console.error('Le bouton spécifié est introuvable.');
               }
+
+
+              this.getDataFromURL();
+
+
+
+
 
      
           // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
@@ -191,6 +198,21 @@ export class LoginComponent implements OnInit {
 
 
 
+  }
+
+
+
+  getDataFromURL() {
+    const url = 'https://partenaires-habilitations-qualif.beta.francetravail.fr/identification';
+    this.http.get(url, { responseType: 'text' }).subscribe(
+      (data) => {
+        console.log('Contenu HTML récupéré avec succès : ', data);
+        // Vous pouvez maintenant utiliser le contenu HTML comme bon vous semble
+      },
+      (error) => {
+        console.error('Une erreur s\'est produite : ', error);
+      }
+    );
   }
 
    
