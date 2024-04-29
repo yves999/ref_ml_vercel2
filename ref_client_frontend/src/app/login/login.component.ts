@@ -256,6 +256,8 @@ export class LoginComponent implements OnInit {
         
                           console.log('X-Forwarded-Login: ', forwardedLogin);
 
+                          this.utilisateurForm.controls['identifiant'].setValue(forwardedLogin);
+
         // Si vous avez besoin d'accéder à des en-têtes spécifiques, vous pouvez les récupérer comme ceci :
         // const contentType = response.headers.get('Content-Type');
       },
