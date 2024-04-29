@@ -14,33 +14,32 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 })
 
 export class LoginComponent implements OnInit {
+
+  utilisateurForm = new FormGroup({
+    'identifiant': new FormControl('', Validators.required)     
+  });
+
   
   
-   identifiantEdit:  any;  
+  identifiantEdit:  any;  
    
 
   loginInformation: LoginInfomation;
   errorMessage: string;
 
-  constructor(
-    private service: LoginApiService,
-    private router:Router,
-    private http: HttpClient
+  constructor(private service: LoginApiService,private router:Router,private http: HttpClient )  {
+    
+       this.loginInformation = {
+           identifiant: '',     
+       };
 
-  )  {
-    this.loginInformation = {
-      identifiant: '',     
-    };
-
-    this.errorMessage = '';
-  }
-
-  ngOnInit(): void { 
+       this.errorMessage = '';
 
      
-          this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
-             { observe: 'response' }).subscribe((response: { headers: any; }) => {           
 
+
+          this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
+            { observe: 'response' }).subscribe((response: { headers: any; }) => {           
 
             // Accédez aux en-têtes HTTP de la réponse
             // const headers = response.headers;
@@ -59,7 +58,75 @@ export class LoginComponent implements OnInit {
 
             console.log('X-Forwarded-Login: ', forwardedLogin);
 
-      });
+         });
+
+
+      //  this.utilisateurForm.controls['identifiant'].setValue("IPDU4060");
+
+      //  this.utilisateurForm.controls['identifiant'].setValue("z");
+
+      //  const bouton = document.getElementById('onValiderSelect');
+
+      //   // Vérifiez si le bouton existe
+      //   if (bouton) {
+      //       // Créez un événement de clic
+      //       const clicEvent = new MouseEvent('click', {
+      //           bubbles: true,
+      //           cancelable: true,
+      //           view: window
+      //       });
+
+      //       // Déclenchez l'événement de clic sur le bouton
+      //       bouton.dispatchEvent(clicEvent);
+      //   } else {
+      //       console.error('Le bouton spécifié est introuvable.');
+      //   }
+
+
+
+  }
+
+  ngOnInit(): void { 
+
+              const bouton = document.getElementById('onValiderSelect');
+
+              // Vérifiez si le bouton existe
+              if (bouton) {
+                  // Créez un événement de clic
+                  const clicEvent = new MouseEvent('click', {
+                      bubbles: true,
+                      cancelable: true,
+                      view: window
+                  });
+
+                  // Déclenchez l'événement de clic sur le bouton
+                  bouton.dispatchEvent(clicEvent);
+              } else {
+                  console.error('Le bouton spécifié est introuvable.');
+              }
+
+     
+          // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
+          //    { observe: 'response' }).subscribe((response: { headers: any; }) => {           
+
+          //       // Accédez aux en-têtes HTTP de la réponse
+          //       // const headers = response.headers;
+
+          //       // Accéder aux en-têtes de la réponse
+          //       const headers: HttpHeaders = response.headers;
+
+          //       // Lire un en-tête spécifique
+          //       const contentType = headers.get('Content-Type');        
+          //       console.log('contentType: ', contentType);
+
+          //       // Lisez le header X-Forwarded-Login
+          //       const forwardedLogin = headers.get('X-Forwarded-Login');
+
+          //       // Affichez le header dans la console ou effectuez d'autres traitements
+
+          //       console.log('X-Forwarded-Login: ', forwardedLogin);
+
+          //  });
 
 
       
@@ -94,10 +161,7 @@ export class LoginComponent implements OnInit {
 
   }
 
-    utilisateurForm = new FormGroup({
-      'identifiant': new FormControl('', Validators.required)     
-    });
-
+   
 
    
 
