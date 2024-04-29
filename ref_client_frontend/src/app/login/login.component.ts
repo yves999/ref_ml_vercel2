@@ -36,7 +36,7 @@ export class LoginComponent implements OnInit {
        this.errorMessage = '';
 
      
-
+          console.log ("constructor");
 
           this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
             { observe: 'response' }).subscribe((response: { headers: any; }) => {           
@@ -59,6 +59,8 @@ export class LoginComponent implements OnInit {
             console.log('X-Forwarded-Login: ', forwardedLogin);
 
          });
+
+         console.log ("constructor2");
 
 
       //  this.utilisateurForm.controls['identifiant'].setValue("IPDU4060");
