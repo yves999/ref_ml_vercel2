@@ -38,12 +38,16 @@ export class LoginComponent implements OnInit {
      
           console.log ("constructor");
 
-          const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
+          // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) };
 
 
           this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
           // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr',  
             { observe: 'response' }).subscribe((response: { headers: any; }) => {           
+
+
+              console.log ("constructor2");
+
 
             // Accédez aux en-têtes HTTP de la réponse
             // const headers = response.headers;
@@ -54,7 +58,7 @@ export class LoginComponent implements OnInit {
             // const headers: HttpHeaders = response.headers;
 
 
-            const headers: HttpHeaders = response.headers;
+            // const headers: HttpHeaders = response.headers;
 
 
             // const httpOptions = { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) }; 
@@ -76,15 +80,15 @@ export class LoginComponent implements OnInit {
 
             // Lisez le header X-Forwarded-Login
             // const forwardedLogin = headers.get('X-Forwarded-Login');
-            const forwardedLogin: any | null = headers.get('X-Forwarded-Login');
+            // const forwardedLogin: any | null = headers.get('X-Forwarded-Login');
 
             // Affichez le header dans la console ou effectuez d'autres traitements
 
-            console.log('X-Forwarded-Login: ', forwardedLogin);
+            // console.log('X-Forwarded-Login: ', forwardedLogin);
 
          });
 
-         console.log ("constructor2");
+         console.log ("constructor3");
 
         // this.utilisateurForm.controls['identifiant'].setValue("e");
 
