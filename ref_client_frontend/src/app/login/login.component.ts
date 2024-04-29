@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { LoginInfomation } from '@sharedModels/login.model';
 import { jwtDecode } from 'jwt-decode';
 import { LoginApiService } from './login-api.service';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders,HttpResponse  } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -140,6 +140,8 @@ export class LoginComponent implements OnInit {
 
               this.getDataFromURL();
 
+              this.getDataAndHeadersFromURL();
+
               // const url = 'https://partenaires-habilitations-qualif.beta.francetravail.fr/identification';
               // this.http.get(url, { responseType: 'text' }).subscribe(
               //     (data) => {
@@ -161,27 +163,27 @@ export class LoginComponent implements OnInit {
 
 
      
-          this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
-             { observe: 'response' }).subscribe((response: { headers: any; }) => {           
+          // this.http.get<any>('https://partenaires-habilitations-qualif.beta.francetravail.fr/identification',
+          //    { observe: 'response' }).subscribe((response: { headers: any; }) => {           
 
-                // Accédez aux en-têtes HTTP de la réponse
-                // const headers = response.headers;
+          //       // Accédez aux en-têtes HTTP de la réponse
+          //       // const headers = response.headers;
 
-                // Accéder aux en-têtes de la réponse
-                const headers: HttpHeaders = response.headers;
+          //       // Accéder aux en-têtes de la réponse
+          //       const headers: HttpHeaders = response.headers;
 
-                // Lire un en-tête spécifique
-                // const contentType = headers.get('Content-Type');        
-                // console.log('contentType: ', contentType);
+          //       // Lire un en-tête spécifique
+          //       // const contentType = headers.get('Content-Type');        
+          //       // console.log('contentType: ', contentType);
 
-                // Lisez le header X-Forwarded-Login
-                const forwardedLogin = headers.get('X-Forwarded-Login');
+          //       // Lisez le header X-Forwarded-Login
+          //       const forwardedLogin = headers.get('X-Forwarded-Login');
 
-                // Affichez le header dans la console ou effectuez d'autres traitements
+          //       // Affichez le header dans la console ou effectuez d'autres traitements
 
-                console.log('X-Forwarded-Login: ', forwardedLogin);
+          //       console.log('X-Forwarded-Login: ', forwardedLogin);
 
-           });
+          //  });
 
 
       
@@ -230,6 +232,32 @@ export class LoginComponent implements OnInit {
       
        
         // Vous pouvez maintenant utiliser le contenu HTML comme bon vous semble
+      },
+      (error) => {
+        console.error('Une erreur s\'est produite : ', error);
+      }
+    );
+  }
+
+
+  getDataAndHeadersFromURL() {
+    const url = 'https://partenaires-habilitations-qualif.beta.francetravail.fr/identification';
+    this.http.get(url, { observe: 'response', responseType: 'text' }).subscribe(
+      (response: HttpResponse<any>) => {
+        // Récupérer les en-têtes de la réponse
+        const headers = response.headers;
+        console.log('En-têtes de la réponse : ', headers);
+
+             // Lisez le header X-Forwarded-Login
+        
+                          const forwardedLogin = headers.get('X-Forwarded-Login');
+        
+               // Affichez le header dans la console ou effectuez d'autres traitements
+        
+                          console.log('X-Forwarded-Login: ', forwardedLogin);
+
+        // Si vous avez besoin d'accéder à des en-têtes spécifiques, vous pouvez les récupérer comme ceci :
+        // const contentType = response.headers.get('Content-Type');
       },
       (error) => {
         console.error('Une erreur s\'est produite : ', error);
