@@ -460,10 +460,10 @@ export class GestionUtilisateursComponent implements OnInit {
                  return;
                }
           
-               if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
-                 alert( " Mot de passe manquant");
-                 return;
-               }
+              //  if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+              //    alert( " Mot de passe manquant");
+              //    return;
+              //  }
           
                if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
                  alert( " Email manquant");
@@ -502,8 +502,8 @@ export class GestionUtilisateursComponent implements OnInit {
                this.Apostrophe(this.utilisateursForm.controls['selectedIdentifiant'].value);
                this.Chaine_T3 = this.Chaine_T;
 
-               this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
-               this.Chaine_T4 = this.Chaine_T;
+              //  this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
+              //  this.Chaine_T4 = this.Chaine_T;
 
                this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
                this.Chaine_T5 = this.Chaine_T;
@@ -534,7 +534,7 @@ export class GestionUtilisateursComponent implements OnInit {
                                 this.utilisateursForm.controls['selectedNom'].setValue(this.Chaine_T1);
                                 this.utilisateursForm.controls['selectedPrenom'].setValue(this.Chaine_T2);
                                 this.utilisateursForm.controls['selectedIdentifiant'].setValue(this.Chaine_T3);
-                                this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T4);
+                                // this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T4);
                                 this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T5);
                                 this.utilisateursForm.controls['selectedFonction'].setValue(this.Chaine_T6);
                                 this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(this.Chaine_T7);
@@ -574,20 +574,22 @@ export class GestionUtilisateursComponent implements OnInit {
                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
                               +  "        -	Mot de passe : refclient "
                               +  '<BR><BR>'
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 2)	Saisir  votre identifiant et mot de  passe :"
+                              // + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 2)	Saisir  votre identifiant et mot de  passe :"
+                              // +   '<BR><BR>'  
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 2)	Saisir  votre identifiant :"
                               +   '<BR><BR>'  
                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'                              
                               + "         -	Identifiant : " + identifiant 
-                              + "<BR>"  
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
-                              + "         -	Mot de passe : " + motPasse 
+                              // + "<BR>"  
+                              // + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                              // + "         -	Mot de passe : " + motPasse 
                               + '<BR><BR><BR>'
-                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
-                              + '<BR>'
-                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
-                              + '<BR><BR>'
-                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
-                              + '<BR>'
+                              // + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                              // + '<BR>'
+                              // + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                              // + '<BR><BR>'
+                              // + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                              // + '<BR>'
                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                               + '<BR><BR><BR>'
                               + "Cordialement,  "
@@ -664,10 +666,6 @@ export class GestionUtilisateursComponent implements OnInit {
 
       onUpdate() {
 
-       
-       
-
-
         let oldNom: string = this.utilisateursForm.value.nomSelect;
         let oldPrenom: string = this.utilisateursForm.value.prenomSelect;
 
@@ -714,10 +712,10 @@ export class GestionUtilisateursComponent implements OnInit {
           return;
         }
    
-        if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
-          alert( " Mot de passe manquant");
-          return;
-        }
+        // if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+        //   alert( " Mot de passe manquant");
+        //   return;
+        // }
    
         if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
           alert( " Email manquant");
@@ -761,8 +759,8 @@ export class GestionUtilisateursComponent implements OnInit {
         this.Apostrophe(this.utilisateursForm.controls['selectedIdentifiant'].value);
         this.utilisateursForm.controls['selectedIdentifiant'].setValue(this.Chaine_T);
 
-        this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
-        this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T);
+        // this.Apostrophe(this.utilisateursForm.controls['selectedMotPasse'].value);
+        // this.utilisateursForm.controls['selectedMotPasse'].setValue(this.Chaine_T);
 
         this.Apostrophe(this.utilisateursForm.controls['selectedEmail'].value);
         this.utilisateursForm.controls['selectedEmail'].setValue(this.Chaine_T);
@@ -847,9 +845,6 @@ export class GestionUtilisateursComponent implements OnInit {
   }
     
 
-      // onDelete(){
-      // }
-
 
       onDelete() {
 
@@ -883,10 +878,10 @@ export class GestionUtilisateursComponent implements OnInit {
           return;
         }
    
-        if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
-          alert( " Mot de passe manquant");
-          return;
-        }
+        // if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+        //   alert( " Mot de passe manquant");
+        //   return;
+        // }
    
         if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
           alert( " Email manquant");

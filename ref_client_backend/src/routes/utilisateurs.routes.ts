@@ -471,7 +471,7 @@ router.post('/utilisateurCreate', (req, res) => {
     let Nom = req.body['selectedNom'];
     let Prenom = req.body['selectedPrenom']; 
     let Identifiant = req.body['selectedIdentifiant'];
-    let MotPasse = req.body['selectedMotPasse'];
+    // let MotPasse = req.body['selectedMotPasse'];
     let Email = req.body['selectedEmail'];
     let Fonction = req.body['selectedFonction'];
     let DescriptionFonction = req.body['selectedDescriptionFonction'];
@@ -480,14 +480,14 @@ router.post('/utilisateurCreate', (req, res) => {
 
     
    
-    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email,fonction,descriptionFonction,statut,rEmail) values('${Nom}','${Prenom}',
-                                  '${Identifiant}','${MotPasse}','${Email}','${Fonction}','${DescriptionFonction}','${Statut}','${Abonnement}')`;
+    // let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email,fonction,descriptionFonction,statut,rEmail) values('${Nom}','${Prenom}',
+    //                               '${Identifiant}','${MotPasse}','${Email}','${Fonction}','${DescriptionFonction}','${Statut}','${Abonnement}')`;
 
 
-    
-    // let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,motDePasse,email) values('${req.body['selectedNom']}','${req.body['selectedPrenom']}',
-    //              '${req.body['selectedIdentifiant']}','${req.body['selectedMotPasse']}','${req.body['selectedEmail']}')`;
+    let qr = `INSERT INTO utilisateurs (nom,prenom,identifiant,email,fonction,descriptionFonction,statut,rEmail) values('${Nom}','${Prenom}',
+                                  '${Identifiant}','${Email}','${Fonction}','${DescriptionFonction}','${Statut}','${Abonnement}')`;
 
+   
     console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
@@ -533,7 +533,7 @@ router.put('/utilisateurUpdate/:id', (req, res) => {
     let newNom = req.body['selectedNom'];
     let newPrenom = req.body['selectedPrenom'];      
     let newIdentifiant = req.body['selectedIdentifiant'];
-    let newMotPasse = req.body['selectedMotPasse'];
+    // let newMotPasse = req.body['selectedMotPasse'];
     let newEmail = req.body['selectedEmail'];
     let newFonction = req.body['selectedFonction'];
     let newDescriptionFonction = req.body['selectedDescriptionFonction'];
@@ -541,10 +541,15 @@ router.put('/utilisateurUpdate/:id', (req, res) => {
     let newAbonnement = req.body['selectedAbonnement'];
 
   
-    let qr = `UPDATE utilisateurs SET nom = '${newNom}',prenom = '${newPrenom}',identifiant = '${newIdentifiant}',motDePasse = '${newMotPasse}',       
-                email = '${newEmail}',fonction = '${newFonction}',descriptionFonction = '${newDescriptionFonction}',statut = '${newStatut}',
-                rEmail = '${newAbonnement}'
-                  WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
+    // let qr = `UPDATE utilisateurs SET nom = '${newNom}',prenom = '${newPrenom}',identifiant = '${newIdentifiant}',motDePasse = '${newMotPasse}',       
+    //             email = '${newEmail}',fonction = '${newFonction}',descriptionFonction = '${newDescriptionFonction}',statut = '${newStatut}',
+    //             rEmail = '${newAbonnement}'
+    //               WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
+
+     let qr = `UPDATE utilisateurs SET nom = '${newNom}',prenom = '${newPrenom}',identifiant = '${newIdentifiant}',       
+                  email = '${newEmail}',fonction = '${newFonction}',descriptionFonction = '${newDescriptionFonction}',statut = '${newStatut}',
+                  rEmail = '${newAbonnement}'
+                    WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;	
    
       console.log ( 'qr: ' , qr)
 
