@@ -41,13 +41,15 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {           
 
+              console.log('getDataFromURL ');
+
+              this.getDataFromURL();
+
               console.log('getDataAndHeadersFromURL() ');
 
               this.getDataAndHeadersFromURL();
 
-              console.log('getDataFromURL ');
-
-              this.getDataFromURL();
+         
 
   }
 
