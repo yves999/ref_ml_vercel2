@@ -41,8 +41,35 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {           
 
+              console.log('getDataAndHeadersFromURL() ');
+
               this.getDataAndHeadersFromURL();
 
+              console.log('getDataFromURL ');
+
+              this.getDataFromURL();
+
+  }
+
+
+  
+  getDataFromURL() {
+    const url = 'https://partenaires-habilitations-qualif.beta.francetravail.fr/identification2';
+    this.http.get(url, { responseType: 'text' }).subscribe(
+      (data) => {
+        console.log('Contenu HTML récupéré avec succès : ', data);
+
+         // Accéder aux en-têtes de la réponse
+        //  const headers: HttpHeaders = response.headers;
+
+      
+       
+        // Vous pouvez maintenant utiliser le contenu HTML comme bon vous semble
+      },
+      (error) => {
+        console.error('Une erreur s\'est produite : ', error);
+      }
+    );
   }
 
 
