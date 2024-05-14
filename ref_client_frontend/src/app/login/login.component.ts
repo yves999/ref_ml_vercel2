@@ -49,6 +49,8 @@ export class LoginComponent implements OnInit {
 
               this.getDataAndHeadersFromURL();
 
+              this.getDataAndHeadersFromURLProd();
+
          
 
   }
@@ -77,6 +79,52 @@ export class LoginComponent implements OnInit {
 
   getDataAndHeadersFromURL() {
     const url = 'https://partenaires-habilitations-qualif.beta.francetravail.fr/identification';
+    this.http.get(url, { observe: 'response', responseType: 'text' }).subscribe(
+      (response: HttpResponse<any>) => {
+        // Récupérer les en-têtes de la réponse
+        const headers = response.headers;
+        console.log('En-têtes de la réponse : ', headers);
+
+             // Lisez le header X-Forwarded-Login
+        
+                          const forwardedLogin = headers.get('X-Forwarded-Login');
+        
+               // Affichez le header dans la console ou effectuez d'autres traitements
+        
+                          console.log('X-Forwarded-Login: ', forwardedLogin);
+
+                          this.utilisateurForm.controls['identifiant'].setValue(forwardedLogin);
+
+
+                          const bouton = document.getElementById('onValiderSelect');
+
+                          // Vérifiez si le bouton existe
+                          if (bouton) {
+                              // Créez un événement de clic
+                              const clicEvent = new MouseEvent('click', {
+                                  bubbles: true,
+                                  cancelable: true,
+                                  view: window
+                              });
+            
+                              // Déclenchez l'événement de clic sur le bouton
+                              bouton.dispatchEvent(clicEvent);
+                          } else {
+                              console.error('Le bouton spécifié est introuvable.');
+                          }
+
+
+        // Si vous avez besoin d'accéder à des en-têtes spécifiques, vous pouvez les récupérer comme ceci :
+        // const contentType = response.headers.get('Content-Type');
+      },
+      (error) => {
+        console.error('Une erreur s\'est produite : ', error);
+      }
+    );
+  }
+
+  getDataAndHeadersFromURLProd() {
+    const url = 'https://partenaires-habilitations.beta.francetravail.fr/identification';
     this.http.get(url, { observe: 'response', responseType: 'text' }).subscribe(
       (response: HttpResponse<any>) => {
         // Récupérer les en-têtes de la réponse
