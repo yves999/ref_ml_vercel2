@@ -561,25 +561,30 @@ export class GestionUtilisateursComponent implements OnInit {
 
                               + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
                               +  '<BR><BR>'
-                              + "L’accès à l'application se fait en 2 temps : "
+                              // + "L’accès à l'application se fait en 2 temps : "
+                              + "L’accès à l'application se fait de la manière suivante : "
                               +  '<BR><BR>'
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
+                              // + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " -	Cliquer sur le lien ci-dessous : "
                               + '<BR><BR>' 
+                              // partenaires-habilitations.beta.francetravail.fr
                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
-                              + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>'
+                              // + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>'
+                              // +   '<BR><BR>'  
+                              + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                               +   '<BR><BR>'  
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
-                              + "        -	Nom d'utlisateur : partenaireshabilitations"
-                              + '<BR>'
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
-                              +  "        -	Mot de passe : refclient "
-                              +  '<BR><BR>'
+                              // + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                              // + "        -	Nom d'utlisateur : partenaireshabilitations"
+                              // + '<BR>'
+                              // + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                              // +  "        -	Mot de passe : refclient "
+                              // +  '<BR><BR>'
                               // + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 2)	Saisir  votre identifiant et mot de  passe :"
                               // +   '<BR><BR>'  
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 2)	Saisir  votre identifiant :"
-                              +   '<BR><BR>'  
-                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'                              
-                              + "         -	Identifiant : " + identifiant 
+                              // + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 2)	Saisir  votre identifiant :"
+                              // +   '<BR><BR>'  
+                              // + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'                              
+                              // + "         -	Identifiant : " + identifiant 
                               // + "<BR>"  
                               // + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
                               // + "         -	Mot de passe : " + motPasse 
