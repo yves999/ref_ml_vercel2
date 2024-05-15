@@ -562,7 +562,7 @@ export class GestionUtilisateursComponent implements OnInit {
                               + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
                               +  '<BR><BR>'
                               // + "L’accès à l'application se fait en 2 temps : "
-                              + "L’accès à l'application se fait de la manière suivante : "
+                              + "L’accès à l'application se déroule de la manière suivante : "
                               +  '<BR><BR>'
                               // + '&nbsp;&nbsp;&nbsp;&nbsp;' + " 1)	Cliquer  sur le lien ci-dessous et saisir les informations de connexion suivantes : "
                               + '&nbsp;&nbsp;&nbsp;&nbsp;' + " -	Cliquer sur le lien ci-dessous : "
@@ -588,7 +588,7 @@ export class GestionUtilisateursComponent implements OnInit {
                               // + "<BR>"  
                               // + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
                               // + "         -	Mot de passe : " + motPasse 
-                              + '<BR><BR><BR>'
+                              // + '<BR><BR><BR>'
                               // + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
                               // + '<BR>'
                               // + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
