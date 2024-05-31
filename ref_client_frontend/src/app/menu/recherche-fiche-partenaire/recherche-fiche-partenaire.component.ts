@@ -107,7 +107,7 @@ export class RechercheFichePartenaireComponent implements OnInit {
             const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
             const EXCEL_EXTENSION = '.xlsx';
 
-            let excelFileName: string = "FichierPartenaire";
+            let excelFileName: string = "FichierPartenaires";
 
             usagers.getColumn("A").width = 60;
             usagers.getColumn("B").width = 60;
@@ -124,7 +124,7 @@ export class RechercheFichePartenaireComponent implements OnInit {
             usagers.getCell('C1').value = "Présentation du partenaire";
             usagers.getCell('D1').value = "Présentation du contrat de service";
             usagers.getCell('E1').value = "Contraintes";
-            usagers.getCell('F1').value = "Contacts priviligiés";
+            usagers.getCell('F1').value = "Contacts privilégiés";
             usagers.getCell('G1').value = "Principale Action";
             usagers.getCell('H1').value = "Notification";
        

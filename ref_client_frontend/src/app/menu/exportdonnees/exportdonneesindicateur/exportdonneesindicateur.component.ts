@@ -59,7 +59,9 @@ export class ExportdonneesindicateurComponent implements OnInit {
             const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
             const EXCEL_EXTENSION = '.xlsx';
 
-            let excelFileName: string = "fichierIndicateur";
+            // let excelFileName: string = "fichierIndicateur";
+
+            let excelFileName: string = "fichierPartenaires";
 
 
             usagers.getColumn("A").width = 30;
