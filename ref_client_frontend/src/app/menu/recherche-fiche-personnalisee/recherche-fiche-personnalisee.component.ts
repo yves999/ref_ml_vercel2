@@ -1314,11 +1314,12 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
           const EXCEL_EXTENSION = '.xlsx';
   
-          let excelFileName: string = "FichierSuivi";
+          // let excelFileName: string = "FichierSuivi";
+
+          let excelFileName: string = "FichierSuiviRelationPartenariale";
 
          
   
-          console.log ('a: ');  
           
            
   
