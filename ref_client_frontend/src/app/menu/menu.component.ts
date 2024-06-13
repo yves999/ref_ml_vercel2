@@ -89,7 +89,7 @@ export class MenuComponent implements OnInit {
    
 
    onDeclarer() {
-        alert( " Bouton 'Déclarer un contrat de service' Inactif ");
+        alert( " Bouton 'Gestion des contrats de service' Inactif ");
         // return;
    }
 
