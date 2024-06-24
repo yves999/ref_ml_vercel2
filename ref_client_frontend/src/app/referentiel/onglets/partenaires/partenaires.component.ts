@@ -405,7 +405,7 @@ export class PartenairesComponent implements OnInit {
 
 
     
-        alert ("La fiche 'Client/Partenaire' est modifiée")
+        alert ("La fiche 'Client/Partenaire' est modifiée.")
 
         const bouton = document.getElementById('onAfficherSelect');
 
@@ -702,7 +702,7 @@ effacer() {
 
                 this.indicateursIdPj =  null;
 
-                alert( "Toutes les pièces jointes ont été effacées"); 
+                alert( "Toutes les pièces jointes ont été effacées."); 
 
           }) 
         }   
@@ -731,7 +731,7 @@ onAfficher() {
       console.log('res.data: ',  res.data);
     })    
 
-   alert( "Utilisez la liste déroulante pour les afficher ");
+   alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
 }
 
 
