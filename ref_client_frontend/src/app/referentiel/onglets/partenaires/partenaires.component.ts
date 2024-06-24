@@ -407,6 +407,24 @@ export class PartenairesComponent implements OnInit {
     
         alert ("La fiche 'Client/Partenaire' est modifiée")
 
+        const bouton = document.getElementById('onAfficherSelect');
+
+          // Vérifiez si le bouton existe
+          if (bouton) {
+            // Créez un événement de clic
+            const clicEvent = new MouseEvent('click', {
+                bubbles: true,
+                cancelable: true,
+                view: window
+            });
+
+            // Déclenchez l'événement de clic sur le bouton
+            bouton.dispatchEvent(clicEvent);
+          } else {
+            console.error('Le bouton spécifié est introuvable.');
+          }
+                  
+
     })
   }
 
