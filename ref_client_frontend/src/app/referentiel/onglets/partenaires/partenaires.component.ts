@@ -210,6 +210,27 @@ export class PartenairesComponent implements OnInit {
     console.log ('societeEdit: ', this.societeEdit);
 
 
+   
+
+    const bouton = document.getElementById('onAfficherSelect');
+
+    console.log ('bouton: ', bouton);
+
+    // Vérifiez si le bouton existe
+    if (bouton) {
+      // Créez un événement de clic
+      const clicEvent = new MouseEvent('click', {
+          bubbles: true,
+          cancelable: true,
+          view: window
+      });
+
+      // Déclenchez l'événement de clic sur le bouton
+      bouton.dispatchEvent(clicEvent);
+    } else {
+      console.error('Le bouton spécifié est introuvable.');
+    }
+
     // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
 
    
@@ -247,6 +268,8 @@ export class PartenairesComponent implements OnInit {
       this.partenaireInformation = partenaireInformation;
 
       
+
+      
       this.partenaireForm.controls['presentationDuClient'].setValue(
         this.partenaireInformation.presentationDuClient
       );
@@ -273,13 +296,39 @@ export class PartenairesComponent implements OnInit {
       );
 
       let idInd = 0; 
+      
 
       this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+
+
+        const bouton = document.getElementById('onAfficherSelect');
+
+        // Vérifiez si le bouton existe
+        if (bouton) {
+          // Créez un événement de clic
+          const clicEvent = new MouseEvent('click', {
+              bubbles: true,
+              cancelable: true,
+              view: window
+          });
+
+          // Déclenchez l'événement de clic sur le bouton
+          bouton.dispatchEvent(clicEvent);
+        } else {
+          console.error('Le bouton spécifié est introuvable.');
+        }
         this.indicateursPjBackendData = res.data;
         console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
         console.log('res.data: ',  res.data);
         this.onAnnuler(); 
         this.indicateursIdPj =  null;
+
+        
+
+
+
+
+
       })
 
        this.indicateursIdPj =  null;
@@ -433,9 +482,13 @@ export class PartenairesComponent implements OnInit {
 
         const bouton = document.getElementById('onAfficherSelect');
 
+        console.log ('bouton: ' + bouton);
+
           // Vérifiez si le bouton existe
           if (bouton) {
             // Créez un événement de clic
+            console.log ('bouton2: ' + bouton);
+
             const clicEvent = new MouseEvent('click', {
                 bubbles: true,
                 cancelable: true,
@@ -755,7 +808,7 @@ onAfficher() {
       console.log('res.data: ',  res.data);
     })    
 
-  //  alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
+    // alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
 }
 
 

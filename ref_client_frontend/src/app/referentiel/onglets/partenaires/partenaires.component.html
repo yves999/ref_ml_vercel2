@@ -169,8 +169,8 @@
                                      <h4>  
                                         &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
                                        <!-- <a style="color:'0000FF' "  href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" target="_blank" >Visualiser la pièce jointe</a> -->
-                                       <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
-                                       target="_blank" >Visualiser la pièce jointe</a>
+                                       <!-- <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                                       target="_blank" >Visualiser la pièce jointe</a> -->
                                      </h4>
                                      
                                      <!-- <a href="//{{host}}/backend/partenaires/getFamille2/{{selectedSocieteId}}" target="_blank">Visualiser la pièce jointe...</a>  -->
@@ -221,7 +221,24 @@
                      <!-- <div *ngIf="statutBackendData[0].statut === 1">
                              <h3>Pièce Jointe</h3>                                
                      </div>      -->
-                     <!-- <div *ngIf="statutBackendData[0].statut === 2"> -->
+                     <div *ngIf="statutBackendData[0].statut === 1">                                  
+                        <h3>Pièces Jointes</h3> 
+                        <h4>  
+                            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                            <!-- <b><input type="text" formControlName="selectedChoix2" SIZE="100 " MAXLENGTH="60" placeholder="Pièce Jointe" READONLY></b>  -->
+
+                            <select formControlName="selectedIndicateursPj"  id="selectedIndicateursPj" (change)="getSelectedIndicateursPj($event) ">
+                                <option  selected disabled value="" >Faites votre sélection</option>        
+                                <option *ngFor="let nomIndicateursPj of indicateursPjBackendData"
+                                   [value]="nomIndicateursPj.nomPieceJointe">{{nomIndicateursPj.nomPieceJointe}}</option> 
+                             </select> 
+                            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                            <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                           target="_blank" >Visualiser la pièce jointe</a>
+                         </h4>
+                        
+                     </div> 
+                     <div *ngIf="statutBackendData[0].statut === 2">
                                <!-- <h3>Pièce(s) Jointe(s)</h3>  -->
                                <h3>Pièces Jointes</h3> 
                               <h4>      
@@ -235,12 +252,11 @@
                                      </select> 
                                      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
                                       <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
-                                     target="_blank" >Visualiser la pièce jointe</a>
-                                     &nbsp; &nbsp; &nbsp; &nbsp;
-                                     <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>
-
+                                        target="_blank" >Visualiser la pièce jointe</a>
+                                     &nbsp; &nbsp; &nbsp; &nbsp;                                    
+                                     <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>                                   
                               </h4> 
-                     <!-- </div>    -->
+                      </div>   
                 </td>
                
              </tr>
@@ -405,7 +421,7 @@
             </button> -->
 
             &nbsp;
-              <button type="submit" class="bouton" (click)="onAfficher()" >Afficher les pièces jointes</button>  
+              <button hidden type="submit" class="bouton" (click)="onAfficher()" id="onAfficherSelect" >Afficher les pièces jointes</button>  
             &nbsp;
 
 
