@@ -114,6 +114,11 @@ export class PartenairesComponent implements OnInit {
     private service: PartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
   ) {
+
+   
+
+
+
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
       )
@@ -157,6 +162,7 @@ export class PartenairesComponent implements OnInit {
   ngOnInit(): void {
 
 
+   
 
     let idInd = 0;
 
@@ -276,11 +282,29 @@ export class PartenairesComponent implements OnInit {
         this.indicateursIdPj =  null;
       })
 
-      this.indicateursIdPj =  null;
-      this.onAnnuler(); 
+       this.indicateursIdPj =  null;
+       this.onAnnuler(); 
 
+       const bouton = document.getElementById('onAfficherSelect');
 
-    });
+       // Vérifiez si le bouton existe
+       if (bouton) {
+         // Créez un événement de clic
+         const clicEvent = new MouseEvent('click', {
+             bubbles: true,
+             cancelable: true,
+             view: window
+         });
+
+         // Déclenchez l'événement de clic sur le bouton
+         bouton.dispatchEvent(clicEvent);
+       } else {
+         console.error('Le bouton spécifié est introuvable.');
+       }
+
+     
+
+     });
   }
 
 
