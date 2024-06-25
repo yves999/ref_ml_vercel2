@@ -183,11 +183,11 @@
                                         &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
                                            <b><input style="color:'0000FF'" type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix" multiple
                                                 (change)="onFileSelect($event)" ></b> 
-                                             &nbsp; &nbsp; &nbsp; &nbsp;
+                                             <!-- &nbsp; &nbsp; &nbsp; &nbsp; -->
                                             <!-- <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" target="_blank" >Visualiser la pièce jointe</a> -->
-                                            <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                                            <!-- <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
                                             target="_blank" >Visualiser la pièce jointe</a>
-                                            &nbsp; &nbsp; &nbsp; &nbsp;
+                                            &nbsp; &nbsp; &nbsp; &nbsp; -->
 
                                             <!-- <a href="#" (click)="effacer()" target="_self">Effacer la pièce jointe</a> -->
 
@@ -195,7 +195,7 @@
 
                                             <!-- <button class="bouton2" (click)="effacer()" target="_self" >Effacer la ou les pièce(s) jointe(s)</button> -->
 
-                                            <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>
+                                            <!-- <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button> -->
 
 
 
@@ -232,12 +232,12 @@
                                         <option  selected disabled value="" >Faites votre sélection</option>        
                                         <option *ngFor="let nomIndicateursPj of indicateursPjBackendData"
                                            [value]="nomIndicateursPj.nomPieceJointe">{{nomIndicateursPj.nomPieceJointe}}</option> 
-                                     </select>
-      
-
-
-
-
+                                     </select> 
+                                     &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                                      <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                                     target="_blank" >Visualiser la pièce jointe</a>
+                                     &nbsp; &nbsp; &nbsp; &nbsp;
+                                     <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>
 
                               </h4> 
                      <!-- </div>    -->
@@ -441,7 +441,7 @@
 
             &nbsp;
                 <!-- <button type="submit" class="bouton" (click)="onAfficher()" >Afficher la ou les pièce(s) jointe(s)</button>   -->
-                <button type="submit" class="bouton" (click)="onAfficher()" id="onAfficherSelect" >Afficher les pièces jointes</button> 
+                <button hidden type="submit" class="bouton" (click)="onAfficher()" id="onAfficherSelect" >Afficher les pièces jointes</button> 
             &nbsp;
 
 

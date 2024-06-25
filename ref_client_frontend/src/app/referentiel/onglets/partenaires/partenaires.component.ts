@@ -755,7 +755,7 @@ onAfficher() {
       console.log('res.data: ',  res.data);
     })    
 
-   alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
+  //  alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
 }
 
 
