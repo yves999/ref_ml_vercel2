@@ -830,6 +830,8 @@ getSelectedIndicateursPj(event:any){
 
    console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
 
+   console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
+
   this.service.getRecherchIndicateursIdPj( this.indicateursNomPj,  this.selectedSocieteId).subscribe((res: any) => {
                this.indicateursPjBackendData2 = res.data;
 
