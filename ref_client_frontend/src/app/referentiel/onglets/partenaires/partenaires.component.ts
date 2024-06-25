@@ -190,6 +190,25 @@ export class PartenairesComponent implements OnInit {
       this.indicateursPjBackendData = res.data;
       console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
+
+      const bouton = document.getElementById('onAfficherSelect');
+
+      console.log ('bouton: ', bouton);
+  
+      // Vérifiez si le bouton existe
+      if (bouton) {
+        // Créez un événement de clic
+        const clicEvent = new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true,
+            view: window
+        });
+  
+        // Déclenchez l'événement de clic sur le bouton
+        bouton.dispatchEvent(clicEvent);
+      } else {
+        console.error('Le bouton spécifié est introuvable.');
+      }
     })
 
 
@@ -823,7 +842,7 @@ onAfficher() {
       console.log('res.data: ',  res.data);
     })    
 
-    alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
+    // alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
 }
 
 
