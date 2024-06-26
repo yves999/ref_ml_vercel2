@@ -1,5 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 
+import { ActivatedRoute } from '@angular/router';
+import {  Router } from '@angular/router';
+
+
 @Component({
   selector: 'app-onglets',
   templateUrl: './onglets.component.html',
@@ -10,7 +14,7 @@ export class OngletsComponent implements OnInit {
   edit: any;
 
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
 
@@ -18,10 +22,15 @@ export class OngletsComponent implements OnInit {
 
     console.log ('editPositionOng_onglets: ', this.editPositionOng);
 
+   
+
+
     
     switch(this.editPositionOng) { 
       case "Partenaire": { 
         this.edit = 0;
+        // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
+        this.router.navigate(['/referentiel'])
         break; 
       } 
       case "Contacts Partenaires": { 
@@ -63,7 +72,8 @@ export class OngletsComponent implements OnInit {
     } 
  } 
 
-
+//  this.editPositionOng = 'Partenaire';
+//  this.edit = 1;
 
  }
 

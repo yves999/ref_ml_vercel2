@@ -115,7 +115,25 @@ export class PartenairesComponent implements OnInit {
     private referentielInternalService: ReferentielInternalService,
   ) {
 
-   
+        const bouton = document.getElementById('onAfficherSelect');
+
+        console.log ('bouton4: ' + bouton);
+        // Vérifiez si le bouton existe
+        if (bouton) {
+        console.log ('bouton4: ' + bouton);
+          // Créez un événement de clic
+          const clicEvent = new MouseEvent('click', {
+              bubbles: true,
+              cancelable: true,
+              view: window
+          });
+
+      // Déclenchez l'événement de clic sur le bouton
+      bouton.dispatchEvent(clicEvent);
+    } else {
+      console.error('Le bouton spécifié est introuvable.');
+    }
+
 
 
 
@@ -161,6 +179,7 @@ export class PartenairesComponent implements OnInit {
 
   ngOnInit(): void {
 
+    
 
     const bouton = document.getElementById('onAfficherSelect');
 

@@ -24,6 +24,8 @@ interface FlatArborescenceNode {
 
 
 
+
+
 @Component({
   selector: 'app-arborescence',
   templateUrl: './arborescence.component.html',
@@ -36,6 +38,10 @@ export class ArborescenceComponent implements OnInit {
   societeEdit:  any;
 
 
+  
+ id2:any;
+
+ editPositionOng: string | null | undefined;
 
   private _transformer = (node: ArborescenceNode, level: number) => {
     return {
@@ -154,6 +160,14 @@ export class ArborescenceComponent implements OnInit {
 
         console.log ('familleEdit: ', this.familleEdit);
         console.log ('societeEdit: ', this.societeEdit);
+
+
+        
+        this.editPositionOng = localStorage.getItem('positionOng'); 
+      
+        console.log ('editPositionOng_recherche: ', this.editPositionOng);
+
+
 
   }
 

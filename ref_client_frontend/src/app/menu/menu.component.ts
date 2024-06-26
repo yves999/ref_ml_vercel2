@@ -23,7 +23,9 @@ export class MenuComponent implements OnInit {
 
   // statutBackendData: any;
 
+  id2:any;
 
+  editPositionOng: string | null | undefined;
  
  statutBackendData: any[] =[];
 
@@ -31,6 +33,9 @@ export class MenuComponent implements OnInit {
 
 
  editNbFichesCommNonTraitee :any;
+
+
+
 
   constructor(private service: MenuApiService,private route: ActivatedRoute, private router: Router) {}
 
@@ -76,15 +81,21 @@ export class MenuComponent implements OnInit {
 
         })
 
-
-
-
-
-
           this.route.url.subscribe(url => {
                this.pdfSrc = '/assets/Manuel_Ref_Client_Web'  + '.pdf';
           });
-          
+
+
+          this.id2 = 'Partenaire';
+
+          localStorage.setItem('positionOng', this.id2);  
+
+          console.log ('this.id2: ', this.id2);
+      
+      
+          this.editPositionOng = localStorage.getItem('positionOng'); 
+      
+           console.log ('editPositionOng_recherche: ', this.editPositionOng);
    }
    
 

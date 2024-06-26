@@ -54,6 +54,7 @@ export class RechercheComponent implements OnInit {
 
     // this.editID = parseInt(localStorage.getItem('curID')!, 10);
 
+  
     this.editRechercheSelected = localStorage.getItem('rechercheSelected');
 
 
@@ -83,6 +84,11 @@ export class RechercheComponent implements OnInit {
           localStorage.setItem('positionArbo', this.id);  
 
           localStorage.setItem('positionOng', this.id2);  
+
+          console.log ('this.id: ', this.id);
+
+          console.log ('this.id2: ', this.id2);
+
 
           this.editPositionArbo = localStorage.getItem('positionArbo'); 
           this.editPositionOng = localStorage.getItem('positionOng'); 
