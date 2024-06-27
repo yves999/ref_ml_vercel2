@@ -639,6 +639,76 @@ router.get('/getEmailContactsDsiDg/:societeId', (request: Request, response: Res
 });
 
 
+// //getIdentifiant
+
+// router.get('/getIdentifiant/:id', (req, res) => {  
+   
+
+//   let societe = req.params.id;  
+  
+
+//   console.log(" societe: " + societe); 
+
+//   console.info(`[get]: getIdentifiant `);
+
+//   let qr = `select id from indicateurs where societe = '${societe}' `;
+
+//    console.log( 'qr: ',qr)
+
+//   database.query(qr, (err, result) => {
+
+//       if (err) { console.log(err); }
+        
+
+//        console.log('data: ', result);
+
+//       res.send(
+//           {
+//               message: 'get Identifiant',
+//               data: result
+//           }
+//       )
+
+//   });
+// });
+
+
+//getIdentifiant
+
+router.get('/getIdentifiant/:id', (request: Request, response: Response) => {
+
+  console.info(`[get]: getIdentifiant `);
+
+  let societe = request.params.id; 
+
+
+   console.log(" societe: " + societe); 
+
+
+
+   let query = `select id from indicateurs where societe = '${societe}' `;
+
+
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+      console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
+      }
+      if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
+      }
+
+
+      console.log('data: ', result)
+
+      response.send({
+          message: `get Identifiant`,
+          data: result
+      })
+
+  })
+
+})    
 
 
 export { router as partenairesRoutes };

@@ -74,7 +74,7 @@ export class PartenairesComponent implements OnInit {
 
   partenaireForm = new FormGroup({    
     
- 'presentationDuClient': new FormControl('', Validators.required),
+    'presentationDuClient': new FormControl('', Validators.required),
     'presentationContratService': new FormControl('', Validators.required),
     'contraintes': new FormControl('', Validators.required),
     'contactsPrivilegies': new FormControl('', Validators.required),
@@ -100,7 +100,11 @@ export class PartenairesComponent implements OnInit {
   
   identifiantEdit:  any;
 
+  identifiant:  any;
+
   statutBackendData: any[] =[];
+
+  indicateursBackendData: any[] =[];
 
   indicateursPjBackendData: any[] =[];
   indicateursPjBackendData2: any[] =[];
@@ -115,28 +119,7 @@ export class PartenairesComponent implements OnInit {
     private referentielInternalService: ReferentielInternalService,
   ) {
 
-        const bouton = document.getElementById('onAfficherSelect');
-
-        console.log ('bouton4: ' + bouton);
-        // Vérifiez si le bouton existe
-        if (bouton) {
-        console.log ('bouton4: ' + bouton);
-          // Créez un événement de clic
-          const clicEvent = new MouseEvent('click', {
-              bubbles: true,
-              cancelable: true,
-              view: window
-          });
-
-      // Déclenchez l'événement de clic sur le bouton
-      bouton.dispatchEvent(clicEvent);
-    } else {
-      console.error('Le bouton spécifié est introuvable.');
-    }
-
-
-
-
+       
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
       )
@@ -147,10 +130,12 @@ export class PartenairesComponent implements OnInit {
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$; 
       this.z2 = this.selectedSocieteName$;
 
-
+      // famille: string
+      // societe: string
    
 
-      this.partenaireInformation = {        
+      this.partenaireInformation = {         
+        societe: '',
         presentationDuClient: '',
         interetASuivreLeClient: '',
         contraintesDuClient: '',
@@ -179,27 +164,20 @@ export class PartenairesComponent implements OnInit {
 
   ngOnInit(): void {
 
+
+    console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
+
+    this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+      this.indicateursPjBackendData = res.data;
+      console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+      console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+      console.log('res.data: ',  res.data);
+    })    
+
+
     
 
-    const bouton = document.getElementById('onAfficherSelect');
-
-    console.log ('bouton: ', bouton);
-
-    // Vérifiez si le bouton existe
-    if (bouton) {
-      // Créez un événement de clic
-      const clicEvent = new MouseEvent('click', {
-          bubbles: true,
-          cancelable: true,
-          view: window
-      });
-
-      // Déclenchez l'événement de clic sur le bouton
-      bouton.dispatchEvent(clicEvent);
-    } else {
-      console.error('Le bouton spécifié est introuvable.');
-    }
-
+  
 
    
 
@@ -210,30 +188,20 @@ export class PartenairesComponent implements OnInit {
       console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
 
-      const bouton = document.getElementById('onAfficherSelect');
-
-      console.log ('bouton: ', bouton);
-  
-      // Vérifiez si le bouton existe
-      if (bouton) {
-        // Créez un événement de clic
-        const clicEvent = new MouseEvent('click', {
-            bubbles: true,
-            cancelable: true,
-            view: window
-        });
-  
-        // Déclenchez l'événement de clic sur le bouton
-        bouton.dispatchEvent(clicEvent);
-      } else {
-        console.error('Le bouton spécifié est introuvable.');
-      }
+     
     })
 
 
     
 
     console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
+
+    this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+      this.indicateursPjBackendData = res.data;
+      console.log ('this.selectedSocieteId_onAfficher88: ', this.selectedSocieteId); 
+      console.log('this.indicateursPjBackendData88: ',   this.indicateursPjBackendData);
+      console.log('res.data: ',  res.data);
+    })    
 
     this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
 
@@ -272,8 +240,7 @@ export class PartenairesComponent implements OnInit {
 
   
 
-    // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
-
+  
    
 
     
@@ -313,8 +280,38 @@ export class PartenairesComponent implements OnInit {
 
       this.partenaireInformation = partenaireInformation;
 
-     
+      let z =   this.partenaireInformation.societe;
 
+      console.log ('getIdentifiant ' );
+      // getIdentifiant
+
+     this.service.getIdentifiant(z).subscribe((res: any) => {  
+        this.indicateursPjBackendData = res.data;
+
+        console.log ('getIdentifiant2' );
+
+        console.log ('res.data: ', res.data );
+
+        console.log ('this.indicateursBackendData: ', this.indicateursBackendData );
+
+        console.log ('res.data[0].id: ', res.data[0].id);
+
+        this.identifiant = res.data[0].id;
+
+        console.log ('this.identifiant: ', this.identifiant);
+
+        this.service.allFieldsIndicateursPj(this.identifiant).subscribe((res:  any) => {
+          this.indicateursPjBackendData = res.data;
+          console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+          console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+          console.log('res.data: ',  res.data);
+        })    
+     
+     })
+
+     console.log ('getIdentifiant3' );
+   
+      console.log ('z:' + this.partenaireInformation.societe )
       
       this.partenaireForm.controls['presentationDuClient'].setValue(
         this.partenaireInformation.presentationDuClient
@@ -347,62 +344,18 @@ export class PartenairesComponent implements OnInit {
       this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
 
 
-        const bouton = document.getElementById('onAfficherSelect');
-
-        console.log ('bouton2: ' + bouton);
-
-        // Vérifiez si le bouton existe
-        if (bouton) {
-
-          console.log ('bouton2: ' + bouton);
-          // Créez un événement de clic
-          const clicEvent = new MouseEvent('click', {
-              bubbles: true,
-              cancelable: true,
-              view: window
-          });
-
-          // Déclenchez l'événement de clic sur le bouton
-          bouton.dispatchEvent(clicEvent);
-        } else {
-          console.error('Le bouton spécifié est introuvable.');
-        }
-
         this.indicateursPjBackendData = res.data;
         console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
         console.log('res.data: ',  res.data);
         this.onAnnuler(); 
         this.indicateursIdPj =  null;
 
-        
-
-
-
-
-
       })
 
        this.indicateursIdPj =  null;
        this.onAnnuler(); 
 
-       const bouton = document.getElementById('onAfficherSelect');
-
-       console.log ('bouton3: ' + bouton);
-       // Vérifiez si le bouton existe
-       if (bouton) {
-        console.log ('bouton3: ' + bouton);
-         // Créez un événement de clic
-         const clicEvent = new MouseEvent('click', {
-             bubbles: true,
-             cancelable: true,
-             view: window
-         });
-
-         // Déclenchez l'événement de clic sur le bouton
-         bouton.dispatchEvent(clicEvent);
-       } else {
-         console.error('Le bouton spécifié est introuvable.');
-       }
+    
 
      
 

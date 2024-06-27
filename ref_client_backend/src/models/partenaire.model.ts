@@ -1,6 +1,6 @@
 export interface PartenaireInfomation {
     // famille: string
-    // societe: string
+    societe: string
     presentationDuClient: string
     interetASuivreLeClient: string
     contraintesDuClient: string 

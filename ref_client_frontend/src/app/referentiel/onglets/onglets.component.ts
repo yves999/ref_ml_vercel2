@@ -29,9 +29,7 @@ export class OngletsComponent implements OnInit {
     switch(this.editPositionOng) { 
       case "Partenaire": { 
         this.edit = 0;
-        // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
-        this.router.navigate(['/referentiel'])
-        break; 
+         break; 
       } 
       case "Contacts Partenaires": { 
         this.edit = 1;

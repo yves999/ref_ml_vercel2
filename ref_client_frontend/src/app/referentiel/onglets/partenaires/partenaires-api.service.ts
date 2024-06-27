@@ -254,6 +254,17 @@ getInformationPartenaire(idcible: any): Observable<any> {
 
 
 
+  // getIdentifiant
+
+  getIdentifiant(societe: any): Observable<any> {
+      
+    console.log ('societe: ', societe );
+  
+    return this.http.get(`${this.baseURL}/backend/partenaires/getIdentifiant/${societe}`);
+
+ }
+
+
 
 
 

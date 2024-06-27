@@ -390,6 +390,20 @@ export class CommentaireComponent implements OnInit {
                
               })         
 
+
+           
+
+
+
+
+
+
+
+
+
+
+
+
           }
 
 
@@ -410,15 +424,9 @@ export class CommentaireComponent implements OnInit {
           //  })
 
 
-        
-
-
-
-
-
-
-
               alert( " La fiche 'Commentaire' concernée  est  créée");      
+
+           
               
               
               this.message = "Bonjour,"+ "<BR><BR><BR>"
@@ -454,15 +462,30 @@ export class CommentaireComponent implements OnInit {
                             this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
                             console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
 
+               })
 
-                        
+            
+              //  const bouton = document.getElementById('onAfficherSelect');
 
-
-                            
-                    
-                })
-
-                
+              //  console.log ('bouton: ' + bouton);
+       
+              //    // Vérifiez si le bouton existe
+              //    if (bouton) {
+              //      // Créez un événement de clic
+              //      console.log ('bouton2: ' + bouton);
+       
+              //      const clicEvent = new MouseEvent('click', {
+              //          bubbles: true,
+              //          cancelable: true,
+              //          view: window
+              //      });
+       
+              //      // Déclenchez l'événement de clic sur le bouton
+              //      bouton.dispatchEvent(clicEvent);
+              //    } else {
+              //      console.error('Le bouton spécifié est introuvable.');
+              //    }
+       
 
 
                
@@ -595,12 +618,12 @@ getSelectedCommentairePj(event:any){
                 //         })
                 //  })
 
-
+                // this.commentaireForm.controls['selectedId']
                 
                 console.log ('this.idCommentaire: ', this.idCommentaire); 
 
                 this.service.allFieldsCommentairePj(this.idCommentaire).subscribe((res:  any) => {
-                    this.commentairePjBackendData = res.data;
+                     this.commentairePjBackendData = res.data;
                     console.log ('this.idCommentaire_getMaxCommentaire4: ', this.idCommentaire); 
                     console.log('this.commentairePjBackendData: ',   this.commentairePjBackendData);
                     console.log('res.data: ',  res.data);
