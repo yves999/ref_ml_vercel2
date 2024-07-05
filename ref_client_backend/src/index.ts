@@ -39,6 +39,7 @@ import { exportDonneesSyntheseServicesRoutes } from './routes/exportDonneesSynth
 import { operationExcelRoutes } from './routes/operationExcel.routes';
 import { operationExcel3Routes } from './routes/operationExcel3.routes';
 import { loginRoutes } from './routes/login.routes';
+import { operationExcel5Routes } from './routes/operationExcel5.routes';
 
 
 
@@ -95,6 +96,7 @@ app.use('/backend/exportDonneesSyntheseServices', exportDonneesSyntheseServicesR
 app.use('/backend/operationExcel', operationExcelRoutes);
 app.use('/backend/operationExcel3', operationExcel3Routes);
 app.use('/backend/login', loginRoutes);
+app.use('/backend/operationExcel5', operationExcel5Routes);
 
 
 

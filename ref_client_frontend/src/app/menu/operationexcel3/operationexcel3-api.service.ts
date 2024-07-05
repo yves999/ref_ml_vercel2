@@ -1,16 +1,3 @@
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class Operationexcel3ApiService {
-
-//   constructor() { }
-// }
-
-
-
-
 
 import { Injectable } from '@angular/core';
 import { HttpClient,HttpParams } from '@angular/common/http';
@@ -166,7 +153,7 @@ export class operationexcel3ApiService {
 
    getRecherche(): Observable<any> {       
 
-              console.log(" getRechercheApi " ); 
+              console.log(" getRecherche " ); 
       
               return this.http.get(this.baseURL + '/backend/operationExcel3/getRecherche');
       

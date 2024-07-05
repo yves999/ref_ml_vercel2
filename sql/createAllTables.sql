@@ -284,6 +284,41 @@ CREATE TABLE IF NOT EXISTS epR(
     codeSitePhysique VARCHAR(255)
 );
 
+-- listesRGC
+
+CREATE TABLE IF NOT EXISTS listesRGC(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codeOrganisme INT,
+    typeEntite VARCHAR(255),
+    region VARCHAR(255),
+    nomPrenomRGC VARCHAR(255),
+    mailRGC VARCHAR(255)
+);
+
+-- nomstructure
+
+CREATE TABLE IF NOT EXISTS nomstructure(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    region VARCHAR(255),
+    nomStructure VARCHAR(255),
+    typeEntite VARCHAR(255),
+    codeOrganisme INT
+);
+
+-- listesRGCnomstructure
+
+CREATE TABLE IF NOT EXISTS listesRGCnomstructure(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codeOrganisme INT,
+    typeEntite VARCHAR(255),
+    region VARCHAR(255),
+    nomPrenomRGC VARCHAR(255),
+    mailRGC VARCHAR(255),
+    nomStructure VARCHAR(255)
+);
+
+
+
 
 
 
