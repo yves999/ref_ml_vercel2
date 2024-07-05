@@ -284,8 +284,7 @@ export class Operationexcel5Component implements OnInit {
                     usagers.getCell(ligne,3).value = arrayMerge.region;
                     usagers.getCell(ligne,4).value = arrayMerge.nomPrenomRGC;
                     usagers.getCell(ligne,5).value = arrayMerge.mailRGC;
-                    usagers.getCell(ligne,6).value = arrayMerge.nomStructure;
-                    
+                    usagers.getCell(ligne,6).value = arrayMerge.nomStructure;                    
 
                     usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                     usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
