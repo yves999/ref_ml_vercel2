@@ -294,6 +294,8 @@ export class Operationexcel5Component implements OnInit {
                     usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                     
                     ligne ++;
+
+                    
         
                 });
 
