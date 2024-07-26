@@ -222,14 +222,22 @@ export class Operationexcel5Component implements OnInit {
 
 
 
-        // for (let i = 0; i < 20; i++) { // pour un tableau de 3x3
-        //   this.excelDataMerge[i] = new Array(20).fill(0);
+        for (let i = 0; i < this.excelData.length; i++) { // pour un tableau de 3x3
+          this.excelDataMerge[i] = new Array(this.excelData.length).fill(0);
+        }
+
+
+
+        // for (let i = 0; i < 40000; i++) { // pour un tableau de 3x3
+        //   this.excelDataMerge[i] = new Array(40000).fill(0);
         // }
 
 
-        for (let i = 0; i < 40000; i++) { // pour un tableau de 3x3
-          this.excelDataMerge[i] = new Array(40000).fill(0);
-        }
+
+
+        // for (let i = 0; i < 40000; i++) { // pour un tableau de 3x3
+        //   this.excelDataMerge[i] = new Array(40000).fill(0);
+        // }
 
 
 
