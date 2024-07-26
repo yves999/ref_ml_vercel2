@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { RechercheFicheSuiviApiService } from './recherche-fiche-suivi-api.service';
 import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
@@ -35,12 +35,12 @@ export class RechercheFicheSuiviComponent implements OnInit {
   I: number = 0;
   J: number = 0; 
 
-  rechercheFicheSuiviForm = new FormGroup({    
-    'familleSelect': new FormControl('', Validators.required),
-    'dateSelect': new FormControl('', Validators.required),
-    'natureSelect': new FormControl('', Validators.required),
-    'participantsSelect': new FormControl('', Validators.required),
-    'participantsDSISelect': new FormControl('', Validators.required),
+  rechercheFicheSuiviForm = new UntypedFormGroup({    
+    'familleSelect': new UntypedFormControl('', Validators.required),
+    'dateSelect': new UntypedFormControl('', Validators.required),
+    'natureSelect': new UntypedFormControl('', Validators.required),
+    'participantsSelect': new UntypedFormControl('', Validators.required),
+    'participantsDSISelect': new UntypedFormControl('', Validators.required),
   });  
 
 

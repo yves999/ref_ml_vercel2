@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { GererActivitesApiService } from './gerer-activites-api.service';
 import { NatureDeLaRencontreInfomation } from '@sharedModels/natureDeLaRencontre.models';
@@ -44,9 +44,9 @@ export class GererActivitesComponent implements OnInit {
 
   
 
-  activityForm = new FormGroup({
-    'activitySelect': new FormControl('', Validators.required),
-    'selectedActivity': new FormControl('', Validators.required),
+  activityForm = new UntypedFormGroup({
+    'activitySelect': new UntypedFormControl('', Validators.required),
+    'selectedActivity': new UntypedFormControl('', Validators.required),
   });
 
   

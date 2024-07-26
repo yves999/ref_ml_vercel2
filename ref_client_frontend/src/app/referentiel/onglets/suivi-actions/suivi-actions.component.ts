@@ -2,7 +2,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SuiviActionsInfomation, SuiviActionsOfTable } from '@sharedModels/suiviActions.models';
 import { map, Observable, switchMap } from 'rxjs';
@@ -49,14 +49,14 @@ T_verificationEfficacite: string = "";
   suiviActionsFormAttributes: string[];
   displayedColumns: string[];
   suiviActionsData: SuiviActionsOfTable[];
-  editingSuiviActionsForm: FormGroup   ;
+  editingSuiviActionsForm: UntypedFormGroup   ;
   suiviactionsService: any;
   suiviActions: any;
   activitiesBackendData: any;
 
   constructor(private suiviActionsApiService: SuiviActionsApiService,
     private referentielInternalService: ReferentielInternalService,
-    private formBuilder: FormBuilder,) {
+    private formBuilder: UntypedFormBuilder,) {
 
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId

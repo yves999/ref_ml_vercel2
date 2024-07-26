@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import * as saveAs from 'file-saver';
 import { RechercheFicheContactsDsiDgApiService } from './recherche-fiche-contacts-dsi-dg-api.service';
 import * as Excel from 'exceljs'
@@ -32,13 +32,13 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
   I: number = 0;
   J: number = 0; 
 
-  rechercheFicheContactsDsiDgForm = new FormGroup({    
-    'nomSelect': new FormControl('', Validators.required),
-    'prenomSelect': new FormControl('', Validators.required),
-    'fonctionSelect': new FormControl('', Validators.required),
-    'familleSelect': new FormControl('', Validators.required),
-    'directionSelect': new FormControl('', Validators.required),
-    'indicateurSelect': new FormControl('', Validators.required),
+  rechercheFicheContactsDsiDgForm = new UntypedFormGroup({    
+    'nomSelect': new UntypedFormControl('', Validators.required),
+    'prenomSelect': new UntypedFormControl('', Validators.required),
+    'fonctionSelect': new UntypedFormControl('', Validators.required),
+    'familleSelect': new UntypedFormControl('', Validators.required),
+    'directionSelect': new UntypedFormControl('', Validators.required),
+    'indicateurSelect': new UntypedFormControl('', Validators.required),
       
   });  
 

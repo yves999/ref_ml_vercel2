@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PartenaireInfomation } from '@sharedModels/partenaire.models';
 import { Observable, switchMap } from 'rxjs';
@@ -72,18 +72,18 @@ export class PartenairesComponent implements OnInit {
   selectedSocieteName$!: Observable<string>;
   selectedFamilleName$!: Observable<string>;
 
-  partenaireForm = new FormGroup({    
+  partenaireForm = new UntypedFormGroup({    
     
-    'presentationDuClient': new FormControl('', Validators.required),
-    'presentationContratService': new FormControl('', Validators.required),
-    'contraintes': new FormControl('', Validators.required),
-    'contactsPrivilegies': new FormControl('', Validators.required),
-    'principaleAction': new FormControl('', Validators.required),
-    'principalesAlertes': new FormControl('', Validators.required),
-    'selectedChoix': new FormControl('', Validators.required),
-    'selectedChoix2': new FormControl('', Validators.required),
-    'selectedType': new FormControl('', Validators.required),
-    'selectedIndicateursPj': new FormControl('', Validators.required)   
+    'presentationDuClient': new UntypedFormControl('', Validators.required),
+    'presentationContratService': new UntypedFormControl('', Validators.required),
+    'contraintes': new UntypedFormControl('', Validators.required),
+    'contactsPrivilegies': new UntypedFormControl('', Validators.required),
+    'principaleAction': new UntypedFormControl('', Validators.required),
+    'principalesAlertes': new UntypedFormControl('', Validators.required),
+    'selectedChoix': new UntypedFormControl('', Validators.required),
+    'selectedChoix2': new UntypedFormControl('', Validators.required),
+    'selectedType': new UntypedFormControl('', Validators.required),
+    'selectedIndicateursPj': new UntypedFormControl('', Validators.required)   
   });
   router: any;
 

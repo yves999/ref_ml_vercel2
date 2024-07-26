@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ContactPartenaire, ContactPartenaireOfTable } from '@sharedModels/contactPartenaire.models';
 import { map, Observable, switchMap } from 'rxjs';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
@@ -49,14 +49,14 @@ T_probleme: string = "";
   contactFormAttributes: string[];
   displayedColumns: string[];
   contactsData: ContactPartenaireOfTable[];
-  editingContractForm: FormGroup;
+  editingContractForm: UntypedFormGroup;
   contactsPartenairesService: any
   service: any;
 
   constructor(
     private contactsPartenairesApiService: ContactsPartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
   ) {
 
     this.referentielInternalService.selectedSocieteId$.subscribe(

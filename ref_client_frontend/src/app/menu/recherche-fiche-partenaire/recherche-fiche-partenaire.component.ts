@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { RechercheFichePartenaireApiService } from './recherche-fiche-partenaire-api.service';
 import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
@@ -32,9 +32,9 @@ export class RechercheFichePartenaireComponent implements OnInit {
   I: number = 0;
   J: number = 0; 
 
-  rechercheFichePartenaireForm = new FormGroup({    
-    'familleSelect': new FormControl('', Validators.required),
-    'societeSelect': new FormControl('', Validators.required),
+  rechercheFichePartenaireForm = new UntypedFormGroup({    
+    'familleSelect': new UntypedFormControl('', Validators.required),
+    'societeSelect': new UntypedFormControl('', Validators.required),
   });  
 
  

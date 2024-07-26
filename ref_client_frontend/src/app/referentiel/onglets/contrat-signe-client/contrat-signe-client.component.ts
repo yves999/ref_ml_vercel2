@@ -1,7 +1,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ContratSigneClientInfomation, ContratSigneClientOfTable } from '@sharedModels/contratSigneClient.models';
 import { map, Observable, switchMap } from 'rxjs';
@@ -26,7 +26,7 @@ export class ContratSigneClientComponent implements OnInit {
   contratSigneClientFormAttributes: string[];
   displayedColumns: string[];
   contratSigneClientData: ContratSigneClientOfTable[];
-  editingContratSigneClientForm: FormGroup  ;
+  editingContratSigneClientForm: UntypedFormGroup  ;
   contratsigneclientService: any;
   contratSigneClient: any;
 
@@ -46,7 +46,7 @@ export class ContratSigneClientComponent implements OnInit {
 
   constructor(private contratSigneClientApiService: ContratSigneClientApiService,
     private referentielInternalService: ReferentielInternalService,
-    private formBuilder: FormBuilder,private router: Router) {
+    private formBuilder: UntypedFormBuilder,private router: Router) {
 
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId

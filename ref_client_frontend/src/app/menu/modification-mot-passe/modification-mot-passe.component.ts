@@ -2,7 +2,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ModificationMotPasseApiService } from './modification-mot-passe-api.service';
 
 import * as XLSX from 'xlsx';
@@ -28,10 +28,10 @@ export class ModificationMotPasseComponent implements OnInit {
 
  
 
-  modificationMotPasseForm = new FormGroup({
-    'selectedAncienMotPasse': new FormControl('', Validators.required),
-    'selectedNouveauMotPasse': new FormControl('', Validators.required),
-    'selectedConfirmationMotPasse': new FormControl('', Validators.required),        
+  modificationMotPasseForm = new UntypedFormGroup({
+    'selectedAncienMotPasse': new UntypedFormControl('', Validators.required),
+    'selectedNouveauMotPasse': new UntypedFormControl('', Validators.required),
+    'selectedConfirmationMotPasse': new UntypedFormControl('', Validators.required),        
   }); 
  
 

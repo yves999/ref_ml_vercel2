@@ -1,7 +1,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IdentificationInfomation } from '@sharedModels/identification.models';
 import { IdentificationApiService } from './identification-api.service';
@@ -50,9 +50,9 @@ import { IdentificationApiService } from './identification-api.service';
 
   ngOnInit(): void { }
 
-    utilisateurForm = new FormGroup({
-      'identifiant': new FormControl('', Validators.required),
-      'motDePasse': new FormControl('', Validators.required),
+    utilisateurForm = new UntypedFormGroup({
+      'identifiant': new UntypedFormControl('', Validators.required),
+      'motDePasse': new UntypedFormControl('', Validators.required),
     });
 
 

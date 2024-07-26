@@ -1,7 +1,7 @@
 
 
 import { Component, OnInit } from '@angular/core'
-import { FormControl, FormGroup, Validators, ReactiveFormsModule  } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators, ReactiveFormsModule  } from '@angular/forms';
 // import { FileService } from './file.service';
 
 // import { FormControl, FormGroup } from '@angular/forms'
@@ -70,18 +70,18 @@ export class CommentaireComponent implements OnInit {
         message: string | undefined ;
         message2: string | undefined ;
 
-        commentaireForm = new FormGroup({
-              'selectedIdentifiant': new FormControl('', Validators.required),
-              'selectedEmail': new FormControl('', Validators.required),
-              'selectedNom': new FormControl('', Validators.required),
-              'selectedPrenom': new FormControl('', Validators.required),
-              'selectedFamille': new FormControl('', Validators.required),
-              'selectedSociete': new FormControl('', Validators.required),
-              'selectedComment': new FormControl('', Validators.required),          
-              'selectedType': new FormControl('', Validators.required),
-              'selectedChoix': new FormControl('', Validators.required),
-              'selectedId': new FormControl('', Validators.required),
-              'selectedCommentairePj': new FormControl('', Validators.required)          
+        commentaireForm = new UntypedFormGroup({
+              'selectedIdentifiant': new UntypedFormControl('', Validators.required),
+              'selectedEmail': new UntypedFormControl('', Validators.required),
+              'selectedNom': new UntypedFormControl('', Validators.required),
+              'selectedPrenom': new UntypedFormControl('', Validators.required),
+              'selectedFamille': new UntypedFormControl('', Validators.required),
+              'selectedSociete': new UntypedFormControl('', Validators.required),
+              'selectedComment': new UntypedFormControl('', Validators.required),          
+              'selectedType': new UntypedFormControl('', Validators.required),
+              'selectedChoix': new UntypedFormControl('', Validators.required),
+              'selectedId': new UntypedFormControl('', Validators.required),
+              'selectedCommentairePj': new UntypedFormControl('', Validators.required)          
         }); 
 
 

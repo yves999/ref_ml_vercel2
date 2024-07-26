@@ -8,7 +8,7 @@ import { Commentaire2ApiService } from './commentaire2-api.service';
 
 import {NestedTreeControl} from '@angular/cdk/tree';
 import {MatTreeNestedDataSource} from '@angular/material/tree';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 
 
 
@@ -22,17 +22,17 @@ export class Commentaire2Component implements OnInit {
    rechercheBackendData: any;
    rechercheBackendData2: any;
 
-   commentaire2Form = new FormGroup({
+   commentaire2Form = new UntypedFormGroup({
 
-     'id': new FormControl('', Validators.required),
-     'nomIdentifiant': new FormControl('', Validators.required),
-     'prenomIdentifiant': new FormControl('', Validators.required),
-     'dateIdentifiant': new FormControl('', Validators.required),
-     'famille': new FormControl('', Validators.required),
-     'societe': new FormControl('', Validators.required),
-     'nomIdentifiant2': new FormControl('', Validators.required),
-     'prenomIdentifiant2': new FormControl('', Validators.required), 
-     'dateIdentifiant2': new FormControl('', Validators.required),
+     'id': new UntypedFormControl('', Validators.required),
+     'nomIdentifiant': new UntypedFormControl('', Validators.required),
+     'prenomIdentifiant': new UntypedFormControl('', Validators.required),
+     'dateIdentifiant': new UntypedFormControl('', Validators.required),
+     'famille': new UntypedFormControl('', Validators.required),
+     'societe': new UntypedFormControl('', Validators.required),
+     'nomIdentifiant2': new UntypedFormControl('', Validators.required),
+     'prenomIdentifiant2': new UntypedFormControl('', Validators.required), 
+     'dateIdentifiant2': new UntypedFormControl('', Validators.required),
 
    });
 

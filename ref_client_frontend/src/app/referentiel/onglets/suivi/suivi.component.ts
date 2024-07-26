@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SuiviInfomation, SuiviOfTable } from '@sharedModels/suivi.models';
 import { map, Observable, switchMap, tap } from 'rxjs';
@@ -41,7 +41,7 @@ export class SuiviComponent implements OnInit {
   suiviFormAttributes: string[] ;
   displayedColumns: string[] ;
   suiviData: SuiviOfTable[] ;
-  editingSuiviForm: FormGroup ;
+  editingSuiviForm: UntypedFormGroup ;
   suiviService: any;
   activitiesBackendData: any;
 
@@ -56,7 +56,7 @@ export class SuiviComponent implements OnInit {
 
   constructor(private suiviApiService: SuiviApiService,
     private referentielInternalService: ReferentielInternalService,
-    private formBuilder: FormBuilder,) {
+    private formBuilder: UntypedFormBuilder,) {
 
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId

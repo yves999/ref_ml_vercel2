@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SuiviActionsInfomation, SuiviActionsOfTable } from '@sharedModels/suiviActions2.models';
 import { map, Observable, switchMap } from 'rxjs';
@@ -42,7 +42,7 @@ editPositionOng: string | null | undefined;
   suiviActionsFormAttributes: string[];
   displayedColumns: string[];
   suiviActionsData: SuiviActionsOfTable[];
-  editingSuiviActionsForm: FormGroup   ;
+  editingSuiviActionsForm: UntypedFormGroup   ;
   suiviactionsService: any;
   suiviActions: any;
   activitiesBackendData: any;
@@ -54,7 +54,7 @@ editPositionOng: string | null | undefined;
 
   constructor(private suiviActionsApiService: SuiviActions2ApiService,
     private referentielInternalService: ReferentielInternalService,
-    private formBuilder: FormBuilder,private router: Router) {
+    private formBuilder: UntypedFormBuilder,private router: Router) {
 
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId

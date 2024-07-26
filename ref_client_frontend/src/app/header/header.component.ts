@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import {  Router } from '@angular/router';
 // import { HttpParams } from "@angular/common/http"
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -12,9 +12,9 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class HeaderComponent implements OnInit {
 
-  activityForm = new FormGroup({
+  activityForm = new UntypedFormGroup({
     
-    'selectedRecherche': new FormControl('', Validators.required),
+    'selectedRecherche': new UntypedFormControl('', Validators.required),
 
   });
 

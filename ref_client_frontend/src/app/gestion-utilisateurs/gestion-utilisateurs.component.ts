@@ -1,7 +1,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { GestionUtilisateursApiService } from './gestion-utilisateurs-api.service';
 
 interface PrenomBackendData {
@@ -96,18 +96,18 @@ export class GestionUtilisateursComponent implements OnInit {
   message3: string | undefined ;
 
 
-    utilisateursForm = new FormGroup({
-        'nomSelect': new FormControl('', Validators.required),
-        'prenomSelect': new FormControl('', Validators.required),
-        'selectedNom': new FormControl('', Validators.required),
-        'selectedPrenom': new FormControl('', Validators.required),
-        'selectedIdentifiant': new FormControl('', Validators.required),
-        'selectedMotPasse': new FormControl('', Validators.required),
-        'selectedEmail': new FormControl('', Validators.required),
-        'selectedFonction': new FormControl('', Validators.required),
-        'selectedDescriptionFonction': new FormControl('', Validators.required),
-        'selectedUtilisateur': new FormControl('', Validators.required),
-        'selectedAbonnement': new FormControl('', Validators.required)
+    utilisateursForm = new UntypedFormGroup({
+        'nomSelect': new UntypedFormControl('', Validators.required),
+        'prenomSelect': new UntypedFormControl('', Validators.required),
+        'selectedNom': new UntypedFormControl('', Validators.required),
+        'selectedPrenom': new UntypedFormControl('', Validators.required),
+        'selectedIdentifiant': new UntypedFormControl('', Validators.required),
+        'selectedMotPasse': new UntypedFormControl('', Validators.required),
+        'selectedEmail': new UntypedFormControl('', Validators.required),
+        'selectedFonction': new UntypedFormControl('', Validators.required),
+        'selectedDescriptionFonction': new UntypedFormControl('', Validators.required),
+        'selectedUtilisateur': new UntypedFormControl('', Validators.required),
+        'selectedAbonnement': new UntypedFormControl('', Validators.required)
       });
 
      constructor(private service: GestionUtilisateursApiService  ) {}

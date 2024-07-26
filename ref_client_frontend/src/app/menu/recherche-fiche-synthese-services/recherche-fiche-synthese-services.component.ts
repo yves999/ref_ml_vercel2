@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { RechercheFicheSyntheseServicesApiService } from './recherche-fiche-synthese-services-api.service';
 import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'                                   
@@ -38,11 +38,11 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
 
   
 
-  rechercheFicheSyntheseServicesForm = new FormGroup({    
-    'frequenceSelect': new FormControl('', Validators.required),
-    'typeSelect': new FormControl('', Validators.required),
-    'familleSelect': new FormControl('', Validators.required),
-    'sensSelect': new FormControl('', Validators.required),
+  rechercheFicheSyntheseServicesForm = new UntypedFormGroup({    
+    'frequenceSelect': new UntypedFormControl('', Validators.required),
+    'typeSelect': new UntypedFormControl('', Validators.required),
+    'familleSelect': new UntypedFormControl('', Validators.required),
+    'sensSelect': new UntypedFormControl('', Validators.required),
    
   });
 

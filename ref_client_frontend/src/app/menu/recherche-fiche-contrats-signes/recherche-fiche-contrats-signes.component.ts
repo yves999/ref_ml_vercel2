@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { RechercheFicheContratsSignesApiService } from './recherche-fiche-contrats-signes-api.service';
 import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
@@ -36,11 +36,11 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
   I: number = 0;
   J: number = 0; 
 
-  rechercheFicheContratsSignesForm = new FormGroup({    
-    'typeEngagementSelect': new FormControl('', Validators.required),
-    'concluSelect': new FormControl('', Validators.required),
-    'echeanceSelect': new FormControl('', Validators.required),
-    'familleSelect': new FormControl('', Validators.required),         
+  rechercheFicheContratsSignesForm = new UntypedFormGroup({    
+    'typeEngagementSelect': new UntypedFormControl('', Validators.required),
+    'concluSelect': new UntypedFormControl('', Validators.required),
+    'echeanceSelect': new UntypedFormControl('', Validators.required),
+    'familleSelect': new UntypedFormControl('', Validators.required),         
   });  
 
   

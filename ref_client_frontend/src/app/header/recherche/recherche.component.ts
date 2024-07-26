@@ -6,7 +6,7 @@ import { RechercheApiService } from './recherche-api.service';
 
 import {NestedTreeControl} from '@angular/cdk/tree';
 import {MatTreeNestedDataSource} from '@angular/material/tree';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 
 import { Component, OnInit } from '@angular/core';
 // import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -25,12 +25,12 @@ export class RechercheComponent implements OnInit {
   // selectedRecherche: string | undefined;
   // sub: any;
 
-  activityForm = new FormGroup({
+  activityForm = new UntypedFormGroup({
     
-    'id': new FormControl('', Validators.required),
-    'famille': new FormControl('', Validators.required),
-    'societe': new FormControl('', Validators.required),
-    'Onglet': new FormControl('', Validators.required),
+    'id': new UntypedFormControl('', Validators.required),
+    'famille': new UntypedFormControl('', Validators.required),
+    'societe': new UntypedFormControl('', Validators.required),
+    'Onglet': new UntypedFormControl('', Validators.required),
   
  });
 

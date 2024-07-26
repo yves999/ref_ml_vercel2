@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { declarerContratsApiService } from './declarer-contrats-api.service';
 
 
@@ -83,19 +83,19 @@ export class DeclarerContratsComponent implements OnInit {
 
 
 
-  indicateurForm = new FormGroup({
-    'indicateurSelect': new FormControl('', Validators.required),
-    'familleSelect': new FormControl('', Validators.required),
-    'selectedIndicateur': new FormControl('', Validators.required),
-    'selectedFamille': new FormControl('', Validators.required),
-    'selectedPresentationPartenaire': new FormControl('', Validators.required),
-    'selectedPresentationContrat': new FormControl('', Validators.required),
-    'selectedContraintes': new FormControl('', Validators.required),
-    'selectedContacts': new FormControl('', Validators.required),
-    'selectedPrincipale': new FormControl('', Validators.required),
-    'selectedAlertes': new FormControl('', Validators.required),
-    'selectedFiche': new FormControl('', Validators.required),
-    'selectedId': new FormControl('', Validators.required),
+  indicateurForm = new UntypedFormGroup({
+    'indicateurSelect': new UntypedFormControl('', Validators.required),
+    'familleSelect': new UntypedFormControl('', Validators.required),
+    'selectedIndicateur': new UntypedFormControl('', Validators.required),
+    'selectedFamille': new UntypedFormControl('', Validators.required),
+    'selectedPresentationPartenaire': new UntypedFormControl('', Validators.required),
+    'selectedPresentationContrat': new UntypedFormControl('', Validators.required),
+    'selectedContraintes': new UntypedFormControl('', Validators.required),
+    'selectedContacts': new UntypedFormControl('', Validators.required),
+    'selectedPrincipale': new UntypedFormControl('', Validators.required),
+    'selectedAlertes': new UntypedFormControl('', Validators.required),
+    'selectedFiche': new UntypedFormControl('', Validators.required),
+    'selectedId': new UntypedFormControl('', Validators.required),
     
   });
   

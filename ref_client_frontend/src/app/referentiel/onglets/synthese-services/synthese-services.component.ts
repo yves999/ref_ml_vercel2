@@ -1,7 +1,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SyntheseServicesInfomation, SyntheseServicesOfTable } from '@sharedModels/syntheseServices.models';
 import { map, Observable, switchMap } from 'rxjs';
@@ -48,7 +48,7 @@ export class SyntheseServicesComponent implements OnInit {
   syntheseServicesFormAttributes: string[];
   displayedColumns: string[];
   syntheseServicesData: SyntheseServicesOfTable[];
-  editingSyntheseServicesForm: FormGroup ;
+  editingSyntheseServicesForm: UntypedFormGroup ;
   syntheseServicesService: any;
   syntheseServices: any;
   activitiesBackendData: any;
@@ -61,7 +61,7 @@ export class SyntheseServicesComponent implements OnInit {
 
   constructor(private syntheseServicesApiService: SyntheseServicesApiService,
     private referentielInternalService: ReferentielInternalService,
-    private formBuilder: FormBuilder,private router: Router) {
+    private formBuilder: UntypedFormBuilder,private router: Router) {
 
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId

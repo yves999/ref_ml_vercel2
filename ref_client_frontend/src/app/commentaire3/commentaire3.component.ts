@@ -1,7 +1,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Commentaire3ApiService } from './commentaire3-api.service';
 import {  Router } from '@angular/router';
 import { environment } from 'src/environments/environment';
@@ -46,26 +46,26 @@ export class Commentaire3Component implements OnInit {
 
 
 
-        commentaireForm = new FormGroup({
+        commentaireForm = new UntypedFormGroup({
 
-          'selectedId': new FormControl('', Validators.required),
-          'selectedIdentifiant': new FormControl('', Validators.required),
-          'selectedEmail': new FormControl('', Validators.required),
-          'selectedNom': new FormControl('', Validators.required),
-          'selectedPrenom': new FormControl('', Validators.required),
-          'selectedmailIdentifiant': new FormControl('', Validators.required),
-          'selectedFamille': new FormControl('', Validators.required),
-          'selectedSociete': new FormControl('', Validators.required),
-          'selectedDateEmission': new FormControl('', Validators.required),  
-          'selectedComment': new FormControl('', Validators.required),  
-          'selectedChoix': new FormControl('', Validators.required),
-          'selectedFile': new FormControl('', Validators.required),
-          'selectedTypeMimePieceJointe': new FormControl('', Validators.required),
-          'selectedReponse': new FormControl('', Validators.required),  
-          'selectedDateReponse': new FormControl('', Validators.required),          
-          'selectedNomReponse': new FormControl('', Validators.required), 
-          'selectedPrenomReponse': new FormControl('', Validators.required),  
-          'selectedCommentairePj': new FormControl('', Validators.required)
+          'selectedId': new UntypedFormControl('', Validators.required),
+          'selectedIdentifiant': new UntypedFormControl('', Validators.required),
+          'selectedEmail': new UntypedFormControl('', Validators.required),
+          'selectedNom': new UntypedFormControl('', Validators.required),
+          'selectedPrenom': new UntypedFormControl('', Validators.required),
+          'selectedmailIdentifiant': new UntypedFormControl('', Validators.required),
+          'selectedFamille': new UntypedFormControl('', Validators.required),
+          'selectedSociete': new UntypedFormControl('', Validators.required),
+          'selectedDateEmission': new UntypedFormControl('', Validators.required),  
+          'selectedComment': new UntypedFormControl('', Validators.required),  
+          'selectedChoix': new UntypedFormControl('', Validators.required),
+          'selectedFile': new UntypedFormControl('', Validators.required),
+          'selectedTypeMimePieceJointe': new UntypedFormControl('', Validators.required),
+          'selectedReponse': new UntypedFormControl('', Validators.required),  
+          'selectedDateReponse': new UntypedFormControl('', Validators.required),          
+          'selectedNomReponse': new UntypedFormControl('', Validators.required), 
+          'selectedPrenomReponse': new UntypedFormControl('', Validators.required),  
+          'selectedCommentairePj': new UntypedFormControl('', Validators.required)
          
         }); 
 

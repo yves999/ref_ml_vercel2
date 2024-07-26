@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoginInfomation } from '@sharedModels/login.model';
 import { jwtDecode } from 'jwt-decode';
@@ -15,8 +15,8 @@ import { HttpClient, HttpHeaders,HttpResponse  } from '@angular/common/http';
 
 export class LoginComponent implements OnInit {
 
-  utilisateurForm = new FormGroup({
-    'identifiant': new FormControl('', Validators.required)     
+  utilisateurForm = new UntypedFormGroup({
+    'identifiant': new UntypedFormControl('', Validators.required)     
   });
 
   
