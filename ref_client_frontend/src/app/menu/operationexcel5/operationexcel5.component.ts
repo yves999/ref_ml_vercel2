@@ -512,16 +512,6 @@ export class Operationexcel5Component implements OnInit {
                saveAs(blob, excelFileName + EXCEL_EXTENSION);
            });
 
-
-
-
-
-
-
-
-
-
-
     }
 
  }
