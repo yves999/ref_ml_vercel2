@@ -99,19 +99,17 @@ T_probleme: string = "";
   ngOnInit(): void {
 
 
-    this.identifiantEdit = localStorage.getItem('identifiantEdit');
-    console.log ('identifiantEdit: ', this.identifiantEdit);
+      this.identifiantEdit = localStorage.getItem('identifiantEdit');
+      console.log ('identifiantEdit: ', this.identifiantEdit);
 
-    this.contactsPartenairesApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
-        this.statutBackendData = res.data;
+      this.contactsPartenairesApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
+          this.statutBackendData = res.data;
 
-        console.log ('res.data[0].statut: ', (res.data[0].statut));
+          // console.log ('res.data[0].statut: ', (res.data[0].statut));
 
-        console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
-
-
+          // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
         
-          this.contactsPartenairesApiService.getAllDataCommunicationDISI().subscribe((res: any) => {
+      this.contactsPartenairesApiService.getAllDataCommunicationDISI().subscribe((res: any) => {
             this.activitiesBackendData = res.data;
           })
 
