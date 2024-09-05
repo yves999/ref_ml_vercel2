@@ -4,6 +4,7 @@ import { ContactPartenaire, ContactPartenaireOfTable } from '@sharedModels/conta
 import { map, Observable, switchMap } from 'rxjs';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 import { ContactsPartenairesApiService } from './contacts-partenaires-api.service';
+// import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-contacts-partenaires',
@@ -50,7 +51,7 @@ T_probleme: string = "";
   displayedColumns: string[];
   contactsData: ContactPartenaireOfTable[];
   editingContractForm: UntypedFormGroup;
-  contactsPartenairesService: any
+  contactsPartenairesService: any;
   service: any;
 
   constructor(
@@ -77,7 +78,7 @@ T_probleme: string = "";
       "probleme",
     ];
 
-    this.displayedColumns = [... this.contactFormAttributes];
+    this.displayedColumns = [... this.contactFormAttributes];    
     this.displayedColumns.push("buttons");
 
     this.contactsData = [];
@@ -99,21 +100,26 @@ T_probleme: string = "";
   ngOnInit(): void {
 
 
+
+       console.log (' ngOnInit-contacts-partenaires.component');
+
+
+
       this.identifiantEdit = localStorage.getItem('identifiantEdit');
       console.log ('identifiantEdit: ', this.identifiantEdit);
 
       this.contactsPartenairesApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
           this.statutBackendData = res.data;
 
-          // console.log ('res.data[0].statut: ', (res.data[0].statut));
+          console.log ('res.data[0].statut: ', (res.data[0].statut));
 
           // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
         
-      this.contactsPartenairesApiService.getAllDataCommunicationDISI().subscribe((res: any) => {
+          this.contactsPartenairesApiService.getAllDataCommunicationDISI().subscribe((res: any) => {
             this.activitiesBackendData = res.data;
           })
 
-    })
+      })
 
 
 
@@ -126,7 +132,7 @@ T_probleme: string = "";
             contacts.map((contact: ContactPartenaire): ContactPartenaireOfTable => {
               let contactTable = {} as ContactPartenaireOfTable;
               contactTable = { ...contact, isInDatabase: true }
-              console.log(`contactTable: `, contactTable);
+              console.log(`contactTable888: `, contactTable);
               
               return contactTable;
             })
@@ -140,7 +146,7 @@ T_probleme: string = "";
     });
 
   
-  }
+  }  // ngOnInit
 
   onClickDeleteContact() {
     alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
@@ -160,7 +166,7 @@ T_probleme: string = "";
       // If the contact has previously been stored in database, then call the API
       if (clickedContact.isInDatabase) {
 
-        console.log(`clickedContact.id: `, clickedContact.id);
+        console.log(`clickedContact888.id: `, clickedContact.id);
 
         this.contactsPartenairesApiService.deleteContact(clickedContact.id).subscribe();
       }
@@ -225,7 +231,6 @@ T_probleme: string = "";
 
 
     this.T_nom =  newContact.nom;
-
     
     this.VerifNul(newContact.nom);
     newContact.nom  = this.Chaine_U;

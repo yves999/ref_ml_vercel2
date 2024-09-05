@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ApiResponse } from '@sharedModels/api.models';
-import { ContactPartenaire, CreatedContactPartenaireOutput } from '@sharedModels/contactPartenaire.models';
+// import { ContactDsiDg, CreatedContactDsiDgOutput } from '@sharedModels/contactPartenaire.models';
+import { ContactDsiDg, CreatedContactDsiDgOutput } from '@sharedModels/contactsDsiDg.models';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -22,8 +23,8 @@ export class ContactsDsiDgApiService {
 
    }
 
-   getContactsOfSociete(societeId: number): Observable<ContactPartenaire[]> {
-        return this.http.get<ApiResponse<ContactPartenaire[]>>(
+   getContactsOfSociete(societeId: number): Observable<ContactDsiDg[]> {
+        return this.http.get<ApiResponse<ContactDsiDg[]>>(
           `${this.baseURL}/backend/contactsDsiDg/contactsOfSociete/${societeId}`
         )
           .pipe(
@@ -41,14 +42,14 @@ export class ContactsDsiDgApiService {
       )
     }
 
-    updateContact(contactId: number, updatedContact: ContactPartenaire): Observable<Object> {
+    updateContact(contactId: number, updatedContact: ContactDsiDg): Observable<Object> {
       return this.http.put(
         `${this.baseURL}/backend/contactsDsiDg/${contactId}`, updatedContact
       )
     }
   
-    createContact(newContact: ContactPartenaire): Observable<number> {
-      return this.http.post<ApiResponse<CreatedContactPartenaireOutput>>(
+    createContact(newContact: ContactDsiDg): Observable<number> {
+      return this.http.post<ApiResponse<CreatedContactDsiDgOutput>>(
         `${this.baseURL}/backend/contactsDsiDg`, newContact
       )
         .pipe(

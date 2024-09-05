@@ -222,17 +222,26 @@ export class Operationexcel5Component implements OnInit {
 
 
 
-        for (let i = 0; i < this.excelData.length; i++) { // pour un tableau de 3x3
-          this.excelDataMerge[i] = new Array(this.excelData.length).fill(0);
-        }
-
-
-
-        // for (let i = 0; i < 40000; i++) { // pour un tableau de 3x3
-        //   this.excelDataMerge[i] = new Array(40000).fill(0);
+        // for (let i = 0; i < this.excelData.length; i++) { // pour un tableau de 3x3
+        //   this.excelDataMerge[i] = new Array(this.excelData.length).fill(0);
         // }
 
 
+
+        // for (let i = 0; i < 20000; i++) { // pour un tableau de 3x3
+        //   this.excelDataMerge[i] = new Array(20000).fill(0);
+        // }
+
+        for (let i = 0; i < 11; i++) { // pour un tableau de 3x3
+          this.excelDataMerge[i] = new Array(10).fill(0);
+        }
+
+
+        console.log(' onMerge2 ' );
+
+        // for (let i = 20001; i < 40000; i++) { // pour un tableau de 3x3
+        //   this.excelDataMerge[i] = new Array(20000).fill(0);
+        // }
 
 
         // for (let i = 0; i < 40000; i++) { // pour un tableau de 3x3
@@ -245,9 +254,12 @@ export class Operationexcel5Component implements OnInit {
         let l = 1;
         
 
-        for (let i = 1; i < this.excelData.length ; i++) {
+        // for (let i = 1; i < this.excelData.length ; i++) {
+        // for (let i = 20000; i < this.excelData.length ; i++) {
 
-                //  console.log ('i2: ', i )                  
+        for (let i =1; i < this.excelData.length ; i++) {
+
+                 console.log ('i2: ', i )                  
 
                 this.bRes = false;      
 
@@ -256,15 +268,15 @@ export class Operationexcel5Component implements OnInit {
                         //       let  A = this.arrayData[i].codeOrganisme;
                         //       let  Z = this.arrayData2[j].codeOrganisme;
 
-                        // console.log ('j2: ', j ) 
+                        console.log ('j2: ', j ) 
 
 
                                let  A = this.excelData[i][0];
                                let  Z = this.excelData2[j][3];
 
 
-                  //  console.log ('A: ', A );
-                  //  console.log ('Z: ', Z );
+                   console.log ('A: ', A );
+                   console.log ('Z: ', Z );
 
 
                                      
@@ -289,7 +301,7 @@ export class Operationexcel5Component implements OnInit {
 
                 } // for
 
-                // console.log ('this.bRes: ', this.bRes )
+                console.log ('this.bRes: ', this.bRes )
                 
                 if   (this.bRes === false ) {                    
                 
@@ -512,7 +524,16 @@ export class Operationexcel5Component implements OnInit {
                saveAs(blob, excelFileName + EXCEL_EXTENSION);
            });
 
-    }
+    }  // onExcel
+
+
+
+
+
+
+
+
+    
 
  }
 

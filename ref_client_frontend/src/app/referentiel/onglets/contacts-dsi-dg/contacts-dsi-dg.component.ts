@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
-import { ContactPartenaire, ContactPartenaireOfTable } from '@sharedModels/contactPartenaire.models';
+// import { ContactDsiDg, ContactDsiDgOfTable } from '@sharedModels/contactPartenaire.models';
+import { ContactDsiDg, ContactDsiDgOfTable } from '@sharedModels/contactsDsiDg.models';
 import { map, Observable, switchMap } from 'rxjs';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 import { ContactsDsiDgApiService } from './contacts-dsi-dg-api.service';
@@ -46,7 +47,7 @@ T_probleme: string = "";
 
   contactFormAttributes: string[];
   displayedColumns: string[];
-  contactsData: ContactPartenaireOfTable[];
+  contactsData: ContactDsiDgOfTable[];
   editingContractForm: UntypedFormGroup;
   contactsDsiDgService: any;
 
@@ -111,10 +112,10 @@ T_probleme: string = "";
     let contactsData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
         this.contactsDsiDgApiService.getContactsOfSociete(selectedSocieteId).pipe(
-          map((contacts: ContactPartenaire[]) =>
+          map((contacts: ContactDsiDg[]) =>
             // Add a isInDatabaseParam
-            contacts.map((contact: ContactPartenaire): ContactPartenaireOfTable => {
-              let contactTable = {} as ContactPartenaireOfTable;
+            contacts.map((contact: ContactDsiDg): ContactDsiDgOfTable => {
+              let contactTable = {} as ContactDsiDgOfTable;
               contactTable = { ...contact, isInDatabase: true }
               return contactTable;
             })
@@ -123,7 +124,7 @@ T_probleme: string = "";
       )
     )
 
-    contactsData$.subscribe((contactsData: ContactPartenaireOfTable[]) => {
+    contactsData$.subscribe((contactsData: ContactDsiDgOfTable[]) => {
       this.contactsData = contactsData;
     });
 
@@ -139,11 +140,11 @@ T_probleme: string = "";
     alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
   } 
 
-  onClickDeleteContact2(clickedContact: ContactPartenaireOfTable): void {
+  onClickDeleteContact2(clickedContact: ContactDsiDgOfTable): void {
 
     if (confirm("Confirmez-vous la suppression ?")) {
       // Remove the contact from the UI
-      this.contactsData = this.contactsData.filter((contact: ContactPartenaireOfTable) =>
+      this.contactsData = this.contactsData.filter((contact: ContactDsiDgOfTable) =>
         contact.id !== clickedContact.id
       );
 
@@ -154,7 +155,7 @@ T_probleme: string = "";
     } 
   }  
 
-  onClickSaveChanges(clickedContact: ContactPartenaireOfTable): void {
+  onClickSaveChanges(clickedContact: ContactDsiDgOfTable): void {
     if (clickedContact.isInDatabase) {
       this.saveUpdatedContact(clickedContact);
     } else {
@@ -162,7 +163,7 @@ T_probleme: string = "";
     }
   }
 
-  saveUpdatedContact(clickedContact: ContactPartenaireOfTable): void {
+  saveUpdatedContact(clickedContact: ContactDsiDgOfTable): void {
     let updatedContact = this.buildContactWithForm();
     updatedContact.id = clickedContact.id;
 
@@ -244,7 +245,7 @@ T_probleme: string = "";
     });
   }
 
-  saveNewContact(clickedContact: ContactPartenaireOfTable): void {
+  saveNewContact(clickedContact: ContactDsiDgOfTable): void {
     let newContact = this.buildContactWithForm();
     this.referentielInternalService.selectedSocieteId$.subscribe(
       (selectedSocieteId: number) => newContact.indicateurId = selectedSocieteId
@@ -329,8 +330,8 @@ T_probleme: string = "";
     });
   }
 
-  buildContactWithForm(): ContactPartenaireOfTable {
-    let newContact= {} as ContactPartenaireOfTable;
+  buildContactWithForm(): ContactDsiDgOfTable {
+    let newContact= {} as ContactDsiDgOfTable;
     this.contactFormAttributes.forEach((attribute: string) => {
       newContact[attribute] = this.editingContractForm.get(attribute)?.value;
     })
@@ -339,8 +340,8 @@ T_probleme: string = "";
 
   updateInterfaceContactWith(
     interfaceContactId: number,
-    newContact: ContactPartenaireOfTable): void {
-    this.contactsData = this.contactsData.map((contact: ContactPartenaireOfTable) => {
+    newContact: ContactDsiDgOfTable): void {
+    this.contactsData = this.contactsData.map((contact: ContactDsiDgOfTable) => {
       if (contact.id !== interfaceContactId) {
         return contact;
       }
@@ -358,13 +359,13 @@ T_probleme: string = "";
 
 
 
-  onClickEditContact2(clickedContact: ContactPartenaireOfTable): void {
+  onClickEditContact2(clickedContact: ContactDsiDgOfTable): void {
     this.selectedContactId = clickedContact.id;
     this.bondValuesOfContactToForm(clickedContact);
   }
 
 
-  bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {
+  bondValuesOfContactToForm(contact: ContactDsiDgOfTable): void {
     this.contactFormAttributes.forEach((attribute: string) => {
       this.editingContractForm.controls[attribute]
         .setValue(contact[attribute]);
@@ -378,7 +379,7 @@ T_probleme: string = "";
 
 
   addNewEmptyRowToTable2(): void {
-    let newEmptyContact: ContactPartenaireOfTable = {
+    let newEmptyContact: ContactDsiDgOfTable = {
       "nom": "",
       "prenom": "",
       "fonction": "",
@@ -402,7 +403,7 @@ T_probleme: string = "";
       return 1
     }
     let maxContactId: number = this.contactsData.reduce(
-      (previousContact: ContactPartenaireOfTable, currentContact: ContactPartenaireOfTable) => {
+      (previousContact: ContactDsiDgOfTable, currentContact: ContactDsiDgOfTable) => {
         return previousContact.id < currentContact.id ?
         currentContact : previousContact;
       }

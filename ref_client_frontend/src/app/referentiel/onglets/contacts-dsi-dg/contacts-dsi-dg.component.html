@@ -31,7 +31,7 @@
           *matCellDef="let contact"
           [class.clicked-contact-cell]="contact.id===selectedContactId">
           <p *ngIf="contact.id !== selectedContactId">
-            {{ contact.nom}}
+            {{contact.nom}}
           </p>
           <mat-form-field  *ngIf="contact.id === selectedContactId">
             <input
@@ -50,7 +50,7 @@
           *matCellDef="let contact"
           [class.clicked-contact-cell]="contact.id===selectedContactId">
           <p *ngIf="contact.id !== selectedContactId">
-            {{ contact.prenom}}
+            {{contact.prenom}}
           </p>
           <mat-form-field  *ngIf="contact.id === selectedContactId">
             <input

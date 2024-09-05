@@ -1,0 +1,99 @@
+
+<div class="container"> 
+
+    <div>
+      <img align = "right"  id="image" src="assets/image.png" >   
+      <a routerLink="/menu" id="pole-emploi-link">
+        <img  id="pole-emploi-img" src="assets/image13.jpg" >
+      </a> 
+    </div>  
+
+    <div class=text-center> 
+      <table align = "center" border = 0 width= '800'>
+        <tr>
+            <td width= '120' ></td>
+            <td width= '80' align = "right" > <img  id="image14" src="assets/image14.jpg" >&nbsp;&nbsp;&nbsp;&nbsp;</td>
+            <td  width='10000' align = "left"> <h1>Opérations avec des fichiers 'excel'</h1></td>                                     
+        </tr>
+       </table>
+
+        <hr align = "center"  width="740px"   >
+        <br>
+        <br>
+        <br>
+   </div>
+
+
+   <p align = "center" >
+       <input type="file"  id="selectedExcel" (change)="importExcel($event)">
+   </p>
+
+    <!-- <br> -->
+
+    <table align = "center" border = 0>
+        <thead>
+          <tr>
+            <th *ngFor="let cell of excelData[0]">{{ cell }}</th>        
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of excelData.slice(1)">
+            <td *ngFor="let cell of row">{{ cell }}</td>
+          </tr>
+        </tbody>
+    </table>
+
+    <br>
+        
+    <p align = "center" >
+        <input type="file" id="selectedExcel2" (change)="importExcel2($event)">
+    </p>    
+
+    <!-- <br> -->    
+
+    <table align = "center" border = 0>
+      <thead>
+        <tr>
+          <th *ngFor="let cell of excelData2[0]">{{ cell }}</th>         
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of excelData2.slice(1)">
+          <td *ngFor="let cell of row">{{ cell }}</td>        
+        </tr>
+      </tbody>
+    </table>
+
+    <br>
+
+    <br>
+
+    <div class=text-center> 
+
+           <img align = "center" id="image4" src="assets/image4.png">                        
+                    
+           &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;
+
+          <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>     
+
+          &nbsp; 
+
+          <button type="submit" class="bouton" (click)="onMerge()" >Fusion</button>
+
+          &nbsp;            
+
+          <button routerLink="/menu" class="bouton" >Retour</button>
+
+    </div>
+
+    <br>
+    <br>
+    <br>
+   
+
+
+
+
+
+
+<!-- <p>operationexcel6 works!</p> -->

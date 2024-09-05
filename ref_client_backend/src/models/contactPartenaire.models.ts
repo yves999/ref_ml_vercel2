@@ -4,6 +4,7 @@ export interface ContactPartenaire {
   fonction: string;
   direction: string;
   email: string;
+  envoiCommunication: string;
   telephoneMobile: string;
   telephoneFixe: string;
   probleme: string;
