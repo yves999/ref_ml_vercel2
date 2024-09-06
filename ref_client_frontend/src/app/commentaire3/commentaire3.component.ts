@@ -13,8 +13,6 @@ import { environment } from 'src/environments/environment';
   styleUrls: ['./commentaire3.component.scss']
 })
 
-
-
 export class Commentaire3Component implements OnInit {
 
        
