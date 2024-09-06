@@ -6,19 +6,11 @@ import { Commentaire3ApiService } from './commentaire3-api.service';
 import {  Router } from '@angular/router';
 import { environment } from 'src/environments/environment';
 
-
 @Component({
   selector: 'app-commentaire3',
   templateUrl: './commentaire3.component.html',
   styleUrls: ['./commentaire3.component.scss']
 })
-
-
-
-
-
-
-
 
 export class Commentaire3Component implements OnInit {
 
