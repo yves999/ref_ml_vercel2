@@ -313,10 +313,8 @@ export class Commentaire3Component implements OnInit {
 
    
         alert ("La réponse au courrier concernant la fiche présente va être envoyée au destinataire concerné.")
-
-        
-        
-        
+   
+                
         // this.message = "Bonjour,"+ "<BR><BR><BR>"
         // + "Merci, nous venons de réceptionner votre courrier concernant la fiche :"+ "<BR><BR>"+
         // this.familleEdit + "/"+this. societeEdit               
