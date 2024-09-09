@@ -1008,7 +1008,7 @@ export class GestionUtilisateursComponent implements OnInit {
  
          }
          else {
-                   this.errormsg = " Aucune 'Client/Partenaire' ne correspond";
+                   this.errormsg = " Aucun 'Client/Partenaire' ne correspond";
                    this.onAnnuler();
          }
  
