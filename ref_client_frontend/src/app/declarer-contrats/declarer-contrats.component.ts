@@ -374,7 +374,7 @@ export class DeclarerContratsComponent implements OnInit {
         }
     });
 
-  }
+  }  // onRecherche
 
 
   onDuplicate() {

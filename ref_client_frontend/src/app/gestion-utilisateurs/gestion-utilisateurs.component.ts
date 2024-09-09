@@ -101,6 +101,8 @@ export class GestionUtilisateursComponent implements OnInit {
         'prenomSelect': new UntypedFormControl('', Validators.required),
         'selectedNom': new UntypedFormControl('', Validators.required),
         'selectedPrenom': new UntypedFormControl('', Validators.required),
+        'selectedNom2': new UntypedFormControl('', Validators.required),
+        'selectedPrenom2': new UntypedFormControl('', Validators.required),
         'selectedIdentifiant': new UntypedFormControl('', Validators.required),
         'selectedMotPasse': new UntypedFormControl('', Validators.required),
         'selectedEmail': new UntypedFormControl('', Validators.required),
@@ -915,7 +917,106 @@ export class GestionUtilisateursComponent implements OnInit {
     }  
   }
 
+  // onRecherche() {}
 
+
+  onRecherche() {
+
+    
+    if ((this.utilisateursForm.controls['selectedNom2'].value ===  null) || (this.utilisateursForm.controls['selectedNom2'].value ===  '') ) {
+      alert( " Nom manquant");
+      return;
+    }
+
+    if ((this.utilisateursForm.controls['selectedPrenom2'].value ===  null) || (this.utilisateursForm.controls['selectedPrenom2'].value ===  '') ) {
+      alert( " Prénom manquant");
+      return;
+    }
+
+
+    let nom2 = this.utilisateursForm.controls['selectedNom2'].value;
+    let prenom2 = this.utilisateursForm.controls['selectedPrenom2'].value;
+ 
+    this.Apostrophe(nom2);
+    nom2 = this.Chaine_T;
+
+    console.log ('nom2: ', nom2);
+ 
+    this.Apostrophe(prenom2);
+    prenom2 = this.Chaine_T;
+
+    console.log ('prenom2: ', prenom2);
+ 
+ 
+    this.service.compteurNomPrenomCreate(nom2,prenom2).subscribe((res: ResultAllPrenom) => {
+         this.prenomBackendData = res.data;      
+ 
+         if (res.data[0].Compteur === 1 ) {       
+
+           
+              this.utilisateursForm.controls['selectedNom'].setValue(this.utilisateursForm.controls['selectedNom2'].value);
+       
+              this.utilisateursForm.controls['selectedPrenom'].setValue(this.utilisateursForm.controls['selectedPrenom2'].value);
+ 
+ 
+               this.Apostrophe(this.utilisateursForm.controls['selectedNom2'].value);
+               this.Chaine_T1 = this.Chaine_T;
+ 
+                this.Apostrophe(this.utilisateursForm.controls['selectedPrenom2'].value);
+                this.Chaine_T2 = this.Chaine_T;
+ 
+ 
+               this.service.getIdentifiant(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {  
+                   this.prenomBackendData2 = res.data;                               
+                   this.utilisateursForm.controls['selectedIdentifiant'].setValue(res.data[0].identifiant);              
+               })
+ 
+ 
+               this.service.getMotPasse(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                     this.prenomBackendData2 = res.data;                                  
+                     this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);    
+              })
+ 
+              this.service.getEmail(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                   this.prenomBackendData2 = res.data;   
+                   this.utilisateursForm.controls['selectedEmail'].setValue(res.data[0].email);                 
+              })
+ 
+             this.service.getFonction(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                   this.prenomBackendData2 = res.data;                  
+                   this.utilisateursForm.controls['selectedFonction'].setValue(res.data[0].fonction);                
+             })
+ 
+ 
+             this.service.getDescriptionFonction(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                   this.prenomBackendData2 = res.data;                  
+                   this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(res.data[0].descriptionFonction);                  
+             })
+ 
+ 
+             this.service.getAdministrateur(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                   this.prenomBackendData2 = res.data; 
+                   this.utilisateursForm.controls['selectedUtilisateur'].setValue(res.data[0].statut);                  
+             })
+ 
+            this.service.getAbonnement(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+                      this.prenomBackendData2 = res.data;                              
+                     this.utilisateursForm.controls['selectedAbonnement'].setValue(res.data[0].rEmail); 
+            })
+ 
+ 
+ 
+         }
+         else {
+                   this.errormsg = " Aucune 'Client/Partenaire' ne correspond";
+                   this.onAnnuler();
+         }
+ 
+ 
+     });
+ 
+ 
+   }  // onRecherche
 
   Apostrophe(Chaine_T: any) {
 
