@@ -20,8 +20,6 @@ export class ContactsDsiDgComponent implements OnInit {
 
   identifiantEdit:  any;
   statutBackendData: any[] =[];
-
-
   
 T_nom: string = "";
 T_prenom: string = "";
@@ -39,6 +37,10 @@ T_probleme: string = "";
 
 
 
+
+
+
+  
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
