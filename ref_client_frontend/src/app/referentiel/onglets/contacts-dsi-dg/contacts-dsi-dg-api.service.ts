@@ -36,6 +36,41 @@ export class ContactsDsiDgApiService {
           )   
     }
 
+
+    getContactsOfSocieteAsc(societeId: number): Observable<ContactDsiDg[]> {
+      return this.http.get<ApiResponse<ContactDsiDg[]>>(
+        `${this.baseURL}/backend/contactsDsiDg/contactsOfSocieteAsc/${societeId}`
+      )
+        .pipe(
+          map(response => response.data),
+          catchError((error) => {
+            console.error(error);
+            return throwError(() => error);
+          })
+        )   
+    }
+
+
+
+    getContactsOfSocieteDesc(societeId: number): Observable<ContactDsiDg[]> {
+      return this.http.get<ApiResponse<ContactDsiDg[]>>(
+        `${this.baseURL}/backend/contactsDsiDg/contactsOfSocieteDESC/${societeId}`
+      )
+        .pipe(
+          map(response => response.data),
+          catchError((error) => {
+            console.error(error);
+            return throwError(() => error);
+          })
+        )   
+    }
+
+
+
+
+
+
+
     deleteContact(contactId: number): Observable<Object>  {
       return this.http.delete(
         `${this.baseURL}/backend/contactsDsiDg/${contactId}`

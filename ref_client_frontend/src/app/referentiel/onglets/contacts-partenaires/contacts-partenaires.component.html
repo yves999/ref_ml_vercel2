@@ -25,7 +25,19 @@
 
         <!-- "Nom" Column -->
         <ng-container matColumnDef="nom" >
-          <th mat-header-cell *matHeaderCellDef><h3> Nom </h3></th>
+
+          <!-- <th mat-header-cell *matHeaderCellDef><h3> Nom </h3></th> -->
+
+          <th mat-header-cell *matHeaderCellDef><h3>  <button  class="table-button edit-button" (click)=" getContactsOfSocieteAsc2()"> 
+                                                            <img  id="image15" src="assets/image15.png" >
+                                                      </button>
+                                                      Nom 
+                                                      <button  class="table-button edit-button" (click)=" getContactsOfSocieteDesc2()"> 
+                                                           <img  id="image16" src="assets/image16.png" >
+                                                      </button>
+                                                  </h3>
+           </th>
+           
           <td
             mat-cell
             *matCellDef="let contact"

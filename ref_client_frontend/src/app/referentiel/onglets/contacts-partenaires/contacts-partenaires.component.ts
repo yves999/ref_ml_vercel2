@@ -488,6 +488,51 @@ T_probleme: string = "";
  
 
 
+   
+  getContactsOfSocieteAsc2() {
 
+    let contactsData$ = this.referentielInternalService.selectedSocieteId$.pipe(
+        switchMap((selectedSocieteId: number) =>
+          this.contactsPartenairesApiService.getContactsOfSocieteAsc(selectedSocieteId).pipe(
+            map((contacts: ContactPartenaire[]) =>
+              // Add a isInDatabaseParam
+              contacts.map((contact: ContactPartenaire): ContactPartenaireOfTable => {
+                let contactTable = {} as ContactPartenaireOfTable;
+                contactTable = { ...contact, isInDatabase: true }
+                return contactTable;
+              })
+            )
+          )
+        )
+      )
+
+      contactsData$.subscribe((contactsData: ContactPartenaireOfTable[]) => {
+        this.contactsData = contactsData;
+      });
+  }
+
+
+  getContactsOfSocieteDesc2() {
+
+    let contactsData$ = this.referentielInternalService.selectedSocieteId$.pipe(
+        switchMap((selectedSocieteId: number) =>
+          this.contactsPartenairesApiService.getContactsOfSocieteDesc(selectedSocieteId).pipe(
+            map((contacts: ContactPartenaire[]) =>
+              // Add a isInDatabaseParam
+              contacts.map((contact: ContactPartenaire): ContactPartenaireOfTable => {
+                let contactTable = {} as ContactPartenaireOfTable;
+                contactTable = { ...contact, isInDatabase: true }
+                return contactTable;
+              })
+            )
+          )
+        )
+      )
+
+      contactsData$.subscribe((contactsData: ContactPartenaireOfTable[]) => {
+        this.contactsData = contactsData;
+      });  
   
-}
+  }
+
+} 

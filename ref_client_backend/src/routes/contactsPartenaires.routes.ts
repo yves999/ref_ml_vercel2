@@ -31,6 +31,67 @@ router.get('/contactsOfSociete/:societeId', (request: Request, response: Respons
   })
 });
 
+
+
+
+
+router.get('/contactsOfSocieteAsc/:societeId', (request: Request, response: Response) => {
+
+  let societeId: string = request.params.societeId;
+
+   console.info(`[get]: contactsPartenairesOfSociete ${societeId}`);
+
+  let query = `
+    SELECT *
+    FROM ContactsPartenaires
+    WHERE indicateurId = ${societeId} ORDER BY nom;
+  `;
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting ContactsPartenaires of societe ${societeId} error: ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting ContactsPartenaires of societe ${societeId}: no data retrieved`);
+    }
+    response.send({
+      message: `ContactsPartenaires of societe ${societeId}`,
+      data: result,
+    })
+  })
+})
+
+
+router.get('/contactsOfSocieteDesc/:societeId', (request: Request, response: Response) => {
+
+  let societeId: string = request.params.societeId;
+
+  console.info(`[get]: contactsPartenairesOfSociete ${societeId}`);
+
+  let query = `
+    SELECT *
+    FROM ContactsPartenaires
+    WHERE indicateurId = ${societeId} ORDER BY nom DESC;
+  `;
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+    if (error) {
+      console.error(`[database]: on getting ContactsPartenaires of societe ${societeId} error: ${error}`);
+    }
+    if (result.length == 0) {
+      console.warn(`[database]: on getting ContactsPartenaires of societe ${societeId}: no data retrieved`);
+    }
+    response.send({
+      message: `ContactsPartenaires of societe ${societeId}`,
+      data: result,
+    })
+  })
+})
+
+
+
+
+
 router.delete('/:contactId', (request: Request, response: Response) => {
 
   let contactId: string = request.params.contactId;
