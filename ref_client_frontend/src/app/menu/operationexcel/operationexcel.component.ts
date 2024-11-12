@@ -32,8 +32,6 @@ interface Item  {
 
 export class OperationexcelComponent implements OnInit {
 
-  
-
   arrayData: any[] = [];
 
   arrayData2: any[] = [];
