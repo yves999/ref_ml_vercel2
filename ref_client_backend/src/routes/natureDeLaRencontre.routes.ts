@@ -239,6 +239,75 @@ router.put('/allFieldsNatureDeLaRencontre_4/:oldName', (req, res) => {
 });
 
 
+// updateData2 
+
+router.put('/updateData2/:oldName', (req, res) => { 
+
+    
+ 
+
+  
+  let oldName = req.params.oldName;
+
+  console.log ( 'oldName: ' , oldName)
+
+  
+  let Nom = req.body['selectedActivity'];
+  
+  console.log ( 'Nom: ' , Nom)
+
+ 
+  let qr = `UPDATE suivi SET nature = '${Nom}'      
+             WHERE nature = '${oldName}'`;	
+ 
+   console.log ( 'qr: ' , qr)
+
+  database.query(qr, (err, result) => {
+ 
+         if (err) { console.log(err); }
+ 
+         res.send({
+             message: 'naturedelarencontre updated',
+         });
+  });
+ 
+});
+
+
+
+
+
+// delete2 
+
+router.put('/delete2/:oldName', (req, res) => { 
+
+    
+  let oldName = req.params.oldName;
+
+  console.log ( 'oldName: ' , oldName)
+
+  
+  let Nom = req.body['selectedActivity'];
+  
+  console.log ( 'Nom: ' , Nom)
+
+ 
+  let qr = `UPDATE suivi SET nature = ''      
+             WHERE nature = '${oldName}'`;	
+ 
+   console.log ( 'qr: ' , qr)
+
+  database.query(qr, (err, result) => {
+ 
+         if (err) { console.log(err); }
+ 
+         res.send({
+             message: 'naturedelarencontre updated',
+         });
+  });
+ 
+});
+
 router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Response) => {
 
   console.info(`[get]: allNatureDeLaRencontre `);

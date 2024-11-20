@@ -118,6 +118,22 @@ export class GererActivitesApiService {
 
       }
 
+      
+      // updateData2  suivi
+      
+      updateData2(data: any, oldName : string): Observable<any> {
+
+        return this.http.put(`${this.baseURL}/backend/natureDeLaRencontre/updateData2/${oldName}`, data);
+
+      }
+
+ // updateData2  suivi
+      
+ delete2(data: any, oldName : string): Observable<any> {
+
+  return this.http.put(`${this.baseURL}/backend/natureDeLaRencontre/delete2/${oldName}`, data);
+
+}
 
    
 

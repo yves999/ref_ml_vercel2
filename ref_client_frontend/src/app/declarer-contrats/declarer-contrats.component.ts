@@ -24,6 +24,11 @@ interface IndicateurBackendData {
   IDIndicateur : number;
   id : number;
   societe:string;
+  nomPieceJointe: any;
+  typeMimePieceJointe: any;
+  pieceJointe: any;
+
+
 }
 
 interface ActivityBackendData {
@@ -94,6 +99,9 @@ export class DeclarerContratsComponent implements OnInit {
     'selectedContacts': new UntypedFormControl('', Validators.required),
     'selectedPrincipale': new UntypedFormControl('', Validators.required),
     'selectedAlertes': new UntypedFormControl('', Validators.required),
+    'selectednomPieceJointe': new UntypedFormControl('', Validators.required),
+    'typeMimePieceJointe': new UntypedFormControl('', Validators.required),
+    'pieceJointe': new UntypedFormControl('', Validators.required),
     'selectedFiche': new UntypedFormControl('', Validators.required),
     'selectedId': new UntypedFormControl('', Validators.required),
     
@@ -286,6 +294,26 @@ export class DeclarerContratsComponent implements OnInit {
       this.indicateurForm.controls['selectedAlertes'].setValue(res.data[0].alertes);
     })
 
+
+    this.service.getNomPieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+      this.indicateurBackendData = res.data;
+      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+      this.indicateurForm.controls['selectedNomPieceJointe'].setValue(res.data[0].nomPieceJointe);
+    })
+
+
+    this.service.getTypeMimePieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+      this.indicateurBackendData = res.data;
+      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+      this.indicateurForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
+    })
+
+    this.service.getPieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+      this.indicateurBackendData = res.data;
+      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+      this.indicateurForm.controls['selectedPieceJointe'].setValue(res.data[0].pieceJointe);
+    })
+
     this.service.getId(indicateurCible).subscribe((res: ResultAllIndicateur) => {
       // this.indicateurBackendData = res.data;
       //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
@@ -359,6 +387,29 @@ export class DeclarerContratsComponent implements OnInit {
                 //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
                 this.indicateurForm.controls['selectedAlertes'].setValue(res.data[0].alertes);
               })
+
+
+              this.service.getNomPieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+                this.indicateurBackendData = res.data;
+                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+                this.indicateurForm.controls['selectedNomPieceJointe'].setValue(res.data[0].nomPieceJointe);
+              })
+
+
+              this.service.getTypeMimePieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+                this.indicateurBackendData = res.data;
+                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+                this.indicateurForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
+              })
+
+              this.service.getPieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+                this.indicateurBackendData = res.data;
+                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+                this.indicateurForm.controls['selectedPieceJointe'].setValue(res.data[0].pieceJointe);
+              })
+
+
+
 
               this.service.getId(indicateurCible).subscribe((res: ResultAllIndicateur) => {
                 this.indicateurBackendData = res.data;
@@ -976,21 +1027,30 @@ export class DeclarerContratsComponent implements OnInit {
               }
               else
               {
-                  this.service.compteurIndicateurCreate(this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
-                    this.indicateurBackendData = res.data;
+                // console.log("A");
 
-                      if (res.data[0].Compteur === 0 ) {
-                            this.service.updateDataIndicateur(this.indicateurForm.value,f).subscribe((res: ResultAllIndicateur) => {
-                                this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  modifiée"
-                                this.onAnnuler();
-                            });
-                      }
-                      else {
-                          this.errormsg = " La fiche 'Client/Partenaire'   " + indicateurCible_2 + "  ne peut pas être enregistrée parce qu'elle existe déjà !";
-                          this.onAnnuler();
-                      }
+                  // this.service.compteurIndicateurCreate(this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
+                  //   this.indicateurBackendData = res.data;
 
-                   });
+                  //     if (res.data[0].Compteur === 0 ) {
+                  //           this.service.updateDataIndicateur(this.indicateurForm.value,f).subscribe((res: ResultAllIndicateur) => {
+                  //               this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  modifiée"
+                  //               this.onAnnuler();
+                  //           });
+                  //     }
+                  //     else {
+                  //         this.errormsg = " La fiche 'Client/Partenaire'   " + indicateurCible_2 + "  ne peut pas être enregistrée parce qu'elle existe déjà !";
+                  //         this.onAnnuler();
+                  //     }
+
+                  // });
+
+
+                  this.service.updateDataIndicateur(this.indicateurForm.value,f).subscribe((res: ResultAllIndicateur) => {
+                    this.successmsg = "La fiche 'Client/Partenaire'  " + indicateurCible_2 + " est  modifiée"
+                    this.onAnnuler();
+                  });
+
                 }
 
 

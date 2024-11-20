@@ -647,6 +647,53 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
 
 
 
+      
+      // getNomPieceJointe
+
+
+      getNomPieceJointe(indicateurCible: any): Observable<any> {      
+
+        let  params = new HttpParams().set('indicateurCible', indicateurCible);
+    
+        console.log(" params: " + params); 
+                                                      
+    
+        return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurNomPieceJointe`,{params});
+  
+      }
+
+
+      // getTypeMimePieceJointe
+
+
+        getTypeMimePieceJointe(indicateurCible: any): Observable<any> {      
+
+          let  params = new HttpParams().set('indicateurCible', indicateurCible);
+      
+          console.log(" params: " + params); 
+                                                        
+      
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurTypeMimePieceJointe`,{params});
+    
+        }
+
+
+          // getPieceJointe
+
+
+          getPieceJointe(indicateurCible: any): Observable<any> {      
+
+            let  params = new HttpParams().set('indicateurCible', indicateurCible);
+        
+            console.log(" params: " + params); 
+                                                          
+        
+            return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurPieceJointe`,{params});
+      
+          }
+
+
+
     // getAlertes(indicateurCible: any): Observable<any> {
       
     //   // console.log ('indicateurCible_getContraintes: ', indicateurCible );

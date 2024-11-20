@@ -145,6 +145,14 @@ onUpdate() {
                         });
 
 
+                        this.service.updateData2(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {                          
+                          
+                            this.onAnnuler();
+                        
+
+                         });
+
+
                 // this.activityForm.reset();
                 // this.service.getAllData_Nature_de_la_rencontre().subscribe((res: ResultAllActivities) => {
                 //   this.activitiesBackendData = res.data;
@@ -264,6 +272,15 @@ onUpdate() {
 
     let activityToDelete: string = this.activityForm.value.selectedActivity;
 
+
+    this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
+    this.T = this.Chaine_T ;
+    console.log ('T: ', this.T);
+
+    this.Apostrophe(this.activityForm.value.activitySelect);
+    this.T2 = this.Chaine_T ;
+    console.log ('T2: ', this.T2);
+
     if ((this.activityForm.controls['selectedActivity'].value ===  null) || (this.activityForm.controls['selectedActivity'].value ===  '') ) { 
       alert( " Activité manquante");
       this.onAnnuler();
@@ -283,16 +300,26 @@ onUpdate() {
     console.log (' Chaine_T: ', this.Chaine_T);
 
     if (confirm("Confirmez-vous la suppression ?")) {
-     this.service.deleteData(this.Chaine_T).subscribe((res: ResultAllActivities) => {  
-                this.successmsg = " L'activité  " + this.activityForm.controls['selectedActivity'].value + " est supprimée"
+            this.service.deleteData(this.Chaine_T).subscribe((res: ResultAllActivities) => {  
+                        this.successmsg = " L'activité  " + this.activityForm.controls['selectedActivity'].value + " est supprimée"
+                        this.onAnnuler();
+                        // this.successmsg = res.message;
+                        // this.activityForm.reset();
+                        // this.service.getAllData_Nature_de_la_rencontre().subscribe((res: ResultAllActivities) => {
+                        //   this.activitiesBackendData = res.data;
+                        //   this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});      
+                        // })
+              });
+
+              this.service.delete2(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {                          
+                          
                 this.onAnnuler();
-                // this.successmsg = res.message;
-                // this.activityForm.reset();
-                // this.service.getAllData_Nature_de_la_rencontre().subscribe((res: ResultAllActivities) => {
-                //   this.activitiesBackendData = res.data;
-                //   this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});      
-                // })
-      });
+            
+
+             });
+
+
+
     }  
   }
 

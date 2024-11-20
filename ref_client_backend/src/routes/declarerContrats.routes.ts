@@ -505,7 +505,124 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
   });
 
 
+  
+ //get nomPieceJointe
 
+ router.get('/indicateurNomPieceJointe', (req: Request , res: Response) => {
+    
+
+    console.info(`[get]: indicateurNomPieceJointe`);
+
+    let indicateurCible = req.query.indicateurCible;
+
+    console.log( 'indicateurCible: ',indicateurCible)
+  
+    let qr = `select nomPieceJointe from indicateurs where societe = '${indicateurCible}'`;
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
+
+
+
+    
+ //get indicateurTypeMimePieceJointe
+
+ router.get('/indicateurTypeMimePieceJointe', (req: Request , res: Response) => {
+    
+
+    console.info(`[get]: indicateurTypeMimePieceJointe`);
+
+    let indicateurCible = req.query.indicateurCible;
+
+    console.log( 'indicateurCible: ',indicateurCible)
+  
+    let qr = `select typeMimePieceJointe from indicateurs where societe = '${indicateurCible}'`;
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
+
+
+//get indicateurPieceJointe
+
+router.get('/indicateurPieceJointe', (req: Request , res: Response) => {
+    
+
+    console.info(`[get]: indicateurPieceJointe`);
+
+    let indicateurCible = req.query.indicateurCible;
+
+    console.log( 'indicateurCible: ',indicateurCible)
+  
+    let qr = `select pieceJointe from indicateurs where societe = '${indicateurCible}'`;
+    
+    console.log( 'qr: ',qr)
+  
+        database.query(qr, (err, result) => {
+          
+            if (err) {
+                console.log(err, 'dberr');
+            }
+                      
+            console.log( 'data: ',result)
+  
+            // if (result.length > 0) {
+          
+                res.send({
+
+                    messages: 'compteur',
+                    data:  result
+            
+                });
+            // }
+          
+  
+        });
+  
+  });
 
 
 //  router.get('/indicateurAlertes/:indicateurCible', (req, res) => {
@@ -1200,12 +1317,18 @@ router.post('/indicateur_2', (req, res) => {
     let Contacts = req.body['selectedContacts'];
     let Principale = req.body['selectedPrincipale'];
     let Alertes = req.body['selectedAlertes'];
+    let nomPieceJointe = req.body['selectedNomPieceJointe'];
+    let typeMimePieceJointe = req.body['selectedTypeMimePieceJointe'];
+    let pieceJointe = req.body['selectedPieceJointe'];
     
     // //console.log('duplicata : ', Societe);
 
 //    let qr = `INSERT INTO indicateurs (famille,societe,presentationDuClient,interetASuivreLeClient) values('${Famille}','${Societe}','${Presentation_du_client}','${Interet_a_suivre_le_client}')`;
   
-    let qr = `INSERT INTO indicateurs (famille,societe,presentationDuClient,interetASuivreLeClient,contraintesDuClient,contactsPrivilegies,principaleAction,alertes) values('${Famille}','${Societe}','${Presentation_du_client}','${Interet_a_suivre_le_client}','${Contraintes}','${Contacts}','${Principale}','${Alertes}')`;
+    let qr = `INSERT INTO indicateurs (famille,societe,presentationDuClient,interetASuivreLeClient,contraintesDuClient,
+              contactsPrivilegies,principaleAction,alertes,nomPieceJointe,typeMimePieceJointe,pieceJointe)
+     values('${Famille}','${Societe}','${Presentation_du_client}','${Interet_a_suivre_le_client}','${Contraintes}','${Contacts}'
+     ,'${Principale}','${Alertes}','${nomPieceJointe}','${typeMimePieceJointe}','${pieceJointe}')`;
     
     console.log ( 'qr: ' , qr)
 
