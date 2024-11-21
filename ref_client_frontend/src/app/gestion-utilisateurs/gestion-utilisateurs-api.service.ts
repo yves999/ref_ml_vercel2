@@ -145,6 +145,17 @@ getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
        }
 
 
+
+   // getIdUtilisateur
+
+      getIdUtilisateur(nomCible: any,prenomCible: any): Observable<any> {
+          
+        console.log ('nomCible: ', nomCible );
+
+        console.log ('prenomCible: ', prenomCible );
+
+        return this.http.get(`${this.baseURL}/backend/utilisateurs/getIdUtilisateur/${nomCible},${prenomCible}`);
+      }
        
 
 
@@ -169,6 +180,17 @@ getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
               return this.http.put(`${this.baseURL}/backend/utilisateurs/utilisateurUpdate/${nomCible},${prenomCible}`, data);
 
         }
+
+
+        //  updateDataIdUtilisateur
+        
+        updateDataIdUtilisateur(data: any, id: any): Observable<any> {
+
+          console.log ('updateDataIdUtilisateur: ', id );
+       
+          return this.http.put(`${this.baseURL}/backend/utilisateurs/updateDataIdUtilisateur/${id}`, data);
+
+    }
 
 
       //deleteDataUtilisateur
