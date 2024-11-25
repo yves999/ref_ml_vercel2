@@ -998,6 +998,17 @@ export class GestionUtilisateursComponent implements OnInit {
 
         this.Apostrophe(prenom);
         prenom = this.Chaine_T;
+
+
+        let nom_O2 = this.utilisateursForm.controls['selectedNom'].value;
+        let prenom_O2 = this.utilisateursForm.controls['selectedPrenom'].value;  
+
+
+        this.Apostrophe(this.utilisateursForm.controls['selectedNom'].value);
+        let  nom2 = this.Chaine_T;
+      
+       this.Apostrophe(this.utilisateursForm.controls['selectedPrenom'].value);
+       let prenom2 = this.Chaine_T;
    
         if ((this.utilisateursForm.controls['selectedNom'].value ===  null) || (this.utilisateursForm.controls['selectedNom'].value ===  '') ) {
           alert( " Nom manquant");
@@ -1038,12 +1049,24 @@ export class GestionUtilisateursComponent implements OnInit {
        
 
 
+    // if (confirm("Confirmez-vous la suppression ?")) {
+    //    this.service.deleteDataUtilisateur(nom,prenom).subscribe((res: ResultAllPrenom) => {
+    //             this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " +" est supprimé"
+    //             this.onAnnuler();
+    //    });
+    // }  
+
+
+
     if (confirm("Confirmez-vous la suppression ?")) {
-       this.service.deleteDataUtilisateur(nom,prenom).subscribe((res: ResultAllPrenom) => {
-                this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " +" est supprimé"
-                this.onAnnuler();
-       });
+      this.service.deleteDataUtilisateur(nom2,prenom2).subscribe((res: ResultAllPrenom) => {
+               this.successmsg = "L'utilisateur " + nom_O2 + " " + prenom_O2 + " " +" est supprimé"
+               this.onAnnuler();
+      });
     }  
+
+
+
   }
 
   // onRecherche() {}
