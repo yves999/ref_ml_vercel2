@@ -124,7 +124,6 @@ export class DeclarerContratsComponent implements OnInit {
          console.log ('familleCible: ', familleCible )
 
 
-      
 
         
 
@@ -208,15 +207,21 @@ export class DeclarerContratsComponent implements OnInit {
 
 
 
+   
      this.indicateurForm.controls['selectedFamille'].setValue(this.indicateurForm.controls['familleSelect'].value);
 
      
 
      this.indicateurForm.controls['selectedIndicateur'].setValue(event.target.value);
 
+
+   
+
     // // this.getSelectedFamille(event);
 
-    // // this.indicateurForm.controls['indicateurSelect'].setValue(event.target.value);
+   
+
+    // this.indicateurForm.controls['indicateurSelect'].setValue(event.target.value);
 
     // // console.log ('familleSelect: ', this.indicateurForm.controls['familleSelect'].value );
 
@@ -234,7 +239,7 @@ export class DeclarerContratsComponent implements OnInit {
 
     let indicateurCible = this.Chaine_T;
 
-    //  let indicateurCible =   this.indicateurForm.controls['selectedIndicateur'].value;
+    
 
     // this.indicateurForm.controls['indicateurSelect'].setValue(indicateurCible.value);
 
@@ -292,33 +297,17 @@ export class DeclarerContratsComponent implements OnInit {
       // this.indicateurBackendData = res.data;
       //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
       this.indicateurForm.controls['selectedAlertes'].setValue(res.data[0].alertes);
-    })
+    }) 
 
 
-    this.service.getNomPieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      this.indicateurBackendData = res.data;
-      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedNomPieceJointe'].setValue(res.data[0].nomPieceJointe);
-    })
-
-
-    this.service.getTypeMimePieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      this.indicateurBackendData = res.data;
-      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
-    })
-
-    this.service.getPieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      this.indicateurBackendData = res.data;
-      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedPieceJointe'].setValue(res.data[0].pieceJointe);
-    })
 
     this.service.getId(indicateurCible).subscribe((res: ResultAllIndicateur) => {
       // this.indicateurBackendData = res.data;
       //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
       this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
     })
+
+    // this.indicateurForm.controls['indicateurSelect'].setValue(indicateurCible2);
 
   }
 
@@ -542,6 +531,13 @@ export class DeclarerContratsComponent implements OnInit {
                     this.indicateurBackendData = res2.data;
                     let idCibleDup =  res2.data[0].id;
                     console.log("idCibleDup: ",idCibleDup);
+
+
+                    // create createAllDataIndicateursPj (duplicata)
+                    this.service.createAllDataIndicateursPj(this.indicateurForm.value,idCible,idCibleDup).subscribe((res3: any) => {
+                          this.indicateurBackendData = res3.data;
+                     });
+
 
                     // create contactsPartenaires (duplicata)
                     this.service.createAllDataContactsPartenaires(this.indicateurForm.value,idCible,idCibleDup).subscribe((res3: any) => {

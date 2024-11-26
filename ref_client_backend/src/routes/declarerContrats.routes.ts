@@ -1847,6 +1847,69 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
       
       });
 
+// createAllDataIndicateursPj (duplicata)
+
+//  return this.http.post(`${this.baseURL}/backend/declarerContrats/createAllDataIndicateursPj/${idCible},${idCibleDup}`,data);
+ 
+
+router.post('/createAllDataIndicateursPj/:id', (req, res) => {
+
+    console.info(`[post]: createAllDataIndicateursPj`);
+         
+    let indicateurId = req.params.id;
+    let i = 0;
+    let idCible ='';
+    let idCibleDup ='';
+
+
+    while (indicateurId[i] !== ',') {
+        idCible = idCible + indicateurId[i];
+        i++;
+    }
+
+    console.log(" idCible: "    + idCible); 
+
+    for (let j = i + 1; j < indicateurId.length; j++ ) {
+        idCibleDup = idCibleDup + indicateurId[j];
+    }
+
+    console.log(" idCibleDup: "  + idCibleDup); 
+
+
+    let qr = `
+            INSERT INTO indicateurspj
+                (
+                idIndicateurs,
+                typeMimePieceJointe,
+                nomPieceJointe,
+                pieceJointe
+                )
+                SELECT  '${idCibleDup}',indicateurspj.typeMimePieceJointe,indicateurspj.nomPieceJointe,indicateurspj.pieceJointe
+                FROM indicateurs,indicateurspj WHERE indicateurs.id = indicateurspj.idIndicateurs
+                And  indicateurs.id = '${idCible}' order by indicateurspj.id`;
+
+  
+    console.log ( 'qr: ' , qr)
+  
+  
+    database.query(qr, (err, result) => {
+    
+            if (err) {
+                console.log(err, 'dberr');
+            }
+    
+            console.log('data: ', result);
+    
+    
+            res.send({
+                message: 'data indicateurspj created',
+                // data: result
+            });
+    });
+
+});
+
+
 
 
 

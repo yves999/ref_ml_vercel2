@@ -384,6 +384,22 @@ deleteData_IndicateurSyntheseServices( idCible: any): Observable<any> {
     // }
 
 
+    
+// createAllDataIndicateursPj (duplicata)
+
+createAllDataIndicateursPj(data: any,idCible: any,idCibleDup :any): Observable<any> {
+
+
+  console.log ("idCibleCreateAllDataIndicateursPj: ",idCible)
+
+  console.log ("idCibleDupCreateAllDataIndicateursPj: ",idCibleDup )
+
+  return this.http.post(`${this.baseURL}/backend/declarerContrats/createAllDataIndicateursPj/${idCible},${idCibleDup}`,data);
+
+} 
+
+
+
  // create contactsPartenaires (duplicata)
 
   createAllDataContactsPartenaires(data: any,idCible: any,idCibleDup :any): Observable<any> {
@@ -408,6 +424,9 @@ createAllDataContactsDsiDg(data: any,idCible: any,idCibleDup :any): Observable<a
   return this.http.post(`${this.baseURL}/backend/declarerContrats/ContactsDsiDg/${idCible},${idCibleDup}`,data);
 
 } 
+
+
+
 
 
 
