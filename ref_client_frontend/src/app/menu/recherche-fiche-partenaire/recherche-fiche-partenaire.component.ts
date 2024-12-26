@@ -14,6 +14,8 @@ export class RechercheFichePartenaireComponent implements OnInit {
   successmsg: string = "";
   errormsg: string = "";
 
+  
+
 
   rechercheFichePartenaireBackendData: any[] =[];
   rechercheFichePartenaireBackendData2: any[] =[];
