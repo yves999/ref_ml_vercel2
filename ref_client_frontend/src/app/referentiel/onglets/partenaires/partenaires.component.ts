@@ -657,8 +657,10 @@ export class PartenairesComponent implements OnInit {
                   }      
                })      
 
+
            alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
               "la notification concernée.")       
+              
 
     })
 
