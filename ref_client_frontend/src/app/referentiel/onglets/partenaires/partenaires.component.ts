@@ -631,7 +631,6 @@ export class PartenairesComponent implements OnInit {
                      +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>) ' + "</I>" 
                   
 
-
                       +  "<I>" + "pour le consulter."  + "</I>" 
                       + "<BR><BR>"
                       // +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
