@@ -34,8 +34,6 @@ export class PartenairesComponent implements OnInit {
   fileSet = false;
 
  
- 
-
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
 
   // destinataire: string = " ";   
