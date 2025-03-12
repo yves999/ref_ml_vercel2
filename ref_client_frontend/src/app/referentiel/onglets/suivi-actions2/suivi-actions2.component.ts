@@ -400,6 +400,8 @@ editPositionOng: string | null | undefined;
 
     
 
+    
+
     saveUpdatedSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
       let updatedSuiviActions = this.buildSuiviActionsWithForm();
       updatedSuiviActions.id = clickedSuiviActions.id;
