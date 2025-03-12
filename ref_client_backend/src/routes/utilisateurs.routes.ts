@@ -597,7 +597,7 @@ router.put('/updateDataIdUtilisateur/:id', (req, res) => {
                     WHERE id = '${indicateurId}' `;	
 
 
-     
+     console.log('qr: ', qr);
 
 
      database.query(qr, (err, result) => {
