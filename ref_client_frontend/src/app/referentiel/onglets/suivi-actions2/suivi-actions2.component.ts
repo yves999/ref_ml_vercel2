@@ -394,6 +394,9 @@ editPositionOng: string | null | undefined;
       this.router.navigate(['/referentiel/onglets/suivi-actions2']).then(() => { window.location.reload(); });
     }
 
+
+    
+
     saveUpdatedSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
       let updatedSuiviActions = this.buildSuiviActionsWithForm();
       updatedSuiviActions.id = clickedSuiviActions.id;
