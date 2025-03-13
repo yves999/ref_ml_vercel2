@@ -1217,11 +1217,6 @@ export class DeclarerContratsComponent implements OnInit {
  }
 
 
-
-
-
- 
-
  
 }
 
