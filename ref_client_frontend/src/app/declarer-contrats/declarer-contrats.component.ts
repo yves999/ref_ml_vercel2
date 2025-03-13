@@ -996,10 +996,6 @@ export class DeclarerContratsComponent implements OnInit {
     let e =  this.indicateurForm.value.indicateurSelect;
 
    
-
-
-
-
         if  (this.indicateurForm.value.indicateurSelect != this.indicateurForm.controls['selectedIndicateur'].value)
         {
               if  (e.length != 0)
