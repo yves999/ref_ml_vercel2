@@ -121,7 +121,7 @@ router.delete('/deleteCommentairePj/:idCommentaire', (req: Request, res: Respons
 
       let qr = `DELETE FROM commentairepj  WHERE idCommentaire = '${idCommentaire}'`;
 
-      console.log('qr: ',qr);
+      // console.log('qr: ',qr);
 
       database.query(qr, (err, result) => {
     
@@ -150,9 +150,9 @@ router.delete('/deleteCommentairePj/:idCommentaire', (req: Request, res: Respons
 
     let idCommentaire = request.query.idCommentaire; 
 
-    console.log("  commentaireNomPj: " +  commentaireNomPj);  
+    // console.log("  commentaireNomPj: " +  commentaireNomPj);  
 
-    console.log("  idCommentaire: " +  idCommentaire);  
+    // console.log("  idCommentaire: " +  idCommentaire);  
 
 
   
@@ -201,23 +201,23 @@ router.get('/allFieldsCommentairePj', (request: Request, response: Response) => 
 
     let indCible = request.query.indCible;
 
-    console.log('indCible: ', indCible)
+    // console.log('indCible: ', indCible)
 
     
 
     let query = ` SELECT nomPieceJointe FROM commentairepj WHERE idCommentaire = '${indCible}' order by nomPieceJointe`;    
 
-     console.log ('query: ', query);
+    //  console.log ('query: ', query);
 
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
-        console.error(`[database]: on getting all fields of commentairepj : ${error}`);
+        // console.error(`[database]: on getting all fields of commentairepj : ${error}`);
         }
         if (result.length == 0) {
-        console.warn(`[database]: on getting all fields of commentairepj: no data retrieved`);
+        // console.warn(`[database]: on getting all fields of commentairepj: no data retrieved`);
         }
-        console.log('data_allFieldsCommentairePj: ', result)
+        // console.log('data_allFieldsCommentairePj: ', result)
 
         response.send({
            message: `all fields of commentairepj  ${result} created`,
@@ -316,9 +316,9 @@ const upload = multer({ storage: multer.memoryStorage() });
 
     let idCommentaire = request.query.idCommentaire; 
 
-    console.log("  commentaireNomPj: " +  commentaireNomPj);  
+    // console.log("  commentaireNomPj: " +  commentaireNomPj);  
 
-    console.log("  idCommentaire: " +  idCommentaire);  
+    // console.log("  idCommentaire: " +  idCommentaire);  
 
 
   
@@ -327,14 +327,14 @@ const upload = multer({ storage: multer.memoryStorage() });
      let query = ` SELECT id FROM commentairepj                                               
                     WHERE idCommentaire = '${idCommentaire}' AND  nomPieceJointe = '${commentaireNomPj}'   ` 
       
-      console.log( 'query: ',query )
+      // console.log( 'query: ',query )
   
       database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
-          console.error(`[database]: on getting all fields of getRecherchCommentaireIdPj  error: ${error}`);
+          // console.error(`[database]: on getting all fields of getRecherchCommentaireIdPj  error: ${error}`);
         }
         if (result.length === 0) {
-          console.warn(`[database]: on getting all fields of getRecherchCommentaireIdPj : no data retrieved`);
+          // console.warn(`[database]: on getting all fields of getRecherchCommentaireIdPj : no data retrieved`);
         }
   
         response.send({
@@ -371,15 +371,15 @@ const upload = multer({ storage: multer.memoryStorage() });
 
      file3Type = req.file?.mimetype ;
      
-     console.log("file2: ", file2);
+    //  console.log("file2: ", file2);
 
-     console.log("file3: ", file3);
+    //  console.log("file3: ", file3);
 
-     console.log("file3_buffer: ", file3);
+    //  console.log("file3_buffer: ", file3);
 
-     console.log("file3Nom: ", file3Nom);
+    //  console.log("file3Nom: ", file3Nom);
 
-     console.log("file3Type: ", file3Type);
+    //  console.log("file3Type: ", file3Type);
                             
      res.send({
                     message: 'uploadDataFile created'
@@ -412,7 +412,7 @@ const upload = multer({ storage: multer.memoryStorage() });
     
 router.post('/createCommentaire22/:data', upload.single('file'), (req, res) => {    
 
-    console.info(`[post]: create data commentaire22`);
+    // console.info(`[post]: create data commentaire22`);
 
     let data= req.params.data;
 
@@ -424,17 +424,17 @@ router.post('/createCommentaire22/:data', upload.single('file'), (req, res) => {
 
     file4Type = req.file?.mimetype ;
 
-    console.log("data: ", data);  
+    // console.log("data: ", data);  
 
-    console.log("file4: ", file4);
+    // console.log("file4: ", file4);
 
-    console.log("file4_buffer: ", file4);
+    // console.log("file4_buffer: ", file4);
 
-    console.log("file4Nom: ", file4Nom);
+    // console.log("file4Nom: ", file4Nom);
 
-    console.log("file4Type: ", file4Type);
+    // console.log("file4Type: ", file4Type);
 
-    console.log( 'req.body: ',req.body);
+    // console.log( 'req.body: ',req.body);
 
     let identifiant = req.body['selectedIdentifiant'];
 
@@ -464,24 +464,24 @@ router.post('/createCommentaire22/:data', upload.single('file'), (req, res) => {
     let societe = req.body['selectedSociete'];
 
     
-    console.log( 'identifiant: ',identifiant);
+    // console.log( 'identifiant: ',identifiant);
 
-    console.log( 'nomIdentifiant: ',nomIdentifiant);
+    // console.log( 'nomIdentifiant: ',nomIdentifiant);
 
-    console.log( 'prenomIdentifiant: ',prenomIdentifiant);
+    // console.log( 'prenomIdentifiant: ',prenomIdentifiant);
 
-    console.log( 'commentaire: ',commentaire);    
+    // console.log( 'commentaire: ',commentaire);    
 
-    console.log( 'typeMimePieceJointe: ', typeMimePieceJointe);  
+    // console.log( 'typeMimePieceJointe: ', typeMimePieceJointe);  
 
-    console.log( 'nomPieceJointe: ', nomPieceJointe);             
+    // console.log( 'nomPieceJointe: ', nomPieceJointe);             
 
-    console.log( 'famille: ', famille);
+    // console.log( 'famille: ', famille);
 
-    console.log( 'societe: ', societe);
+    // console.log( 'societe: ', societe);
 
 
-  console.log("pieceJointe: ", file3);
+  // console.log("pieceJointe: ", file3);
   let binaryContentHexa = file3.toString('hex');
 
    let qr = `INSERT INTO commentaire (identifiant,dateIdentifiant,heureIdentifiant,nomIdentifiant,prenomIdentifiant,mailIdentifiant,commentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe,famille,societe)
@@ -494,9 +494,9 @@ router.post('/createCommentaire22/:data', upload.single('file'), (req, res) => {
 
       database.query(qr, (err, result) => {
                           
-          console.log('err2:', err)
+          // console.log('err2:', err)
                           
-          console.log('data: ', result);
+          // console.log('data: ', result);
                               
           res.send({
                       message: 'data commentaire created',
@@ -515,7 +515,7 @@ router.post('/createCommentaire', (req, res) => {
 
       console.info(`[post]: create data commentaire `);
 
-      console.log( 'req.body: ',req.body);
+      // console.log( 'req.body: ',req.body);
 
       let identifiant = req.body['selectedIdentifiant'];
 
@@ -540,21 +540,21 @@ router.post('/createCommentaire', (req, res) => {
       let societe = req.body['selectedSociete'];
 
       
-      console.log( 'identifiant: ',identifiant);
+      // console.log( 'identifiant: ',identifiant);
 
-      console.log( 'nomIdentifiant: ',nomIdentifiant);
+      // console.log( 'nomIdentifiant: ',nomIdentifiant);
 
-      console.log( 'prenomIdentifiant: ',prenomIdentifiant);
+      // console.log( 'prenomIdentifiant: ',prenomIdentifiant);
 
-      console.log( 'commentaire: ',commentaire);    
+      // console.log( 'commentaire: ',commentaire);    
 
     //   console.log( 'typeMimePieceJointe: ', typeMimePieceJointe);  
 
     //   console.log( 'nomPieceJointe: ', nomPieceJointe);             
 
-      console.log( 'famille: ', famille);
+      // console.log( 'famille: ', famille);
 
-      console.log( 'societe: ', societe);
+      // console.log( 'societe: ', societe);
 
 
 
@@ -616,15 +616,15 @@ router.post('/createCommentaire', (req, res) => {
         values('${identifiant}',CURDATE(),CURTIME(),'${nomIdentifiant}','${prenomIdentifiant}','${email}', 
         '${commentaire}','${famille}','${societe}')`;
                             
-        console.log( 'qr: ',qr)
+        // console.log( 'qr: ',qr)
 
         // file3  = null;
 
         database.query(qr, (err, result) => {
                             
-            console.log('err2:', err)
+            // console.log('err2:', err)
                             
-            console.log('data: ', result);
+            // console.log('data: ', result);
                                 
             res.send({
                         message: 'data commentaire created',
@@ -645,7 +645,7 @@ router.post('/createCommentaire', (req, res) => {
 
 // router.post('/createCommentaire', (req, res) => {
 
-//     console.info(`[post]: create data commentaire `);
+         console.info(`[post]: create data commentaire `);
 
 //       console.log( 'req.body: ',req.body);
 
@@ -880,7 +880,7 @@ router.post('/createCommentairePj/:data',upload.single('file'),(req, res) => {
 
     let idCommentaire = req.params.data;
 
-    console.log("idCommentaire: ", idCommentaire);
+    // console.log("idCommentaire: ", idCommentaire);
 
 //     file4 = req.file?.buffer ;  
 
@@ -906,7 +906,7 @@ router.post('/createCommentairePj/:data',upload.single('file'),(req, res) => {
 
     let typeMimePieceJointe = req.file?.mimetype ;
 
-    console.log("typeMimePieceJointe: ", typeMimePieceJointe);
+    // console.log("typeMimePieceJointe: ", typeMimePieceJointe);
 
 
 
@@ -920,10 +920,10 @@ router.post('/createCommentairePj/:data',upload.single('file'),(req, res) => {
 
  
 
-    console.log("nomPieceJointe: ", nomPieceJointe);
+    // console.log("nomPieceJointe: ", nomPieceJointe);
 
 
-    console.log("pieceJointe: ", req.file?.buffer);
+    // console.log("pieceJointe: ", req.file?.buffer);
     let binaryContentHexa = req.file?.buffer.toString('hex');
 
 
@@ -931,15 +931,15 @@ router.post('/createCommentairePj/:data',upload.single('file'),(req, res) => {
       let qr = `INSERT INTO commentairepj (idCommentaire,typeMimePieceJointe,nomPieceJointe,pieceJointe)
             values('${idCommentaire}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa})`;
                           
-      console.log( 'qr: ',qr)
+      // console.log( 'qr: ',qr)
 
       // file3  = null;     
 
       database.query(qr, (err, result) => {
                           
-          console.log('err2:', err)
+          // console.log('err2:', err)
                           
-          console.log('data: ', result);  
+          // console.log('data: ', result);  
                               
           res.send({
                       message: 'data commentairepj created',
@@ -968,7 +968,7 @@ router.get('/getEmail', (req: Request , res: Response) => {
 
     let identifiantEdit =  req.query.identifiantEdit;
 
-    console.log( 'identifiantEdit: ',identifiantEdit)
+    // console.log( 'identifiantEdit: ',identifiantEdit)
   
     let qr = `select email from utilisateurs where identifiant = '${identifiantEdit}'`;
     
@@ -977,10 +977,10 @@ router.get('/getEmail', (req: Request , res: Response) => {
         database.query(qr, (err, result) => {
           
             if (err) {
-                console.log(err, 'dberr');
+                // console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           
@@ -1002,12 +1002,12 @@ router.get('/getEmail', (req: Request , res: Response) => {
 
 router.get('/getNom', (req: Request , res: Response) => {
 
-    console.info(`[get]: get Nom `);
+    // console.info(`[get]: get Nom `);
 
 
     let identifiantEdit =  req.query.identifiantEdit;
 
-    console.log( 'identifiantEdit: ',identifiantEdit)
+    // console.log( 'identifiantEdit: ',identifiantEdit)
   
     let qr = `select nom from utilisateurs where identifiant = '${identifiantEdit}'`;
     
@@ -1016,10 +1016,10 @@ router.get('/getNom', (req: Request , res: Response) => {
         database.query(qr, (err, result) => {
           
             if (err) {
-                console.log(err, 'dberr');
+                // console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           
@@ -1046,11 +1046,11 @@ router.get('/getPrenom', (req: Request , res: Response) => {
 
     let identifiantEdit =  req.query.identifiantEdit;
 
-    console.log( 'identifiantEdit: ',identifiantEdit)
+    // console.log( 'identifiantEdit: ',identifiantEdit)
   
     let qr = `select prenom from utilisateurs where identifiant = '${identifiantEdit}'`;
     
-    console.log( 'qr: ',qr);
+    // console.log( 'qr: ',qr);
   
         database.query(qr, (err, result) => {
           
@@ -1058,7 +1058,7 @@ router.get('/getPrenom', (req: Request , res: Response) => {
                 console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           
@@ -1084,15 +1084,15 @@ router.get('/getMaxCommentaire', (req: Request , res: Response) => {
     
     let qr = `select max(id) as max2 from commentaire`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
             if (err) {
-                console.log(err, 'dberr');
+                // console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           

@@ -18,7 +18,7 @@ router.get('/allFieldsCommentairePj/:indCible', (request: Request, response: Res
         let query = ` SELECT nomPieceJointe FROM commentairepj WHERE idCommentaire = '${indCible}' order by nomPieceJointe`;
         
 
-         console.log ('query: ', query);
+        //  console.log ('query: ', query);
 
 
         database.query(query, (error: QueryError, result: RowDataPacket) => {
@@ -58,7 +58,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
                           nomIdentifiant2,prenomIdentifiant2
                            FROM commentaire WHERE id = '${indCible}'`; 
       
-      console.log( 'query: ',query);
+      // console.log( 'query: ',query);
   
   
       database.query(query, (error: QueryError, result: RowDataPacket) => {
@@ -70,7 +70,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
           }
   
   
-         console.log('data: ', result)
+        //  console.log('data: ', result)
   
           response.send({
               message: `all fields of indicateurs ${result} created`,
@@ -95,7 +95,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
     let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM commentairepj WHERE id = ${indCible}`; 
  
     
-    console.log( 'query: ',query);
+    // console.log( 'query: ',query);
 
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
@@ -118,7 +118,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
 
     //   console.log( "result: ", result[0]);
 
-      console.log( "result: ", result);
+      // console.log( "result: ", result);
 
     //   console.log( "result[0].pieceJointe: ", result[0].pieceJointe);
 
@@ -154,9 +154,9 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
 
     let idCommentaire = request.query.idCommentaire; 
 
-    console.log("  commentaireNomPj: " +  commentaireNomPj);  
+    // console.log("  commentaireNomPj: " +  commentaireNomPj);  
 
-    console.log("  idCommentaire: " +  idCommentaire);  
+    // console.log("  idCommentaire: " +  idCommentaire);  
 
 
   
@@ -165,7 +165,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
      let query = ` SELECT id FROM commentairepj                                               
                     WHERE idCommentaire = '${idCommentaire}' AND  nomPieceJointe = '${commentaireNomPj}'   ` 
       
-      console.log( 'query: ',query )
+      // console.log( 'query: ',query )
   
       database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
@@ -202,11 +202,11 @@ router.get('/getInformationCommentaireIdentifiant2', (req: Request , res: Respon
 
     let identifiantEdit =  req.query.identifiantEdit;
 
-    console.log( 'identifiantEdit: ',identifiantEdit)
+    // console.log( 'identifiantEdit: ',identifiantEdit)
   
     let qr = `select * from utilisateurs where identifiant = '${identifiantEdit}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -241,11 +241,11 @@ router.put('/modifCommentaire/:id', (request: Request, response: Response) => {
  
     let id = request.params.id;
  
-    console.log ( 'id: ' , id)
+    // console.log ( 'id: ' , id)
    
     let reponse = request.body['selectedReponse'];
    
-    console.log ( 'reponse: ' , reponse)
+    // console.log ( 'reponse: ' , reponse)
 
     let nomIdentifiant2 = request.body['selectedNomReponse'];
 
@@ -256,7 +256,7 @@ router.put('/modifCommentaire/:id', (request: Request, response: Response) => {
               nomIdentifiant2 = '${nomIdentifiant2}',prenomIdentifiant2 = '${prenomIdentifiant2}'
      WHERE id = '${id}'`;
   
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
  
    database.query(qr, (err, result) => {
   
