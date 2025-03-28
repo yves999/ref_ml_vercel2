@@ -307,7 +307,7 @@ export class PartenairesComponent implements OnInit {
      
      })
 
-     
+
 
      console.log ('getIdentifiant3' );
    
@@ -339,6 +339,10 @@ export class PartenairesComponent implements OnInit {
       );
 
       let idInd = 0; 
+
+
+
+      
       
 
       this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
