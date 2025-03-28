@@ -278,7 +278,11 @@ export class PartenairesComponent implements OnInit {
 
       this.partenaireInformation = partenaireInformation;
 
-      let z =   this.partenaireInformation.societe;
+      // let z =   this.partenaireInformation.societe;
+
+      let z =  this.Apostrophe(this.partenaireInformation.societe);
+
+
 
       console.log ('getIdentifiant ' );
       // getIdentifiant
