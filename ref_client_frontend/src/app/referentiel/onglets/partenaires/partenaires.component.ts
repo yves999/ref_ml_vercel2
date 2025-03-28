@@ -342,7 +342,10 @@ export class PartenairesComponent implements OnInit {
 
 
 
+
       
+
+
       
 
       this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
