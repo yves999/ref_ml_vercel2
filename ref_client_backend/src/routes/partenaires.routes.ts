@@ -684,11 +684,11 @@ router.get('/getIdentifiant/:id', (request: Request, response: Response) => {
 
    console.log(" societe: " + societe); 
 
-
+   
 
    let query = `select id from indicateurs where societe = '${societe}' `;
 
-
+   console.log( 'query: ',query);
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
       if (error) {

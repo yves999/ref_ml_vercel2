@@ -307,6 +307,8 @@ export class PartenairesComponent implements OnInit {
      
      })
 
+     
+
      console.log ('getIdentifiant3' );
    
       console.log ('z:' + this.partenaireInformation.societe )
