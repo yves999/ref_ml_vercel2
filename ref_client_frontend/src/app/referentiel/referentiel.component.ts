@@ -36,10 +36,10 @@ export class ReferentielComponent implements OnInit {
     
 
 
-    // referentiel.location.reload
+    // referentiel.location.reload;
 
 
-    // location.reload()
+    // location.reload();
 
     // this.router.navigateByUrl("/reload");
 
