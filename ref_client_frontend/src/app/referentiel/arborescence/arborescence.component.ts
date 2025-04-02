@@ -147,6 +147,8 @@ export class ArborescenceComponent implements OnInit {
           console.log ('familleEdit: ', this.familleEdit);    
         })
 
+
+        
         this.service.getSociete(clickedSocieteId).subscribe((res: any) => {
 
           localStorage.setItem('societeEdit',  res.data[0].societe); 
