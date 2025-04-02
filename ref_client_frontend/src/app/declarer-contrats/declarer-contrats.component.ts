@@ -999,7 +999,7 @@ export class DeclarerContratsComponent implements OnInit {
 
 
 
-
+    
         if  (this.indicateurForm.value.indicateurSelect != this.indicateurForm.controls['selectedIndicateur'].value)
         {
               if  (e.length != 0)
@@ -1216,12 +1216,7 @@ export class DeclarerContratsComponent implements OnInit {
 
  }
 
-
-
-
-
-
-
+ 
 }
 
 

@@ -26,6 +26,9 @@ interface FlatArborescenceNode {
 
 
 
+
+
+
 @Component({
   selector: 'app-arborescence',
   templateUrl: './arborescence.component.html',
@@ -85,6 +88,8 @@ export class ArborescenceComponent implements OnInit {
   ngOnInit(): void {
 
 
+
+    
     this.familleEdit = localStorage.getItem('familleEdit');
     this.societeEdit = localStorage.getItem('societeEdit');
 

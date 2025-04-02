@@ -392,7 +392,7 @@ export class GestionUtilisateursComponent implements OnInit {
                      this.idUtilisateur = res.data[0].id     
                      
                      console.log ('(this.idUtilisateur: ', this.idUtilisateur);
-                })
+                 })
 
 
 
@@ -839,10 +839,27 @@ export class GestionUtilisateursComponent implements OnInit {
         //                 this.onAnnuler();
         //             })
               // }
+
+
+          console.log ('AAAAAA ');
+
+          console.log ('(this.idUtilisateur: ', this.idUtilisateur);
+
+      
+
+
       if (oldNom) {
 
 
-        console.log ('AAAAAA ');
+            // this.service.getIdUtilisateur(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
+            //       this.prenomBackendData2 = res.data;                              
+            //       this.idUtilisateur = res.data[0].id     
+                  
+            //       console.log ('(this.idUtilisateur: ', this.idUtilisateur);
+            // })
+
+
+        console.log ('DDDDDD');
         console.log ('(this.idUtilisateur: ', this.idUtilisateur);
 
           if  (oldNom !== nom  && oldPrenom !== prenom){
@@ -905,13 +922,32 @@ export class GestionUtilisateursComponent implements OnInit {
         else {
 
 
-          console.log ('ZZZZZ ');
+          console.log ('ZZZZZ2 ');
+
+          
+
+          this.service.getIdUtilisateur(oldNom2,oldPrenom2).subscribe((res: any) => {
+              this.prenomBackendData2 = res.data;                              
+              this.idUtilisateur = res.data[0].id   
+              
+              
+              console.log ('ZZZZZ23 ');
+              console.log ('this.prenomBackendData2: ', this.prenomBackendData2);
+              console.log ('res.data[0].id: ', res.data[0].id);
+              console.log ('this.idUtilisateur: ', this.idUtilisateur);
+          })
+
+
+          
+          console.log ('this.idUtilisateur2: ', this.idUtilisateur);
 
           console.log ('oldNom2: ' , oldNom2);
 
           console.log ('oldPrenom2: ' ,oldPrenom2);
 
           if  (oldNom2 !== nom  && oldPrenom2 !== prenom){
+
+           
             // if  ((oldNom != nom  && oldPrenom != prenom) || (oldNom2 != nom  && oldPrenom2 != prenom)) {
               this.service.compteurNomPrenomCreate(nom,prenom).subscribe((res: ResultAllPrenom) => {
                     this.prenomBackendData = res.data;
@@ -919,6 +955,8 @@ export class GestionUtilisateursComponent implements OnInit {
                           this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
                             this.prenomBackendData = res.data;
                             if (res.data[0].Compteur === 0) {
+
+                                 
                                   // this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom2,oldPrenom2).subscribe((res: ResultAllPrenom) 
                                   this.service.updateDataIdUtilisateur(this.utilisateursForm.value,this.idUtilisateur).subscribe((res: ResultAllPrenom) => {
                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
@@ -930,7 +968,8 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                   // this.errormsg = " L'utilisateur " + nom_O + " " + prenom_O + " " +  " ne peut pas être enregistré car son identifiant existe déjà !";
                                   // this.onAnnuler();
-
+                                
+                                 
 
                                   this.service.updateDataIdUtilisateur(this.utilisateursForm.value,this.idUtilisateur).subscribe((res: ResultAllPrenom) => {  
                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
@@ -950,10 +989,17 @@ export class GestionUtilisateursComponent implements OnInit {
                     }
                 });
         }
-        else {                  
+        else {        
+                  console.log ('AAZ' );          
                   this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
+                            console.log ('AAZ2' );
                             this.prenomBackendData = res.data;
                             if (res.data[0].Compteur === 0 ) {
+                                  console.log ('AAZ3' );
+
+                                  console.log ('this.idUtilisateur_AAZ3: ', this.idUtilisateur);
+
+
                                   // this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom2,oldPrenom2).subscribe((res: ResultAllPrenom) => {
                                   this.service.updateDataIdUtilisateur(this.utilisateursForm.value,this.idUtilisateur).subscribe((res: ResultAllPrenom) => {
                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"

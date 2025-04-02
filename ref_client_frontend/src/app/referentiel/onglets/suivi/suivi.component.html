@@ -80,7 +80,7 @@
         </p>
         <mat-form-field  *ngIf="suivi.id === selectedSuiviId">
          
-                 <mat-select formControlName="nature"  id="nomSelected" (change)="getSelectedActivity($event)">
+                <mat-select formControlName="nature"  id="nomSelected" (change)="getSelectedActivity($event)">
                             
                                 <mat-option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}
 

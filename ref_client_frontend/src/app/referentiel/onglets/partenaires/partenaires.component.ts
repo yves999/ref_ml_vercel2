@@ -34,8 +34,6 @@ export class PartenairesComponent implements OnInit {
   fileSet = false;
 
  
- 
-
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
 
   // destinataire: string = " ";   
@@ -280,7 +278,11 @@ export class PartenairesComponent implements OnInit {
 
       this.partenaireInformation = partenaireInformation;
 
-      let z =   this.partenaireInformation.societe;
+      // let z =   this.partenaireInformation.societe;
+
+      let z =  this.Apostrophe(this.partenaireInformation.societe);
+
+
 
       console.log ('getIdentifiant ' );
       // getIdentifiant
@@ -308,6 +310,8 @@ export class PartenairesComponent implements OnInit {
         })    
      
      })
+
+
 
      console.log ('getIdentifiant3' );
    
@@ -339,6 +343,13 @@ export class PartenairesComponent implements OnInit {
       );
 
       let idInd = 0; 
+
+
+
+
+      
+
+
       
 
       this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
@@ -631,7 +642,6 @@ export class PartenairesComponent implements OnInit {
                      +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>) ' + "</I>" 
                   
 
-
                       +  "<I>" + "pour le consulter."  + "</I>" 
                       + "<BR><BR>"
                       // +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
@@ -658,8 +668,10 @@ export class PartenairesComponent implements OnInit {
                   }      
                })      
 
+
            alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
               "la notification concernée.")       
+              
 
     })
 

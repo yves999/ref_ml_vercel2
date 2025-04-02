@@ -18,7 +18,7 @@ let router: Router = express.Router({ mergeParams: true });
 
 router.get('/getRecherche', (request: Request, response: Response) => {
 
-  console.info(`[get]: getRecherche`);
+  // console.info(`[get]: getRecherche`);
 
     // let query = ` SELECT * FROM commentaire`; 
 
@@ -27,19 +27,19 @@ router.get('/getRecherche', (request: Request, response: Response) => {
                           nomIdentifiant2,prenomIdentifiant2
                            FROM commentaire `; 
 
-    console.log( 'query: ',query);
+    // console.log( 'query: ',query);
 
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
-        console.error(`[database]: on getting all fields of indicateurs : ${error}`);
+        // console.error(`[database]: on getting all fields of indicateurs : ${error}`);
         }
         if (result.length == 0) {
         console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
         }
 
 
-       console.log('data: ', result)
+      //  console.log('data: ', result)
 
         response.send({
             message: `all fields of indicateurs ${result} created`,
@@ -76,7 +76,7 @@ router.delete('/:delId', (request: Request, response: Response) => {
   // `;
 
 
-    console.log(`query: `, query);
+    // console.log(`query: `, query);
   
     database.query(query, (error: QueryError, _: RowDataPacket) => {
       if (error) {
@@ -103,7 +103,7 @@ router.delete('/deleteCommentaire2Pj/:delId', (request: Request, response: Respo
            WHERE idCommentaire = ${delId}
   `;
 
-  console.log(`query: `, query);
+  // console.log(`query: `, query);
 
       database.query(query, (error: QueryError, _: RowDataPacket) => {
             if (error) {
@@ -125,7 +125,7 @@ router.get('/getRechercheNbFichesComNonTraitee', (request: Request, response: Re
   
       let query = ` SELECT count(*) as compteur FROM commentaire where dateIdentifiant2 is null `; 
   
-      console.log( 'query: ',query);
+      // console.log( 'query: ',query);
   
   
       database.query(query, (error: QueryError, result: RowDataPacket) => {
@@ -137,7 +137,7 @@ router.get('/getRechercheNbFichesComNonTraitee', (request: Request, response: Re
           }
   
   
-         console.log('data: ', result)
+        //  console.log('data: ', result)
   
           response.send({
               message: `all fields of indicateurs ${result} created`,
