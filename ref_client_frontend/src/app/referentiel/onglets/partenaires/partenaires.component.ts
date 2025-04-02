@@ -296,7 +296,7 @@ export class PartenairesComponent implements OnInit {
 
         console.log ('this.indicateursBackendData: ', this.indicateursBackendData );
 
-        console.log ('res.data[0].id: ', res.data[0].id);
+        // console.log ('res.data[0].id: ', res.data[0].id);
 
         this.identifiant = res.data[0].id;
 
