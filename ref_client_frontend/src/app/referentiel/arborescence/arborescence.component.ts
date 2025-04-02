@@ -151,7 +151,9 @@ export class ArborescenceComponent implements OnInit {
 
           localStorage.setItem('societeEdit',  res.data[0].societe); 
           // this.societeEdit = localStorage.getItem('societeEdit');
-          console.log ('societeEdit: ', this.societeEdit);    
+          console.log ('societeEdit: ', this.societeEdit);  
+          
+          location.reload();
           
         })
     
