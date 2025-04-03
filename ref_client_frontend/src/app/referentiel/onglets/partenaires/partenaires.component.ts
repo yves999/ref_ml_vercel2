@@ -92,6 +92,9 @@ export class PartenairesComponent implements OnInit {
   familleEdit:  any;
   societeEdit:  any;
 
+  familleEdit2:  any;
+  societeEdit2:  any;
+
   SocieteIdEdit : number | undefined;
   
   indicateursIdPj:  any; 
@@ -113,6 +116,9 @@ export class PartenairesComponent implements OnInit {
 
 
   constructor(
+
+   
+
     private service: PartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
   ) {
@@ -127,6 +133,9 @@ export class PartenairesComponent implements OnInit {
 
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$; 
       this.z2 = this.selectedSocieteName$;
+       
+
+     
 
       // famille: string
       // societe: string
@@ -162,6 +171,18 @@ export class PartenairesComponent implements OnInit {
 
   ngOnInit(): void {
 
+    
+
+    this.familleEdit2 = localStorage.getItem('familleEdit');
+
+
+    console.log('this.familleEdit2: ',  this.familleEdit2);
+
+
+    this.societeEdit2 = localStorage.getItem('societeEdit');
+
+    console.log('this.societeEdit2: ',  this.societeEdit2);
+    
 
     console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
 
@@ -207,6 +228,8 @@ export class PartenairesComponent implements OnInit {
       // this.familleEdit = localStorage.getItem('familleEdit');
       console.log ('familleEdit: ', this.familleEdit);
 
+      
+
     })
 
    
@@ -216,10 +239,10 @@ export class PartenairesComponent implements OnInit {
       // this.societeEdit = localStorage.getItem('societeEdit');
       console.log ('societeEdit: ', this.societeEdit);
 
-     
+      
     })
 
-   
+    
 
 
 
