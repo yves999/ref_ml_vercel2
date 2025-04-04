@@ -13,6 +13,7 @@ import { ContactsPartenairesApiService } from './contacts-partenaires-api.servic
 })
 export class ContactsPartenairesComponent implements OnInit {
 
+  familleEdit:  any;
   societeEdit:  any;
 
   
@@ -122,6 +123,16 @@ T_probleme: string = "";
 
       })
 
+      this.contactsPartenairesApiService.getFamille(this.selectedSocieteId).subscribe((res: any) => {
+        this.activitiesBackendData = res.data;
+    
+        this.familleEdit = res.data[0].famille;
+    
+        console.log ('res.data[0].famille: ', (res.data[0].famille));
+    
+        console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+    
+      })
 
       this.contactsPartenairesApiService.getSociete(this.selectedSocieteId).subscribe((res: any) => {
         this.activitiesBackendData = res.data;

@@ -118,6 +118,17 @@ export class ContactsPartenairesApiService {
 
   }
 
+
+//getFamille
+
+getFamille(idcible: any): Observable<any> {
+
+  console.log( 'idcible: ',idcible)      
+  return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
+
+}
+
+
    //getSociete
 
    getSociete(idcible: any): Observable<any> {

@@ -222,7 +222,13 @@ export class PartenairesComponent implements OnInit {
       // this.familleEdit = localStorage.getItem('familleEdit');
       console.log ('familleEdit: ', this.familleEdit);
 
-      
+      this.indicateursBackendData = res.data;
+
+      this.familleEdit2 = res.data[0].famille;
+  
+      console.log ('res.data[0].famille: ', (res.data[0].famille));
+  
+      console.log ('societeBackendData[0].famille: ', (this.indicateursBackendData[0].famille));
 
     })
 

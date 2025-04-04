@@ -13,6 +13,7 @@ import { ContactsDsiDgApiService } from './contacts-dsi-dg-api.service';
 })
 export class ContactsDsiDgComponent implements OnInit {
 
+  familleEdit:  any;
 
   societeEdit:  any;
 
@@ -134,6 +135,20 @@ T_probleme: string = "";
     contactsData$.subscribe((contactsData: ContactDsiDgOfTable[]) => {
       this.contactsData = contactsData;
     });
+
+
+    this.contactsDsiDgApiService.getFamille(this.selectedSocieteId).subscribe((res: any) => {
+      this.activitiesBackendData = res.data;
+  
+      this.familleEdit = res.data[0].famille;
+  
+      console.log ('res.data[0].famille: ', (res.data[0].famille));
+  
+      console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+  
+    })
+  
+
 
     this.contactsDsiDgApiService.getSociete(this.selectedSocieteId).subscribe((res: any) => {
       this.activitiesBackendData = res.data;

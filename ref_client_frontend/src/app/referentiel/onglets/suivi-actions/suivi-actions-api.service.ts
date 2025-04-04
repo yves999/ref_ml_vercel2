@@ -89,7 +89,17 @@ export class SuiviActionsApiService {
     return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
   }
 
-   
+  //getFamille
+
+ getFamille(idcible: any): Observable<any> {
+
+  console.log( 'idcible: ',idcible)      
+  return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
+
+ }
+
+
+
   //getSociete
 
   getSociete(idcible: any): Observable<any> {
