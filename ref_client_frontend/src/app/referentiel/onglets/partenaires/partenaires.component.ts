@@ -17,6 +17,8 @@ import { environment } from 'src/environments/environment';
 
 export class PartenairesComponent implements OnInit {
 
+    
+
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
@@ -173,15 +175,7 @@ export class PartenairesComponent implements OnInit {
 
     
 
-    this.familleEdit2 = localStorage.getItem('familleEdit');
-
-
-    console.log('this.familleEdit2: ',  this.familleEdit2);
-
-
-    this.societeEdit2 = localStorage.getItem('societeEdit');
-
-    console.log('this.societeEdit2: ',  this.societeEdit2);
+    
     
 
     console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
@@ -239,6 +233,15 @@ export class PartenairesComponent implements OnInit {
       // this.societeEdit = localStorage.getItem('societeEdit');
       console.log ('societeEdit: ', this.societeEdit);
 
+
+      this.indicateursBackendData = res.data;
+
+      this.societeEdit2 = res.data[0].societe;
+  
+      console.log ('res.data[0].societe: ', (res.data[0].societe));
+  
+      console.log ('societeBackendData[0].societe: ', (this.indicateursBackendData[0].societe));
+  
       
     })
 

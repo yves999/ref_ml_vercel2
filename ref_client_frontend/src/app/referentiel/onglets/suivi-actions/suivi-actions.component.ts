@@ -16,6 +16,9 @@ import { SuiviActionsApiService } from './suivi-actions-api.service';
 })
 export class SuiviActionsComponent implements OnInit {
 
+
+  societeEdit:  any;
+
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
@@ -119,6 +122,17 @@ T_verificationEfficacite: string = "";
 
       console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
+    })
+
+    this.suiviActionsApiService.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+      this.activitiesBackendData = res.data;
+  
+      this.societeEdit = res.data[0].societe;
+  
+      console.log ('res.data[0].societe: ', (res.data[0].societe));
+  
+      console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+  
     })
   
     let suiviActionsData$ = this.referentielInternalService.selectedSocieteId$.pipe(

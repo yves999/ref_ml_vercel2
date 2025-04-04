@@ -14,6 +14,8 @@ import { SuiviApiService } from './suivi-api.service';
 })
 export class SuiviComponent implements OnInit {
 
+  societeEdit:  any;
+
 
   Chaine_T: string = "";
   Chaine_T2: string = " ";
@@ -108,6 +110,21 @@ export class SuiviComponent implements OnInit {
 
   })
   
+
+  this.suiviApiService.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+    this.activitiesBackendData = res.data;
+
+    this.societeEdit = res.data[0].societe;
+
+    console.log ('res.data[0].societe: ', (res.data[0].societe));
+
+    console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+
+  })
+
+
+
+
     let suiviData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
         this.suiviApiService.getSuiviInfomation(selectedSocieteId).pipe(
