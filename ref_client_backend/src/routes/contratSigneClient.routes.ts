@@ -238,6 +238,42 @@ router.post('/', (request: Request, response: Response) => {
     })
   });
 
+
+ //getSociete
+
+  router.get('/getSociete/:idcible', (req, res) => {
+  
+    console.info(`[get]: getSociete`);
+
+    
+    let idcible = req.params.idcible;
+
+    console.log(`idcible_getSociete:`, idcible );
+  
+       let qr = ` SELECT societe FROM Indicateurs WHERE id = ${idcible}`;       
+  
+     console.log( 'qr: ',qr)
+  
+    database.query(qr, (err, result) => {
+  
+        if (err) { console.log(err); }
+        
+        console.log('data: ', result);
+  
+        res.send(
+            {
+                message: 'getSociete',
+                data: result
+            }
+        )
+  
+    });
+  });
+
+
+
+  
+
 });
 
 

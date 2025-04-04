@@ -17,6 +17,8 @@ import { ContratSigneClientApiService } from './contrat-signe-client-api.service
 export class ContratSigneClientComponent implements OnInit {
   [x: string]: any;
 
+  societeEdit:  any;
+
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
@@ -42,6 +44,8 @@ export class ContratSigneClientComponent implements OnInit {
 
   identifiantEdit:  any;
   statutBackendData: any[] =[];
+
+  societeBackendData: any[] =[];
 
 
   constructor(private contratSigneClientApiService: ContratSigneClientApiService,
@@ -91,6 +95,20 @@ export class ContratSigneClientComponent implements OnInit {
       console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
     })
+
+
+    
+  this.contratSigneClientApiService.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+    this.societeBackendData = res.data;
+
+    this.societeEdit = res.data[0].societe;
+
+    console.log ('res.data[0].societe: ', (res.data[0].societe));
+
+    console.log ('societeBackendData[0].societe: ', (this.societeBackendData[0].societe));
+
+  })
+
   
     let contratSigneClientData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
