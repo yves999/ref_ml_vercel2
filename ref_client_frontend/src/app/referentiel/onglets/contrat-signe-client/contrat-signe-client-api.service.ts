@@ -103,6 +103,15 @@ export class ContratSigneClientApiService {
 
       }
 
+      //getFamille
+
+      getFamille(idcible: any): Observable<any> {
+
+        console.log( 'idcible: ',idcible)      
+        return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
+
+}
+
 
 }
 
