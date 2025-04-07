@@ -168,7 +168,7 @@ export class ArborescenceComponent implements OnInit {
           // console.log ('societeEdit: ', this.societeEdit);  
           
 
-           location.reload();
+          //  location.reload();
 
           // if (this.i ===  0) {
           //   location.reload();
@@ -180,8 +180,8 @@ export class ArborescenceComponent implements OnInit {
          
 
 
-        console.log ('familleEdit: ', this.familleEdit);
-        console.log ('societeEdit: ', this.societeEdit);
+        console.log ('familleEdit2: ', this.familleEdit);
+        console.log ('societeEdit2: ', this.societeEdit);
 
 
         

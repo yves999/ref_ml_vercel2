@@ -18,9 +18,11 @@ export class OngletsComponent implements OnInit {
 
   ngOnInit(): void {
 
+ // this.editPositionOng = localStorage.getItem('positionOng'); // arborescence.ts
+
     this.editPositionOng = localStorage.getItem('positionOng'); 
 
-    console.log ('editPositionOng_onglets: ', this.editPositionOng);
+    console.log ('editPositionOng_onglets2: ', this.editPositionOng);
 
    
 
