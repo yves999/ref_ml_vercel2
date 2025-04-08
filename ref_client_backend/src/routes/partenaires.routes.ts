@@ -13,86 +13,84 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 // Apostrophe
 
-// function Apostrophe (texte : any ) : string {
+function Apostrophe (texte : any ) : string {
 
-//   return texte.replace("'","''")
+  return texte.replace("'","''")
 
-// } // fonction
+} // fonction
 
 
 
-//  // getRecherchIndicateursIdPj
+ // getRecherchIndicateursIdPj
 
-//  router.get('/getRecherchIndicateursIdPj', (request: Request, response: Response) => {
+ router.get('/getRecherchIndicateursIdPj', (request: Request, response: Response) => {
 
-//   console.info(`[get]: getRecherchIndicateursIdPj`);   
+  console.info(`[get]: getRecherchIndicateursIdPj`);   
 
-//   let indicateursNomPj = request.query.indicateursNomPj; 
+  let indicateursNomPj = request.query.indicateursNomPj; 
 
-//   let idIndicateurs = request.query.idIndicateurs; 
+  let idIndicateurs = request.query.idIndicateurs; 
 
-//    console.log("indicateursNomPj: " +  indicateursNomPj);  
+   console.log("indicateursNomPj: " +  indicateursNomPj);  
 
-//     console.log("idIndicateurs: " +  idIndicateurs);    
+    console.log("idIndicateurs: " +  idIndicateurs);    
 
      
-//    let query = ` SELECT id FROM indicateurspj                                               
-//                   WHERE idIndicateurs = '${idIndicateurs}' AND  nomPieceJointe = '${indicateursNomPj}'   ` 
+   let query = ` SELECT id FROM indicateurspj                                               
+                  WHERE idIndicateurs = '${idIndicateurs}' AND  nomPieceJointe = '${indicateursNomPj}'   ` 
     
-//     console.log( 'query: ',query )
+    console.log( 'query: ',query )
 
-//       database.query(query, (error: QueryError, result: RowDataPacket) => {
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
 
-//           if (error) {
-//             console.error(`[database]: on getting all fields of getRecherchIndicateursIdPj error: ${error}`);
-//           }
-//           if (result.length === 0) {
-//             console.warn(`[database]: on getting all fields ogetRecherchIndicateursIdPj : no data retrieved`);
-//           }
+          if (error) {
+            console.error(`[database]: on getting all fields of getRecherchIndicateursIdPj error: ${error}`);
+          }
+          if (result.length === 0) {
+            console.warn(`[database]: on getting all fields ogetRecherchIndicateursIdPj : no data retrieved`);
+          }
     
-//           response.send({
-//             message: `all fields of getRecherchIndicateursIdPj `,
-//             data: result,
-//           })
-//           // console.log(`data: `, result);
+          response.send({
+            message: `all fields of getRecherchIndicateursIdPj `,
+            data: result,
+          })
+          // console.log(`data: `, result);
     
-//       });
+      });
 
-// })
-
-
-// // allFieldsIndicateursPj
-
-// router.get('/allFieldsIndicateursPj', (request: Request, response: Response) => {
-
-//   console.info(`[get]: allFieldsIndicateursPj `);
-
-//   let indCible = request.query.indCible;
-
-//   console.log('indCible: ', indCible)
-
-//   let query = ` SELECT nomPieceJointe FROM indicateurspj WHERE idIndicateurs = '${indCible}' order by nomPieceJointe`;    
-
-//    console.log ('query: ', query);
+})
 
 
-//   database.query(query, (error: QueryError, result: RowDataPacket) => {
-//       if (error) {
-//       console.error(`[database]: on getting all fields of indicateurspj : ${error}`);
-//       }
-//       if (result.length == 0) {
-//       console.warn(`[database]: on getting all fields of indicateurspj: no data retrieved`);
-//       }
-//       console.log('data_allFieldsIndicateursPj: ', result)
+// allFieldsIndicateursPj
 
-//       response.send({
-//          message: `all fields of indicateurspj  ${result} created`,
-//          data: result
-//       })
-//    })
-// });
+router.get('/allFieldsIndicateursPj', (request: Request, response: Response) => {
+
+  console.info(`[get]: allFieldsIndicateursPj `);
+
+  let indCible = request.query.indCible;
+
+  console.log('indCible: ', indCible)
+
+  let query = ` SELECT nomPieceJointe FROM indicateurspj WHERE idIndicateurs = '${indCible}' order by nomPieceJointe`;    
+
+   console.log ('query: ', query);
 
 
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+      console.error(`[database]: on getting all fields of indicateurspj : ${error}`);
+      }
+      if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of indicateurspj: no data retrieved`);
+      }
+      console.log('data_allFieldsIndicateursPj: ', result)
+
+      response.send({
+         message: `all fields of indicateurspj  ${result} created`,
+         data: result
+      })
+   })
+});
 
 
 
@@ -100,109 +98,111 @@ const upload = multer({ storage: multer.memoryStorage() });
 
 
 
-// // createIndicateursPj
+
+
+// createIndicateursPj
     
-// router.post('/createIndicateursPj/:data',upload.single('file'),(req, res) => {    
+router.post('/createIndicateursPj/:data',upload.single('file'),(req, res) => {    
 
-//   console.info(`[post]: createIndicateursPj `);   
+  console.info(`[post]: createIndicateursPj `);   
 
-//   let idIndicateurs = req.params.data;
+  let idIndicateurs = req.params.data;
 
-//   console.log("idIndicateurs: ", idIndicateurs);
+  console.log("idIndicateurs: ", idIndicateurs);
 
-//   let typeMimePieceJointe = req.file?.mimetype ;
+  let typeMimePieceJointe = req.file?.mimetype ;
 
-//   console.log("typeMimePieceJointe: ", typeMimePieceJointe);
+  console.log("typeMimePieceJointe: ", typeMimePieceJointe);
 
-//   let nomPieceJointe  = req.file?.originalname;   
+  let nomPieceJointe  = req.file?.originalname;   
 
-//   nomPieceJointe  = Apostrophe(nomPieceJointe);
+  nomPieceJointe  = Apostrophe(nomPieceJointe);
 
-//   console.log("nomPieceJointe: ", nomPieceJointe);
+  console.log("nomPieceJointe: ", nomPieceJointe);
 
-//   console.log("pieceJointe: ", req.file?.buffer);
-//   let binaryContentHexa = req.file?.buffer.toString('hex');
+  console.log("pieceJointe: ", req.file?.buffer);
+  let binaryContentHexa = req.file?.buffer.toString('hex');
 
-//   let qr = `INSERT INTO indicateurspj (idIndicateurs,typeMimePieceJointe,nomPieceJointe,pieceJointe)
-//           values('${idIndicateurs}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa})`;
+  let qr = `INSERT INTO indicateurspj (idIndicateurs,typeMimePieceJointe,nomPieceJointe,pieceJointe)
+          values('${idIndicateurs}','${typeMimePieceJointe}','${nomPieceJointe}',0x${binaryContentHexa})`;
                         
-//   console.log( 'qr: ',qr)
+  console.log( 'qr: ',qr)
  
-//   database.query(qr, (err, result) => {
+  database.query(qr, (err, result) => {
                         
-//         console.log('err2:', err)
+        console.log('err2:', err)
                         
-//         console.log('data: ', result);  
+        console.log('data: ', result);  
                             
-//         res.send({
-//                     message: 'data indicateurspj created',
-//                     data: result
-//                 });
-//     });
+        res.send({
+                    message: 'data indicateurspj created',
+                    data: result
+                });
+    });
 
-// });
-
-
-// // /upload/Data/
-
-// router.post('/upload/Data/',  upload.single('file'), (req: Request, res: Response) => {
+});
 
 
-//   console.info(`[post]: uploadDataFile Réception d'un fichier`);          
+// /upload/Data/
+
+router.post('/upload/Data/',  upload.single('file'), (req: Request, res: Response) => {
+
+
+  console.info(`[post]: uploadDataFile Réception d'un fichier`);          
    
-//    file3 = null;
+   file3 = null;
 
-//    file3 = req.file?.buffer ;   
+   file3 = req.file?.buffer ;   
    
-//    console.log("file3: ", file3);
+   console.log("file3: ", file3);
 
-//    console.log("file_buffer: ", file3);
+   console.log("file_buffer: ", file3);
 
    
 
       
-// });
+});
 
 
 
 
 
 
-//   //getPartenaireInfomation
+  //getPartenaireInfomation
 
-//   // router.get('/allFieldsOfPartenaire', (req: Request , res: Response) => {
+  // router.get('/allFieldsOfPartenaire', (req: Request , res: Response) => {
 
-//   //   console.info(`[get]: getPartenaireInfomation `);
+  //   console.info(`[get]: getPartenaireInfomation `);
 
-//   //   let societeId =  req.query.societeId;
+  //   let societeId =  req.query.societeId;
 
-//   //   console.log( 'societeId: ',societeId)
+  //   console.log( 'societeId: ',societeId)
   
-//   //   let qr = `
-//   //           SELECT
-//   //             presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
-//   //             principaleAction, alertes
-//   //           FROM Indicateurs
-//   //           WHERE id = ${societeId};
-//   //         `;      
+  //   let qr = `
+  //           SELECT
+  //             presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
+  //             principaleAction, alertes
+  //           FROM Indicateurs
+  //           WHERE id = ${societeId};
+  //         `;      
     
-//   //   console.log( 'qr: ',qr)
+  //   console.log( 'qr: ',qr)
   
-//   //       database.query(qr, (err, result) => {
+  //       database.query(qr, (err, result) => {
           
-//   //           if (err) {
-//   //               console.log(err, 'dberr');
-//   //           }
+  //           if (err) {
+  //               console.log(err, 'dberr');
+  //           }
                       
-//   //           console.log( 'data: ',result)         
+  //           console.log( 'data: ',result)         
           
-//   //            res.send({
-//   //                   messages: 'compteur',
-//   //                   data:  result            
-//   //            });         
+  //            res.send({
+  //                   messages: 'compteur',
+  //                   data:  result            
+  //            });         
   
-//   //       });  
-//   // });
+  //       });  
+  // });
 
 
   
@@ -235,84 +235,84 @@ router.get('/getFamille/:idcible', (req, res) => {
 });
 
 
-//   //getFamille2
+  //getFamille2
 
-//   router.get('/getFamille2/:idcible', (request: Request, response: Response) => {
+  router.get('/getFamille2/:idcible', (request: Request, response: Response) => {
       
 
-//     console.info(`[get]: getInformationPartenaire`);
+    console.info(`[get]: getInformationPartenaire`);
   
-//     let idcible = request.params.idcible;
+    let idcible = request.params.idcible;
   
 
 
-//       let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
+      let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
 
-//       // let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurspj WHERE idIndicateurs = ${idcible}`; 
+      // let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurspj WHERE idIndicateurs = ${idcible}`; 
     
-//       console.log( 'query: ',query);
+      console.log( 'query: ',query);
 
-//       database.query(query, (error: QueryError, result: RowDataPacket) => {
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
    
 
-//         if (error) {
-//             console.error('Erreur lors de la requête :', error);
+        if (error) {
+            console.error('Erreur lors de la requête :', error);
             
-//         }  
+        }  
 
-//          console.log( "result: ", result[0]);
+         console.log( "result: ", result[0]);
 
-//             // Définir les en-têtes de la réponse pour le téléchargement
-//          response.setHeader('Content-disposition', `attachment; filename="${result[0].nomPieceJointe}"`);
-//          response.setHeader('Content-type', result[0].typeMimePieceJointe);
+            // Définir les en-têtes de la réponse pour le téléchargement
+         response.setHeader('Content-disposition', `attachment; filename="${result[0].nomPieceJointe}"`);
+         response.setHeader('Content-type', result[0].typeMimePieceJointe);
         
-//             // Envoyer le contenu du blob directement dans la réponse
-//          response.send(result[0].pieceJointe);
+            // Envoyer le contenu du blob directement dans la réponse
+         response.send(result[0].pieceJointe);
 
-//    });
+   });
 
-// }); 
+}); 
 
 
 
-//   //getInformationPartenaire
+  //getInformationPartenaire
 
-//   router.get('/getInformationPartenaire/:idcible', (request: Request, response: Response) => {
+  router.get('/getInformationPartenaire/:idcible', (request: Request, response: Response) => {
       
 
-//     console.info(`[get]: getInformationPartenaire`);
+    console.info(`[get]: getInformationPartenaire`);
   
-//     let idcible = request.params.idcible;
+    let idcible = request.params.idcible;
   
 
 
-//       // let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
+      // let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurs WHERE id = ${idcible}`; 
 
-//       let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurspj WHERE id = ${idcible}`; 
+      let query = `SELECT typeMimePieceJointe,nomPieceJointe,pieceJointe FROM indicateurspj WHERE id = ${idcible}`; 
     
     
-//       console.log( 'query: ',query);
+      console.log( 'query: ',query);
 
-//       database.query(query, (error: QueryError, result: RowDataPacket) => {
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
    
 
-//         if (error) {
-//             console.error('Erreur lors de la requête :', error);
+        if (error) {
+            console.error('Erreur lors de la requête :', error);
             
-//         }  
+        }  
 
-//          console.log( "result: ", result[0]);
+         console.log( "result: ", result[0]);
 
-//             // Définir les en-têtes de la réponse pour le téléchargement
-//          response.setHeader('Content-disposition', `attachment; filename="${result[0].nomPieceJointe}"`);
-//          response.setHeader('Content-type', result[0].typeMimePieceJointe);
+            // Définir les en-têtes de la réponse pour le téléchargement
+         response.setHeader('Content-disposition', `attachment; filename="${result[0].nomPieceJointe}"`);
+         response.setHeader('Content-type', result[0].typeMimePieceJointe);
         
-//             // Envoyer le contenu du blob directement dans la réponse
-//          response.send(result[0].pieceJointe);
+            // Envoyer le contenu du blob directement dans la réponse
+         response.send(result[0].pieceJointe);
 
-//    });
+   });
 
-// }); 
+}); 
 
 
 
@@ -347,183 +347,324 @@ router.get('/getFamille/:idcible', (req, res) => {
 
 
 
-// router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
+router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
 
-//      let societeId: string = request.params.societeId;
+     let societeId: string = request.params.societeId;
 
-//    // let societeId: number = request.params.societeId;
+   // let societeId: number = request.params.societeId;
 
-//     console.info(`[get]: allFieldsOfPartenaire ${societeId}`);
+    console.info(`[get]: allFieldsOfPartenaire ${societeId}`);
  
  
-//       // if  isNaN(societeId) {
+      // if  isNaN(societeId) {
 
 
-//           let query = `
-//             SELECT famille,societe,
-//               presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
-//               principaleAction,alertes,nomPieceJointe,typeMimePieceJointe
-//             FROM Indicateurs
-//             WHERE id = ${societeId};
-//           `;        
+          let query = `
+            SELECT famille,societe,
+              presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
+              principaleAction,alertes,nomPieceJointe,typeMimePieceJointe
+            FROM Indicateurs
+            WHERE id = ${societeId};
+          `;        
 
 
-//         //   let query = `
-//         //   SELECT 
-//         //     presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
-//         //     principaleAction, alertes
-//         //   FROM Indicateurs
-//         //   WHERE id = ${societeId};
-//         // `;        
+        //   let query = `
+        //   SELECT 
+        //     presentationDuClient, interetASuivreLeClient, contraintesDuClient, contactsPrivilegies,
+        //     principaleAction, alertes
+        //   FROM Indicateurs
+        //   WHERE id = ${societeId};
+        // `;        
     
       
 
-//           console.log( 'query: ',query )
+          console.log( 'query: ',query )
 
-//           database.query(query, (error: QueryError, result: RowDataPacket) => {
+          database.query(query, (error: QueryError, result: RowDataPacket) => {
 
-//                 if (error) {
-//                   console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
-//                 }
+                if (error) {
+                  console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
+                }
 
-//                 if (result.length == 0) {
-//                   console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
-//                 }
+                if (result.length == 0) {
+                  console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
+                }
 
-//                 response.send({
-//                   message: `all fields of partenaire ${societeId}`,
-//                   data: result[0],
-//                 })
-//            })
-//         // }
+                response.send({
+                  message: `all fields of partenaire ${societeId}`,
+                  data: result[0],
+                })
+           })
+        // }
 
-//      });
+     });
       
 
-// router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
+router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
 
-//   let societeId = request.params['societeId'];
+  let societeId = request.params['societeId'];
 
-//   console.info(`[put]: fieldsOfPartenaire ${societeId}`);
+  console.info(`[put]: fieldsOfPartenaire ${societeId}`);
 
 
-//   console.log("pieceJointe: ", file3);
+  console.log("pieceJointe: ", file3);
 
-//   let binaryContentHexa = null; 
+  let binaryContentHexa = null; 
 
-//   if (request.body['selectedChoix2']) {
+  if (request.body['selectedChoix2']) {
 
-//      binaryContentHexa = file3.toString('hex');
-//   }
+     binaryContentHexa = file3.toString('hex');
+  }
     
 
 
-//   // let query = `
-//   // UPDATE indicateurs
-//   // SET
-//   //   presentationDuClient = '${request.body['presentationDuClient']}',
-//   //   interetASuivreLeClient = '${request.body['presentationContratService']}',
-//   //   contraintesDuClient = '${request.body['contraintes']}',
-//   //   contactsPrivilegies = '${request.body['contactsPrivilegies']}',
-//   //   principaleAction = '${request.body['principaleAction']}',
-//   //   alertes = '${request.body['principalesAlertes']}',
-//   //   nomPieceJointe = '${request.body['selectedChoix2']}',
-//   //   typeMimePieceJointe = '${request.body['selectedType']}',
-//   //   pieceJointe = 0x${binaryContentHexa}
-//   // WHERE
-//   //   id = ${request.params['societeId']};
-//   // `
+  // let query = `
+  // UPDATE indicateurs
+  // SET
+  //   presentationDuClient = '${request.body['presentationDuClient']}',
+  //   interetASuivreLeClient = '${request.body['presentationContratService']}',
+  //   contraintesDuClient = '${request.body['contraintes']}',
+  //   contactsPrivilegies = '${request.body['contactsPrivilegies']}',
+  //   principaleAction = '${request.body['principaleAction']}',
+  //   alertes = '${request.body['principalesAlertes']}',
+  //   nomPieceJointe = '${request.body['selectedChoix2']}',
+  //   typeMimePieceJointe = '${request.body['selectedType']}',
+  //   pieceJointe = 0x${binaryContentHexa}
+  // WHERE
+  //   id = ${request.params['societeId']};
+  // `
 
 
-//   let query = `
-//   UPDATE indicateurs
-//   SET
-//     presentationDuClient = '${request.body['presentationDuClient']}',
-//     interetASuivreLeClient = '${request.body['presentationContratService']}',
-//     contraintesDuClient = '${request.body['contraintes']}',
-//     contactsPrivilegies = '${request.body['contactsPrivilegies']}',
-//     principaleAction = '${request.body['principaleAction']}',
-//     alertes = '${request.body['principalesAlertes']}'   
-//   WHERE
-//     id = ${request.params['societeId']};
-//   `
+  let query = `
+  UPDATE indicateurs
+  SET
+    presentationDuClient = '${request.body['presentationDuClient']}',
+    interetASuivreLeClient = '${request.body['presentationContratService']}',
+    contraintesDuClient = '${request.body['contraintes']}',
+    contactsPrivilegies = '${request.body['contactsPrivilegies']}',
+    principaleAction = '${request.body['principaleAction']}',
+    alertes = '${request.body['principalesAlertes']}'   
+  WHERE
+    id = ${request.params['societeId']};
+  `
 
-//   console.log( 'query: ',query )
+  console.log( 'query: ',query )
   
 
   
-//   database.query(query, (error: QueryError, _: RowDataPacket) => {
-//    if (error) {
-//     console.error(`[database]: on updating fields of partenaire ${societeId} error: ${error}`);
-//    }
-//    response.send({
-//     message: `fields of partenaire ${societeId} updated`,
-//    })
-//  });
+  database.query(query, (error: QueryError, _: RowDataPacket) => {
+   if (error) {
+    console.error(`[database]: on updating fields of partenaire ${societeId} error: ${error}`);
+   }
+   response.send({
+    message: `fields of partenaire ${societeId} updated`,
+   })
+ });
 
-// });
+});
 
-// // fieldsOfPartenaire2
+// fieldsOfPartenaire2
 
-// router.delete('/fieldsOfPartenaire2/:societeId', (request: Request, response: Response) => {
+router.delete('/fieldsOfPartenaire2/:societeId', (request: Request, response: Response) => {
 
-//       let societeId = request.params['societeId'];
+      let societeId = request.params['societeId'];
 
-//       console.info(`[delete]: fieldsOfPartenaire2 ${societeId}`);
+      console.info(`[delete]: fieldsOfPartenaire2 ${societeId}`);
 
-//       // let query = `
-//       // UPDATE indicateurs
-//       // SET
-//       //   nomPieceJointe = null,
-//       //   typeMimePieceJointe = null,
-//       //   pieceJointe = null
-//       // WHERE
-//       //   id = ${request.params['societeId']};  `
+      // let query = `
+      // UPDATE indicateurs
+      // SET
+      //   nomPieceJointe = null,
+      //   typeMimePieceJointe = null,
+      //   pieceJointe = null
+      // WHERE
+      //   id = ${request.params['societeId']};  `
 
             
-//       let query= `DELETE FROM indicateurspj WHERE idIndicateurs = '${societeId}'`;
+      let query= `DELETE FROM indicateurspj WHERE idIndicateurs = '${societeId}'`;
 
 
 
-//       console.log( 'query: ',query ) ;
+      console.log( 'query: ',query ) ;
 
-//       database.query(query, (error: QueryError, _: RowDataPacket) => {
-//       if (error) {
-//         console.error(`[database]: on updating fields of partenaire ${societeId} error: ${error}`);
-//       }
-//       response.send({
-//         message: `fields of partenaire ${societeId} updated`,
-//       })
-//     });
+      database.query(query, (error: QueryError, _: RowDataPacket) => {
+      if (error) {
+        console.error(`[database]: on updating fields of partenaire ${societeId} error: ${error}`);
+      }
+      response.send({
+        message: `fields of partenaire ${societeId} updated`,
+      })
+    });
 
-// });
-
-
+});
 
 
 
 
-// //getStatut
 
-// router.get('/statut/:identifiantCible', (req, res) => {
+
+//getStatut
+
+router.get('/statut/:identifiantCible', (req, res) => {
   
-//   console.info(`[get]: Statut `);
+  console.info(`[get]: Statut `);
 
-//   let identifiantCible = req.params.identifiantCible;
+  let identifiantCible = req.params.identifiantCible;
 
-//   let qr = `select statut from utilisateurs where identifiant = '${identifiantCible}' `;
+  let qr = `select statut from utilisateurs where identifiant = '${identifiantCible}' `;
+
+   console.log( 'qr: ',qr)
+
+  database.query(qr, (err, result) => {
+
+      if (err) { console.log(err); }
+      
+      console.log('data: ', result);
+
+      res.send(
+          {
+              message: 'get Statut',
+              data: result
+          }
+      )
+
+  });
+});
+
+
+
+//getContratPartenaire
+
+router.get('/getContratPartenaire/:societeId', (request: Request, response: Response) => {
+
+   let societeId: string = request.params.societeId;
+
+  // let societeId: number = request.params.societeId;
+
+   console.info(`[get]: getContratPartenaire ${societeId}`);
+    
+   let query = ` SELECT famille,societe,alertes FROM Indicateurs WHERE id = ${societeId}`;       
+     
+   console.log( 'query: ',query )
+
+   database.query(query, (error: QueryError, result: RowDataPacket) => {
+               if (error) {
+                 console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
+               }
+
+               if (result.length == 0) {
+                 console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
+               }
+
+               response.send({
+                 message: `getContratPartenaire ${societeId}`,
+                //  data: result[0],
+                 data: result
+               })
+   })
+
+ 
+
+
+    //getEmailContactsDsiDg
+
+router.get('/getEmailContactsDsiDg/:societeId', (request: Request, response: Response) => {
+
+  let societeId: string = request.params.societeId;
+
+ // let societeId: number = request.params.societeId;
+
+  console.info(`[get]: getEmailContactsDsiDg ${societeId}`);
+   
+  let query = ` SELECT DISTINCT email,abonnement FROM indicateurs,contactsdsidg WHERE indicateurId = ${societeId} order by email`;       
+    
+  console.log( 'query: ',query )
+
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+              if (error) {
+                console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
+              }
+
+              if (result.length == 0) {
+                console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
+              }
+
+              response.send({
+                message: `getEmailContactsDsiDg ${societeId}`,
+                data: result
+              })
+  })
+
+}) 
+
+
+
+
+
+
+  //  getAllEmail
+
+  router.get('/getAllEmail', (request: Request, response: Response) => {
+
+    console.info(`[get]: getAllEmail `);
+  
+      let query = `select DISTINCT email,rEmail from utilisateurs order by email`;
+  
+       console.log ('query: ', query);
+  
+  
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+          if (error) {
+          console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
+          }
+          if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
+          }
+  
+  
+          console.log('data: ', result)
+  
+          response.send({
+              message: `all fields of utilisateurs ${result} created`,
+              data: result
+          })
+  
+      })
+
+    })    
+
+
+
+    
+});
+
+
+// //getIdentifiant
+
+// router.get('/getIdentifiant/:id', (req, res) => {  
+   
+
+//   let societe = req.params.id;  
+  
+
+//   console.log(" societe: " + societe); 
+
+//   console.info(`[get]: getIdentifiant `);
+
+//   let qr = `select id from indicateurs where societe = '${societe}' `;
 
 //    console.log( 'qr: ',qr)
 
 //   database.query(qr, (err, result) => {
 
 //       if (err) { console.log(err); }
-      
-//       console.log('data: ', result);
+        
+
+//        console.log('data: ', result);
 
 //       res.send(
 //           {
-//               message: 'get Statut',
+//               message: 'get Identifiant',
 //               data: result
 //           }
 //       )
@@ -532,183 +673,42 @@ router.get('/getFamille/:idcible', (req, res) => {
 // });
 
 
+//getIdentifiant
 
-// //getContratPartenaire
+router.get('/getIdentifiant/:id', (request: Request, response: Response) => {
 
-// router.get('/getContratPartenaire/:societeId', (request: Request, response: Response) => {
+  console.info(`[get]: getIdentifiant `);
 
-//    let societeId: string = request.params.societeId;
-
-//   // let societeId: number = request.params.societeId;
-
-//    console.info(`[get]: getContratPartenaire ${societeId}`);
-    
-//    let query = ` SELECT famille,societe,alertes FROM Indicateurs WHERE id = ${societeId}`;       
-     
-//    console.log( 'query: ',query )
-
-//    database.query(query, (error: QueryError, result: RowDataPacket) => {
-//                if (error) {
-//                  console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
-//                }
-
-//                if (result.length == 0) {
-//                  console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
-//                }
-
-//                response.send({
-//                  message: `getContratPartenaire ${societeId}`,
-//                 //  data: result[0],
-//                  data: result
-//                })
-//    })
-
- 
+  let societe = request.params.id; 
 
 
-//     //getEmailContactsDsiDg
-
-// router.get('/getEmailContactsDsiDg/:societeId', (request: Request, response: Response) => {
-
-//   let societeId: string = request.params.societeId;
-
-//  // let societeId: number = request.params.societeId;
-
-//   console.info(`[get]: getEmailContactsDsiDg ${societeId}`);
-   
-//   let query = ` SELECT DISTINCT email,abonnement FROM indicateurs,contactsdsidg WHERE indicateurId = ${societeId} order by email`;       
-    
-//   console.log( 'query: ',query )
-
-//   database.query(query, (error: QueryError, result: RowDataPacket) => {
-//               if (error) {
-//                 console.error(`[database]: on getting all fields of partenaire ${societeId} error: ${error}`);
-//               }
-
-//               if (result.length == 0) {
-//                 console.warn(`[database]: on getting all fields of partenaire ${societeId}: no data retrieved`);
-//               }
-
-//               response.send({
-//                 message: `getEmailContactsDsiDg ${societeId}`,
-//                 data: result
-//               })
-//   })
-
-// }) 
-
-
-
-
-
-
-//   //  getAllEmail
-
-//   router.get('/getAllEmail', (request: Request, response: Response) => {
-
-//     console.info(`[get]: getAllEmail `);
-  
-//       let query = `select DISTINCT email,rEmail from utilisateurs order by email`;
-  
-//        console.log ('query: ', query);
-  
-  
-//       database.query(query, (error: QueryError, result: RowDataPacket) => {
-//           if (error) {
-//           console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
-//           }
-//           if (result.length == 0) {
-//           console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
-//           }
-  
-  
-//           console.log('data: ', result)
-  
-//           response.send({
-//               message: `all fields of utilisateurs ${result} created`,
-//               data: result
-//           })
-  
-//       })
-
-//     })    
-
-
-
-    
-// });
-
-
-// // //getIdentifiant
-
-// // router.get('/getIdentifiant/:id', (req, res) => {  
-   
-
-// //   let societe = req.params.id;  
-  
-
-// //   console.log(" societe: " + societe); 
-
-// //   console.info(`[get]: getIdentifiant `);
-
-// //   let qr = `select id from indicateurs where societe = '${societe}' `;
-
-// //    console.log( 'qr: ',qr)
-
-// //   database.query(qr, (err, result) => {
-
-// //       if (err) { console.log(err); }
-        
-
-// //        console.log('data: ', result);
-
-// //       res.send(
-// //           {
-// //               message: 'get Identifiant',
-// //               data: result
-// //           }
-// //       )
-
-// //   });
-// // });
-
-
-// //getIdentifiant
-
-// router.get('/getIdentifiant/:id', (request: Request, response: Response) => {
-
-//   console.info(`[get]: getIdentifiant `);
-
-//   let societe = request.params.id; 
-
-
-//    console.log(" societe: " + societe); 
+   console.log(" societe: " + societe); 
 
    
 
-//    let query = `select id from indicateurs where societe = '${societe}' `;
+   let query = `select id from indicateurs where societe = '${societe}' `;
 
-//    console.log( 'query: ',query);
+   console.log( 'query: ',query);
 
-//   database.query(query, (error: QueryError, result: RowDataPacket) => {
-//       if (error) {
-//       console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
-//       }
-//       if (result.length == 0) {
-//       console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
-//       }
+  database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+      console.error(`[database]: on getting all fields of utilisateurs : ${error}`);
+      }
+      if (result.length == 0) {
+      console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
+      }
 
 
-//       console.log('data: ', result)
+      console.log('data: ', result)
 
-//       response.send({
-//           message: `get Identifiant`,
-//           data: result
-//       })
+      response.send({
+          message: `get Identifiant`,
+          data: result
+      })
 
-//   })
+  })
 
-// })    
+})    
 
 
 export { router as partenairesRoutes };
