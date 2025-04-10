@@ -303,12 +303,12 @@ export class PartenairesComponent implements OnInit {
 
               console.log ('this.identifiant: ', this.identifiant);
 
-              this.service.allFieldsIndicateursPj(this.identifiant).subscribe((res:  any) => {
-                this.indicateursPjBackendData = res.data;
-                console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-                console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
-                console.log('res.data: ',  res.data);
-              })   // allFieldsIndicateursPj     
+              // this.service.allFieldsIndicateursPj(this.identifiant).subscribe((res:  any) => {
+              //   this.indicateursPjBackendData = res.data;
+              //   console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+              //   console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+              //   console.log('res.data: ',  res.data);
+              // })   // allFieldsIndicateursPj     
 
            })  // getIdentifiant   
 
@@ -361,6 +361,7 @@ export class PartenairesComponent implements OnInit {
        this.onAnnuler(); 
 
      }); // partenaireInformation$
+     
   }  // ngOnInit
 
 
