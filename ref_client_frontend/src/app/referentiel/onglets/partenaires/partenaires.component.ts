@@ -178,92 +178,86 @@ export class PartenairesComponent implements OnInit {
     
     
 
-    console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
+//     console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
 
-    this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
-    })    
+//     this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+//       this.indicateursPjBackendData = res.data;
+//       console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+//       console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+//       console.log('res.data: ',  res.data);
+//     })    
 
 
-    
+//     let idInd = 0;
 
-  
-
-   
-
-    let idInd = 0;
-
-    this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
+//     this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+//       this.indicateursPjBackendData = res.data;
+//       console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+//       console.log('res.data: ',  res.data);
 
      
-    })
+//     })
 
 
     
 
-    console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
+//     console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
 
-    this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log ('this.selectedSocieteId_onAfficher88: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData88: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
-    })    
+//     this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+//       this.indicateursPjBackendData = res.data;
+//       console.log ('this.selectedSocieteId_onAfficher88: ', this.selectedSocieteId); 
+//       console.log('this.indicateursPjBackendData88: ',   this.indicateursPjBackendData);
+//       console.log('res.data: ',  res.data);
+//     })    
 
-    this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
+//     this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
 
-      localStorage.setItem('familleEdit',  res.data[0].famille); 
-      // this.familleEdit = localStorage.getItem('familleEdit');
-      console.log ('familleEdit: ', this.familleEdit);
+//       localStorage.setItem('familleEdit',  res.data[0].famille); 
+//       // this.familleEdit = localStorage.getItem('familleEdit');
+//       console.log ('familleEdit: ', this.familleEdit);
 
-      this.indicateursBackendData = res.data;
+//       this.indicateursBackendData = res.data;
 
-      this.familleEdit2 = res.data[0].famille;
+//       this.familleEdit2 = res.data[0].famille;
   
-      console.log ('res.data[0].famille: ', (res.data[0].famille));
+//       console.log ('res.data[0].famille: ', (res.data[0].famille));
   
-      console.log ('societeBackendData[0].famille: ', (this.indicateursBackendData[0].famille));
+//       console.log ('societeBackendData[0].famille: ', (this.indicateursBackendData[0].famille));
 
-    })
+//     })
 
    
-    this.service.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+//     this.service.getSociete(this.selectedSocieteId).subscribe((res: any) => {
 
-      localStorage.setItem('societeEdit',  res.data[0].societe); 
-      // this.societeEdit = localStorage.getItem('societeEdit');
-      console.log ('societeEdit: ', this.societeEdit);
+//       localStorage.setItem('societeEdit',  res.data[0].societe); 
+//       // this.societeEdit = localStorage.getItem('societeEdit');
+//       console.log ('societeEdit: ', this.societeEdit);
 
 
-      this.indicateursBackendData = res.data;
+//       this.indicateursBackendData = res.data;
 
-      this.societeEdit2 = res.data[0].societe;
+//       this.societeEdit2 = res.data[0].societe;
   
-      console.log ('res.data[0].societe: ', (res.data[0].societe));
+//       console.log ('res.data[0].societe: ', (res.data[0].societe));
   
-      console.log ('societeBackendData[0].societe: ', (this.indicateursBackendData[0].societe));
+//       console.log ('societeBackendData[0].societe: ', (this.indicateursBackendData[0].societe));
   
       
-    })
+//     })
 
     
 
 
 
 
-    this.identifiantEdit = localStorage.getItem('identifiantEdit');
-    this.familleEdit = localStorage.getItem('familleEdit');
-    this.societeEdit = localStorage.getItem('societeEdit');
+//     this.identifiantEdit = localStorage.getItem('identifiantEdit');
+//     this.familleEdit = localStorage.getItem('familleEdit');
+//     this.societeEdit = localStorage.getItem('societeEdit');
 
 
-    console.log ('identifiantEdit: ', this.identifiantEdit);
-    console.log ('familleEdit: ', this.familleEdit);
-    console.log ('societeEdit: ', this.societeEdit);
+//     console.log ('identifiantEdit: ', this.identifiantEdit);
+//     console.log ('familleEdit: ', this.familleEdit);
+//     console.log ('societeEdit: ', this.societeEdit);
 
 
    
@@ -275,26 +269,26 @@ export class PartenairesComponent implements OnInit {
 
     
 
-    this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
-      this.statutBackendData = res.data;
+//     this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+//       this.statutBackendData = res.data;
 
-      console.log ('res.data[0].statut: ', (res.data[0].statut));
+//       console.log ('res.data[0].statut: ', (res.data[0].statut));
       
 
-      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+//       console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
         
-      // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
+//       // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
 
-    })
+//     })
 
 
     
     
-    let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(
-      switchMap((selectedSocieteId: number) =>
-            this.service.getPartenaireInfomation(selectedSocieteId)              
-      )    
-    );
+//     let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(
+//       switchMap((selectedSocieteId: number) =>
+//             this.service.getPartenaireInfomation(selectedSocieteId)              
+//       )    
+//     );
 
 
 
@@ -302,671 +296,669 @@ export class PartenairesComponent implements OnInit {
 
      
 
-    partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
+//     partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
 
    
 
 
 
-      this.partenaireInformation = partenaireInformation;
+//       this.partenaireInformation = partenaireInformation;
 
-      // let z =   this.partenaireInformation.societe;
+//       // let z =   this.partenaireInformation.societe;
 
-      let z =  this.Apostrophe(this.partenaireInformation.societe);
+//       let z =  this.Apostrophe(this.partenaireInformation.societe);
 
 
 
-      console.log ('getIdentifiant ' );
-      // getIdentifiant
+//       console.log ('getIdentifiant ' );
+//       // getIdentifiant
 
-     this.service.getIdentifiant(z).subscribe((res: any) => {  
-        this.indicateursPjBackendData = res.data;
+//      this.service.getIdentifiant(z).subscribe((res: any) => {  
+//         this.indicateursPjBackendData = res.data;
 
-        console.log ('getIdentifiant2' );
+//         console.log ('getIdentifiant2' );
 
-        console.log ('res.data: ', res.data );
+//         console.log ('res.data: ', res.data );
 
-        console.log ('this.indicateursBackendData: ', this.indicateursBackendData );
+//         console.log ('this.indicateursBackendData: ', this.indicateursBackendData );
 
-        // console.log ('res.data[0].id: ', res.data[0].id);
+//         // console.log ('res.data[0].id: ', res.data[0].id);
 
-        this.identifiant = res.data[0].id;
+//         this.identifiant = res.data[0].id;
 
-        console.log ('this.identifiant: ', this.identifiant);
+//         console.log ('this.identifiant: ', this.identifiant);
 
-        this.service.allFieldsIndicateursPj(this.identifiant).subscribe((res:  any) => {
-          this.indicateursPjBackendData = res.data;
-          console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-          console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
-          console.log('res.data: ',  res.data);
-        })    
+//         this.service.allFieldsIndicateursPj(this.identifiant).subscribe((res:  any) => {
+//           this.indicateursPjBackendData = res.data;
+//           console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+//           console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+//           console.log('res.data: ',  res.data);
+//         })    
      
-     })
+//      })
 
 
 
-     console.log ('getIdentifiant3' );
+//      console.log ('getIdentifiant3' );
    
-      console.log ('z:' + this.partenaireInformation.societe )
+//       console.log ('z:' + this.partenaireInformation.societe )
       
-      this.partenaireForm.controls['presentationDuClient'].setValue(
-        this.partenaireInformation.presentationDuClient
-      );
-      this.partenaireForm.controls['presentationContratService'].setValue(
-        this.partenaireInformation.interetASuivreLeClient
-      );
-      this.partenaireForm.controls['contraintes'].setValue(
-        this.partenaireInformation.contraintesDuClient
-      );
-      this.partenaireForm.controls['contactsPrivilegies'].setValue(
-        this.partenaireInformation.contactsPrivilegies
-      );
-      this.partenaireForm.controls['principaleAction'].setValue(
-        this.partenaireInformation.principaleAction
-      );
-      this.partenaireForm.controls['principalesAlertes'].setValue(
-        this.partenaireInformation.alertes
-      );
-      this.partenaireForm.controls['selectedChoix2'].setValue(
-        this.partenaireInformation.nomPieceJointe
-      );
-      this.partenaireForm.controls['selectedType'].setValue(
-        this.partenaireInformation.typeMimePieceJointe
-      );
+//       this.partenaireForm.controls['presentationDuClient'].setValue(
+//         this.partenaireInformation.presentationDuClient
+//       );
+//       this.partenaireForm.controls['presentationContratService'].setValue(
+//         this.partenaireInformation.interetASuivreLeClient
+//       );
+//       this.partenaireForm.controls['contraintes'].setValue(
+//         this.partenaireInformation.contraintesDuClient
+//       );
+//       this.partenaireForm.controls['contactsPrivilegies'].setValue(
+//         this.partenaireInformation.contactsPrivilegies
+//       );
+//       this.partenaireForm.controls['principaleAction'].setValue(
+//         this.partenaireInformation.principaleAction
+//       );
+//       this.partenaireForm.controls['principalesAlertes'].setValue(
+//         this.partenaireInformation.alertes
+//       );
+//       this.partenaireForm.controls['selectedChoix2'].setValue(
+//         this.partenaireInformation.nomPieceJointe
+//       );
+//       this.partenaireForm.controls['selectedType'].setValue(
+//         this.partenaireInformation.typeMimePieceJointe
+//       );
 
-      let idInd = 0; 
-
-
+//       let idInd = 0; 
 
 
-      
+  
 
 
       
 
-      this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+//       this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
 
 
-        this.indicateursPjBackendData = res.data;
-        console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-        console.log('res.data: ',  res.data);
-        this.onAnnuler(); 
-        this.indicateursIdPj =  null;
+//         this.indicateursPjBackendData = res.data;
+//         console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+//         console.log('res.data: ',  res.data);
+//         this.onAnnuler(); 
+//         this.indicateursIdPj =  null;
 
-      })
+//       })
 
-       this.indicateursIdPj =  null;
-       this.onAnnuler(); 
+//        this.indicateursIdPj =  null;
+//        this.onAnnuler(); 
 
     
 
      
 
-     });
-  }
+//      });
+//   }
 
 
-  onClickSavePartenaire() {
-    alert( " Bouton 'Enregistrer la fiche' Inactif ");
-  }  
+//   onClickSavePartenaire() {
+//     alert( " Bouton 'Enregistrer la fiche' Inactif ");
+//   }  
 
 
-  onClickSavePartenaire2() {
+//   onClickSavePartenaire2() {
     
-     console.log('presentationDuClient: ', this.partenaireForm.controls['presentationDuClient'].value) 
+//      console.log('presentationDuClient: ', this.partenaireForm.controls['presentationDuClient'].value) 
 
-     this.T_presentationDuClient = this.partenaireForm.controls['presentationDuClient'].value;
+//      this.T_presentationDuClient = this.partenaireForm.controls['presentationDuClient'].value;
     
-     this.VerifNul(this.partenaireForm.controls['presentationDuClient'].value);
-     this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_U);
-     this.Apostrophe(this.partenaireForm.controls['presentationDuClient'].value);
-     this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_T);
+//      this.VerifNul(this.partenaireForm.controls['presentationDuClient'].value);
+//      this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_U);
+//      this.Apostrophe(this.partenaireForm.controls['presentationDuClient'].value);
+//      this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_T);
 
-     console.log('presentationDuClient2: ', this.partenaireForm.controls['presentationDuClient'].value) 
+//      console.log('presentationDuClient2: ', this.partenaireForm.controls['presentationDuClient'].value) 
 
-     this.T_presentationContratService = this.partenaireForm.controls['presentationContratService'].value;
+//      this.T_presentationContratService = this.partenaireForm.controls['presentationContratService'].value;
 
-     this.VerifNul(this.partenaireForm.controls['presentationContratService'].value);
-     this.partenaireForm.controls['presentationContratService'].setValue(this.Chaine_U);
-     this.Apostrophe(this.partenaireForm.controls['presentationContratService'].value);
-     this.partenaireForm.controls['presentationContratService'].setValue(this.Chaine_T);
+//      this.VerifNul(this.partenaireForm.controls['presentationContratService'].value);
+//      this.partenaireForm.controls['presentationContratService'].setValue(this.Chaine_U);
+//      this.Apostrophe(this.partenaireForm.controls['presentationContratService'].value);
+//      this.partenaireForm.controls['presentationContratService'].setValue(this.Chaine_T);
 
-     this.T_contraintes = this.partenaireForm.controls['contraintes'].value;
+//      this.T_contraintes = this.partenaireForm.controls['contraintes'].value;
 
-     this.VerifNul(this.partenaireForm.controls['contraintes'].value);
-     this.partenaireForm.controls['contraintes'].setValue(this.Chaine_U);
-     this.Apostrophe(this.partenaireForm.controls['contraintes'].value);
-     this.partenaireForm.controls['contraintes'].setValue(this.Chaine_T);
+//      this.VerifNul(this.partenaireForm.controls['contraintes'].value);
+//      this.partenaireForm.controls['contraintes'].setValue(this.Chaine_U);
+//      this.Apostrophe(this.partenaireForm.controls['contraintes'].value);
+//      this.partenaireForm.controls['contraintes'].setValue(this.Chaine_T);
 
-     this.T_contactsPrivilegies = this.partenaireForm.controls['contactsPrivilegies'].value;
+//      this.T_contactsPrivilegies = this.partenaireForm.controls['contactsPrivilegies'].value;
 
-     this.VerifNul(this.partenaireForm.controls['contactsPrivilegies'].value);
-     this.partenaireForm.controls['contactsPrivilegies'].setValue(this.Chaine_U);
-     this.Apostrophe(this.partenaireForm.controls['contactsPrivilegies'].value);
-     this.partenaireForm.controls['contactsPrivilegies'].setValue(this.Chaine_T);
+//      this.VerifNul(this.partenaireForm.controls['contactsPrivilegies'].value);
+//      this.partenaireForm.controls['contactsPrivilegies'].setValue(this.Chaine_U);
+//      this.Apostrophe(this.partenaireForm.controls['contactsPrivilegies'].value);
+//      this.partenaireForm.controls['contactsPrivilegies'].setValue(this.Chaine_T);
 
 
-     this.T_principaleAction = this.partenaireForm.controls['principaleAction'].value;
+//      this.T_principaleAction = this.partenaireForm.controls['principaleAction'].value;
 
-     this.VerifNul(this.partenaireForm.controls['principaleAction'].value);
-     this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_U);
-     this.Apostrophe(this.partenaireForm.controls['principaleAction'].value);
-     this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_T);
+//      this.VerifNul(this.partenaireForm.controls['principaleAction'].value);
+//      this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_U);
+//      this.Apostrophe(this.partenaireForm.controls['principaleAction'].value);
+//      this.partenaireForm.controls['principaleAction'].setValue(this.Chaine_T);
 
-     this.T_principalesAlertes = this.partenaireForm.controls['principalesAlertes'].value;
+//      this.T_principalesAlertes = this.partenaireForm.controls['principalesAlertes'].value;
      
-     this.VerifNul(this.partenaireForm.controls['principalesAlertes'].value);
-     this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_U);
-     this.Apostrophe(this.partenaireForm.controls['principalesAlertes'].value);
-     this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_T);
+//      this.VerifNul(this.partenaireForm.controls['principalesAlertes'].value);
+//      this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_U);
+//      this.Apostrophe(this.partenaireForm.controls['principalesAlertes'].value);
+//      this.partenaireForm.controls['principalesAlertes'].setValue(this.Chaine_T);
 
-     this.T_selectedChoix2 = this.partenaireForm.controls['selectedChoix2'].value;
+//      this.T_selectedChoix2 = this.partenaireForm.controls['selectedChoix2'].value;
 
-     this.VerifNul(this.partenaireForm.controls['selectedChoix2'].value);
-     this.partenaireForm.controls['selectedChoix2'].setValue(this.Chaine_U);
-     this.Apostrophe(this.partenaireForm.controls['selectedChoix2'].value);
-     this.partenaireForm.controls['selectedChoix2'].setValue(this.Chaine_T);
+//      this.VerifNul(this.partenaireForm.controls['selectedChoix2'].value);
+//      this.partenaireForm.controls['selectedChoix2'].setValue(this.Chaine_U);
+//      this.Apostrophe(this.partenaireForm.controls['selectedChoix2'].value);
+//      this.partenaireForm.controls['selectedChoix2'].setValue(this.Chaine_T);
 
-     this.T_selectedType = this.partenaireForm.controls['selectedType'].value;
+//      this.T_selectedType = this.partenaireForm.controls['selectedType'].value;
      
-     this.VerifNul(this.partenaireForm.controls['selectedType'].value);
-     this.partenaireForm.controls['selectedType'].setValue(this.Chaine_U);
-     this.Apostrophe(this.partenaireForm.controls['selectedType'].value);
-     this.partenaireForm.controls['selectedType'].setValue(this.Chaine_T);
+//      this.VerifNul(this.partenaireForm.controls['selectedType'].value);
+//      this.partenaireForm.controls['selectedType'].setValue(this.Chaine_U);
+//      this.Apostrophe(this.partenaireForm.controls['selectedType'].value);
+//      this.partenaireForm.controls['selectedType'].setValue(this.Chaine_T);
 
  
    
-    this.service.updatePartenaireInfomation(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
+//     this.service.updatePartenaireInfomation(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
      
-        this.partenaireForm.controls['presentationDuClient'].setValue(this.T_presentationDuClient);
+//         this.partenaireForm.controls['presentationDuClient'].setValue(this.T_presentationDuClient);
        
-        this.partenaireForm.controls['presentationContratService'].setValue(this.T_presentationContratService);
+//         this.partenaireForm.controls['presentationContratService'].setValue(this.T_presentationContratService);
         
-        this.partenaireForm.controls['contraintes'].setValue(this.T_contraintes);
+//         this.partenaireForm.controls['contraintes'].setValue(this.T_contraintes);
        
-        this.partenaireForm.controls['contactsPrivilegies'].setValue(this.T_contactsPrivilegies);
+//         this.partenaireForm.controls['contactsPrivilegies'].setValue(this.T_contactsPrivilegies);
       
-        this.partenaireForm.controls['principaleAction'].setValue(this.T_principaleAction);
+//         this.partenaireForm.controls['principaleAction'].setValue(this.T_principaleAction);
        
-        this.partenaireForm.controls['principalesAlertes'].setValue(this.T_principalesAlertes);
+//         this.partenaireForm.controls['principalesAlertes'].setValue(this.T_principalesAlertes);
 
-        // this.partenaireForm.controls['selectedChoix'].setValue('');
+//         // this.partenaireForm.controls['selectedChoix'].setValue('');
      
-        // this.partenaireForm.controls['selectedChoix2'].setValue(this.T_selectedChoix2);
+//         // this.partenaireForm.controls['selectedChoix2'].setValue(this.T_selectedChoix2);
 
-        // this.partenaireForm.controls['selectedType'].setValue(this.T_selectedType);
+//         // this.partenaireForm.controls['selectedType'].setValue(this.T_selectedType);
 
-        console.log ('onClickSavePartenaire2');
+//         console.log ('onClickSavePartenaire2');
 
-        console.log('this.fileToLoad2:', this.fileToLoad2  );
+//         console.log('this.fileToLoad2:', this.fileToLoad2  );
 
-        if (this.fileToLoad2 ) {                                          
+//         if (this.fileToLoad2 ) {                                          
            
-                      console.log ('onClickSavePartenaire22 ');
+//                       console.log ('onClickSavePartenaire22 ');
                                                      
-                      for (let i = 0; i < this.fileToLoad2.length; i++) 
-                      {
-                            const file = this.fileToLoad2[i];
+//                       for (let i = 0; i < this.fileToLoad2.length; i++) 
+//                       {
+//                             const file = this.fileToLoad2[i];
 
-                            console.log('i:', i);
-                            console.log('Nom du fichier:', file.name);
-                            console.log('Taille du fichier:', file.size, 'octets');
-                            console.log('Type MIME du fichier:', file.type);
+//                             console.log('i:', i);
+//                             console.log('Nom du fichier:', file.name);
+//                             console.log('Taille du fichier:', file.size, 'octets');
+//                             console.log('Type MIME du fichier:', file.type);
                             
-                            console.log ('onClickSavePartenaire23');
+//                             console.log ('onClickSavePartenaire23');
 
-                            this.service.createIndicateursPj(file, this.selectedSocieteId).subscribe
-                              ((res: any) => {
+//                             this.service.createIndicateursPj(file, this.selectedSocieteId).subscribe
+//                               ((res: any) => {
 
-                                  console.log ('createIndicateursPj');
-                                  this.onAnnuler();
-                              })
-                        }   
-         }            
+//                                   console.log ('createIndicateursPj');
+//                                   this.onAnnuler();
+//                               })
+//                         }   
+//          }            
 
 
 
     
-        alert ("La fiche 'Client/Partenaire' est modifiée.")
+//         alert ("La fiche 'Client/Partenaire' est modifiée.")
 
-        const bouton = document.getElementById('onAfficherSelect');
+//         const bouton = document.getElementById('onAfficherSelect');
 
-        console.log ('bouton: ' + bouton);
+//         console.log ('bouton: ' + bouton);
 
-          // Vérifiez si le bouton existe
-          if (bouton) {
-            // Créez un événement de clic
-            console.log ('bouton2: ' + bouton);
+//           // Vérifiez si le bouton existe
+//           if (bouton) {
+//             // Créez un événement de clic
+//             console.log ('bouton2: ' + bouton);
 
-            const clicEvent = new MouseEvent('click', {
-                bubbles: true,
-                cancelable: true,
-                view: window
-            });
+//             const clicEvent = new MouseEvent('click', {
+//                 bubbles: true,
+//                 cancelable: true,
+//                 view: window
+//             });
 
-            // Déclenchez l'événement de clic sur le bouton
-            bouton.dispatchEvent(clicEvent);
-          } else {
-            console.error('Le bouton spécifié est introuvable.');
-          }
+//             // Déclenchez l'événement de clic sur le bouton
+//             bouton.dispatchEvent(clicEvent);
+//           } else {
+//             console.error('Le bouton spécifié est introuvable.');
+//           }
                   
 
-    })
-  }
+//     })
+//   }
 
   
 
-  onNotification() {
+//   onNotification() {
 
 
-    console.log ("this.selectedSocieteId: ", this.selectedSocieteId)
+//     console.log ("this.selectedSocieteId: ", this.selectedSocieteId)
 
-    this.service.getContratPartenaire(this.selectedSocieteId).subscribe((res: any) => { 
+//     this.service.getContratPartenaire(this.selectedSocieteId).subscribe((res: any) => { 
 
 
       
-       this.contrat = res.data[0].societe;
-       this.partenaire = res.data[0].famille;
-       this.alertes = res.data[0].alertes;
+//        this.contrat = res.data[0].societe;
+//        this.partenaire = res.data[0].famille;
+//        this.alertes = res.data[0].alertes;
 
-       console.log ('this.contrat: ', this.contrat);     
-       console.log ('this.partenaire: ', this.partenaire); 
-       console.log ('this.alertes: ', this.alertes); 
+//        console.log ('this.contrat: ', this.contrat);     
+//        console.log ('this.partenaire: ', this.partenaire); 
+//        console.log ('this.alertes: ', this.alertes); 
        
-       if ( this.alertes === "" ||  this.alertes === " " ) {
+//        if ( this.alertes === "" ||  this.alertes === " " ) {
             
-            this.alertes = "Il a été modifié."
+//             this.alertes = "Il a été modifié."
            
-       }
+//        }
 
-        // this.destinataire = "yves.lohier@pole-emploi.fr"     
+//         // this.destinataire = "yves.lohier@pole-emploi.fr"     
 
 
-       //  getAllEmail()
+//        //  getAllEmail()
 
-           this.service.getAllEmail().subscribe((res: any) => {
-               this.emailBackendData = res.data;
+//            this.service.getAllEmail().subscribe((res: any) => {
+//                this.emailBackendData = res.data;
 
                 
 
-                console.log ('this.emailBackendData: ', this.emailBackendData )    
+//                 console.log ('this.emailBackendData: ', this.emailBackendData )    
                 
                    
                 
               
-                this.message = "Bonjour," + "<BR><BR><BR>"
-                      + "Contrat de service " + "<B>" + this.partenaire + "</B>" + "<B>" + "/"  + "</B>" + "<B>" + this.contrat + "</B>"
-                      + "<BR>"
-                      + " "  + "<B>" + this.alertes + "</B>"
-                      + "<BR><BR>"
-                      +  "<I>" + "Nous vous invitons à vous rendre sur le référentiel Partenaires " + "</I>" 
-                      // +  "<I>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
+//                 this.message = "Bonjour," + "<BR><BR><BR>"
+//                       + "Contrat de service " + "<B>" + this.partenaire + "</B>" + "<B>" + "/"  + "</B>" + "<B>" + this.contrat + "</B>"
+//                       + "<BR>"
+//                       + " "  + "<B>" + this.alertes + "</B>"
+//                       + "<BR><BR>"
+//                       +  "<I>" + "Nous vous invitons à vous rendre sur le référentiel Partenaires " + "</I>" 
+//                       // +  "<I>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
 
-                      +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>) ' + "</I>" 
+//                       +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>) ' + "</I>" 
                   
 
-                      +  "<I>" + "pour le consulter."  + "</I>" 
-                      + "<BR><BR>"
-                      // +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>"
-                      // +  "<I>" + "Si votre identifiant ne vous a pas été communiqué ou si vous l'avez oublié " + "</I>"
-                      // +  "<I>" + "pour accéder au référentiel, nous vous remercions de nous contacter à " + "</I>" + "<I style = 'color: #0000FF'>"
-                      // +  "ddrcrct.00622@pole-emploi.fr," + "</I>" 
-                      // +  "<I>" + " nous vous en préciserons les accès." + "</I>" 
-                      // // + "<BR>"
-                      // // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
-                      // +  "<BR><BR><BR>"
+//                       +  "<I>" + "pour le consulter."  + "</I>" 
+//                       + "<BR><BR>"
+//                       // +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>"
+//                       // +  "<I>" + "Si votre identifiant ne vous a pas été communiqué ou si vous l'avez oublié " + "</I>"
+//                       // +  "<I>" + "pour accéder au référentiel, nous vous remercions de nous contacter à " + "</I>" + "<I style = 'color: #0000FF'>"
+//                       // +  "ddrcrct.00622@pole-emploi.fr," + "</I>" 
+//                       // +  "<I>" + " nous vous en préciserons les accès." + "</I>" 
+//                       // // + "<BR>"
+//                       // // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
+//                       // +  "<BR><BR><BR>"
      
                                   
-                this.message2 =  "Cordialement, "+ "<BR>"
-                              + "L’équipe Relation Partenaire"           
+//                 this.message2 =  "Cordialement, "+ "<BR>"
+//                               + "L’équipe Relation Partenaire"           
 
-                  for (const item of this.emailBackendData) {
+//                   for (const item of this.emailBackendData) {
 
-                                console.log ('item.email: ',item.email )  
-                                console.log ('item.rEmail: ',item.rEmail )  
+//                                 console.log ('item.email: ',item.email )  
+//                                 console.log ('item.rEmail: ',item.rEmail )  
 
-                              // if ( item.rEmail === 2) {
-                              //   this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
-                              // }  
+//                               // if ( item.rEmail === 2) {
+//                               //   this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
+//                               // }  
                               
                               
-                              console.log (' parseInt(item.rEmail,10): ', parseInt(item.rEmail,10) )  
+//                               console.log (' parseInt(item.rEmail,10): ', parseInt(item.rEmail,10) )  
 
-                             if ( parseInt(item.rEmail,10) === 2) {
-                               this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
-                             }    
-                  }        
-           })             
+//                              if ( parseInt(item.rEmail,10) === 2) {
+//                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
+//                              }    
+//                   }        
+//            })             
            
-         // getEmailContactsDsiDg
+//          // getEmailContactsDsiDg
 
-             this.service.getEmailContactsDsiDg(this.selectedSocieteId).subscribe((res: any) => { 
+//              this.service.getEmailContactsDsiDg(this.selectedSocieteId).subscribe((res: any) => { 
 
-                    this.emailBackendData2 = res.data;
+//                     this.emailBackendData2 = res.data;
 
-                    console.log ('this.emailBackendData2: ', this.emailBackendData2 )                     
+//                     console.log ('this.emailBackendData2: ', this.emailBackendData2 )                     
                     
                  
-                  //  this.message = "Bonjour,"+ "<BR><BR><BR>"
-                  //           + "Le contrat de service "+  this.partenaire + "/" + this.contrat
-                  //           + " "  +  this.alertes
-                  //           + "<BR>"
-                  //           + "Nous vous invitons à vous connecter sur le site " 
-                  //           + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient) '
-                  //           + "pour le consulter."
-                  //           + "<BR>"
-                  //           + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués, "  
-                  //           + "pour consulter cette application, nous vous remercions de nous contacter à ddrcrct.00622@pole-emploi.fr,"
-                  //           + " nous vous en préciserons les accès."
-                  //           + "<BR>"
-                  //           + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
-                  //           + "<BR><BR><BR>"
+//                   //  this.message = "Bonjour,"+ "<BR><BR><BR>"
+//                   //           + "Le contrat de service "+  this.partenaire + "/" + this.contrat
+//                   //           + " "  +  this.alertes
+//                   //           + "<BR>"
+//                   //           + "Nous vous invitons à vous connecter sur le site " 
+//                   //           + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient) '
+//                   //           + "pour le consulter."
+//                   //           + "<BR>"
+//                   //           + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués, "  
+//                   //           + "pour consulter cette application, nous vous remercions de nous contacter à ddrcrct.00622@pole-emploi.fr,"
+//                   //           + " nous vous en préciserons les accès."
+//                   //           + "<BR>"
+//                   //           + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
+//                   //           + "<BR><BR><BR>"
 
-                 this.message = "Bonjour," + "<BR><BR><BR>"
-                      + "Contrat de service " + "<B>" + this.partenaire + "</B>" + "<B>" + "/"  + "</B>" + "<B>" + this.contrat + "</B>"
-                      + "<BR>"
-                      + " "  + "<B>" + this.alertes + "</B>"
-                      + "<BR><BR>"
-                      +  "<I>" + "Nous vous invitons à vous rendre sur le référentiel Partenaires " + "</I>" 
+//                  this.message = "Bonjour," + "<BR><BR><BR>"
+//                       + "Contrat de service " + "<B>" + this.partenaire + "</B>" + "<B>" + "/"  + "</B>" + "<B>" + this.contrat + "</B>"
+//                       + "<BR>"
+//                       + " "  + "<B>" + this.alertes + "</B>"
+//                       + "<BR><BR>"
+//                       +  "<I>" + "Nous vous invitons à vous rendre sur le référentiel Partenaires " + "</I>" 
 
-                     // +  "<I>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
+//                      // +  "<I>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
 
-                     +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>) ' + "</I>" 
+//                      +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>) ' + "</I>" 
                   
 
-                      +  "<I>" + "pour le consulter."  + "</I>" 
-                      + "<BR><BR>"
-                      // +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
-                      // +  "<I>" + "Si votre identifiant ne vous a pas été communiqué ou si vous l'avez oublié " + "</I>"
-                      // +  "<I>" + "pour accéder au référentiel, nous vous remercions de nous contacter à " + "</I>" + "<I style = 'color: #0000FF'>"
-                      // +  "ddrcrct.00622@pole-emploi.fr," + "</I>" 
-                      // +  "<I>" + " nous vous en préciserons les accès." + "</I>" 
-                      // // + "<BR>"
-                      // // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
-                      // +  "<BR><BR><BR>"
+//                       +  "<I>" + "pour le consulter."  + "</I>" 
+//                       + "<BR><BR>"
+//                       // +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
+//                       // +  "<I>" + "Si votre identifiant ne vous a pas été communiqué ou si vous l'avez oublié " + "</I>"
+//                       // +  "<I>" + "pour accéder au référentiel, nous vous remercions de nous contacter à " + "</I>" + "<I style = 'color: #0000FF'>"
+//                       // +  "ddrcrct.00622@pole-emploi.fr," + "</I>" 
+//                       // +  "<I>" + " nous vous en préciserons les accès." + "</I>" 
+//                       // // + "<BR>"
+//                       // // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
+//                       // +  "<BR><BR><BR>"
 
                                       
-                  this.message2 =  "Cordialement, "+ "<BR>"
-                                  + "L’équipe Relation Partenaire"           
+//                   this.message2 =  "Cordialement, "+ "<BR>"
+//                                   + "L’équipe Relation Partenaire"           
 
-                  for (const item2 of this.emailBackendData2) {
+//                   for (const item2 of this.emailBackendData2) {
 
-                                    console.log ('item2.email: ',item2.email ) 
-                                    console.log ('item2.abonnement: ',item2.abonnement ) 
+//                                     console.log ('item2.email: ',item2.email ) 
+//                                     console.log ('item2.abonnement: ',item2.abonnement ) 
 
-                             if ( item2.abonnement === "OUI") {
-                                       this.service.sendMail(this.expediteur,item2.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
-                             }        
-                  }      
-               })      
+//                              if ( item2.abonnement === "OUI") {
+//                                        this.service.sendMail(this.expediteur,item2.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
+//                              }        
+//                   }      
+//                })      
 
 
-           alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
-              "la notification concernée.")       
+//            alert ("Les usagers du site 'Ref_client' vont recevoir dans quelques instants, un mail dans lequel sera mentionnée "+
+//               "la notification concernée.")       
               
 
-    })
+//     })
 
-  }
+//   }
 
 
-  // onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
+//   // onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
         
-  //       console.log (' onFileSelect: ');
-  //       console.log(this.fileToLoad);
+//   //       console.log (' onFileSelect: ');
+//   //       console.log(this.fileToLoad);
 
-  //       this.partenaireForm.controls['selectedChoix2'].setValue(this.fileToLoad.name);
+//   //       this.partenaireForm.controls['selectedChoix2'].setValue(this.fileToLoad.name);
 
-  //       this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
+//   //       this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
 
-  //       this.service.uploadDataFile(this.fileToLoad).subscribe
-  //       ( (res: any) => {  
+//   //       this.service.uploadDataFile(this.fileToLoad).subscribe
+//   //       ( (res: any) => {  
 
-  //             console.log ('file_uploadDataFile: ', res.data);
-  //         }  
-  //       )    
+//   //             console.log ('file_uploadDataFile: ', res.data);
+//   //         }  
+//   //       )    
 
-  // } 
+//   // } 
 
 
 
-  onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad2 = fileData.target.files;   
+//   onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad2 = fileData.target.files;   
         
-    console.log (' onFileSelect: ');
+//     console.log (' onFileSelect: ');
 
 
-    console.log('this.fileToLoad2:', this.fileToLoad2  );
+//     console.log('this.fileToLoad2:', this.fileToLoad2  );
 
-    if (this.fileToLoad2) {
-      for (let i = 0; i < this.fileToLoad2.length; i++) {
-        const file = this.fileToLoad2[i];
-        console.log('Nom du fichier:', file.name);
-        console.log('Taille du fichier:', file.size, 'octets');
-        console.log('Type MIME du fichier:', file.type);
+//     if (this.fileToLoad2) {
+//       for (let i = 0; i < this.fileToLoad2.length; i++) {
+//         const file = this.fileToLoad2[i];
+//         console.log('Nom du fichier:', file.name);
+//         console.log('Taille du fichier:', file.size, 'octets');
+//         console.log('Type MIME du fichier:', file.type);
        
-      }
-    }
+//       }
+//     }
 
-} 
+// } 
 
 
-//   onVisualiser() {
+// //   onVisualiser() {
                 
-//     // Route pour télécharger un fichier en fonction de l'ID
+// //     // Route pour télécharger un fichier en fonction de l'ID
 
-//       console.log ('onVisualiser');
+// //       console.log ('onVisualiser');
 
 
-//     //   this.service.getInformationPartenaire().subscribe((res: any) => {
+// //     //   this.service.getInformationPartenaire().subscribe((res: any) => {
 
-//     //   // this.service.getInformationPartenaire(this.selectedSocieteId).subscribe((res: any) => {
+// //     //   // this.service.getInformationPartenaire(this.selectedSocieteId).subscribe((res: any) => {
 
  
    
 
-//     //    console.log ('onVisualiser2');  
+// //     //    console.log ('onVisualiser2');  
 
-//     //   // this.partenaireForm.controls['selectedChoix2'].setValue(res.data[0].nomPieceJointe);
-//     //   // console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
+// //     //   // this.partenaireForm.controls['selectedChoix2'].setValue(res.data[0].nomPieceJointe);
+// //     //   // console.log ('res.data[0].nomPieceJointe: ', res.data[0].nomPieceJointe);
       
-//     //   // this.partenaireForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
-//     //   // console.log ('res.data[0].typeMimePieceJointe: ', res.data[0].typeMimePieceJointe);        
+// //     //   // this.partenaireForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
+// //     //   // console.log ('res.data[0].typeMimePieceJointe: ', res.data[0].typeMimePieceJointe);        
 
-//     // })
+// //     // })
 
-//     // this.service.getFamille2(this.selectedSocieteId).subscribe((res: any) => {
+// //     // this.service.getFamille2(this.selectedSocieteId).subscribe((res: any) => {
 
 
-//     //   console.log ('onVisualiser2');  
+// //     //   console.log ('onVisualiser2');  
   
       
   
-//     // })
+// //     // })
 
 
-//     // console.log ('onVisualiser3');  
-
-
-
-//  }  
-
-
-//  onNotification2() {
-
-
-//   this.service.getFamille2(this.selectedSocieteId).subscribe((res: any) => {
-
-
-//     console.log ('onVisualiser2');  
-
-//     // localStorage.setItem('familleEdit',  res.data[0].famille); 
-//     // // this.familleEdit = localStorage.getItem('familleEdit');
-//     // console.log ('familleEdit: ', this.familleEdit);
-
-//   })
+// //     // console.log ('onVisualiser3');  
 
 
 
-//  }  
+// //  }  
 
 
-effacer() {
+// //  onNotification2() {
 
 
-      this.partenaireForm.controls['selectedChoix'].setValue('');
-      this.partenaireForm.controls['selectedChoix2'].setValue('');
-      // this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
-
-      this.partenaireForm.controls['selectedType'].setValue('');
+// //   this.service.getFamille2(this.selectedSocieteId).subscribe((res: any) => {
 
 
-      
-      if (confirm("Confirmez-vous l'effacement ?")) {
-          this.service.deletePartenaireInfomation2(this.selectedSocieteId).subscribe(() => { 
+// //     console.log ('onVisualiser2');  
 
-                    console.log ('this.selectedSocieteIdEffacer: ', this.selectedSocieteId );
+// //     // localStorage.setItem('familleEdit',  res.data[0].famille); 
+// //     // // this.familleEdit = localStorage.getItem('familleEdit');
+// //     // console.log ('familleEdit: ', this.familleEdit);
+
+// //   })
 
 
-                  this.onAnnuler();                
 
-                  let idInd = 0;
+// //  }  
 
-                  this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
-                    this.indicateursPjBackendData = res.data;
-                    console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-                    console.log('res.data: ',  res.data);
-                  })
 
-                this.indicateursIdPj =  null;
+// effacer() {
 
-                alert( "Toutes les pièces jointes ont été effacées."); 
 
-          }) 
-        }   
+//       this.partenaireForm.controls['selectedChoix'].setValue('');
+//       this.partenaireForm.controls['selectedChoix2'].setValue('');
+//       // this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
 
+//       this.partenaireForm.controls['selectedType'].setValue('');
 
 
       
-      // this.service.uploadDataFile(this.fileToLoad).subscribe
-      // ( (res: any) => {  
+//       if (confirm("Confirmez-vous l'effacement ?")) {
+//           this.service.deletePartenaireInfomation2(this.selectedSocieteId).subscribe(() => { 
 
-      //       console.log ('file_uploadDataFile: ', res.data);
-      //   }  
-      // )   
-}
+//                     console.log ('this.selectedSocieteIdEffacer: ', this.selectedSocieteId );
 
-// onAfficher
 
-onAfficher() {  
+//                   this.onAnnuler();                
+
+//                   let idInd = 0;
+
+//                   this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+//                     this.indicateursPjBackendData = res.data;
+//                     console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+//                     console.log('res.data: ',  res.data);
+//                   })
+
+//                 this.indicateursIdPj =  null;
+
+//                 alert( "Toutes les pièces jointes ont été effacées."); 
+
+//           }) 
+//         }   
+
+
+
+      
+//       // this.service.uploadDataFile(this.fileToLoad).subscribe
+//       // ( (res: any) => {  
+
+//       //       console.log ('file_uploadDataFile: ', res.data);
+//       //   }  
+//       // )   
+// }
+
+// // onAfficher
+
+// onAfficher() {  
                               
-  console.log ('this.selectedSocieteId: ', this.selectedSocieteId); 
+//   console.log ('this.selectedSocieteId: ', this.selectedSocieteId); 
 
-  this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log ('this.selectedSocieteId_onAfficher: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
-    })    
+//   this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+//       this.indicateursPjBackendData = res.data;
+//       console.log ('this.selectedSocieteId_onAfficher: ', this.selectedSocieteId); 
+//       console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+//       console.log('res.data: ',  res.data);
+//     })    
 
-    // alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
-}
-
-
-getSelectedIndicateursPj(event:any){
-
-  this.partenaireForm.controls['selectedIndicateursPj'].setValue(event.target.value);
-   console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
-
- //  this.indicateursNomPj =  this.partenaireForm.controls['selectedPartenairePj'].value; 
-
-   this.indicateursNomPj =  event.target.value; 
-
-   this.VerifNul(this.indicateursNomPj);
-   this.indicateursNomPj  = this.Chaine_U;
-   this.Apostrophe(this.indicateursNomPj);
-   this.indicateursNomPj  = this.Chaine_T;
+//     // alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
+// }
 
 
+// getSelectedIndicateursPj(event:any){
 
-   console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
+//   this.partenaireForm.controls['selectedIndicateursPj'].setValue(event.target.value);
+//    console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
 
-   console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
+//  //  this.indicateursNomPj =  this.partenaireForm.controls['selectedPartenairePj'].value; 
 
-  this.service.getRecherchIndicateursIdPj( this.indicateursNomPj,  this.selectedSocieteId).subscribe((res: any) => {
-               this.indicateursPjBackendData2 = res.data;
+//    this.indicateursNomPj =  event.target.value; 
 
-                console.log ('this.IndicateursPjBackendData2: ', this.indicateursPjBackendData2);
+//    this.VerifNul(this.indicateursNomPj);
+//    this.indicateursNomPj  = this.Chaine_U;
+//    this.Apostrophe(this.indicateursNomPj);
+//    this.indicateursNomPj  = this.Chaine_T;
+
+
+
+//    console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
+
+//    console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
+
+//   this.service.getRecherchIndicateursIdPj( this.indicateursNomPj,  this.selectedSocieteId).subscribe((res: any) => {
+//                this.indicateursPjBackendData2 = res.data;
+
+//                 console.log ('this.IndicateursPjBackendData2: ', this.indicateursPjBackendData2);
                
-                this.indicateursIdPj =  res.data[0].id;
+//                 this.indicateursIdPj =  res.data[0].id;
                
-                console.log ('this.indicateursIdPj: ', this.indicateursIdPj);
-       })
+//                 console.log ('this.indicateursIdPj: ', this.indicateursIdPj);
+//        })
  
- }
+//  }
 
  
- onAnnuler() {  
+//  onAnnuler() {  
           
-  // this.commentaireForm.reset();
+//   // this.commentaireForm.reset();
 
-    this.partenaireForm.controls['selectedChoix'].setValue("");      
-    this.partenaireForm.controls['selectedChoix2'].setValue("");
-    this.partenaireForm.controls['selectedIndicateursPj'].setValue("");      
-
-
-
-}
+//     this.partenaireForm.controls['selectedChoix'].setValue("");      
+//     this.partenaireForm.controls['selectedChoix2'].setValue("");
+//     this.partenaireForm.controls['selectedIndicateursPj'].setValue("");      
 
 
 
-  Apostrophe(Chaine_T: any) {
+// }
 
-    console.log (' Chaine_T: ', Chaine_T);
 
-    this.Chaine_T2 = " ";
-    this.I = 0;
-    this.J = 0;
 
-    this.J = Chaine_T.length;
+//   Apostrophe(Chaine_T: any) {
 
-    while (this.I < (this.J + 1)) {
-        if (Chaine_T.substr(this.I, 1) ===  "'") {
-              this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
-        }
-        else {
-              this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
-        }
-        this.I++
-    }
+//     console.log (' Chaine_T: ', Chaine_T);
 
-    this.Chaine_T = this.Chaine_T2.trim()
+//     this.Chaine_T2 = " ";
+//     this.I = 0;
+//     this.J = 0;
 
-    // console.log (' Chaine_T: ', Chaine_T);
+//     this.J = Chaine_T.length;
 
-    // console.log (' J: ', this.Chaine_T);
-  }
+//     while (this.I < (this.J + 1)) {
+//         if (Chaine_T.substr(this.I, 1) ===  "'") {
+//               this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+//         }
+//         else {
+//               this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+//         }
+//         this.I++
+//     }
+
+//     this.Chaine_T = this.Chaine_T2.trim()
+
+//     // console.log (' Chaine_T: ', Chaine_T);
+
+//     // console.log (' J: ', this.Chaine_T);
+//   }
     
 
-  VerifNul(Chaine_U: any) {
+//   VerifNul(Chaine_U: any) {
 
-    //   console.log (' Chaine_U: ', Chaine_U);
+//     //   console.log (' Chaine_U: ', Chaine_U);
 
-    // if (Chaine_U.length === 0) {
+//     // if (Chaine_U.length === 0) {
 
-    if (Chaine_U === null) {
+//     if (Chaine_U === null) {
 
-      this.Chaine_U = " ";
+//       this.Chaine_U = " ";
 
-    }
-    else {
+//     }
+//     else {
 
-      this.Chaine_U = Chaine_U;
+//       this.Chaine_U = Chaine_U;
 
-    }
+//     }
 
 
 
-    // console.log (' this.Chaine_U: ', this.Chaine_U);
+//     // console.log (' this.Chaine_U: ', this.Chaine_U);
 
   }
 
