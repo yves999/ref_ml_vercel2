@@ -174,76 +174,72 @@ export class PartenairesComponent implements OnInit {
   ngOnInit(): void {
 
     
+    // console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
 
-    
-    
-
-    console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
-
-    this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
-    })    
+    // this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+    //   this.indicateursPjBackendData = res.data;
+    //   console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+    //   console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+    //   console.log('res.data: ',  res.data);
+    // })    
 
 
-    let idInd = 0;
+    // let idInd = 0;
 
-    this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
+    // this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+    //   this.indicateursPjBackendData = res.data;
+    //   console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+    //   console.log('res.data: ',  res.data);
 
      
-    })
+    // })
 
 
     
 
-    console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
+    // console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
 
-    this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log ('this.selectedSocieteId_onAfficher88: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData88: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
-    })    
+    // this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+    //   this.indicateursPjBackendData = res.data;
+    //   console.log ('this.selectedSocieteId_onAfficher88: ', this.selectedSocieteId); 
+    //   console.log('this.indicateursPjBackendData88: ',   this.indicateursPjBackendData);
+    //   console.log('res.data: ',  res.data);
+    // })    
 
-    this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
+    // this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
 
-      localStorage.setItem('familleEdit',  res.data[0].famille); 
-      // this.familleEdit = localStorage.getItem('familleEdit');
-      console.log ('familleEdit: ', this.familleEdit);
+    //   localStorage.setItem('familleEdit',  res.data[0].famille); 
+    //   // this.familleEdit = localStorage.getItem('familleEdit');
+    //   console.log ('familleEdit: ', this.familleEdit);
 
-      this.indicateursBackendData = res.data;
+    //   this.indicateursBackendData = res.data;
 
-      this.familleEdit2 = res.data[0].famille;
+    //   this.familleEdit2 = res.data[0].famille;
   
-      console.log ('res.data[0].famille: ', (res.data[0].famille));
+    //   console.log ('res.data[0].famille: ', (res.data[0].famille));
   
-      console.log ('societeBackendData[0].famille: ', (this.indicateursBackendData[0].famille));
+    //   console.log ('societeBackendData[0].famille: ', (this.indicateursBackendData[0].famille));
 
-    })
+    // })
 
    
-    this.service.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+    // this.service.getSociete(this.selectedSocieteId).subscribe((res: any) => {
 
-      localStorage.setItem('societeEdit',  res.data[0].societe); 
-      // this.societeEdit = localStorage.getItem('societeEdit');
-      console.log ('societeEdit: ', this.societeEdit);
+    //   localStorage.setItem('societeEdit',  res.data[0].societe); 
+    //   // this.societeEdit = localStorage.getItem('societeEdit');
+    //   console.log ('societeEdit: ', this.societeEdit);
 
 
-      this.indicateursBackendData = res.data;
+    //   this.indicateursBackendData = res.data;
 
-      this.societeEdit2 = res.data[0].societe;
+    //   this.societeEdit2 = res.data[0].societe;
   
-      console.log ('res.data[0].societe: ', (res.data[0].societe));
+    //   console.log ('res.data[0].societe: ', (res.data[0].societe));
   
-      console.log ('societeBackendData[0].societe: ', (this.indicateursBackendData[0].societe));
+    //   console.log ('societeBackendData[0].societe: ', (this.indicateursBackendData[0].societe));
   
       
-    })
+    // })
 
     
 
@@ -260,14 +256,6 @@ export class PartenairesComponent implements OnInit {
     console.log ('societeEdit: ', this.societeEdit);
 
 
-   
-
-  
-
-  
-   
-
-    
 
     this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;
@@ -358,16 +346,16 @@ export class PartenairesComponent implements OnInit {
       let idInd = 0; 
 
 
-      this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+      // this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
 
 
-        this.indicateursPjBackendData = res.data;
-        console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-        console.log('res.data: ',  res.data);
-        this.onAnnuler(); 
-        this.indicateursIdPj =  null;
+      //   this.indicateursPjBackendData = res.data;
+      //   console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+      //   console.log('res.data: ',  res.data);
+      //   this.onAnnuler(); 
+      //   this.indicateursIdPj =  null;
 
-      }) // allFieldsIndicateursPj
+      // }) // allFieldsIndicateursPj
 
        this.indicateursIdPj =  null;
        this.onAnnuler(); 
