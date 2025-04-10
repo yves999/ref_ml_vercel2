@@ -35,6 +35,33 @@
 
      
 
+        <table align = "left" border = 0 width= '2000'>
+            <tr>
+                  <td>
+                     <div *ngIf="statutBackendData[0].statut === 1">
+                             <h3 >Présentation du partenaire</h3>
+                             <textarea 
+                                     class="form-control"
+                                     formControlName="presentationDuClient"
+                                     placeholder="Présentation du client" rows=8 cols=120  READONLY> 
+                             </textarea>
+                      </div>     
+                      <div *ngIf="statutBackendData[0].statut === 2">
+                         <h3 >Présentation du partenaire</h3>
+                         <textarea 
+                                 class="form-control"
+                                 formControlName="presentationDuClient"
+                                 placeholder="Présentation du client" rows=8 cols=120  > 
+                         </textarea>
+                       </div>   
+                   </td>
+              </tr>
+          </table>
+
+
+
+
+
     </form>
 
 </div>
