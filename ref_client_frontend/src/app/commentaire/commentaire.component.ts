@@ -103,6 +103,7 @@ export class CommentaireComponent implements OnInit {
 
         I: number = 0;
         J: number = 0;
+      
 
         emailT: string = "";
         router: any;
