@@ -40,7 +40,7 @@ export class ArborescenceComponent implements OnInit {
   familleEdit:  any;
   societeEdit:  any;
 
-
+ i = 1;
   
  id2:any;
 
@@ -131,6 +131,8 @@ export class ArborescenceComponent implements OnInit {
 
   onClickSociete(event: MouseEvent): void {
 
+         
+
         let target: HTMLElement = event.target as HTMLElement;
         let clickedSocieteId: string = target.id;
         
@@ -150,21 +152,42 @@ export class ArborescenceComponent implements OnInit {
           localStorage.setItem('familleEdit',  res.data[0].famille); 
           // this.familleEdit = localStorage.getItem('familleEdit');
           console.log ('familleEdit: ', this.familleEdit);    
+          // location.reload();
         })
+
 
         this.service.getSociete(clickedSocieteId).subscribe((res: any) => {
 
+
           localStorage.setItem('societeEdit',  res.data[0].societe); 
           // this.societeEdit = localStorage.getItem('societeEdit');
-          console.log ('societeEdit: ', this.societeEdit);  
+
+          // console.log ('societeEdit: ', this.societeEdit);    
+
+
+          // console.log ('societeEdit: ', this.societeEdit);  
           
-          location.reload();
+
+          //  location.reload();
+
+          // if (this.i ===  0) {
+          //   location.reload();
+          //   this.i++;
+          // }
           
         })
     
+<<<<<<< HEAD
     
         console.log ('familleEdit: ', this.familleEdit);
         console.log ('societeEdit: ', this.societeEdit);
+=======
+         
+
+
+        console.log ('familleEdit2: ', this.familleEdit);
+        console.log ('societeEdit2: ', this.societeEdit);
+>>>>>>> 0c43276aa210ae62bd2988f94c583c51a995150d
 
 
         
@@ -175,5 +198,7 @@ export class ArborescenceComponent implements OnInit {
 
 
   }
+
+ 
 
 }

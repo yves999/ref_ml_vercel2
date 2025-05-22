@@ -321,7 +321,7 @@ router.get('/getFamille/:idcible', (req, res) => {
 
   router.get('/getSociete/:idcible', (req, res) => {
   
-    console.info(`[get]: Societe`);
+    console.info(`[get_partenaires]: Societe`);
   
     let idcible = req.params.idcible;
   

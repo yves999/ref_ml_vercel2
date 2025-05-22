@@ -25,6 +25,9 @@ export class SyntheseServicesComponent implements OnInit {
   Chaine_T2: string = " ";
   Chaine_U: string = "";
 
+  familleEdit:  any;
+  societeEdit:  any;
+
   I: number = 0;
   J: number = 0;
 
@@ -152,6 +155,30 @@ export class SyntheseServicesComponent implements OnInit {
       console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
     })
+
+
+    this.syntheseServicesApiService.getFamille(this.selectedSocieteId).subscribe((res: any) => {
+      this.activitiesBackendData = res.data;
+  
+      this.familleEdit = res.data[0].famille;
+  
+      console.log ('res.data[0].famille: ', (res.data[0].famille));
+  
+      console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+  
+    })
+
+    this.syntheseServicesApiService.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+      this.activitiesBackendData = res.data;
+  
+      this.societeEdit = res.data[0].societe;
+  
+      console.log ('res.data[0].societe: ', (res.data[0].societe));
+  
+      console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+  
+    })
+  
   
     let syntheseServicesData$ = this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>

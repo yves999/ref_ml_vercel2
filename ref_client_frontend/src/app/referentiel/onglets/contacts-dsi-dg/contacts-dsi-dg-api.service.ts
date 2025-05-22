@@ -115,6 +115,26 @@ export class ContactsDsiDgApiService {
         return this.http.get(`${this.baseURL}/backend/contactsDsiDg/abonnement`)
 
       }
+          
 
+
+//getFamille
+
+getFamille(idcible: any): Observable<any> {
+
+  console.log( 'idcible: ',idcible)      
+  return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
+
+}
+
+      
+    //getSociete
+
+    getSociete(idcible: any): Observable<any> {
+
+      console.log( 'idcible: ',idcible)      
+      return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
+
+    }
 
 }

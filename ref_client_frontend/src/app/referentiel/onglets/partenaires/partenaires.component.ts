@@ -17,6 +17,8 @@ import { environment } from 'src/environments/environment';
 
 export class PartenairesComponent implements OnInit {
 
+    
+
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
@@ -92,6 +94,9 @@ export class PartenairesComponent implements OnInit {
   familleEdit:  any;
   societeEdit:  any;
 
+  familleEdit2:  any;
+  societeEdit2:  any;
+
   SocieteIdEdit : number | undefined;
   
   indicateursIdPj:  any; 
@@ -113,6 +118,9 @@ export class PartenairesComponent implements OnInit {
 
 
   constructor(
+
+   
+
     private service: PartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
   ) {
@@ -127,6 +135,9 @@ export class PartenairesComponent implements OnInit {
 
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$; 
       this.z2 = this.selectedSocieteName$;
+       
+
+     
 
       // famille: string
       // societe: string
@@ -162,6 +173,10 @@ export class PartenairesComponent implements OnInit {
 
   ngOnInit(): void {
 
+    
+
+    
+    
 
     console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
 
@@ -172,12 +187,6 @@ export class PartenairesComponent implements OnInit {
       console.log('res.data: ',  res.data);
     })    
 
-
-    
-
-  
-
-   
 
     let idInd = 0;
 
@@ -207,6 +216,14 @@ export class PartenairesComponent implements OnInit {
       // this.familleEdit = localStorage.getItem('familleEdit');
       console.log ('familleEdit: ', this.familleEdit);
 
+      this.indicateursBackendData = res.data;
+
+      this.familleEdit2 = res.data[0].famille;
+  
+      console.log ('res.data[0].famille: ', (res.data[0].famille));
+  
+      console.log ('societeBackendData[0].famille: ', (this.indicateursBackendData[0].famille));
+
     })
 
    
@@ -216,10 +233,19 @@ export class PartenairesComponent implements OnInit {
       // this.societeEdit = localStorage.getItem('societeEdit');
       console.log ('societeEdit: ', this.societeEdit);
 
-     
+
+      this.indicateursBackendData = res.data;
+
+      this.societeEdit2 = res.data[0].societe;
+  
+      console.log ('res.data[0].societe: ', (res.data[0].societe));
+  
+      console.log ('societeBackendData[0].societe: ', (this.indicateursBackendData[0].societe));
+  
+      
     })
 
-   
+    
 
 
 
@@ -296,7 +322,7 @@ export class PartenairesComponent implements OnInit {
 
         console.log ('this.indicateursBackendData: ', this.indicateursBackendData );
 
-        console.log ('res.data[0].id: ', res.data[0].id);
+        // console.log ('res.data[0].id: ', res.data[0].id);
 
         this.identifiant = res.data[0].id;
 
@@ -345,9 +371,7 @@ export class PartenairesComponent implements OnInit {
       let idInd = 0; 
 
 
-
-
-      
+  
 
 
       

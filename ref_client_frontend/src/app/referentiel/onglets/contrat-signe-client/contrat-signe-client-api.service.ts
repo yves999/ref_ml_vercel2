@@ -94,6 +94,25 @@ export class ContratSigneClientApiService {
     }
 
 
+    //getSociete
+
+      getSociete(idcible: any): Observable<any> {
+
+        console.log( 'idcible: ',idcible)      
+        return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
+
+      }
+
+      //getFamille
+
+      getFamille(idcible: any): Observable<any> {
+
+        console.log( 'idcible: ',idcible)      
+        return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
+
+}
+
+
 }
 
 

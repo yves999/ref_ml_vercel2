@@ -13,6 +13,10 @@ import { ContactsDsiDgApiService } from './contacts-dsi-dg-api.service';
 })
 export class ContactsDsiDgComponent implements OnInit {
 
+  familleEdit:  any;
+
+  societeEdit:  any;
+
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
@@ -20,6 +24,8 @@ export class ContactsDsiDgComponent implements OnInit {
 
   identifiantEdit:  any;
   statutBackendData: any[] =[];
+
+
   
 T_nom: string = "";
 T_prenom: string = "";
@@ -129,6 +135,32 @@ T_probleme: string = "";
     contactsData$.subscribe((contactsData: ContactDsiDgOfTable[]) => {
       this.contactsData = contactsData;
     });
+
+
+    this.contactsDsiDgApiService.getFamille(this.selectedSocieteId).subscribe((res: any) => {
+      this.activitiesBackendData = res.data;
+  
+      this.familleEdit = res.data[0].famille;
+  
+      console.log ('res.data[0].famille: ', (res.data[0].famille));
+  
+      console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+  
+    })
+  
+
+
+    this.contactsDsiDgApiService.getSociete(this.selectedSocieteId).subscribe((res: any) => {
+      this.activitiesBackendData = res.data;
+  
+      this.societeEdit = res.data[0].societe;
+  
+      console.log ('res.data[0].societe: ', (res.data[0].societe));
+  
+      console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+  
+    })
+  
 
     this.contactsDsiDgApiService.getAbonnement().subscribe((res: any) => {
       this.activitiesBackendData = res.data;

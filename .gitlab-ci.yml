@@ -32,7 +32,7 @@ build-code-develop:
     - |
       SCRIPT=`cat << END_TEXT
         cd /home/docker/ref-client/develop;
-        docker-compose restart;
+        docker compose restart;
       END_TEXT
       `
     # - echo "$SCRIPT"
@@ -51,7 +51,7 @@ build-code-main:
     - |
       SCRIPT=`cat << END_TEXT
         cd /home/docker/ref-client/main;
-        docker-compose restart;
+        docker compose restart;
       END_TEXT
       `
     # - echo "$SCRIPT"
