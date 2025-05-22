@@ -163,8 +163,6 @@ export class ArborescenceComponent implements OnInit {
         })
     
     
-
-
         console.log ('familleEdit: ', this.familleEdit);
         console.log ('societeEdit: ', this.societeEdit);
 
