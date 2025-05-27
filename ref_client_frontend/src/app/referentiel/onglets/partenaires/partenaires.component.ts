@@ -111,6 +111,7 @@ export class PartenairesComponent implements OnInit {
 
   indicateursPjBackendData: any[] =[];
   indicateursPjBackendData2: any[] =[];
+  indicateursPjBackendData3: any[] =[];
 
   indicateursNomPj : any;
 
@@ -182,33 +183,34 @@ export class PartenairesComponent implements OnInit {
 
     this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
       this.indicateursPjBackendData = res.data;
+      this.indicateursPjBackendData3 = res.data;
       console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
       console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
     })    
 
 
-    let idInd = 0;
+    // let idInd = 0;
 
-    this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
+    // this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
+    //   this.indicateursPjBackendData = res.data;
+    //   console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+    //   console.log('res.data: ',  res.data);
 
      
-    })
+    // })
 
 
     
 
-    console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
+    // console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
 
-    this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
-      this.indicateursPjBackendData = res.data;
-      console.log ('this.selectedSocieteId_onAfficher88: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData88: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
-    })    
+    // this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+    //   this.indicateursPjBackendData = res.data;
+    //   console.log ('this.selectedSocieteId_onAfficher88: ', this.selectedSocieteId); 
+    //   console.log('this.indicateursPjBackendData88: ',   this.indicateursPjBackendData);
+    //   console.log('res.data: ',  res.data);
+    // })    
 
     this.service.getFamille(this.selectedSocieteId).subscribe((res: any) => {
 
@@ -878,8 +880,7 @@ getSelectedIndicateursPj(event:any){
    this.Apostrophe(this.indicateursNomPj);
    this.indicateursNomPj  = this.Chaine_T;
 
-
-
+ 
    console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
 
    console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);

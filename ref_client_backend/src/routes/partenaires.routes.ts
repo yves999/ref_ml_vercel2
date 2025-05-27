@@ -47,7 +47,7 @@ function Apostrophe (texte : any ) : string {
             console.error(`[database]: on getting all fields of getRecherchIndicateursIdPj error: ${error}`);
           }
           if (result.length === 0) {
-            console.warn(`[database]: on getting all fields ogetRecherchIndicateursIdPj : no data retrieved`);
+            console.warn(`[database]: on getting all fields of getRecherchIndicateursIdPj : no data retrieved`);
           }
     
           response.send({

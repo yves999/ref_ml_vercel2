@@ -237,7 +237,7 @@
 
                             <select formControlName="selectedIndicateursPj"  id="selectedIndicateursPj" (change)="getSelectedIndicateursPj($event) ">
                                 <option  selected disabled value="" >Faites votre sélection</option>        
-                                <option *ngFor="let nomIndicateursPj of indicateursPjBackendData"
+                                <option *ngFor="let nomIndicateursPj of indicateursPjBackendData3"
                                    [value]="nomIndicateursPj.nomPieceJointe">{{nomIndicateursPj.nomPieceJointe}}</option> 
                              </select> 
                             &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
@@ -255,7 +255,7 @@
 
                                     <select formControlName="selectedIndicateursPj"  id="selectedIndicateursPj" (change)="getSelectedIndicateursPj($event) ">
                                         <option  selected disabled value="" >Faites votre sélection</option>        
-                                        <option *ngFor="let nomIndicateursPj of indicateursPjBackendData"
+                                        <option *ngFor="let nomIndicateursPj of indicateursPjBackendData3"
                                            [value]="nomIndicateursPj.nomPieceJointe">{{nomIndicateursPj.nomPieceJointe}}</option> 
                                      </select> 
                                      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
