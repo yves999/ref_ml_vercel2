@@ -183,6 +183,7 @@ export class PartenairesComponent implements OnInit {
       console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
       console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
+      console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
     })    
 
 
