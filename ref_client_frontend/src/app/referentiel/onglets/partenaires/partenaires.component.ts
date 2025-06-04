@@ -184,6 +184,8 @@ export class PartenairesComponent implements OnInit {
       console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
       console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
+      console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
+
     })    
 
 
