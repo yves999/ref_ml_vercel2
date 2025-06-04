@@ -111,7 +111,7 @@ export class PartenairesComponent implements OnInit {
 
   indicateursPjBackendData: any[] =[];
   indicateursPjBackendData2: any[] =[];
-  indicateursPjBackendData3: any[] =[];
+  indicateursPjBackendData4: any[] =[];
 
   indicateursNomPj : any;
 
@@ -179,7 +179,7 @@ export class PartenairesComponent implements OnInit {
 
     this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
       this.indicateursPjBackendData = res.data;
-      this.indicateursPjBackendData3 = res.data;
+      this.indicateursPjBackendData4 = res.data;
       console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
       console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
@@ -550,7 +550,7 @@ export class PartenairesComponent implements OnInit {
 
           this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
             this.indicateursPjBackendData = res.data;
-            this.indicateursPjBackendData3 = res.data;
+            this.indicateursPjBackendData4 = res.data;
             console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
             console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
             console.log('res.data: ',  res.data);
@@ -847,7 +847,7 @@ effacer() {
 
                 this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
                   this.indicateursPjBackendData = res.data;
-                  this.indicateursPjBackendData3 = res.data;
+                  this.indicateursPjBackendData4 = res.data;
                   console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
                   console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
                   console.log('res.data: ',  res.data);
