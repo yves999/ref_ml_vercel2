@@ -181,7 +181,7 @@ export class PartenairesComponent implements OnInit {
       this.indicateursPjBackendData = res.data;
       this.indicateursPjBackendData4 = res.data;
       console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+      console.log('this.indicateursPjBackendData8822: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
       console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
      
@@ -333,7 +333,7 @@ export class PartenairesComponent implements OnInit {
           this.indicateursPjBackendData = res.data;
           this.indicateursPjBackendData4 = res.data;
           console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-          console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+          console.log('this.indicateursPjBackendData8823: ',   this.indicateursPjBackendData);
           console.log('res.data: ',  res.data);
           console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
         })    
@@ -557,7 +557,7 @@ export class PartenairesComponent implements OnInit {
             this.indicateursPjBackendData = res.data;
             this.indicateursPjBackendData4 = res.data;
             console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-            console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+            console.log('this.indicateursPjBackendData8824: ',   this.indicateursPjBackendData);
             console.log('res.data: ',  res.data);
             console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
           })   
@@ -855,7 +855,7 @@ effacer() {
                   this.indicateursPjBackendData = res.data;
                   this.indicateursPjBackendData4 = res.data;
                   console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-                  console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+                  console.log('this.indicateursPjBackendData8828: ',   this.indicateursPjBackendData);
                   console.log('res.data: ',  res.data);
                   console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
                 })   
