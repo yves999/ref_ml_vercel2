@@ -471,6 +471,9 @@ export class PartenairesComponent implements OnInit {
  
    
     this.service.updatePartenaireInfomation(this.partenaireForm.value,this.selectedSocieteId).subscribe(() => { 
+
+
+      
      
         this.partenaireForm.controls['presentationDuClient'].setValue(this.T_presentationDuClient);
        
@@ -515,10 +518,15 @@ export class PartenairesComponent implements OnInit {
                                   console.log ('createIndicateursPj');
                                   this.onAnnuler();
                               })
+                            
                         }   
+
+                     
          }            
 
 
+        
+  
 
     
         alert ("La fiche 'Client/Partenaire' est modifiée.")
@@ -543,7 +551,15 @@ export class PartenairesComponent implements OnInit {
           } else {
             console.error('Le bouton spécifié est introuvable.');
           }
-                  
+
+          this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+            this.indicateursPjBackendData = res.data;
+            this.indicateursPjBackendData3 = res.data;
+            console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+            console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+            console.log('res.data: ',  res.data);
+          })   
+            
 
     })
   }
@@ -832,6 +848,14 @@ effacer() {
                   })
 
                 this.indicateursIdPj =  null;
+
+                this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+                  this.indicateursPjBackendData = res.data;
+                  this.indicateursPjBackendData3 = res.data;
+                  console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+                  console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
+                  console.log('res.data: ',  res.data);
+                })   
 
                 alert( "Toutes les pièces jointes ont été effacées."); 
 
