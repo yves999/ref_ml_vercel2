@@ -174,10 +174,6 @@ export class PartenairesComponent implements OnInit {
 
   ngOnInit(): void {
 
-    
-
-    
-    
 
     console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
 
