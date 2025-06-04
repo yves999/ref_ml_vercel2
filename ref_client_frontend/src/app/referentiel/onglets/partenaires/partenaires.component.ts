@@ -184,7 +184,7 @@ export class PartenairesComponent implements OnInit {
       console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
       console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
-      console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
+     
 
     })    
 
@@ -331,9 +331,11 @@ export class PartenairesComponent implements OnInit {
 
         this.service.allFieldsIndicateursPj(this.identifiant).subscribe((res:  any) => {
           this.indicateursPjBackendData = res.data;
+          this.indicateursPjBackendData4 = res.data;
           console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
           console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
           console.log('res.data: ',  res.data);
+          console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
         })    
      
      })
@@ -557,6 +559,7 @@ export class PartenairesComponent implements OnInit {
             console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
             console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
             console.log('res.data: ',  res.data);
+            console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
           })   
             
 
@@ -854,6 +857,7 @@ effacer() {
                   console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
                   console.log('this.indicateursPjBackendData882: ',   this.indicateursPjBackendData);
                   console.log('res.data: ',  res.data);
+                  console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
                 })   
 
                 alert( "Toutes les pièces jointes ont été effacées."); 
