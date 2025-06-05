@@ -830,8 +830,6 @@ effacer() {
       // this.partenaireForm.controls['selectedType'].setValue(this.fileToLoad.type);
 
       this.partenaireForm.controls['selectedType'].setValue('');
-
-
       
       if (confirm("Confirmez-vous l'effacement ?")) {
           this.service.deletePartenaireInfomation2(this.selectedSocieteId).subscribe(() => { 
