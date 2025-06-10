@@ -264,6 +264,17 @@ getInformationPartenaire(idcible: any): Observable<any> {
 
  }
 
+   // getRechercheNbPiecesJointes
+
+
+   getRechercheNbPiecesJointes(id: number): Observable<any> {  
+
+    console.log ("id: ", id);
+  
+    return this.http.get(`${this.baseURL}/backend/partenaires/getRechercheNbPiecesJointes/${id}`);
+    
+  }
+
 
 
 

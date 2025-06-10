@@ -65,6 +65,8 @@ export class PartenairesComponent implements OnInit {
   T_selectedType : string = "";
 
 
+  editNbPiecesJointes : number = 0;
+
 
   partenaireInformation: PartenaireInfomation;
 
@@ -392,13 +394,21 @@ export class PartenairesComponent implements OnInit {
 
        this.indicateursIdPj =  null;
        this.onAnnuler(); 
-
-    
-
-     
+ 
 
      });
-  }
+
+
+    //  getRechercheNbPiecesJointes
+
+     this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
+         this.editNbPiecesJointes = res.data[0].compteur;
+         console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+      })
+
+
+
+  } // ngOnInit
 
 
   onClickSavePartenaire() {
@@ -519,15 +529,13 @@ export class PartenairesComponent implements OnInit {
                                   console.log ('createIndicateursPj');
                                   this.onAnnuler();
                               })
-                            
-                        }   
+                      }   
 
                      
          }            
 
 
-        
-  
+       
 
     
         alert ("La fiche 'Client/Partenaire' est modifiée.")
@@ -561,6 +569,16 @@ export class PartenairesComponent implements OnInit {
             console.log('res.data: ',  res.data);
             console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
           })   
+
+          
+          //  getRechercheNbPiecesJointes
+
+           this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
+                        this.editNbPiecesJointes = res.data[0].compteur;
+                        console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+            })
+
+
             
 
     })
@@ -859,6 +877,17 @@ effacer() {
                 })   
 
                 alert( "Toutes les pièces jointes ont été effacées."); 
+
+                
+                //  getRechercheNbPiecesJointes
+
+                  this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
+                    this.editNbPiecesJointes = res.data[0].compteur;
+                    console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+                  })
+
+
+
 
           }) 
         }   

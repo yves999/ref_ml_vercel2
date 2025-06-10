@@ -73,6 +73,7 @@ router.get('/allFieldsIndicateursPj', (request: Request, response: Response) => 
 
   let query = ` SELECT nomPieceJointe FROM indicateurspj WHERE idIndicateurs = '${indCible}' order by nomPieceJointe`;    
 
+
    console.log ('query: ', query);
 
 
@@ -709,6 +710,48 @@ router.get('/getIdentifiant/:id', (request: Request, response: Response) => {
   })
 
 })    
+
+
+  // getRechercheNbPiecesJointes
+
+  router.get('/getRechercheNbPiecesJointes/:ind', (req: Request, response: Response) => {
+
+    console.info(`[get]: getRechercheNbPiecesJointes`);
+
+    let ind= req.params.ind;
+
+    let query = ` SELECT count(*) as compteur FROM indicateurspj WHERE idIndicateurs = '${ind}'`; 
+
+    // console.log( 'query: ',query);
+
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+           console.error(`[database]: on getting all fields of indicateurs : ${error}`);
+        }
+        if (result.length == 0) {
+           console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
+        }
+
+
+      //  console.log('data: ', result)
+
+        response.send({
+            message: `all fields of indicateurs ${result} created`,
+            data: result
+        })
+
+    })
+
+});
+
+
+
+
+
+
+
+
 
 
 export { router as partenairesRoutes };

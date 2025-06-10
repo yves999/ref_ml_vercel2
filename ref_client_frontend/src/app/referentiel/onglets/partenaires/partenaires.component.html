@@ -222,8 +222,13 @@
 
 
                                             <!-- <a href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" >Visualiser la pièce jointe...</a> -->
+
                                      </h4>                                        
                             </div>   
+
+                           
+
+
                 </td>
 
                 <td>
@@ -265,10 +270,20 @@
                                         target="_blank" >Visualiser la pièce jointe</a>
                                      &nbsp; &nbsp; &nbsp; &nbsp;                                    
                                      <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>                                   
-                              </h4> 
-                      </div>   
+                              </h4>                             
+                      </div>                       
                 </td>               
              </tr>
+             
+             <tr>
+                <td>
+                     <h4>
+                        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                             nb de pièces jointes: {{editNbPiecesJointes}}    </strong>
+                     </h4> 
+                 </td>               
+            </tr>
+
              <!-- <tr hidden>
                   
                 <h3>typeMimePieceJointe</h3>
