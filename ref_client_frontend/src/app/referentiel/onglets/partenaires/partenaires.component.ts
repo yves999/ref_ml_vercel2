@@ -878,14 +878,12 @@ effacer() {
 
                 alert( "Toutes les pièces jointes ont été effacées."); 
 
-                
-                //  getRechercheNbPiecesJointes
+                 //  getRechercheNbPiecesJointes
 
                   this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
                     this.editNbPiecesJointes = res.data[0].compteur;
                     console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
                   })
-
 
           }) 
         }   
