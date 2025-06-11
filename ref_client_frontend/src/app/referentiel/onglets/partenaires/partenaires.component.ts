@@ -983,7 +983,8 @@ getSelectedIndicateursPj(event:any){
             this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {      
               this.indicateursPjBackendData4 = res.data;
                console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);         
-            })          
+            })     
+            location.reload();     
   }  
 
   this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {      
