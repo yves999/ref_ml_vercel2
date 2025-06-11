@@ -195,8 +195,7 @@ router.post('/', (request: Request, response: Response) => {
             res.send({
                 message: 'naturedelarencontre deleted',
             });
-      });
- 
+      }); 
   });
 
 
