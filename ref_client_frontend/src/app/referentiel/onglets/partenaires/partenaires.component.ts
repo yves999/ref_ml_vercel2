@@ -948,6 +948,64 @@ getSelectedIndicateursPj(event:any){
  }
 
  
+ onDelete() {
+
+  
+ 
+  this.Apostrophe(this.partenaireForm.controls['selectedIndicateursPj'].value);
+  // this.T = this.Chaine_T ;
+  // console.log ('T: ', this.T);
+
+  console.log ('Chaine_T882: ', this.Chaine_T);
+
+
+
+  if ((this.partenaireForm.controls['selectedIndicateursPj'].value === null) 
+        || (this.partenaireForm.controls['selectedIndicateursPj'].value ===  '')) 
+  { 
+     alert( " Pièce Jointe manquante");
+     this.partenaireForm.controls['selectedIndicateursPj'].setValue("");  
+     return;
+  }
+
+
+  
+
+  if (confirm("Confirmez-vous la suppression ?")) {
+            this.service.deletePieceJointe(this.Chaine_T).subscribe((res: any) => {  
+                      alert ( " La pièce jointe " + this.partenaireForm.controls['selectedIndicateursPj'].value + " est supprimée");
+                       this.partenaireForm.controls['selectedIndicateursPj'].setValue("");
+                       this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {      
+                          this.indicateursPjBackendData4 = res.data;
+                          console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);                  
+                       })                                            
+            });  
+            this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {      
+              this.indicateursPjBackendData4 = res.data;
+               console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);         
+            })          
+  }  
+
+  this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {      
+    this.indicateursPjBackendData4 = res.data;
+     console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);    
+
+ })  
+
+
+  
+   //  getRechercheNbPiecesJointes
+
+   this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
+        this.editNbPiecesJointes = res.data[0].compteur;
+        console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+    })
+
+}
+
+
+
+
  onAnnuler() {  
           
   // this.commentaireForm.reset();
@@ -955,9 +1013,6 @@ getSelectedIndicateursPj(event:any){
     this.partenaireForm.controls['selectedChoix'].setValue("");      
     this.partenaireForm.controls['selectedChoix2'].setValue("");
     this.partenaireForm.controls['selectedIndicateursPj'].setValue("");      
-
-
-
 }
 
 

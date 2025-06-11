@@ -746,6 +746,33 @@ router.get('/getIdentifiant/:id', (request: Request, response: Response) => {
 });
 
 
+ 
+// deletePieceJointe
+
+router.delete('/deletePieceJointe/:fichier', (req: Request, res: Response) => { 
+
+
+  console.info(`[delete]: deletePieceJointe`);   
+
+
+    let fichier= req.params.fichier;
+
+    console.log ('fichier: ', fichier)
+
+    let qr = `DELETE FROM indicateurspj  WHERE nomPieceJointe = '${fichier}'`;
+
+    console.log('qr: ',qr);
+
+    database.query(qr, (err, result) => {
+  
+          if (err) { console.log(err); }
+  
+          res.send({
+              message: 'deletePieceJointe',
+          });
+    });
+
+});
 
 
 

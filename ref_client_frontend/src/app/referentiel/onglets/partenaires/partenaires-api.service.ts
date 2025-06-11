@@ -276,6 +276,16 @@ getInformationPartenaire(idcible: any): Observable<any> {
   }
 
 
+// deletePieceJointe
+
+deletePieceJointe( fichier: any): Observable<any> {
+
+  console.log ('fichier: ', fichier );
+
+  return this.http.delete(`${this.baseURL}/backend/partenaires/deletePieceJointe/${fichier}`);
+
+}
+
 
 
 
