@@ -249,6 +249,10 @@
                             &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
                             <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
                            target="_blank" >Visualiser la pièce jointe</a>
+                           &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                           <strong>                
+                            nb de pièces jointes: {{editNbPiecesJointes}}  
+                           </strong>
                          </h4>
                          
                         
@@ -270,16 +274,24 @@
                                         target="_blank" >Visualiser la pièce jointe</a>
                                      &nbsp; &nbsp; &nbsp; &nbsp;                                    
                                      <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>                                   
+                                  
+                                        <!-- <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -->
+                                        <strong>                
+                                             nb de pièces jointes: {{editNbPiecesJointes}}  
+                                        </strong>
+                                    
                               </h4>                             
                       </div>                       
                 </td>               
              </tr>
              
-             <tr>
-                <td>
+             <tr >
+                <td colspan="2" align = right >
                      <h4>
-                        <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                             nb de pièces jointes: {{editNbPiecesJointes}}    </strong>
+                        <!-- <strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -->
+                        <strong>                
+                             <!-- nb de pièces jointes: {{editNbPiecesJointes}}   -->
+                        </strong>
                      </h4> 
                  </td>               
             </tr>
