@@ -721,7 +721,6 @@ router.get('/indicateurPieceJointe', (req: Request , res: Response) => {
 
 //  compteur Indicateur Create
 
-
 router.get('/indicateurCompteurCreate', (req: Request , res: Response) => {
 
     console.info(`[get]: compteur Indicateur Create `);

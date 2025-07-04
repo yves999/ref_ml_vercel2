@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { declarerContratsApiService } from './declarer-contrats-api.service';
+import { DeclarerContratsApiService } from './declarer-contrats-api.service';
 
 
 
@@ -114,7 +114,7 @@ export class DeclarerContratsComponent implements OnInit {
 
 
 
-  constructor(private service: declarerContratsApiService  ) {}
+  constructor(private service: DeclarerContratsApiService  ) {}
 
 
 
@@ -204,18 +204,10 @@ export class DeclarerContratsComponent implements OnInit {
   }
 
   getSelectedIndicateur(event:any) {
-
-
-
-   
+  
      this.indicateurForm.controls['selectedFamille'].setValue(this.indicateurForm.controls['familleSelect'].value);
 
-     
-
      this.indicateurForm.controls['selectedIndicateur'].setValue(event.target.value);
-
-
-   
 
     // // this.getSelectedFamille(event);
 
@@ -312,7 +304,6 @@ export class DeclarerContratsComponent implements OnInit {
   }
 
   // onRecherche() {}
-
 
   onRecherche() {
 

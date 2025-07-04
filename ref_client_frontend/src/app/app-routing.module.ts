@@ -36,7 +36,7 @@ import { Operationexcel4Component } from './menu/operationexcel4/operationexcel4
 import { LoginComponent } from './login/login.component';
 import { Operationexcel5Component } from './menu/operationexcel5/operationexcel5.component';
 import { Operationexcel6Component } from './menu/operationexcel6/operationexcel6.component';
-
+import { AccederRefContratComponent } from './acceder-ref-contrat/acceder-ref-contrat.component';
 
 
 
@@ -79,8 +79,8 @@ const routes: Routes = [
   { path: 'operationexcel4', component:  Operationexcel4Component },
   { path: 'login', component: LoginComponent },
   { path: 'operationexcel5', component:  Operationexcel5Component },
-  { path: 'operationexcel6', component:  Operationexcel6Component }
-
+  { path: 'operationexcel6', component:  Operationexcel6Component },
+  { path: 'acceder-ref-contrat', component:  AccederRefContratComponent }
 
 ];
 

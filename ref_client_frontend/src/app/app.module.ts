@@ -69,6 +69,7 @@ import { Operationexcel4Component } from './menu/operationexcel4/operationexcel4
 import { LoginComponent } from './login/login.component';
 import { Operationexcel5Component } from './menu/operationexcel5/operationexcel5.component';
 import { Operationexcel6Component } from './menu/operationexcel6/operationexcel6.component';
+import { AccederRefContratComponent } from './acceder-ref-contrat/acceder-ref-contrat.component';
 
 @NgModule({
   declarations: [
@@ -119,7 +120,8 @@ import { Operationexcel6Component } from './menu/operationexcel6/operationexcel6
     Operationexcel4Component,
     LoginComponent,  
     Operationexcel5Component,
-    Operationexcel6Component
+    Operationexcel6Component,
+    AccederRefContratComponent
    
    
     

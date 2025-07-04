@@ -12,7 +12,7 @@ import { ApiResponse } from '@sharedModels/api.models';
 })
 
 
-export class declarerContratsApiService {
+export class DeclarerContratsApiService {
 
   service: any;
   baseURL: string;
@@ -37,11 +37,7 @@ export class declarerContratsApiService {
     }
 
 
-
-
-
     // get Famille
-
 
     getFamille(societeCible: any): Observable<any> {      
 
@@ -65,7 +61,6 @@ export class declarerContratsApiService {
 
 
     // get Societe
-
 
     getSociete(familleCible: any): Observable<any> {      
      
@@ -500,7 +495,6 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
 
   //  compteur Societe
 
-
   compteurSociete(indicateurCible: any): Observable<any> {      
      
     let  params = new HttpParams().set('indicateurCible', indicateurCible);
@@ -722,7 +716,6 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
 
 
        // getId
-
 
        getId(indicateurCible: any): Observable<any> {      
 
