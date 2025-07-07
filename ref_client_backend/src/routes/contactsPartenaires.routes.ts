@@ -262,7 +262,6 @@ router.get('/allFieldsCommunicationDISI', (request: Request, response: Response)
         ORDER BY famille,societe,nom,prenom `
 
 
-
     console.log( 'query: ',query )
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
