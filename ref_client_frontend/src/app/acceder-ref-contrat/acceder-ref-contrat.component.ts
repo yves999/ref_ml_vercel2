@@ -150,8 +150,6 @@ export class AccederRefContratComponent implements OnInit {
       this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
       this.id = res.data[0].id;
     })
-
-
   
  }
 
