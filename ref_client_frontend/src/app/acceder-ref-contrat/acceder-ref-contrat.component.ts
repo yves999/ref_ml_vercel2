@@ -136,8 +136,7 @@ export class AccederRefContratComponent implements OnInit {
 
     this.indicateurForm.controls['selectedIndicateur'].setValue(event.target.value);    
 
-   
-   this.Apostrophe(this.indicateurForm.controls['selectedIndicateur'].value);
+    this.Apostrophe(this.indicateurForm.controls['selectedIndicateur'].value);
    // this.indicateurForm.controls['selectedIndicateur'].setValue(this.Chaine_T);
 
     console.log (' Chaine_T_ getSelectedIndicateur: ', this.Chaine_T);
