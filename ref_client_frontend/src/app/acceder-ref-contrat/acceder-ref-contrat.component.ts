@@ -153,11 +153,12 @@ export class AccederRefContratComponent implements OnInit {
   
  }
 
+
+
   // Place dans une chaine de caractères deux guillemets à la place d'une
 
     Apostrophe(Chaine_T: any) {   
       
-
       this.Chaine_T2 = " ";
       this.I = 0;
       this.J = 0;
