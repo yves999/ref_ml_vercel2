@@ -131,7 +131,6 @@ export class AccederRefContratComponent implements OnInit {
 
   }
 
-
   getSelectedIndicateur(event:any) {
   
     this.indicateurForm.controls['selectedFamille'].setValue(this.indicateurForm.controls['familleSelect'].value);
