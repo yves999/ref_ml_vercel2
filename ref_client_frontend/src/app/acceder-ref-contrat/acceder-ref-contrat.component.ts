@@ -127,7 +127,6 @@ export class AccederRefContratComponent implements OnInit {
       })
 
       this.indicateurForm.controls['familleSelect'].setValue(familleCible);
-
   }
 
   getSelectedIndicateur(event:any) {
