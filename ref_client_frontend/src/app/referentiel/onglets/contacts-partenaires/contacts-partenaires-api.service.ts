@@ -122,7 +122,6 @@ export class ContactsPartenairesApiService {
 //getFamille
 
 getFamille(idcible: any): Observable<any> {
-
   console.log( 'idcible: ',idcible)      
   return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
@@ -137,6 +136,22 @@ getFamille(idcible: any): Observable<any> {
     return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
   }
+
+
+   
+// getRecherche
+
+getRecherche(societeId: number): Observable<any> {
+
+  console.log( 'societeId: ',societeId)      
+
+  return this.http.get(`${this.baseURL}/backend/contactsPartenaires/getRecherche/${societeId}`);
+
+}
+
+
+
+
 
 
 

@@ -242,6 +242,46 @@ router.get('/allFieldsCommunicationDISI', (request: Request, response: Response)
 
 
 
+ // getRecherche
+
+    router.get('/getRecherche/:societeId', (request: Request, response: Response) => {
+
+      let societeId: string = request.params.societeId;
+
+      console.info(`[get]: getRecherche ${societeId}`);
+
+
+
+    // let query = ` SELECT * FROM contactspartenaires WHERE indicateurId = ${societeId}`;
+
+
+        
+      let query = `SELECT nom,prenom,fonction,famille,societe,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication 
+        FROM indicateurs,contactspartenaires
+        WHERE indicateurs.id = contactspartenaires.indicateurId  AND  indicateurId = ${societeId} 
+        ORDER BY famille,societe,nom,prenom `
+
+
+
+    console.log( 'query: ',query )
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+        console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
+      }
+      if (result.length == 0) {
+        console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
+      }
+
+      response.send({
+        message: `all fields of contratsigneclient ${societeId}`,
+        data: result,
+      })
+      console.log(`data: `, result);
+
+    })
+
+});
 
 
 

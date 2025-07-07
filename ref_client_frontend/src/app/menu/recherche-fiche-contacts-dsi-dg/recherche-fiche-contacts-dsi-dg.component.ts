@@ -9,6 +9,8 @@ import * as Excel from 'exceljs'
   templateUrl: './recherche-fiche-contacts-dsi-dg.component.html',
   styleUrls: ['./recherche-fiche-contacts-dsi-dg.component.scss']
 })
+
+
 export class RechercheFicheContactsDsiDgComponent implements OnInit {
 
   successmsg: string = "";
