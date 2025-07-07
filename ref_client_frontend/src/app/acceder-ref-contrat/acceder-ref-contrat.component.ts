@@ -172,17 +172,13 @@ export class AccederRefContratComponent implements OnInit {
           this.I++
       }
 
-
       this.Chaine_T = this.Chaine_T2.trim()
-
 
     //  console.log (' Chaine_T: ', this.Chaine_T);
 
     //   console.log (' J: ',  this.J);
 
   }
-
-
   
   onAnnuler():void {
     this.indicateurForm.reset();
@@ -235,7 +231,6 @@ export class AccederRefContratComponent implements OnInit {
               this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
               this.id = res.data[0].id;
             })
-
       }
       else {
                 this.errormsg = "Aucune fiche 'Client/Partenaire' ne correspond";
@@ -260,15 +255,7 @@ export class AccederRefContratComponent implements OnInit {
 
    this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
 
-
-
-
-
  }
-
-
-  
-
 
  
 }
