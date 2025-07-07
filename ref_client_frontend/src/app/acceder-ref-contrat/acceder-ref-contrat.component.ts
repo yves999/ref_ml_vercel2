@@ -149,10 +149,8 @@ export class AccederRefContratComponent implements OnInit {
       //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
       this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
       this.id = res.data[0].id;
-    })
-  
+    })  
  }
-
 
   // Place dans une chaine de caractères deux guillemets à la place d'une
 
@@ -163,8 +161,6 @@ export class AccederRefContratComponent implements OnInit {
       this.J = 0;
 
       this.J = Chaine_T.length;
-
-
 
       while (this.I < (this.J + 1)) {
           if (Chaine_T.substr(this.I, 1) ===  "'") {
