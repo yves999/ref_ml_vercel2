@@ -277,16 +277,8 @@ router.get('/allFieldsCommunicationDISI', (request: Request, response: Response)
         data: result,
       })
       console.log(`data: `, result);
-
     })
-
 });
-
-
-
-
-
-
 
 
 export { router as contactsPartenairesRoutes };
