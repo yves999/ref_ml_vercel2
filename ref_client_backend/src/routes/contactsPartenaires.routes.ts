@@ -250,11 +250,7 @@ router.get('/allFieldsCommunicationDISI', (request: Request, response: Response)
 
       console.info(`[get]: getRecherche ${societeId}`);
 
-
-
     // let query = ` SELECT * FROM contactspartenaires WHERE indicateurId = ${societeId}`;
-
-
         
       let query = `SELECT nom,prenom,fonction,famille,societe,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication 
         FROM indicateurs,contactspartenaires
