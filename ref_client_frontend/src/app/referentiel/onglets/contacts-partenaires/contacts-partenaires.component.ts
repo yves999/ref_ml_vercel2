@@ -641,8 +641,6 @@ T_probleme: string = "";
               usagers.getCell('J1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
               usagers.getCell('K1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
 
-
-
                   let ligne = 2;
 
                 //  res.data
