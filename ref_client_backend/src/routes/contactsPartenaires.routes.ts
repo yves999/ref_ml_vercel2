@@ -240,8 +240,6 @@ router.get('/allFieldsCommunicationDISI', (request: Request, response: Response)
 
 });
 
-
-
  // getRecherche
 
     router.get('/getRecherche/:societeId', (request: Request, response: Response) => {
