@@ -654,8 +654,6 @@ T_probleme: string = "";
                   
                         console.log ('this.rechercheBackendDataEXCEL2: ', rechercheBackendData);
 
-
-
                         usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                         usagers.getCell(ligne,2).value = rechercheBackendData.societe;
                         usagers.getCell(ligne,3).value = rechercheBackendData.nom;
