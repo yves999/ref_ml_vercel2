@@ -666,9 +666,7 @@ T_probleme: string = "";
                         usagers.getCell(ligne,10).value = rechercheBackendData.telephoneFixe;
                         usagers.getCell(ligne,11).value = rechercheBackendData.probleme;
                               
-          
-          
-                        
+                                  
                         usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                         usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                         usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
