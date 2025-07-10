@@ -689,7 +689,6 @@ T_probleme: string = "";
               saveAs(blob, excelFileName + EXCEL_EXTENSION);
             });
 
-
         })
 
 
