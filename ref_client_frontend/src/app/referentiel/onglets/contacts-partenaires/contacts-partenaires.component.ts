@@ -628,7 +628,6 @@ T_probleme: string = "";
               usagers.getCell('K1').font = {bold:true};
               
 
-
               usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
               usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
               usagers.getCell('C1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -681,6 +680,8 @@ T_probleme: string = "";
                         ligne ++;
 
                 });
+
+
 
 
             /*Save Excel File*/
