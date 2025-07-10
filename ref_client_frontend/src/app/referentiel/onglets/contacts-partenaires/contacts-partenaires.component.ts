@@ -562,14 +562,12 @@ T_probleme: string = "";
   
   }
 
+
   onExcel() {
     
-
         console.log ("onExcel()");
 
-
         console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
-
 
             
         this.contactsPartenairesApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
@@ -680,8 +678,6 @@ T_probleme: string = "";
                         ligne ++;
 
                 });
-
-
 
 
             /*Save Excel File*/
