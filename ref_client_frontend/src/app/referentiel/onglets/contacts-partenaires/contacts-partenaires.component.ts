@@ -650,8 +650,7 @@ T_probleme: string = "";
                 // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
 
                   this.rechercheBackendData.forEach(function (rechercheBackendData) {      
-                  
-                  
+                                    
                         console.log ('this.rechercheBackendDataEXCEL2: ', rechercheBackendData);
 
                         usagers.getCell(ligne,1).value = rechercheBackendData.famille;
