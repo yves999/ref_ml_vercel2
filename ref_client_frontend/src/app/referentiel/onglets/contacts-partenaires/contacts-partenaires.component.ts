@@ -611,7 +611,6 @@ T_probleme: string = "";
             usagers.getCell('K1').value = "Commentaire";   
 
 
-
               usagers.getCell('A1').font = {bold:true};
               usagers.getCell('B1').font = {bold:true};
               usagers.getCell('C1').font = {bold:true};
@@ -622,8 +621,7 @@ T_probleme: string = "";
               usagers.getCell('H1').font = {bold:true};
               usagers.getCell('I1').font = {bold:true};
               usagers.getCell('J1').font = {bold:true};
-              usagers.getCell('K1').font = {bold:true};
-              
+              usagers.getCell('K1').font = {bold:true};              
 
               usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
               usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
