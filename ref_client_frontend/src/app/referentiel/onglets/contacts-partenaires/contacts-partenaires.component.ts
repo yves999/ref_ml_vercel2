@@ -678,7 +678,6 @@ T_probleme: string = "";
 
                 });
 
-
             /*Save Excel File*/
             workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
               const blob = new Blob([data], { type: EXCEL_TYPE });
