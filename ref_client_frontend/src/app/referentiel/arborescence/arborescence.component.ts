@@ -168,7 +168,7 @@ export class ArborescenceComponent implements OnInit {
           // console.log ('societeEdit: ', this.societeEdit);  
           
 
-          location.reload();
+          // location.reload();
 
           // if (this.i ===  0) {
           //   location.reload();
