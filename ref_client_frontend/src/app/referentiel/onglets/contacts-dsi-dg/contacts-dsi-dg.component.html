@@ -21,6 +21,16 @@
                                                       -
                                                       <b>{{ selectedSocieteName$ | async }}</b>
                                                       <!-- <b>{{ societeEdit }}</b> -->
+                                                      <a routerLink="/referentiel" type="submit" (click)="onExcel()">
+                                                        <img  id="image14" align = "right" src="assets/image14.jpg" > 
+                                                      </a>  
+                                                      <div  align = "right">
+                                                        <a routerLink="/referentiel" style = "color: blue" type="submit" (click)="onExcel()">
+                                                          <small >
+                                                            Téléchargement 
+                                                          </small>   
+                                                        </a>  
+                                                      </div>
     </h1>
 
     <BR>
@@ -133,7 +143,7 @@
       </ng-container>
 
        <!-- "Email" Column -->
-       <ng-container matColumnDef="email">
+       <!-- <ng-container matColumnDef="email">
         <th mat-header-cell *matHeaderCellDef><h3> Adresse e-mail </h3></th>
         <td
           mat-cell
@@ -149,7 +159,7 @@
               formControlName="email">
           </mat-form-field>
         </td>
-      </ng-container>
+      </ng-container> -->
 
        <!-- "Abonnement -->
             <ng-container matColumnDef="abonnement">
@@ -164,7 +174,7 @@
                 </p>
                 <mat-form-field  *ngIf="contact.id === selectedContactId">             
                   <mat-select formControlName="abonnement"  id="nomSelected{{contact.id}}" (change)="getSelectedActivity_3($event)">                              
-                    <mat-option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}} 
+                    <mat-option *ngFor="let activity of activitiesBackendData2" [value]="activity.nom">{{activity.nom}} 
                     </mat-option> 
                   </mat-select>
                 </mat-form-field>
