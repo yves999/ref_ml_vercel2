@@ -549,139 +549,133 @@ T_probleme: string = "";
 
 
 
-  onExcel() {
-    
-    console.log ("onExcel()");
-
-    console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+      onExcel() {
         
-    this.contactsDsiDgApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
-      this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);            
+        console.log ("onExcel()");
+
+        console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+            
+        this.contactsDsiDgApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
+          this.rechercheBackendData = res.data;
+          console.log ('res.data: ', res.data);            
+            
+        // Création du workbook Excel
+
+            const workbook = new Excel.Workbook();
+
+            //  const worksheet = workbook.addWorksheet(sheetName);
         
-    // Création du workbook Excel
+                const usagers  = workbook.addWorksheet('Usagers');
+                const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+                const EXCEL_EXTENSION = '.xlsx';
+        
+            let excelFileName: string = "FichierContactDsi";
 
-        const workbook = new Excel.Workbook();
-
-        //  const worksheet = workbook.addWorksheet(sheetName);
-    
-            const usagers  = workbook.addWorksheet('Usagers');
-            const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-            const EXCEL_EXTENSION = '.xlsx';
-    
-        let excelFileName: string = "FichierContactDsi";
-
-        usagers.getColumn("A").width = 40;
-        usagers.getColumn("B").width = 40;
-        usagers.getColumn("C").width = 30;
-        usagers.getColumn("D").width = 30;
-        usagers.getColumn("E").width = 40;
-        usagers.getColumn("F").width = 40;
-        usagers.getColumn("G").width = 30;
-        usagers.getColumn("H").width = 30;
-        usagers.getColumn("I").width = 30;
-        usagers.getColumn("J").width = 30;
-        usagers.getColumn("K").width = 60;
-   
-   
-        usagers.getCell('A1').value = "Nom du partenaire";
-        usagers.getCell('B1').value = "Contrat de service";
-        usagers.getCell('C1').value = "Nom";
-        usagers.getCell('D1').value = "Prénom";
-        usagers.getCell('E1').value = "Fonction";
-        usagers.getCell('F1').value = "Direction";
-        usagers.getCell('G1').value = "Adresse e-mail";
-        usagers.getCell('H1').value = "Notification";
-        usagers.getCell('I1').value = "Téléphone mobile";
-        usagers.getCell('J1').value = "Téléphone fixe";  
-        usagers.getCell('K1').value = "Commentaire";    
-   
-   
-   
-          usagers.getCell('A1').font = {bold:true};
-          usagers.getCell('B1').font = {bold:true};
-          usagers.getCell('C1').font = {bold:true};
-          usagers.getCell('D1').font = {bold:true};
-          usagers.getCell('E1').font = {bold:true};
-          usagers.getCell('F1').font = {bold:true};
-          usagers.getCell('G1').font = {bold:true};
-          usagers.getCell('H1').font = {bold:true};
-          usagers.getCell('I1').font = {bold:true};
-          usagers.getCell('J1').font = {bold:true};
-          usagers.getCell('K1').font = {bold:true};
+            usagers.getColumn("A").width = 40;
+            usagers.getColumn("B").width = 40;
+            usagers.getColumn("C").width = 30;
+            usagers.getColumn("D").width = 30;
+            usagers.getColumn("E").width = 40;
+            usagers.getColumn("F").width = 40;
+            usagers.getColumn("G").width = 30;
+            usagers.getColumn("H").width = 30;
+            usagers.getColumn("I").width = 30;
+            usagers.getColumn("J").width = 30;
+            usagers.getColumn("K").width = 60;
+      
+      
+            usagers.getCell('A1').value = "Nom du partenaire";
+            usagers.getCell('B1').value = "Contrat de service";
+            usagers.getCell('C1').value = "Nom";
+            usagers.getCell('D1').value = "Prénom";
+            usagers.getCell('E1').value = "Fonction";
+            usagers.getCell('F1').value = "Direction";
+            usagers.getCell('G1').value = "Adresse e-mail";
+            usagers.getCell('H1').value = "Notification";
+            usagers.getCell('I1').value = "Téléphone mobile";
+            usagers.getCell('J1').value = "Téléphone fixe";  
+            usagers.getCell('K1').value = "Commentaire";    
+      
+      
+      
+              usagers.getCell('A1').font = {bold:true};
+              usagers.getCell('B1').font = {bold:true};
+              usagers.getCell('C1').font = {bold:true};
+              usagers.getCell('D1').font = {bold:true};
+              usagers.getCell('E1').font = {bold:true};
+              usagers.getCell('F1').font = {bold:true};
+              usagers.getCell('G1').font = {bold:true};
+              usagers.getCell('H1').font = {bold:true};
+              usagers.getCell('I1').font = {bold:true};
+              usagers.getCell('J1').font = {bold:true};
+              usagers.getCell('K1').font = {bold:true};
 
 
-   
-          usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('C1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('D1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('E1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('F1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('G1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('H1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('I1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('J1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-          usagers.getCell('K1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-   
-   
-              let ligne = 2;
-   
-             //  res.data
-           
-             console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
-   
-             // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
-   
-              this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+      
+              usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('C1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('D1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('E1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('F1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('G1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('H1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('I1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('J1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+              usagers.getCell('K1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+      
+      
+                  let ligne = 2;
+      
+                //  res.data
               
-              
-               console.log ('rechercheBackendData: ', rechercheBackendData);
-   
-                usagers.getCell(ligne,1).value = rechercheBackendData.famille;
-                usagers.getCell(ligne,2).value = rechercheBackendData.societe;
-                usagers.getCell(ligne,3).value = rechercheBackendData.nom;
-                usagers.getCell(ligne,4).value = rechercheBackendData.prenom;
-                usagers.getCell(ligne,5).value = rechercheBackendData.fonction;
-                usagers.getCell(ligne,6).value = rechercheBackendData.direction;
-                usagers.getCell(ligne,7).value = rechercheBackendData.email;
-                usagers.getCell(ligne,8).value = rechercheBackendData.abonnement;
-                usagers.getCell(ligne,9).value = rechercheBackendData.telephoneMobile;
-                usagers.getCell(ligne,10).value = rechercheBackendData.telephoneFixe;
-                usagers.getCell(ligne,11).value = rechercheBackendData.probleme;             
-   
-   
-                
-                usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-   
-                ligne ++;
-   
-             });
-   
-   
-         /*Save Excel File*/
-         workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
-           const blob = new Blob([data], { type: EXCEL_TYPE });
-           saveAs(blob, excelFileName + EXCEL_EXTENSION);
-         });
-  })
-}  
-
-
-
-
-
-
+                console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
+      
+                // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
+      
+                  this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+                  
+                  
+                  console.log ('rechercheBackendData: ', rechercheBackendData);
+      
+                    usagers.getCell(ligne,1).value = rechercheBackendData.famille;
+                    usagers.getCell(ligne,2).value = rechercheBackendData.societe;
+                    usagers.getCell(ligne,3).value = rechercheBackendData.nom;
+                    usagers.getCell(ligne,4).value = rechercheBackendData.prenom;
+                    usagers.getCell(ligne,5).value = rechercheBackendData.fonction;
+                    usagers.getCell(ligne,6).value = rechercheBackendData.direction;
+                    usagers.getCell(ligne,7).value = rechercheBackendData.email;
+                    usagers.getCell(ligne,8).value = rechercheBackendData.abonnement;
+                    usagers.getCell(ligne,9).value = rechercheBackendData.telephoneMobile;
+                    usagers.getCell(ligne,10).value = rechercheBackendData.telephoneFixe;
+                    usagers.getCell(ligne,11).value = rechercheBackendData.probleme;             
+      
+      
+                    
+                    usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,9).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,10).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+      
+                    ligne ++;
+      
+                });
+      
+      
+            /*Save Excel File*/
+            workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+              const blob = new Blob([data], { type: EXCEL_TYPE });
+              saveAs(blob, excelFileName + EXCEL_EXTENSION);
+            });
+      })
+    }  
 
 
 }

@@ -102,17 +102,26 @@ export class SuiviApiService {
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
 
-//getSociete
+    //getSociete
 
-getSociete(idcible: any): Observable<any> {
+    getSociete(idcible: any): Observable<any> {
 
-  console.log( 'idcible: ',idcible)      
-  return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
+      console.log( 'idcible: ',idcible)      
+      return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
-}
+    }
 
 
+        
+    // getRecherche
 
+    getRecherche(societeId: number): Observable<any> {
+
+      console.log( 'societeId: ',societeId)      
+
+      return this.http.get(`${this.baseURL}/backend/suivi/getRecherche/${societeId}`);
+
+    }
 
 }
 
