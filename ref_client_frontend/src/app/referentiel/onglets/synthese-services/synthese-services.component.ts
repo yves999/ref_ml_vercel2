@@ -60,6 +60,7 @@ export class SyntheseServicesComponent implements OnInit {
   activitiesBackendData_4: any;
   indicateurBackendData_4: any;
   activitiesBackendData_5: any;
+  activitiesBackendData_6: any
   
 
   constructor(private syntheseServicesApiService: SyntheseServicesApiService,
@@ -205,7 +206,7 @@ export class SyntheseServicesComponent implements OnInit {
         });
 
         this.syntheseServicesApiService.getAllDataFrequence().subscribe((res: any) => {
-          this.activitiesBackendData = res.data;
+          this.activitiesBackendData_6 = res.data;
           //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
         })
 

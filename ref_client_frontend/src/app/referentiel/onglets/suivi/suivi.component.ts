@@ -52,6 +52,8 @@ export class SuiviComponent implements OnInit {
   suiviService: any;
   activitiesBackendData: any;
 
+  activitiesBackendData2: any;
+
 
   // contactFormAttributes: string[];
   // displayedColumns: string[];
@@ -169,7 +171,7 @@ export class SuiviComponent implements OnInit {
       });
 
       this.suiviApiService.getAllDataNatureDeLaRencontre().subscribe((res: any) => {
-            this.activitiesBackendData = res.data;
+            this.activitiesBackendData2 = res.data;
             //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
       })
    

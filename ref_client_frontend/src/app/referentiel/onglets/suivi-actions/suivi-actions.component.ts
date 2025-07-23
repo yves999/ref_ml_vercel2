@@ -57,6 +57,8 @@ T_verificationEfficacite: string = "";
   suiviActions: any;
   activitiesBackendData: any;
 
+  activitiesBackendData2: any;
+
   constructor(private suiviActionsApiService: SuiviActionsApiService,
     private referentielInternalService: ReferentielInternalService,
     private formBuilder: UntypedFormBuilder,) {
@@ -171,7 +173,7 @@ T_verificationEfficacite: string = "";
     });
 
     this.suiviActionsApiService.getAllDataEtat().subscribe((res: any) => {
-      this.activitiesBackendData = res.data;
+      this.activitiesBackendData2 = res.data;
       //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
 })
 
