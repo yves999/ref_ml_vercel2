@@ -261,22 +261,22 @@ router.get('/getRecherche/:societeId', (request: Request, response: Response) =>
           ORDER BY famille,societe,nom,prenom `
 
 
-console.log( 'query: ',query )
+   console.log( 'query: ',query )
 
-database.query(query, (error: QueryError, result: RowDataPacket) => {
-  if (error) {
-    console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
-  }
-  if (result.length == 0) {
-    console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
-  }
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+        console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
+      }
+      if (result.length == 0) {
+        console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
+      }
 
-  response.send({
-    message: `all fields of contratsigneclient ${societeId}`,
-    data: result,
-  })
-  console.log(`data: `, result);
-})
+      response.send({
+        message: `all fields of contratsigneclient ${societeId}`,
+        data: result,
+      })
+      console.log(`data: `, result);
+    })
 });
 
 

@@ -110,7 +110,37 @@ export class ContratSigneClientApiService {
         console.log( 'idcible: ',idcible)      
         return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
-}
+      }
+
+        
+       // getRecherche
+
+        getRecherche(societeId: number): Observable<any> {
+
+          console.log( 'societeId: ',societeId)      
+
+          // return this.http.get(`${this.baseURL}/backend/contratSigneClient/getRecherche/${societeId}`);
+
+          return this.http.get(`${this.baseURL}/backend/contratSigneClient/getRecherche/${societeId}`)
+
+        }
+
+
+        // getRecherche
+
+// getRecherche(societeId: number): Observable<any> {
+
+//   console.log( 'societeId: ',societeId)      
+
+//   return this.http.get(`${this.baseURL}/backend/contactsPartenaires/getRecherche/${societeId}`);
+
+// }
+
+
+
+
+
+
 
 
 }

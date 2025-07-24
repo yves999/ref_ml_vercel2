@@ -238,39 +238,78 @@ router.post('/', (request: Request, response: Response) => {
     })
   });
 
+});
+
+
 
  //getSociete
 
-  router.get('/getSociete/:idcible', (req, res) => {
+ router.get('/getSociete/:idcible', (req, res) => {
   
-    console.info(`[get]: getSociete`);
+      console.info(`[get]: getSociete`);
 
+      
+      let idcible = req.params.idcible;
+
+      console.log(`idcible_getSociete:`, idcible );
+
+        let qr = ` SELECT societe FROM Indicateurs WHERE id = ${idcible}`;       
+
+      console.log( 'qr: ',qr)
+
+      database.query(qr, (err, result) => {
+
+          if (err) { console.log(err); }
+          
+          console.log('data: ', result);
+
+          res.send(
+              {
+                  message: 'getSociete',
+                  data: result
+              }
+          )
+
+      });
+ });
+
+
+// getRecherche
+
+router.get('/getRecherche/:societeId', (request: Request, response: Response) => {
+
+  let societeId: string = request.params.societeId;
+
+  console.info(`[get]: getRecherche ${societeId}`);
+
+
+
+ let query = `SELECT typeEngagement,conclu,echeance,famille,societe,documentContractuel 
+                 FROM indicateurs left JOIN contratsigneclient ON indicateurs.id = contratsigneclient.indicateurId
+                WHERE indicateurs.id = indicateurs.id AND  indicateurId = ${societeId} 
+                ORDER BY famille,societe,typeEngagement,conclu,echeance`
+ 
+
+
+  console.log( 'query: ',query )
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+        console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
+      }
+      if (result.length == 0) {
+        console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
+      }
+
+      response.send({
+        message: `all fields of contratsigneclient ${societeId}`,
+        data: result,
+      })
+      console.log(`data: `, result);
+    })
     
-    let idcible = req.params.idcible;
-
-    console.log(`idcible_getSociete:`, idcible );
-  
-       let qr = ` SELECT societe FROM Indicateurs WHERE id = ${idcible}`;       
-  
-     console.log( 'qr: ',qr)
-  
-    database.query(qr, (err, result) => {
-  
-        if (err) { console.log(err); }
-        
-        console.log('data: ', result);
-  
-        res.send(
-            {
-                message: 'getSociete',
-                data: result
-            }
-        )
-  
-    });
-  });
-
 });
+
 
 
 
