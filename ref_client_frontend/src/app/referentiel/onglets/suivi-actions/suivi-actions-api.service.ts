@@ -109,6 +109,19 @@ export class SuiviActionsApiService {
 
   }
 
+     
+    // getRecherche
+
+    getRecherche(societeId: number): Observable<any> {
+
+      console.log( 'societeId: ',societeId)      
+
+      return this.http.get(`${this.baseURL}/backend/suiviActions/getRecherche/${societeId}`);
+
+    }
+
+
+
 
 }
 
