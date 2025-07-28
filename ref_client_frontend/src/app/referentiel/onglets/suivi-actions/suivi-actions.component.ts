@@ -656,7 +656,7 @@ T_verificationEfficacite: string = "";
   
                 }) 
       
-          }
+    }   // onExcel()
 
 
 

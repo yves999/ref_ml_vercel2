@@ -9,6 +9,21 @@
  </h1> -->
 
 
+
+ <!-- <button hidden onclick="location.reload();">Mettre à jour la page</button> -->
+
+ <!-- <button type="submit" id="onValiderSelect"  onclick="location.reload();">Mettre à jour la page</button> -->
+
+ <!-- <button  id="a"  (click)="onValider()">Mettre à jour la page</button> -->
+
+ <!-- <button  id="a" (click)="onValider()" >Mettre à jour la page</button>
+
+ <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("a").click();
+    });
+  </script> -->
+
  <div class="container">  
 
     <form [formGroup]="partenaireForm">
@@ -525,7 +540,7 @@
 
           <!-- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -->
 
-          <button type="submit" class="bouton" (click)="onNotification()">
+          <button id ="b" type="submit" class="bouton" (click)="onNotification()">
             Notification
           </button>
 

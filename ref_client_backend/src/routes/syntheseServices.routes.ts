@@ -462,4 +462,39 @@ router.delete('/:syntheseServicesId', (request: Request, response: Response) => 
     
 
 
+    // getRecherche
+
+router.get('/getRecherche/:societeId', (request: Request, response: Response) => {
+
+  let societeId: string = request.params.societeId;
+
+  console.info(`[get]: getRecherche ${societeId}`);
+    
+  let query = `SELECT DISTINCT
+                        indicateurs.famille,indicateurs.societe,
+                        syntheseservices.flux,syntheseservices.descriptionFlux,syntheseservices.typeEchange,syntheseservices.aPreciser2, 
+                        syntheseservices.frequenceEchange,syntheseservices.aPreciser,syntheseservices.sensEchange,syntheseservices.circuitIncident,
+                        syntheseservices.aPreciser3,syntheseservices.communicationDISI,syntheseservices.nColibri                                
+                    FROM indicateurs left JOIN syntheseservices ON indicateurs.id = syntheseservices.indicateurId                                                    
+                    WHERE  indicateurs.id = indicateurs.id   AND  indicateurId = ${societeId} ORDER BY famille,societe`
+
+    console.log( 'query: ',query )
+
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
+        }
+        if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
+        }
+
+        response.send({
+          message: `all fields of contratsigneclient ${societeId}`,
+          data: result,
+        })
+        console.log(`data: `, result);
+      })
+  
+});
+
 export { router as syntheseServicesRoutes };

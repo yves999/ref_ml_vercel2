@@ -29,9 +29,14 @@ constructor(private router: Router ) { }
 
   ngOnInit(): void {
 
+    
+
+
     // let parametres = new HttpParams();
       // parametres = parametres.append('monPremierParametre', maPremiereValeur);
       // parametres = parametres.append('monDeuxièmeParametre', maDeuxièmeValeur);
+
+      // location.reload();
   }
 
 
@@ -57,6 +62,8 @@ constructor(private router: Router ) { }
     this.router.navigate(['/recherche']);
 
  } // onRecherche()
+
+  
 
 
 

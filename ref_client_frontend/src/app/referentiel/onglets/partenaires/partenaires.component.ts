@@ -171,10 +171,61 @@ export class PartenairesComponent implements OnInit {
 
 
 
+          // const bouton = document.getElementById('onValiderSelect');
+
+          // // Vérifiez si le bouton existe
+          // if (bouton) {
+          //     // Créez un événement de clic
+          //     const clicEvent = new MouseEvent('click', {
+          //         bubbles: true,
+          //         cancelable: true,
+          //         view: window
+          //     });
+    
+          //     // Déclenchez l'événement de clic sur le bouton
+          //     bouton.dispatchEvent(clicEvent);
+          // } else {
+          //     console.error('Le bouton spécifié est introuvable.');
+          // }
+    
+          // location.reload();
     
     }
 
   ngOnInit(): void {
+
+   
+   
+ 
+    console.log("window.location.href: " +   window.location.href);
+
+    // this.getDataFromURL();
+
+    // console.log ('ngOnInit_Partenaire');
+
+    // const bouton_a = window.document.getElementById("a");
+
+    // console.log ('bouton_a: ', bouton_a);
+
+    // const bouton_b = window.document.getElementById("b");
+
+    // console.log ('bouton_b: ', bouton_b);
+
+    // Vérifiez si le bouton existe
+    // if (bouton_a) {
+    //     // Créez un événement de clic
+    //     const clicEvent = new MouseEvent('click', {
+    //         bubbles: true,
+    //         cancelable: true,
+    //         view: window
+    //     });
+
+    //     // Déclenchez l'événement de clic sur le bouton
+    //     bouton_a.dispatchEvent(clicEvent);
+    // } else {
+    //     console.error('Le bouton spécifié est introuvable.');
+    // }
+
 
 
     console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
@@ -302,8 +353,7 @@ export class PartenairesComponent implements OnInit {
     partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
 
    
-
-
+     
 
       this.partenaireInformation = partenaireInformation;
 
@@ -407,8 +457,75 @@ export class PartenairesComponent implements OnInit {
       })
 
 
+      console.log ('ngOnInit_Partenaire');
+
+    const bouton_a2 = window.document.getElementById("a");
+
+    // console.log ('bouton_a: ', bouton_a);
+
+    const bouton_b2 = window.document.getElementById("b");
+
+    // console.log ('bouton_b: ', bouton_b);
+
+    // Vérifiez si le bouton existe
+    if (bouton_a2) {
+        // Créez un événement de clic
+        const clicEvent = new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true,
+            view: window
+        });
+
+        // Déclenchez l'événement de clic sur le bouton
+        bouton_a2.dispatchEvent(clicEvent);
+    } else {
+        console.error('Le bouton spécifié est introuvable.');
+    }
+
+          // location.reload();
 
   } // ngOnInit
+
+  getDataFromURL() {
+
+    // location.reload();
+
+    console.log("window.location.href: " +   window.location.href);
+
+    console.log ('ngOnInit_Partenaire2');
+
+    const bouton_a = window.document.getElementById("a");
+
+    console.log ('bouton_a: ', bouton_a);
+
+    const bouton_b = window.document.getElementById("b");
+
+    console.log ('bouton_b: ', bouton_b);
+
+    // Vérifiez si le bouton existe
+    if (bouton_a) {
+        // Créez un événement de clic
+        const clicEvent = new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true,
+            view: window
+        });
+
+        // Déclenchez l'événement de clic sur le bouton
+        bouton_a.dispatchEvent(clicEvent);
+    } else {
+        console.error('Le bouton spécifié est introuvable.');
+    }
+
+
+  }
+
+
+
+  onValider() {
+    location.reload();
+  } 
+
 
 
   onClickSavePartenaire() {
@@ -578,7 +695,7 @@ export class PartenairesComponent implements OnInit {
                         console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
             })
 
-
+            
             
 
     })
@@ -995,13 +1112,40 @@ getSelectedIndicateursPj(event:any){
  })  
 
 
+    const bouton = document.getElementById('onValiderSelect');
+
+    // Vérifiez si le bouton existe
+    if (bouton) {
+        // Créez un événement de clic
+        const clicEvent = new MouseEvent('click', {
+            bubbles: true,
+            cancelable: true,
+            view: window
+        });
+
+        // Déclenchez l'événement de clic sur le bouton
+        bouton.dispatchEvent(clicEvent);
+    } else {
+        console.error('Le bouton spécifié est introuvable.');
+    }
+
+
   
    //  getRechercheNbPiecesJointes
 
    this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
+        // location.reload()
         this.editNbPiecesJointes = res.data[0].compteur;
         console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+        // location.reload()
+
+
+      
+       
+
     })
+
+
 
 }
 

@@ -501,7 +501,7 @@ export class SuiviComponent implements OnInit {
            });
 
          })
-}  
+}  // onExcel()
 
 
 

@@ -18,20 +18,23 @@ export class OngletsComponent implements OnInit {
 
   ngOnInit(): void {
 
+   
+
  // this.editPositionOng = localStorage.getItem('positionOng'); // arborescence.ts
 
     this.editPositionOng = localStorage.getItem('positionOng'); 
 
     console.log ('editPositionOng_onglets2: ', this.editPositionOng);
 
-   
+    // location.reload()
 
-
+    // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
     
     switch(this.editPositionOng) { 
       case "Partenaire": { 
-        this.edit = 0;
-         break; 
+         this.edit = 0;
+        // location.reload()
+          break; 
       } 
       case "Contacts Partenaires": { 
         this.edit = 1;
@@ -71,6 +74,9 @@ export class OngletsComponent implements OnInit {
         break; 
     } 
  } 
+
+
+//  location.reload()
 
 //  this.editPositionOng = 'Partenaire';
 //  this.edit = 1;

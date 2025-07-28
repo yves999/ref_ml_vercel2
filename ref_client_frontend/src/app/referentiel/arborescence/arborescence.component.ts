@@ -155,10 +155,10 @@ export class ArborescenceComponent implements OnInit {
           // location.reload();
         })
 
-
+       
         this.service.getSociete(clickedSocieteId).subscribe((res: any) => {
 
-
+          
           localStorage.setItem('societeEdit',  res.data[0].societe); 
           // this.societeEdit = localStorage.getItem('societeEdit');
 
@@ -167,8 +167,9 @@ export class ArborescenceComponent implements OnInit {
 
           // console.log ('societeEdit: ', this.societeEdit);  
           
+          location.reload();
 
-          // location.reload();
+          /// location.reload();
 
           // if (this.i ===  0) {
           //   location.reload();
@@ -195,7 +196,7 @@ export class ArborescenceComponent implements OnInit {
       
         console.log ('editPositionOng_recherche: ', this.editPositionOng);
 
-
+       
 
   }
 

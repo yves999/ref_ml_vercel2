@@ -199,6 +199,8 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
 
   })
 
+});
+
 
 
 
@@ -209,37 +211,36 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
 
     router.get('/getRecherche/:societeId', (request: Request, response: Response) => {
 
-        let societeId: string = request.params.societeId;
+      let societeId: string = request.params.societeId;
 
-        console.info(`[get]: getRecherche ${societeId}`);
+      console.info(`[get]: getRecherche ${societeId}`);
 
-            
-        let query = `SELECT famille,societe,date,nature,participants,participantsDSI,nColibri,commentaires 
-          FROM indicateurs,suivi
-           WHERE indicateurs.id = suivi.indicateurId AND indicateurId = ${societeId} 
-            ORDER BY famille,societe,date,nature,participants,participantsDSI `
+          
+      let query = `SELECT famille,societe,date,nature,participants,participantsDSI,nColibri,commentaires 
+        FROM indicateurs,suivi
+         WHERE indicateurs.id = suivi.indicateurId AND indicateurId = ${societeId} 
+          ORDER BY famille,societe,date,nature,participants,participantsDSI `
 
 
-        console.log( 'query: ',query )
+      console.log( 'query: ',query )
 
-        database.query(query, (error: QueryError, result: RowDataPacket) => {
-          if (error) {
-            console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
-          }
-          if (result.length == 0) {
-            console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
-          }
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
+        }
+        if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
+        }
 
-          response.send({
-            message: `all fields of contratsigneclient ${societeId}`,
-            data: result,
-          })
-          console.log(`data: `, result);
+        response.send({
+          message: `all fields of contratsigneclient ${societeId}`,
+          data: result,
         })
+        console.log(`data: `, result);
+      })
 
-    });
+  });
 
-
-});
+  
 
 export { router as suiviRoutes };

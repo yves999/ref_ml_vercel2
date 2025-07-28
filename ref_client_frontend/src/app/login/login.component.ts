@@ -144,6 +144,8 @@ export class LoginComponent implements OnInit {
 
                           const bouton = document.getElementById('onValiderSelect');
 
+                          console.log ('bouton: ', bouton);
+
                           // Vérifiez si le bouton existe
                           if (bouton) {
                               // Créez un événement de clic
