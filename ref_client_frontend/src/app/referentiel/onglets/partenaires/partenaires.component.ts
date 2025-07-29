@@ -5,6 +5,9 @@ import { PartenaireInfomation } from '@sharedModels/partenaire.models';
 import { Observable, switchMap } from 'rxjs';
 import { ReferentielInternalService } from '../../referentiel-internal.service';
 import { PartenairesApiService } from './partenaires-api.service';
+import * as Excel from 'exceljs'
+import  { saveAs } from 'file-saver'
+
 
 import { environment } from 'src/environments/environment';
 
@@ -34,6 +37,8 @@ export class PartenairesComponent implements OnInit {
 
 
   fileSet = false;
+
+  d= true;
 
  
   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
@@ -119,6 +124,8 @@ export class PartenairesComponent implements OnInit {
 
   host = environment.backendConfiguration.HOST;
 
+  rechercheBackendData: any[] =[];
+
 
   constructor(
 
@@ -194,16 +201,24 @@ export class PartenairesComponent implements OnInit {
 
   ngOnInit(): void {
 
-   
+    // window.location.href = "./partenaires.component.html";
    
  
     console.log("window.location.href: " +   window.location.href);
 
     // this.getDataFromURL();
 
-    // console.log ('ngOnInit_Partenaire');
+    console.log ('ngOnInit_Partenaire');
 
-    // const bouton_a = window.document.getElementById("a");
+    // this.router.navigate(['/referentiel/onglets/partenaires']);
+
+    // this.router.navigate(['/referentiel']);
+
+    console.log("window.location.href: " +   window.location.href);
+
+    const bouton_a = window.document.getElementById("a");
+
+    // const bouton_a = document.getElementById("a");
 
     // console.log ('bouton_a: ', bouton_a);
 
@@ -212,6 +227,7 @@ export class PartenairesComponent implements OnInit {
     // console.log ('bouton_b: ', bouton_b);
 
     // Vérifiez si le bouton existe
+
     // if (bouton_a) {
     //     // Créez un événement de clic
     //     const clicEvent = new MouseEvent('click', {
@@ -451,36 +467,71 @@ export class PartenairesComponent implements OnInit {
 
     //  getRechercheNbPiecesJointes
 
+    // this.d= true;
+
      this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
          this.editNbPiecesJointes = res.data[0].compteur;
          console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+        //  location.reload();
+
+
+          // console.log ('ngOnInit_Partenaire');
+
+          //   const bouton_a = window.document.getElementById("a");
+
+          //   console.log ('bouton_a: ', bouton_a);
+
+          //   //  this.d= false;
+           
+          //   if (bouton_a && this.d )  {
+          //       // Créez un événement de clic
+          //       const clicEvent = new MouseEvent('click', {
+          //           bubbles: true,
+          //           cancelable: true,
+          //           view: window                    
+          //       });
+
+          //       // this.d= false;
+
+          //       // Déclenchez l'événement de clic sur le bouton
+          //       bouton_a.dispatchEvent(clicEvent);
+          //   } else {
+          //       console.error('Le bouton spécifié est introuvable.');
+          //   }
+
+          //   // this.d= false;
+
+
+
       })
 
 
-      console.log ('ngOnInit_Partenaire');
+      // this.d= false;
 
-    const bouton_a2 = window.document.getElementById("a");
+    //   console.log ('ngOnInit_Partenaire');
 
-    // console.log ('bouton_a: ', bouton_a);
+    // const bouton_a2 = window.document.getElementById("a");
 
-    const bouton_b2 = window.document.getElementById("b");
+    // // console.log ('bouton_a: ', bouton_a);
 
-    // console.log ('bouton_b: ', bouton_b);
+    // const bouton_b2 = window.document.getElementById("b");
 
-    // Vérifiez si le bouton existe
-    if (bouton_a2) {
-        // Créez un événement de clic
-        const clicEvent = new MouseEvent('click', {
-            bubbles: true,
-            cancelable: true,
-            view: window
-        });
+    // // console.log ('bouton_b: ', bouton_b);
 
-        // Déclenchez l'événement de clic sur le bouton
-        bouton_a2.dispatchEvent(clicEvent);
-    } else {
-        console.error('Le bouton spécifié est introuvable.');
-    }
+    // // Vérifiez si le bouton existe
+    // if (bouton_a2) {
+    //     // Créez un événement de clic
+    //     const clicEvent = new MouseEvent('click', {
+    //         bubbles: true,
+    //         cancelable: true,
+    //         view: window
+    //     });
+
+    //     // Déclenchez l'événement de clic sur le bouton
+    //     bouton_a2.dispatchEvent(clicEvent);
+    // } else {
+    //     console.error('Le bouton spécifié est introuvable.');
+    // }
 
           // location.reload();
 
@@ -1137,12 +1188,8 @@ getSelectedIndicateursPj(event:any){
         // location.reload()
         this.editNbPiecesJointes = res.data[0].compteur;
         console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
-        // location.reload()
-
-
-      
+        // location.reload()   
        
-
     })
 
 
@@ -1160,6 +1207,120 @@ getSelectedIndicateursPj(event:any){
     this.partenaireForm.controls['selectedChoix2'].setValue("");
     this.partenaireForm.controls['selectedIndicateursPj'].setValue("");      
 }
+
+
+
+
+
+onExcel() {
+        
+  console.log ("onExcel()");
+
+  console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+      
+  this.service.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
+    this.rechercheBackendData = res.data;
+    console.log ('res.data: ', res.data);            
+      
+   
+
+          // Création du workbook Excel
+
+          const workbook = new Excel.Workbook();
+
+          //  const worksheet = workbook.addWorksheet(sheetName);
+
+          const usagers  = workbook.addWorksheet('Usagers');
+          const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+          const EXCEL_EXTENSION = '.xlsx';
+
+          let excelFileName: string = "FichierPartenaires";
+
+          usagers.getColumn("A").width = 60;
+          usagers.getColumn("B").width = 60;
+          usagers.getColumn("C").width = 100;
+          usagers.getColumn("D").width = 100;
+          usagers.getColumn("E").width = 100;
+          usagers.getColumn("F").width = 100;
+          usagers.getColumn("G").width = 100;
+          usagers.getColumn("H").width = 100;
+
+
+          usagers.getCell('A1').value = "Nom du partenaire";
+          usagers.getCell('B1').value = "Contrat de service";
+          usagers.getCell('C1').value = "Présentation du partenaire";
+          usagers.getCell('D1').value = "Présentation du contrat de service";
+          usagers.getCell('E1').value = "Contraintes";
+          usagers.getCell('F1').value = "Contacts privilégiés";
+          usagers.getCell('G1').value = "Principale Action";
+          usagers.getCell('H1').value = "Notification";
+     
+        
+          usagers.getCell('A1').font = {bold:true};
+          usagers.getCell('B1').font = {bold:true};
+          usagers.getCell('C1').font = {bold:true};
+          usagers.getCell('D1').font = {bold:true};
+          usagers.getCell('E1').font = {bold:true};
+          usagers.getCell('F1').font = {bold:true};
+          usagers.getCell('G1').font = {bold:true};  
+          usagers.getCell('H1').font = {bold:true};  
+
+
+          usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+          usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+          usagers.getCell('C1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+          usagers.getCell('D1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+          usagers.getCell('E1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+          usagers.getCell('F1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+          usagers.getCell('G1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+          usagers.getCell('H1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+
+           let ligne = 2;
+
+            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+
+     
+            // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
+  
+             this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+                            
+                   console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+      
+                  usagers.getCell(ligne,1).value = rechercheBackendData.famille;
+                  usagers.getCell(ligne,2).value = rechercheBackendData.societe;
+                  usagers.getCell(ligne,3).value = rechercheBackendData.presentationDuClient;
+                  usagers.getCell(ligne,4).value = rechercheBackendData.interetASuivreLeClient;
+                  usagers.getCell(ligne,5).value = rechercheBackendData.contraintesDuClient;
+                  usagers.getCell(ligne,6).value = rechercheBackendData.contactsPrivilegies; 
+                  usagers.getCell(ligne,7).value = rechercheBackendData.principaleAction;
+                  usagers.getCell(ligne,8).value = rechercheBackendData.alertes; 
+                   
+                                  
+                  usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                  usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};                    
+
+                  ligne ++;
+      
+              });
+
+                /*Save Excel File*/
+
+              workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+                    const blob = new Blob([data], { type: EXCEL_TYPE });
+                    saveAs(blob, excelFileName + EXCEL_EXTENSION);               
+             });
+
+        })
+  
+
+    } // onExcel()
+
 
 
 

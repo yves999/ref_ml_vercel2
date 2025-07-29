@@ -799,15 +799,7 @@ export class SyntheseServicesComponent implements OnInit {
           }
 
 
-
-
-
-
-
-
-
-
-}
+     }
 
 
 
