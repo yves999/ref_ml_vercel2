@@ -790,8 +790,7 @@ router.delete('/deletePieceJointe/:fichier', (req: Request, res: Response) => {
                     interetASuivreLeClient,contraintesDuClient,contactsPrivilegies,principaleAction,alertes
                     FROM indicateurs  WHERE id = ${societeId} ORDER BY famille,societe`
     
-    
-    
+        
         console.log( 'query: ',query )
     
           database.query(query, (error: QueryError, result: RowDataPacket) => {
