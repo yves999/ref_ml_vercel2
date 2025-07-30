@@ -3,6 +3,9 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { GestionUtilisateursApiService } from './gestion-utilisateurs-api.service';
+import * as Excel from 'exceljs'
+import  { saveAs } from 'file-saver'
+
 
 interface PrenomBackendData {
   Compteur: number;
@@ -82,6 +85,8 @@ export class GestionUtilisateursComponent implements OnInit {
 
   I: number = 0;
   J: number = 0;
+
+  rechercheBackendData: any[] =[];
 
   idUtilisateur: number = 0;
 
@@ -1215,6 +1220,133 @@ export class GestionUtilisateursComponent implements OnInit {
  
  
    }  // onRecherche
+
+
+   onExcel() {
+        
+    console.log ("onExcel()");  
+        
+    this.service.getRecherche().subscribe((res: any) => {
+      this.rechercheBackendData = res.data;
+      console.log ('res.data: ', res.data);            
+        
+     
+  
+            // Création du workbook Excel
+  
+            const workbook = new Excel.Workbook();
+  
+            //  const worksheet = workbook.addWorksheet(sheetName);
+  
+            const usagers  = workbook.addWorksheet('Usagers');
+            const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+            const EXCEL_EXTENSION = '.xlsx';
+  
+            let excelFileName: string = "FichierUtilisateurs";
+  
+            usagers.getColumn("A").width = 60;
+            usagers.getColumn("B").width = 60;
+            usagers.getColumn("C").width = 60;
+            usagers.getColumn("D").width = 100;
+            usagers.getColumn("E").width = 100;
+            usagers.getColumn("F").width = 100;
+            usagers.getColumn("G").width = 60;
+            usagers.getColumn("H").width = 60;
+           
+  
+  
+            usagers.getCell('A1').value = "Nom ";
+            usagers.getCell('B1').value = "Prénom";
+            usagers.getCell('C1').value = "Identifiant";
+            usagers.getCell('D1').value = "Email";
+            usagers.getCell('E1').value = "Fonction";
+            usagers.getCell('F1').value = "Description de la Fonction";
+            usagers.getCell('G1').value = "Catégorie d'utilisateur";
+            usagers.getCell('H1').value = "Notification";
+       
+          
+            usagers.getCell('A1').font = {bold:true};
+            usagers.getCell('B1').font = {bold:true};
+            usagers.getCell('C1').font = {bold:true};
+            usagers.getCell('D1').font = {bold:true};
+            usagers.getCell('E1').font = {bold:true};
+            usagers.getCell('F1').font = {bold:true};
+            usagers.getCell('G1').font = {bold:true};  
+            usagers.getCell('H1').font = {bold:true};  
+  
+  
+            usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+            usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+            usagers.getCell('C1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+            usagers.getCell('D1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+            usagers.getCell('E1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+            usagers.getCell('F1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+            usagers.getCell('G1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+            usagers.getCell('H1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+  
+             let ligne = 2;
+  
+              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+  
+       
+              // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
+
+
+
+              // usagers.getCell('A1').value = "Nom ";
+              // usagers.getCell('B1').value = "Prénom";
+              // usagers.getCell('C1').value = "Identifiant";
+              // usagers.getCell('D1').value = "Email";
+              // usagers.getCell('E1').value = "Fonction";
+              // usagers.getCell('F1').value = "Description de la Fonction";
+              // usagers.getCell('G1').value = "Catégorie d'utilisateur";
+              // usagers.getCell('H1').value = "Notification";
+         
+
+    
+               this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+                              
+                     console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+        
+                    usagers.getCell(ligne,1).value = rechercheBackendData.nom;
+                    usagers.getCell(ligne,2).value = rechercheBackendData.prenom;
+                    usagers.getCell(ligne,3).value = rechercheBackendData.identifiant;
+                    usagers.getCell(ligne,4).value = rechercheBackendData.email;
+                    usagers.getCell(ligne,5).value = rechercheBackendData.fonction;
+                    usagers.getCell(ligne,6).value = rechercheBackendData.descriptionFonction; 
+                    usagers.getCell(ligne,7).value = rechercheBackendData.statut;
+                    usagers.getCell(ligne,8).value = rechercheBackendData.rEmail; 
+                     
+                                    
+                    usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,3).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,4).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,5).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                    usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};                    
+  
+                    ligne ++;
+        
+                });
+  
+                  /*Save Excel File*/
+  
+                workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+                      const blob = new Blob([data], { type: EXCEL_TYPE });
+                      saveAs(blob, excelFileName + EXCEL_EXTENSION);               
+               });
+  
+          })
+    
+  
+      } // onExcel()
+  
+  
+
+
+
 
   Apostrophe(Chaine_T: any) {
 

@@ -836,8 +836,36 @@ router.get('/prenomAbonnement/:id', (req, res) => {
     });
 });
 
+// return this.http.get(`${this.baseURL}/backend/utilisateurs/getRecherche}`);
 
+  // getRecherche
 
+  router.get('/getRecherche', (request: Request, response: Response) => {
+
+    
+  
+    console.info(`[get]: getRecherche `);
+      
+   let query = `SELECT * FROM utilisateurs ORDER BY nom,prenom`     
+      
+      console.log( 'query: ',query )
+  
+        database.query(query, (error: QueryError, result: RowDataPacket) => {
+          if (error) {
+            console.error(`[database]: on getting all fields of utilisateurs  error: ${error}`);
+          }
+          if (result.length == 0) {
+            console.warn(`[database]: on getting all fields of utilisateurs }: no data retrieved`);
+          }
+  
+          response.send({
+            message: `all fields of utilisateurs `,
+            data: result,
+          })
+          console.log(`data: `, result);
+        })
+    
+  });
    
 
 

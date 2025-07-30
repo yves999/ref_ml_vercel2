@@ -260,14 +260,14 @@ router.get('/allFieldsCommunicationDISI', (request: Request, response: Response)
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
       if (error) {
-        console.error(`[database]: on getting all fields of contratsigneclient ${societeId} error: ${error}`);
+        console.error(`[database]: on getting all fields of contactspartenaires ${societeId} error: ${error}`);
       }
       if (result.length == 0) {
-        console.warn(`[database]: on getting all fields of contratsigneclient ${societeId}: no data retrieved`);
+        console.warn(`[database]: on getting all fields of contactspartenaires ${societeId}: no data retrieved`);
       }
 
       response.send({
-        message: `all fields of contratsigneclient ${societeId}`,
+        message: `all fields of contactspartenaires ${societeId}`,
         data: result,
       })
       console.log(`data: `, result);
