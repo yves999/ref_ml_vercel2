@@ -23,7 +23,6 @@ router.get('/indicateurFamille', (request: Request, response: Response) => {
         console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
         }
 
-
         // console.log('data: ', result)
 
         response.send({
