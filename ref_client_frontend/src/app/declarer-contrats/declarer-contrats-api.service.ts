@@ -729,6 +729,18 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
       }
 
 
+        
+    // getRecherche
+
+    getRecherche(): Observable<any> {
+
+      console.log( 'getRecherche');           
+
+      return this.http.get(`${this.baseURL}/backend/declarerContrats/getRecherche`);
+
+    }
+
+
 
 
 

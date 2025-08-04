@@ -2379,5 +2379,35 @@ router.post('/syntheseServices/:id', (req, res) => {
 
 });
 
+// getRecherche
+
+router.get('/getRecherche', (request: Request, response: Response) => {
+
+  
+    console.info(`[get]: getRecherche }`);
+  
+  
+    let query = `SELECT * FROM indicateurs ORDER BY famille,societe`
+  
+     console.log( 'query: ',query )
+  
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of indicateurs error: ${error}`);
+        }
+        if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
+        }
+  
+        response.send({
+          message: `all fields of indicateurs`,
+          data: result,
+        })
+        console.log(`data: `, result);
+      })
+  });
+
+
+
 
   export { router as declarerContratsRoutes };

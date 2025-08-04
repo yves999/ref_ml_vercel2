@@ -193,7 +193,7 @@ export class RechercheFichePartenaireComponent implements OnInit {
 
           })
               
-      }
+       }  // onExcel
 
  Apostrophe(Chaine_T: any) {
             

@@ -48,12 +48,32 @@
       <div class=text-center> 
         <table align = "center" border = 0 width= '1480'>
            <tr>
-               <td width= '200' >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+               <td width= '400' >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                <td width= '80' align = "right" > <img  id="image3" src="assets/image3.png" >&nbsp;&nbsp;&nbsp;&nbsp;</td>
-               <td  width='600' align = "left"> <h1>Gestion du contenu des fiches 'Clients/Partenaires'</h1></td>
+               <td  width='300' align = "left"> <h1>Gestion du contenu des fiches 'Clients/Partenaires'</h1>
+                   <hr   width="400px">
+               </td>
+               
+               <td width= '50' >
+                <div  align = "right">
+                  <h2>
+                      
+                      <a routerLink="/declarer-contrats" type="submit" (click)="onExcel()">
+                        <img  id="image14" align = "right" src="assets/image14.jpg" > 
+                      </a>  
+                      <a routerLink="/declarer-contrats" style = "color: black" type="submit" (click)="onExcel()">                      
+                        <small >
+                          Téléchargement 
+                        </small>   
+                      </a> 
+                   </h2>
+                </div>                 
+              </td>
            </tr>
+           
          </table>
-         <hr   width="500px">
+         <!-- <hr   width="500px"> -->
          <!-- <br> -->
          <!-- <br> -->
          <!-- <br> -->
@@ -216,7 +236,7 @@
             <tr>
                 <td width= '300' >&nbsp;</td>
                 <!-- <td width= '60' > <img id="image3" src="assets/image3.png" ></td> -->
-                <td  width='460'> <h2><U>Description du 'Client/Partenaire'</U></h2></td>
+                <td  width='460' style = "color: blue"> <h2><U>Description du 'Client/Partenaire'</U></h2></td>
             </tr>
        </table>
 
