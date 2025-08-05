@@ -338,6 +338,34 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
 });
 
 
+// getRecherche
+
+router.get('/getRecherche', (request: Request, response: Response) => {
+
+  
+  console.info(`[get]: getRecherche }`);
+
+
+  let query = `SELECT * FROM naturedelarencontre order by nom`
+
+   console.log( 'query: ',query )
+
+    database.query(query, (error: QueryError, result: RowDataPacket) => {
+      if (error) {
+        console.error(`[database]: on getting all fields of naturedelarencontre error: ${error}`);
+      }
+      if (result.length == 0) {
+        console.warn(`[database]: on getting all fields of naturedelarencontre: no data retrieved`);
+      }
+
+      response.send({
+        message: `all fields of naturedelarencontre`,
+        data: result,
+      })
+      console.log(`data: `, result);
+    })
+});
+
 
 
 export { router as natureDeLaRencontreRoutes };

@@ -3,6 +3,8 @@ import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms
 import { Observable } from 'rxjs';
 import { GererActivitesApiService } from './gerer-activites-api.service';
 import { NatureDeLaRencontreInfomation } from '@sharedModels/natureDeLaRencontre.models';
+import * as Excel from 'exceljs'
+import  { saveAs } from 'file-saver'
 
 interface ActivityBackendData {
   Compteur: number;
@@ -42,7 +44,7 @@ export class GererActivitesComponent implements OnInit {
   I: number = 0;
   J: number = 0;
 
-  
+  rechercheBackendData: any[] =[];
 
   activityForm = new UntypedFormGroup({
     'activitySelect': new UntypedFormControl('', Validators.required),
@@ -323,7 +325,69 @@ onUpdate() {
     }  
   }
 
+  onExcel():void {
 
+
+    this.service.getRecherche().subscribe((res: any) => {
+            this.rechercheBackendData = res.data;
+            console.log ('res.data: ', res.data);           
+  
+            // Création du workbook Excel
+  
+            const workbook = new Excel.Workbook();
+  
+            //  const worksheet = workbook.addWorksheet(sheetName);
+  
+            const usagers  = workbook.addWorksheet('Usagers');
+            const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+            const EXCEL_EXTENSION = '.xlsx';
+  
+            let excelFileName: string = "FichierActivites";
+  
+            usagers.getColumn("A").width = 100;        
+  
+            usagers.getCell('A1').value = "Activités";
+           
+          
+            usagers.getCell('A1').font = {bold:true};
+           
+  
+  
+            usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+          
+             let ligne = 2;
+  
+              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);    
+               
+    
+               this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+                              
+                     console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+        
+                    usagers.getCell(ligne,1).value = rechercheBackendData.nom;               
+                     
+                                    
+                    usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
+                 
+                    ligne ++;
+        
+                });
+  
+                  /*Save Excel File*/
+  
+                workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+                      const blob = new Blob([data], { type: EXCEL_TYPE });
+                      saveAs(blob, excelFileName + EXCEL_EXTENSION);               
+               });
+  
+          })
+  
+  
+    }  // onExcel
+  
+  
+  
+  
 
   
 
