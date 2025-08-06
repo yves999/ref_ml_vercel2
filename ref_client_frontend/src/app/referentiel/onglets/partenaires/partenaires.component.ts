@@ -706,7 +706,7 @@ export class PartenairesComponent implements OnInit {
        
 
     
-        alert ("La fiche 'Client/Partenaire' est modifiée.")
+        alert ("La fiche 'Partenaire/Contrat' est modifiée.")
 
         const bouton = document.getElementById('onAfficherSelect');
 

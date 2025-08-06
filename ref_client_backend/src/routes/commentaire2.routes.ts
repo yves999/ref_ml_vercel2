@@ -149,6 +149,32 @@ router.get('/getRechercheNbFichesComNonTraitee', (request: Request, response: Re
   });
   
 
+// getRecherche
+
+router.get('/getRecherche', (request: Request, response: Response) => {    
+  
+  console.info(`[get]: getRecherche `);
+    
+ let query = `SELECT * FROM commentaire ORDER BY dateIdentifiant,nomIdentifiant,prenomIdentifiant`     
+    
+    console.log( 'query: ',query )
+
+      database.query(query, (error: QueryError, result: RowDataPacket) => {
+        if (error) {
+          console.error(`[database]: on getting all fields of commentaire error: ${error}`);
+        }
+        if (result.length == 0) {
+          console.warn(`[database]: on getting all fields of commentaire }: no data retrieved`);
+        }
+
+        response.send({
+          message: `all fields of commentaire `,
+          data: result,
+        })
+        console.log(`data: `, result);
+      })
+  
+});
 
 
 export { router as commentaire2Routes };

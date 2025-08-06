@@ -233,7 +233,7 @@ export class AccederRefContratComponent implements OnInit {
             })
       }
       else {
-                this.errormsg = "Aucune fiche 'Client/Partenaire' ne correspond";
+                this.errormsg = "Aucune fiche 'Partenaire/Contrat' ne correspond";
                 this.onAnnuler();
       }
     });
