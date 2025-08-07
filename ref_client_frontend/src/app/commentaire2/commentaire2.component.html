@@ -8,27 +8,43 @@
         </div> 
 
 
-      <div class=text-center>
+    
+        <div class=text-center>
   
-        <div class=text-center> 
-          <table align = "center" border = 0 width= '1480'>
-              <tr>
-                  <td width= '100' >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                  <td width= '80' align = "right" > <img  id="image5" src="assets/image5.png" >&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                  <td  width='600' align = "left"> <h1>Liste des commentaires</h1></td>                                     
-              </tr>
-          </table>
-          <hr   width="900px"   >
+          <div class=text-center> 
+            <table align = "center" border = 0 width= '1480'>
+                <tr>
+                    <td width= '100' >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td width= '80' align = "right" > <img  id="image5" src="assets/image5.png" >&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                    <td  width='600' align = "left"> <h1>Liste des commentaires</h1></td>                                     
+                </tr>
+            </table>
+            <hr   width="900px"   >
+            <br>
+            <br>
+            <!-- <br>
+            <br>
+            <br>
+            <br> -->
+        </div>
+  
+             
+          <div  align = "right">
+            <h2>                        
+                <a routerLink="/commentaire2" type="submit" (click)="onExcel()">
+                  <img  id="image14"  src="assets/image14.jpg" > 
+                </a>  
+                <a routerLink="/commentaire2" style = "color: black" type="submit" (click)="onExcel()">                      
+                  <small >
+                    Téléchargement 
+                  </small>   
+                </a> 
+            </h2>
+          </div>     
+  
           <br>
           <br>
-          <br>
-          <br>
-          <br>
-          <br>
-      </div>
-
-
-      
+  
       
 
       <form [formGroup]="commentaire2Form"> 
