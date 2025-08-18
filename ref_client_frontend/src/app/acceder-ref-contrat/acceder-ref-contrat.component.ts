@@ -248,6 +248,16 @@ export class AccederRefContratComponent implements OnInit {
 
     // this.router.navigate(['/referentiel']);
 
+    if ((this.indicateurForm.controls['selectedFamille'].value ===  null) || (this.indicateurForm.controls['selectedFamille'].value ===  '') ) {
+      alert( " Partenaire  manquant");
+      return;
+    }
+
+    if ((this.indicateurForm.controls['selectedIndicateur'].value ===  null) || (this.indicateurForm.controls['selectedIndicateur'].value ===  '') ) {
+      alert( " Intitulé du contrat de service manquant");
+      return;
+    }
+
     localStorage.setItem('positionArbo', this.id);  
 
 
