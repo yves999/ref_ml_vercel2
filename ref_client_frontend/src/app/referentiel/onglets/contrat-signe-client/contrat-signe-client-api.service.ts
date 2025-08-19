@@ -138,11 +138,16 @@ export class ContratSigneClientApiService {
 
 
 
+// updatePartenaireInfomation
 
+updatePartenaireInfomation( societeId : number, updatedContratSigneClient: ContratSigneClientInfomation): Observable<any> {
 
+        
+        console.log ("societeId_updatePartenaireInfomation : "  + societeId);
 
-
-
+        return this.http.put(
+        `${this.baseURL}/backend/contratSigneClient/updatePartenaireInfomation/${societeId}`, updatedContratSigneClient)
+    }
 }
 
 

@@ -138,14 +138,29 @@ getFamille(idcible: any): Observable<any> {
   }
 
    
-// getRecherche
+    // getRecherche
 
-getRecherche(societeId: number): Observable<any> {
+    getRecherche(societeId: number): Observable<any> {
 
-  console.log( 'societeId: ',societeId)      
+      console.log( 'societeId: ',societeId)      
 
-  return this.http.get(`${this.baseURL}/backend/contactsPartenaires/getRecherche/${societeId}`);
+      return this.http.get(`${this.baseURL}/backend/contactsPartenaires/getRecherche/${societeId}`);
 
+    }
+
+
+    // updatePartenaireInfomation
+
+    updatePartenaireInfomation( societeId : number, updatedContact: ContactPartenaire): Observable<any> {
+
+            
+      console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+
+      return this.http.put(
+      `${this.baseURL}/backend/contratSigneClient/updatePartenaireInfomation/${societeId}`, updatedContact)
+    }
+
+    
 }
 
 
@@ -156,5 +171,3 @@ getRecherche(societeId: number): Observable<any> {
 
 
 
-
-}

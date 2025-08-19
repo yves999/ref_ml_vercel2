@@ -401,6 +401,10 @@ router.get('/allFieldsOfPartenaire/:societeId', (request: Request, response: Res
      });
       
 
+
+  // updatePartenaireInfomation
+
+
 router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Response) => {
 
   let societeId = request.params['societeId'];
@@ -444,7 +448,9 @@ router.put('/fieldsOfPartenaire/:societeId', (request: Request, response: Respon
     contraintesDuClient = '${request.body['contraintes']}',
     contactsPrivilegies = '${request.body['contactsPrivilegies']}',
     principaleAction = '${request.body['principaleAction']}',
-    alertes = '${request.body['principalesAlertes']}'   
+    alertes = '${request.body['principalesAlertes']}',
+    dateActu = CURDATE(),
+    messageActu = 'La dernière mise à jour a eu lieu dans l"onglet "Partenaires"'
   WHERE
     id = ${request.params['societeId']};
   `
@@ -810,6 +816,65 @@ router.delete('/deletePieceJointe/:fichier', (req: Request, res: Response) => {
       
     });
 
+
+    
+  //getDateActu
+
+router.get('/getDateActu/:idcible', (req, res) => {
+  
+  console.info(`[get]: getDateActu`);
+
+  let idcible = req.params.idcible;
+
+     let qr = ` SELECT dateActu FROM Indicateurs WHERE id = ${idcible}`;       
+
+   console.log( 'qr: ',qr)
+
+  database.query(qr, (err, result) => {
+
+      if (err) { console.log(err); }
+      
+      console.log('data: ', result);
+
+      res.send(
+          {
+              message: 'getDateActu',
+              data: result
+          }
+      )
+
+  });
+});
+
+
+
+  //getMessageActu
+
+  router.get('/getMessageActu/:idcible', (req, res) => {
+  
+    console.info(`[get]: getMessageActu`);
+  
+    let idcible = req.params.idcible;
+  
+       let qr = ` SELECT messageActu FROM Indicateurs WHERE id = ${idcible}`;       
+  
+     console.log( 'qr: ',qr)
+  
+    database.query(qr, (err, result) => {
+  
+        if (err) { console.log(err); }
+        
+        console.log('data: ', result);
+  
+        res.send(
+            {
+                message: 'getMessageActu',
+                data: result
+            }
+        )
+  
+    });
+  });
 
 
 export { router as partenairesRoutes };

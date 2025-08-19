@@ -299,7 +299,23 @@ deletePieceJointe( fichier: any): Observable<any> {
 
 
 
+ //getDateActu
 
+  getDateActu(idcible: any): Observable<any> {
+
+    console.log( 'idcible: ',idcible)      
+    return this.http.get(`${this.baseURL}/backend/partenaires/getDateActu/${idcible}`);
+
+}
+
+//getMessageActu
+
+getMessageActu(idcible: any): Observable<any> {
+
+  console.log( 'idcible: ',idcible)      
+  return this.http.get(`${this.baseURL}/backend/partenaires/getMessageActu/${idcible}`);
+
+}
     
 
 

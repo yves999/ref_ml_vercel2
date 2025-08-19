@@ -184,6 +184,15 @@ export class ContratSigneClientComponent implements OnInit {
 
   // console.log(`newEmptyContratSigneClient.id: `, newEmptyContratSigneClient.id);
 
+  let updatedContratSigneClient = this.buildContratSigneClientWithForm();
+
+  this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
+    console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+  });
+  
+  // location.reload();
+
+
 }  
 
 // editingContratSigneClientForm
@@ -263,6 +272,8 @@ export class ContratSigneClientComponent implements OnInit {
 
   onClickDeleteContratSigneClient2(clickedContratSigneClient: ContratSigneClientOfTable): void {
   
+   
+
     if (confirm("Confirmez-vous la suppression ?")) {
 
 
@@ -280,6 +291,15 @@ export class ContratSigneClientComponent implements OnInit {
 
         this.contratSigneClientApiService.deleteContratSigneClient(clickedContratSigneClient.id).subscribe();
       }
+
+      let updatedContratSigneClient = this.buildContratSigneClientWithForm();
+
+      this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
+        console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      });
+      
+       // location.reload();
+
     }
   }
 
@@ -312,10 +332,15 @@ export class ContratSigneClientComponent implements OnInit {
 
     this.contratSigneClientApiService.updateContratSigneClient(clickedContratSigneClient.id, updatedContratSigneClient).subscribe(() => {
 
-      updatedContratSigneClient.typeEngagement  = this.T_typeEngagement;
-      this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, updatedContratSigneClient);
-      this.selectedContratSigneClientId = Infinity;    
-         
+          updatedContratSigneClient.typeEngagement  = this.T_typeEngagement;
+          this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, updatedContratSigneClient);
+          this.selectedContratSigneClientId = Infinity;    
+            
+          this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
+            console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+          });
+          
+          // location.reload();
 
     });
 

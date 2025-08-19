@@ -94,9 +94,15 @@ export class PartenairesComponent implements OnInit {
   });
   router: any;
 
+  dateActu : any;
 
   a2: any;
   z2: any;
+
+  dateActuEdit:  any;
+
+  messageActuEdit:  any;
+
 
   familleEdit:  any;
   societeEdit:  any;
@@ -115,6 +121,10 @@ export class PartenairesComponent implements OnInit {
   statutBackendData: any[] =[];
 
   indicateursBackendData: any[] =[];
+
+  dateActuBackendData: any[] =[];
+
+  messageActuBackendData: any[] =[];
 
   indicateursPjBackendData: any[] =[];
   indicateursPjBackendData2: any[] =[];
@@ -200,6 +210,9 @@ export class PartenairesComponent implements OnInit {
     }
 
   ngOnInit(): void {
+
+    this.dateActu = new Date();
+
 
     // window.location.href = "./partenaires.component.html";
    
@@ -315,8 +328,31 @@ export class PartenairesComponent implements OnInit {
       
     })
 
-    
+    // getDateActu
 
+    this.service.getDateActu(this.selectedSocieteId).subscribe((res: any) => {     
+     
+      this.dateActuBackendData = res.data;
+
+      this.dateActuEdit = res.data[0].dateActu;
+  
+      console.log ('res.data[0].dateActu: ', (res.data[0].dateActu)); 
+     
+
+ })
+
+//  getMessageActu
+
+ this.service.getMessageActu(this.selectedSocieteId).subscribe((res: any) => {     
+    
+  this.messageActuBackendData = res.data;
+
+  this.messageActuEdit = res.data[0].messageActu;
+
+  console.log ('res.data[0].messageActu: ', (res.data[0].messageActu)); 
+ 
+
+})
 
 
 
@@ -747,7 +783,7 @@ export class PartenairesComponent implements OnInit {
             })
 
             
-            
+            location.reload();
 
     })
   }
