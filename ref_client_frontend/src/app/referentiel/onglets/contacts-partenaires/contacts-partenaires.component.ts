@@ -197,6 +197,15 @@ T_probleme: string = "";
 
         this.contactsPartenairesApiService.deleteContact(clickedContact.id).subscribe();
       }
+
+      let updatedContact = this.buildContactWithForm();
+
+      this.contactsPartenairesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
+          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        });
+        
+        // location.reload();
+
     }
   }
 
@@ -408,6 +417,17 @@ T_probleme: string = "";
       this.updateInterfaceContactWith(clickedContact.id, updatedContact);
       this.selectedContactId = Infinity;
     });
+
+    // // let updatedContact = this.buildContactWithForm();
+
+    // this.contactsPartenairesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
+    //   console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+    // });
+    
+    // // location.reload();
+  
+  
+
   }
 
   onClickSaveChanges(clickedContact: ContactPartenaireOfTable): void {
@@ -416,6 +436,14 @@ T_probleme: string = "";
     } else {
       this.saveNewContact(clickedContact);
     }
+    
+      let updatedContact = this.buildContactWithForm();
+
+      this.contactsPartenairesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
+        console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      });
+      
+      // location.reload();
   }
 
   onClickCancelChanges(): void {
@@ -459,6 +487,17 @@ T_probleme: string = "";
     this.contactsData = [... this.contactsData, newEmptyContact];
     this.selectedContactId = newEmptyContact.id;
     this.bondValuesOfContactToForm(newEmptyContact);
+
+    let updatedContact = this.buildContactWithForm();
+
+    this.contactsPartenairesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
+       console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+     });
+     
+     // location.reload();
+
+
+
   }
 
     

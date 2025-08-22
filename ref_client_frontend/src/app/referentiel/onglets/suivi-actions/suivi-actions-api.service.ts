@@ -121,6 +121,19 @@ export class SuiviActionsApiService {
     }
 
 
+    // updatePartenaireInfomation
+
+    updatePartenaireInfomation( societeId : number, updatedSuiviActions: SuiviActionsInfomation): Observable<any> {
+            
+      console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+
+      return this.http.put(
+          `${this.baseURL}/backend/suiviActions/updatePartenaireInfomation/${societeId}`, updatedSuiviActions)
+      }
+
+
+
+
 
 
 }

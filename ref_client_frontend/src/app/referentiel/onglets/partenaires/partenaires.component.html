@@ -199,7 +199,9 @@
                            <!-- &nbsp; &nbsp; &nbsp; &nbsp; -->
                            <div *ngIf="statutBackendData[0].statut === 1">
                                       <!-- <h3>Pièce(s) Jointe(s)</h3>  -->
-                                      <h3>Pièces Jointes({{editNbPiecesJointes}})</h3> 
+                                    <h3>Pièces Jointes({{editNbPiecesJointes}})     &nbsp; &nbsp; &nbsp; &nbsp;     
+                                        <button class="bouton3" (click)="onValider()" target="_self" >cliquer ici pour mettre à jour les pièces jointes</button>   
+                                   </h3>   
                                     <!-- &nbsp;&nbsp;&nbsp;&nbsp; -->
                                      <!-- <a href="//{{host}}/backend/partenaires/getInformationPartenaire/{{selectedSocieteId}}" target="_blank">Visualiser la pièce jointe...</a>   -->
                                      <h4>  
@@ -214,7 +216,9 @@
                             </div>     
                             <div *ngIf="statutBackendData[0].statut === 2">
                                      <!-- <h3>Pièce(s) Jointe(s)</h3>  -->
-                                     <h3>Pièces Jointes({{editNbPiecesJointes}})</h3> 
+                                     <h3>Pièces Jointes({{editNbPiecesJointes}})     &nbsp; &nbsp; &nbsp; &nbsp;     
+                                         <button class="bouton3" (click)="onValider()" target="_self" >cliquer ici pour mettre à jour les pièces jointes</button>   
+                                    </h3>   
                                      <h4>     
                                         &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
                                            <b><input style="color:'0000FF'" type="file" id="{{fileLabel}}" name="file" formControlName="selectedChoix" multiple
@@ -263,7 +267,9 @@
                              <h3>Pièce Jointe</h3>                                
                      </div>      -->
                      <div *ngIf="statutBackendData[0].statut === 1">                                  
-                        <h3>Pièces Jointes({{editNbPiecesJointes}})</h3> 
+                        <h3>Pièces Jointes({{editNbPiecesJointes}})     &nbsp; &nbsp; &nbsp; &nbsp;     
+                            <button class="bouton3" (click)="onValider()" target="_self" >cliquer ici pour mettre à jour les pièces jointes</button>   
+                       </h3>   
                         <h4>  
                             &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
                             <!-- <b><input type="text" formControlName="selectedChoix2" SIZE="100 " MAXLENGTH="60" placeholder="Pièce Jointe" READONLY></b>  -->
@@ -284,7 +290,9 @@
                      </div> 
                      <div *ngIf="statutBackendData[0].statut === 2">
                                <!-- <h3>Pièce(s) Jointe(s)</h3>  -->
-                               <h3>Pièces Jointes({{editNbPiecesJointes}})</h3> 
+                              <h3>Pièces Jointes({{editNbPiecesJointes}})     &nbsp; &nbsp; &nbsp; &nbsp;     
+                                <button class="bouton3" (click)="onValider()" target="_self" >cliquer ici pour mettre à jour les pièces jointes</button>   
+                              </h3>   
                               <h4>      
                                     &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
                                     <!-- <b><input type="text" formControlName="selectedChoix2" SIZE="100 " MAXLENGTH="60" placeholder="Pièce Jointe" READONLY></b>  -->

@@ -243,4 +243,46 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
 
   
 
+
+
+        
+ // updatePartenaireInfomation
+
+
+  
+ router.put('/updatePartenaireInfomation/:societeId', (request: Request, response: Response) => {
+
+        let societeId = request.params['societeId'];
+
+        console.info(`[put]: updatePartenaireInfomation ${societeId}`);
+
+
+        let query = `
+        UPDATE indicateurs
+        SET
+          dateActu = CURDATE(),
+          messageActu = 'La dernière mise à jour a eu lieu dans l"onglet "Suivi de la relation partenariale"'
+        WHERE
+        id = ${request.params['societeId']};`
+
+        console.log( 'query: ',query )
+
+
+
+        database.query(query, (error: QueryError, _: RowDataPacket) => {
+        if (error) {
+            console.error(`[database]: on updating fields of partenaire ${societeId} error: ${error}`);
+        }
+          response.send({
+            message: `fields of partenaire ${societeId} updated`,
+        })
+      });  
+  });
+
+
+
+
+
+
+
 export { router as suiviRoutes };

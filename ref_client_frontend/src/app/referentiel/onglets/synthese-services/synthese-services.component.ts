@@ -310,6 +310,17 @@ export class SyntheseServicesComponent implements OnInit {
     this.bondValuesOfSyntheseServiceToForm(newEmptySyntheseServices);
   
     // console.log(`newEmptySyntheseService.id: `, newEmptySyntheseService.id);
+
+
+
+    let updatedSyntheseServices = this.buildSyntheseServicesWithForm();
+
+    this.syntheseServicesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSyntheseServices).subscribe(() => {
+      console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+    });
+    
+  // location.reload();
+
   
   }  
 
@@ -388,6 +399,20 @@ export class SyntheseServicesComponent implements OnInit {
         console.log(`clickedSyntheseServices.id_Delete: `, clickedSyntheseServices.id);
 
         this.syntheseServicesApiService.deleteSyntheseServices(clickedSyntheseServices.id).subscribe();
+
+
+
+        let updatedSyntheseServices = this.buildSyntheseServicesWithForm();
+
+        this.syntheseServicesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSyntheseServices).subscribe(() => {
+          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        });
+        
+         // location.reload();
+    
+
+
+
       }
     }
   }
@@ -422,18 +447,29 @@ export class SyntheseServicesComponent implements OnInit {
 
                 localStorage.setItem('positionOng', 'Synthèse des services');  
                 this.editPositionOng = localStorage.getItem('positionOng'); 
-                this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
+                // this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
           } else {
                 this.saveNewSyntheseServices(clickedSyntheseService);
 
                 localStorage.setItem('positionOng', 'Synthèse des services');  
                 this.editPositionOng = localStorage.getItem('positionOng');        
-                this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
+                // this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
           }
 
           localStorage.setItem('positionOng', 'Synthèse des services');  
           this.editPositionOng = localStorage.getItem('positionOng');        
-          this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
+          // this.router.navigate(['/referentiel/onglets/synthese-services']).then(() => { window.location.reload(); });
+
+
+          let updatedSyntheseServices = this.buildSyntheseServicesWithForm();
+
+          this.syntheseServicesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSyntheseServices).subscribe(() => {
+            console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+          });
+          
+        // location.reload();
+      
+
 
   }
 

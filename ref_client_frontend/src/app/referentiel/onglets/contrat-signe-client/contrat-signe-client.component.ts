@@ -263,6 +263,10 @@ export class ContratSigneClientComponent implements OnInit {
 
     console.log("this.selectedContratSigneClientId: ", this.selectedContratSigneClientId);
     this.bondValuesOfContratSigneClientToForm(clickedContratSigneClient);  
+
+    
+
+
   }
 
   
@@ -336,11 +340,11 @@ export class ContratSigneClientComponent implements OnInit {
           this.updateInterfaceContratSigneClientWith(clickedContratSigneClient.id, updatedContratSigneClient);
           this.selectedContratSigneClientId = Infinity;    
             
-          this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
-            console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
-          });
+          // this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
+          //   console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+          // });
           
-          // location.reload();
+          // // location.reload();
 
     });
 
@@ -473,6 +477,13 @@ export class ContratSigneClientComponent implements OnInit {
     } else {
       this.saveNewContratSigneClient(clickedContratSigneClient);
     }
+    let updatedContratSigneClient = this.buildContratSigneClientWithForm();
+
+    this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
+              console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+            });
+            
+            // location.reload();
   }
 
 

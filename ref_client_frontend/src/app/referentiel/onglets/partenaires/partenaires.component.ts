@@ -205,7 +205,7 @@ export class PartenairesComponent implements OnInit {
           //     console.error('Le bouton spécifié est introuvable.');
           // }
     
-          // location.reload();
+        //  location.reload();
     
     }
 
@@ -213,9 +213,12 @@ export class PartenairesComponent implements OnInit {
 
     this.dateActu = new Date();
 
+    
+    // location.reload();
 
     // window.location.href = "./partenaires.component.html";
    
+    // this.router.navigate(['/referentiel/onglets/partenaires']).then(() => { window.location.reload(); });
  
     console.log("window.location.href: " +   window.location.href);
 
@@ -508,7 +511,7 @@ export class PartenairesComponent implements OnInit {
      this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
          this.editNbPiecesJointes = res.data[0].compteur;
          console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
-        //  location.reload();
+        // location.reload();
 
 
           // console.log ('ngOnInit_Partenaire');
@@ -783,7 +786,9 @@ export class PartenairesComponent implements OnInit {
             })
 
             
-            location.reload();
+            //  location.reload();
+
+            // this.router.navigate(['/referentiel/onglets/partenaires']).then(() => { window.location.reload(); });
 
     })
   }

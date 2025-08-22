@@ -310,8 +310,7 @@ router.get('/allFieldsCommunicationDISI', (request: Request, response: Response)
   
   });
 
-
-
+ 
 
 
 export { router as contactsPartenairesRoutes };

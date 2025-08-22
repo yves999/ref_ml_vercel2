@@ -171,6 +171,27 @@ getFamille(idcible: any): Observable<any> {
 
     }
 
+
+
+
+    // updatePartenaireInfomation
+
+    updatePartenaireInfomation( societeId : number, updatedSyntheseServices: SyntheseServicesInfomation): Observable<any> {
+            
+      console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+
+      return this.http.put(
+          `${this.baseURL}/backend/syntheseServices/updatePartenaireInfomation/${societeId}`, updatedSyntheseServices)
+       }
+
+
+
+
+
+
+
+
+
 }
 
 

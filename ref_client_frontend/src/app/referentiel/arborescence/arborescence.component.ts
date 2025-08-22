@@ -167,10 +167,15 @@ export class ArborescenceComponent implements OnInit {
 
           // console.log ('societeEdit: ', this.societeEdit);  
           
-          
-          location.reload();
+          // this.router.navigate(['/referentiel/onglets/partenaires']).then(() => { window.location.reload(); });
 
-          /// location.reload();
+          // this.router.navigate(['/referentiel/onglets/partenaires']); 
+          
+          // location.reload();
+
+          // this.router.navigate(['/referentiel/onglets/partenaires']); 
+
+          // /// location.reload();
 
           // if (this.i ===  0) {
           //   location.reload();

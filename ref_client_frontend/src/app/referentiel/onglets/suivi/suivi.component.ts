@@ -210,6 +210,15 @@ export class SuiviComponent implements OnInit {
 
     // console.log(`newEmptySuivi.id: `, newEmptySuivi.id);
 
+    let updatedSuivi = this.buildSuiviWithForm();
+
+    this.suiviApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuivi).subscribe(() => {
+      console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+    });
+    
+  // location.reload();
+
+
   }  
 
 
@@ -271,6 +280,18 @@ export class SuiviComponent implements OnInit {
         // console.log(`clickedSuivi.id: `, clickedSuivi.id);
         this.suiviApiService.deleteSuivi(clickedSuivi.id).subscribe();
       }
+
+      
+        let updatedSuivi = this.buildSuiviWithForm();
+
+        this.suiviApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuivi).subscribe(() => {
+          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        });
+        
+      // location.reload();
+
+
+
     }
   }
 
@@ -324,6 +345,17 @@ export class SuiviComponent implements OnInit {
     } else {
       this.saveNewSuivi(clickedSuivi);
     }
+
+
+    let updatedSuivi = this.buildSuiviWithForm();
+
+    this.suiviApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuivi).subscribe(() => {
+      console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+    });
+    
+     // location.reload();
+
+
   }
 
   onClickCancelChanges(): void {

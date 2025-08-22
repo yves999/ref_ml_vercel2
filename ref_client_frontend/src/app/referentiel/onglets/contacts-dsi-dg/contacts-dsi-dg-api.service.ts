@@ -150,6 +150,19 @@ getFamille(idcible: any): Observable<any> {
 
     }
 
+   // updatePartenaireInfomation
+
+   updatePartenaireInfomation( societeId : number, updatedContact: ContactDsiDg): Observable<any> {
+            
+        console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+
+        return this.http.put(
+            `${this.baseURL}/backend/contactsDsiDg/updatePartenaireInfomation/${societeId}`, updatedContact)
+    }
+
+
+
+
 
 
 }

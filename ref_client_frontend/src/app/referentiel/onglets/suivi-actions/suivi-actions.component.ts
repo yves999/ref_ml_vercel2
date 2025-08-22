@@ -252,6 +252,18 @@ T_verificationEfficacite: string = "";
       this.bondValuesOfSuiviActionsToForm(newEmptySuiviActions);
     
       // console.log(`newEmptySuiviActions.id: `, newEmptySuiviActions.id);
+
+      
+    let updatedSuiviActions = this.buildSuiviActionsWithForm();
+
+    this.suiviActionsApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuiviActions).subscribe(() => {
+      console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+    });
+    
+  // location.reload();
+
+
+
     
     }  
 
@@ -307,6 +319,18 @@ T_verificationEfficacite: string = "";
   
           this.suiviActionsApiService.deleteSuiviActions(clickedSuiviActions.id).subscribe();
         }
+
+        let updatedSuiviActions = this.buildSuiviActionsWithForm();
+
+        this.suiviActionsApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuiviActions).subscribe(() => {
+          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        });
+        
+      // location.reload();
+
+
+
+
       }
     }
 
@@ -322,6 +346,10 @@ T_verificationEfficacite: string = "";
     onClickEditSuiviActions2(clickedSuiviActions: SuiviActionsOfTable): void {
       this.selectedSuiviActionsId = clickedSuiviActions.id;
       this.bondValuesOfSuiviActionsToForm(clickedSuiviActions);  
+
+    
+
+
     }
 
 
@@ -332,6 +360,17 @@ T_verificationEfficacite: string = "";
       } else {
         this.saveNewSuiviActions(clickedSuiviActions);
       }
+
+      let updatedSuiviActions = this.buildSuiviActionsWithForm();
+
+      this.suiviActionsApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuiviActions).subscribe(() => {
+        console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      });
+      
+       // location.reload();
+  
+
+
     }
 
 

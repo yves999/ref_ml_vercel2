@@ -65,7 +65,29 @@
       cursor: pointer;
       border: .13rem solid #0000FF;
     }
-}
+  }
+
+
+   
+  .bouton3 {
+    background-color: #0000FF;
+    border: .1rem solid #0000FF;
+    color: white;
+    padding: .2rem;
+    margin: .1000rem;
+    font-size: 12px;
+    height: 1.6rem;
+    width: 20rem;
+    &:hover {
+      background-color: white;
+      color:  #0000FF;
+      cursor: pointer;
+      border: .13rem solid #0000FF;
+    }
+  }
+
+
+
 
 #image14 {
   height: 6rem;

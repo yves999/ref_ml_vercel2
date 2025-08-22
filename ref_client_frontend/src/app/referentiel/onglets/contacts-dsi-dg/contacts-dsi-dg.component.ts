@@ -183,16 +183,25 @@ T_probleme: string = "";
   onClickDeleteContact2(clickedContact: ContactDsiDgOfTable): void {
 
     if (confirm("Confirmez-vous la suppression ?")) {
-      // Remove the contact from the UI
-      this.contactsData = this.contactsData.filter((contact: ContactDsiDgOfTable) =>
-        contact.id !== clickedContact.id
-      );
+        // Remove the contact from the UI
+        this.contactsData = this.contactsData.filter((contact: ContactDsiDgOfTable) =>
+          contact.id !== clickedContact.id
+        );
 
-      // If the contact has previously been stored in database, then call the API
-      if (clickedContact.isInDatabase) {
-        this.contactsDsiDgApiService.deleteContact(clickedContact.id).subscribe();
-      }
+        // If the contact has previously been stored in database, then call the API
+        if (clickedContact.isInDatabase) {
+          this.contactsDsiDgApiService.deleteContact(clickedContact.id).subscribe();
+        }
+
+        let updatedContact = this.buildContactWithForm();
+
+        this.contactsDsiDgApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
+          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        });
+        
+        // location.reload();       
     } 
+
   }  
 
   onClickSaveChanges(clickedContact: ContactDsiDgOfTable): void {
@@ -201,6 +210,14 @@ T_probleme: string = "";
     } else {
       this.saveNewContact(clickedContact);
     }
+    
+      let updatedContact = this.buildContactWithForm();
+
+      this.contactsDsiDgApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
+          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        });
+        
+        // location.reload();
   }
 
   saveUpdatedContact(clickedContact: ContactDsiDgOfTable): void {
@@ -436,6 +453,18 @@ T_probleme: string = "";
     this.contactsData = [... this.contactsData, newEmptyContact];
     this.selectedContactId = newEmptyContact.id;
     this.bondValuesOfContactToForm(newEmptyContact);
+
+    let updatedContact = this.buildContactWithForm();
+
+    this.contactsDsiDgApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
+       console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+     });
+     
+     // location.reload();
+   
+   
+
+
   }
 
   getMaxContactId(): number {

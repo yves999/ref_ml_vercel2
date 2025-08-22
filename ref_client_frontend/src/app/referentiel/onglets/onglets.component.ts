@@ -33,7 +33,7 @@ export class OngletsComponent implements OnInit {
     switch(this.editPositionOng) { 
       case "Partenaire": { 
          this.edit = 0;
-        // location.reload()
+        //  location.reload()
           break; 
       } 
       case "Contacts Partenaires": { 
