@@ -49,6 +49,47 @@ export class LoginApiService {
     )
   }
 
+   
+   // remplissageHistorique 
+
+      remplissageHistorique(data: any): Observable<any> {
+
+          console.log ('dataRemplissageHistorique: ' + data); 
+
+          return this.http.post(`${this.baseURL}/backend/login/remplissageHistorique`, data);
+          
+
+        } 
+
+        
+    // getNomUtilisateur
+
+    getNomUtilisateur(identifiant: any): Observable<any> {      
+        
+          let  params = new HttpParams().set('identifiant', identifiant);
+
+          console.log(" params: " + params); 
+                                                      
+
+          return this.http.get(`${this.baseURL}/backend/login/getNomUtilisateur/`,{params});
+
+    }
+
+         
+    // getPrenomUtilisateur
+
+    getPrenomUtilisateur(identifiant: any): Observable<any> {      
+        
+      let  params = new HttpParams().set('identifiant', identifiant);
+
+      console.log(" params: " + params); 
+                                                  
+
+      return this.http.get(`${this.baseURL}/backend/login/getPrenomUtilisateur/`,{params});
+
+}
+
+
 }
 
 
@@ -66,3 +107,5 @@ export class LoginApiService {
 
 //   constructor() { }
 // }
+
+

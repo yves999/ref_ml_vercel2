@@ -813,6 +813,8 @@ router.post('/indicateur', (req, res) => {
 
     database.query(qr, (err, result) => {
 
+        if (err) { console.log(err); }
+        
         // //console.log('Result:', result)
 
         console.log('data: ', result);

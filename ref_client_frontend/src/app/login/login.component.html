@@ -46,7 +46,8 @@
       </button>
     </div> 
 
-    <form class="utilisateur-form" [formGroup]="utilisateurForm" (ngSubmit)="onValider()">
+    <!-- <form class="utilisateur-form" [formGroup]="utilisateurForm" (ngSubmit)="onValider()"> -->
+    <form class="utilisateur-form" [formGroup]="utilisateurForm" >  
       <img  id="pole-emploi-img" src="assets/image13.jpg" >   
         
 
@@ -73,10 +74,17 @@
            
              <input type="text" class="form-control" formControlName="identifiant" 
                 placeholder="Entrez votre identifiant" >
-
+             
              <!-- <input type="text" class="form-control" formControlName="identifiant" 
                 placeholder="Entrez votre identifiant" READONLY > -->
-
+             <input type="text" class="form-control" formControlName="identifiant" 
+                placeholder="Entrez votre nom" hidden >
+             <!-- <input type="text" class="form-control" formControlName="nomUtilisateur" 
+                placeholder="Entrez votre nom"  >  -->
+             <input type="text" class="form-control" formControlName="identifiant" 
+                placeholder="Entrez votre nom" hidden >
+             <!-- <input type="text" class="form-control" formControlName="prenomUtilisateur" 
+                placeholder="Entrez votre prénom" >   -->
 
         </div>
 

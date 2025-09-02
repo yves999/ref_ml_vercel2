@@ -318,6 +318,19 @@ CREATE TABLE IF NOT EXISTS listesRGCnomstructure(
 );
 
 
+-- historique
+
+CREATE TABLE IF NOT EXISTS historique(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nomUtilisateur     VARCHAR(255),
+    prenomUtilisateur  VARCHAR(255),
+    identifiant        VARCHAR(255),
+    dateUtilisateur    DATE,
+    tempsUtilisateur   TIME    
+);
+
+
+
 
 
 

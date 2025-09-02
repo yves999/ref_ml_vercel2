@@ -152,7 +152,7 @@ export class DeclarerContratsApiService {
   // }
 
 
-  // create data  Indicateur
+  // create data Indicateur
 
   createDataIndicateur(data: any): Observable<any> {
 

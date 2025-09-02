@@ -54,6 +54,8 @@ export class PartenairesApiService {
 }
 
 
+// this.service.createIndicateursPj(file, this.selectedSocieteId).subscribe
+
 // createIndicateursPj
 
     createIndicateursPj (fichier: File,data: any): Observable<any> {

@@ -17,6 +17,7 @@ DROP TABLE IF EXISTS communicationDISI;
 DROP TABLE IF EXISTS etat;
 DROP TABLE IF EXISTS frequence;
 DROP TABLE IF EXISTS commentaire;
+DROP TABLE IF EXISTS historique;
 
--- Reseting the foreign key check
+-- Reseting the foreign key check  historique
 SET FOREIGN_KEY_CHECKS = 1;

@@ -16,13 +16,31 @@ import { HttpClient, HttpHeaders,HttpResponse  } from '@angular/common/http';
 export class LoginComponent implements OnInit {
 
   utilisateurForm = new UntypedFormGroup({
-    'identifiant': new UntypedFormControl('', Validators.required)     
+    'identifiant': new UntypedFormControl('', Validators.required),
+    'nomUtilisateur': new UntypedFormControl('', Validators.required),
+    'prenomUtilisateur': new UntypedFormControl('', Validators.required)     
   });
 
   
+  nomUtilisateurBackendData: any[] =[]; 
+
+  prenomUtilisateurBackendData: any[] =[]; 
   
   identifiantEdit:  any;  
+
+
+  nomUtilisateur: any;
+  nomUtilisateur_2: any;
+
+  prenomUtilisateur: any;
+  prenomUtilisateur_2: any;
+
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
    
+  I: number = 0;
+  J: number = 0;
+
 
   loginInformation: LoginInfomation;
   errorMessage: string;
@@ -34,9 +52,6 @@ export class LoginComponent implements OnInit {
        };
 
        this.errorMessage = '';    
-
-
-
   }
 
   ngOnInit(): void {           
@@ -50,8 +65,6 @@ export class LoginComponent implements OnInit {
               this.getDataAndHeadersFromURL();
 
               this.getDataAndHeadersFromURLProd();
-
-         
 
   }
 
@@ -186,8 +199,56 @@ export class LoginComponent implements OnInit {
 
 
                     console.log ('identifiantEdit2: ', this.identifiantEdit);
-                
-                    this.router.navigate(['/menu']);
+
+                    
+                    // getNomUtilisateur
+
+                      this.service.getNomUtilisateur(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => {
+                        this.nomUtilisateurBackendData = res.data;
+                        console.log ('this.nomUtilisateurBackendData: ', this.nomUtilisateurBackendData)
+                        console.log ('this.nomUtilisateurBackendData[0].nom: ', this.nomUtilisateurBackendData[0].nom)
+
+                        this.nomUtilisateur = this.nomUtilisateurBackendData[0].nom;
+
+                        this.Apostrophe(this.nomUtilisateur);
+
+                        this.nomUtilisateur_2 = this.Chaine_T;                       
+
+                        this.utilisateurForm.controls['nomUtilisateur'].setValue(this.nomUtilisateur_2);
+                         
+                       
+                       // getPrenomUtilisateur
+
+                        this.service.getPrenomUtilisateur(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => {
+                          this.prenomUtilisateurBackendData = res.data;
+                          console.log ('this.prenomUtilisateurBackendData: ', this.prenomUtilisateurBackendData)
+                          console.log ('this.prenomUtilisateurBackendData[0].prenom: ', this.prenomUtilisateurBackendData[0].prenom) 
+                          
+                          this.prenomUtilisateur = this.prenomUtilisateurBackendData[0].prenom;
+
+                          this.Apostrophe(this.prenomUtilisateur);
+
+                          this.prenomUtilisateur_2 = this.Chaine_T;
+
+                          this.utilisateurForm.controls['prenomUtilisateur'].setValue(this.prenomUtilisateur_2);
+
+
+                              // remplissageHistorique 
+                          
+                              this.service.remplissageHistorique(this.utilisateurForm.value).subscribe
+                              ((res: any) => {
+                                  console.log ('resRemplissageHistorique: ' + res);                        
+                              })  //remplissageHistorique  
+
+                        })  //getPrenomUtilisateur
+
+                      }) // getNomUtilisateur
+
+
+               
+                      this.router.navigate(['/menu']);
+
+
                   } else {
                     this.errorMessage = `
                       Vous n'êtes pas habilité pour vous connecter avec l'application 'Ref_Client'
@@ -195,6 +256,42 @@ export class LoginComponent implements OnInit {
                   }
 
              });
+
+    }
+
+
+// Place dans une chaine de caractères deux guillemets à la place d'une
+
+    Apostrophe(Chaine_T: any) {   
+          
+
+        console.log ('Chaine_T_Apostrophe : ',  Chaine_T);
+
+        this.Chaine_T2 = " ";
+        this.I = 0;
+        this.J = 0;
+
+        this.J = Chaine_T.length;
+
+
+
+        while (this.I < (this.J + 1)) {
+            if (Chaine_T.substr(this.I, 1) ===  "'") {
+                  this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+            }
+            else {
+                  this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+            }
+            this.I++
+        }
+
+
+        this.Chaine_T = this.Chaine_T2.trim()
+
+
+          //  console.log (' Chaine_T: ', this.Chaine_T);
+
+            console.log (' J: ',  this.J);
 
     }
 
