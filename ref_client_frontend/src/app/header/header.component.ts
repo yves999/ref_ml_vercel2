@@ -64,7 +64,7 @@ constructor(private service: HeadderApiService ,private router: Router ) { }
     
         // remplissageHistoriquePage 
 
-        this.service.remplissageHistoriquePage("Recherche du mot-clé dens les pages des onglets").subscribe
+        this.service.remplissageHistoriquePage("Recherche du mot-clé dans les pages des onglets").subscribe
         ((res: any) => {
             console.log ('resRemplissageHistoriquePage: ' + res);                        
         })  //remplissageHistoriquePage    
