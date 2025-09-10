@@ -331,6 +331,19 @@ CREATE TABLE IF NOT EXISTS historique(
 
 
 
+-- historiquePage
+
+CREATE TABLE IF NOT EXISTS historiquePage(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    page               VARCHAR(255),    
+    dateUtilisateur    DATE,
+    tempsUtilisateur   TIME    
+);
+
+
+
+
+
 
 
 

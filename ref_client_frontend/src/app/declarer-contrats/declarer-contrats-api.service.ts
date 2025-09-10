@@ -741,6 +741,25 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
     }
 
 
+    
+
+  // remplissageHistoriquePage 
+
+  remplissageHistoriquePage(page: any): Observable<any> {      
+        
+    let  params = new HttpParams().set('page', page);
+
+    console.log(" params: " + params); 
+
+    // return this.http.post(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage/`,{params});
+
+    // return this.http.post(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+ 
+
+    return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+  }
+
 
 
 

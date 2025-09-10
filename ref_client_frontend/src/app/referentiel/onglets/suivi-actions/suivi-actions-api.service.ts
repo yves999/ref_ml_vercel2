@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { SuiviActionsInfomation, CreatedSuiviActionsOutput } from '@sharedModels/suiviActions.models';
@@ -132,7 +132,20 @@ export class SuiviActionsApiService {
       }
 
 
-
+     
+             
+          // remplissageHistoriquePage 
+     
+           remplissageHistoriquePage(page: any): Observable<any> {      
+                 
+             let  params = new HttpParams().set('page', page);
+     
+             console.log(" params: " + params);  
+     
+             return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+     
+           } // remplissageHistoriquePage 
+     
 
 
 

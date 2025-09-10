@@ -301,24 +301,36 @@ deletePieceJointe( fichier: any): Observable<any> {
 
 
 
- //getDateActu
+    //getDateActu
 
-  getDateActu(idcible: any): Observable<any> {
+      getDateActu(idcible: any): Observable<any> {
 
-    console.log( 'idcible: ',idcible)      
-    return this.http.get(`${this.baseURL}/backend/partenaires/getDateActu/${idcible}`);
+        console.log( 'idcible: ',idcible)      
+        return this.http.get(`${this.baseURL}/backend/partenaires/getDateActu/${idcible}`);
 
-}
+    }
 
-//getMessageActu
+    //getMessageActu
 
-getMessageActu(idcible: any): Observable<any> {
+    getMessageActu(idcible: any): Observable<any> {
 
-  console.log( 'idcible: ',idcible)      
-  return this.http.get(`${this.baseURL}/backend/partenaires/getMessageActu/${idcible}`);
+      console.log( 'idcible: ',idcible)      
+      return this.http.get(`${this.baseURL}/backend/partenaires/getMessageActu/${idcible}`);
 
-}
+    }
     
+        
+     // remplissageHistoriquePage 
+
+      remplissageHistoriquePage(page: any): Observable<any> {      
+            
+        let  params = new HttpParams().set('page', page);
+
+        console.log(" params: " + params);  
+
+        return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+      } // remplissageHistoriquePage 
 
 
 

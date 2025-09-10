@@ -102,13 +102,37 @@ T_probleme: string = "";
       probleme: "",
     })
 
+     // remplissageHistoriquePage 
+
+    //  console.log ("resRemplissageHistoriquePage_Onglet Contacts partenaires"); 
+  
+    //  this.service.remplissageHistoriquePage("Onglet Contacts partenaires").subscribe
+    //  ((res: any) => {
+    //      console.log ('resRemplissageHistoriquePage: ' + res);                        
+    //  })  //remplissageHistoriquePage  
+
+
   }
 
   ngOnInit(): void {
 
 
+      // remplissageHistoriquePage 
+
+      this.contactsPartenairesApiService.remplissageHistoriquePage("Onglet Contacts partenaires").subscribe
+      ((res: any) => {
+          console.log ('resRemplissageHistoriquePage: ' + res);                        
+      })  //remplissageHistoriquePage  
+
+
+      
 
        console.log (' ngOnInit-contacts-partenaires.component');
+
+
+
+
+
 
 
 
@@ -171,6 +195,10 @@ T_probleme: string = "";
     contactsData$.subscribe((contactsData: ContactPartenaireOfTable[]) => {
       this.contactsData = contactsData;
     });
+
+    
+    
+
 
   
   }  // ngOnInit

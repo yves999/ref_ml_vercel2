@@ -121,6 +121,21 @@ export class DeclarerContratsComponent implements OnInit {
 
   ngOnInit(): void {
 
+
+          console.log ('resRemplissageHistoriquePage: ');   
+
+          // let page = "Gestion des contrats de service";
+          // remplissageHistoriquePage 
+                          
+          // this.service.remplissageHistoriquePage(page).subscribe
+
+          
+          this.service.remplissageHistoriquePage("Gestion des contrats de service").subscribe
+          ((res: any) => {
+              console.log ('resRemplissageHistoriquePage2: ' + res);                        
+          })  //remplissageHistoriquePage  
+
+
         let familleCible = this.indicateurForm.controls['familleSelect'].value
          console.log ('familleCible: ', familleCible )
 

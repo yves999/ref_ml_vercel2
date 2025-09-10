@@ -52,6 +52,12 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
 
   ngOnInit(): void {
 
+        this.service.remplissageHistoriquePage("Pilotage Contacts partenaires").subscribe
+        ((res: any) => {
+            console.log ('resRemplissageHistoriquePage: ' + res);                        
+        })  //remplissageHistoriquePage  
+        
+
         this.service.getAllNom().subscribe((res: any) => {
 
           // this.sitListe.sort((a, b) => (a['NOM DU SITE'] > b['NOM DU SITE']) ? 1 : -1);

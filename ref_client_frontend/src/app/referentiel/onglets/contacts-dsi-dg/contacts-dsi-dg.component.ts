@@ -110,6 +110,16 @@ T_probleme: string = "";
 
   ngOnInit(): void {
 
+   // remplissageHistoriquePage 
+
+    
+  
+    this.contactsDsiDgApiService.remplissageHistoriquePage("Onglet Contacts DSI/DG").subscribe
+      ((res: any) => {
+          console.log ('resRemplissageHistoriquePage: ' + res);                        
+      })  //remplissageHistoriquePage  
+
+
 
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
     console.log ('identifiantEdit: ', this.identifiantEdit);

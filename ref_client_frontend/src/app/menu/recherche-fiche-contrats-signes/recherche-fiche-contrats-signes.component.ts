@@ -49,6 +49,15 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
 
   ngOnInit(): void {
 
+
+     // remplissageHistoriquePage 
+  
+     this.service.remplissageHistoriquePage("Pilotage Contrats signés").subscribe
+     ((res: any) => {
+         console.log ('resRemplissageHistoriquePage: ' + res);                        
+     })  //remplissageHistoriquePage  
+
+
     this.service.getTypeEngagement().subscribe((res: any) => {
       this.rechercheFicheContratsSignesBackendData = res.data;
       console.log ('this.rechercheFicheContratsSignesBackendData: ', this.rechercheFicheContratsSignesBackendData)

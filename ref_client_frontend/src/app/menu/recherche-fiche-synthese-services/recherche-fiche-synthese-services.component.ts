@@ -54,6 +54,16 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
   
   ngOnInit(): void {
 
+        // remplissageHistoriquePage 
+        
+          this.service.remplissageHistoriquePage("Pilotage Synthèse des services").subscribe
+          ((res: any) => {
+              console.log ('resRemplissageHistoriquePage: ' + res);                        
+          })  //remplissageHistoriquePage  
+
+
+
+
         this.service.getAllFrequence().subscribe((res: any) => {
           this.rechercheFicheSyntheseServicesBackendData = res.data;
           console.log ('this.rechercheFicheSyntheseServicesBackendData: ', this.rechercheFicheSyntheseServicesBackendData )

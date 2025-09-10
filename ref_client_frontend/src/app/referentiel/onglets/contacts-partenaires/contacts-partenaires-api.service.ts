@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ApiResponse } from '@sharedModels/api.models';
 import { ContactPartenaire, CreatedContactPartenaireOutput } from '@sharedModels/contactPartenaire.models';
@@ -159,6 +159,22 @@ getFamille(idcible: any): Observable<any> {
       return this.http.put(
         `${this.baseURL}/backend/contactsPartenaires/updatePartenaireInfomation/${societeId}`, updatedContact)
     }
+
+
+    
+    // remplissageHistoriquePage 
+
+    remplissageHistoriquePage(page: any): Observable<any> {      
+          
+      let  params = new HttpParams().set('page', page);
+
+      console.log(" params: " + params);  
+
+      return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+    } // remplissageHistoriquePage 
+
+     
 
     
 }

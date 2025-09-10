@@ -4,6 +4,10 @@ import {  Router } from '@angular/router';
 // import { HttpParams } from "@angular/common/http"
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
+import { HeadderApiService } from './header-api.service';
+
+
+
 
 @Component({
   selector: 'app-header',
@@ -25,7 +29,7 @@ export class HeaderComponent implements OnInit {
   
 
 
-constructor(private router: Router ) { }
+constructor(private service: HeadderApiService ,private router: Router ) { }
 
   ngOnInit(): void {
 
@@ -55,6 +59,16 @@ constructor(private router: Router ) { }
     // this.editID = parseInt(localStorage.getItem('curID')!, 10);
 
     this.editRechercheSelected = localStorage.getItem('rechercheSelected');
+
+
+    
+        // remplissageHistoriquePage 
+
+        this.service.remplissageHistoriquePage("Recherche du mot-clé dens les pages des onglets").subscribe
+        ((res: any) => {
+            console.log ('resRemplissageHistoriquePage: ' + res);                        
+        })  //remplissageHistoriquePage    
+
 
 
     // console.log ('editID_header: ', this.editRechercheSelected);

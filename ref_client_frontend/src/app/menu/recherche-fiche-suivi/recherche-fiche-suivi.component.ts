@@ -48,6 +48,14 @@ export class RechercheFicheSuiviComponent implements OnInit {
 
   ngOnInit(): void {
 
+    
+     // remplissageHistoriquePage 
+  
+        this.service.remplissageHistoriquePage("Pilotage Suivi de la relation partenariale").subscribe
+           ((res: any) => {
+               console.log ('resRemplissageHistoriquePage: ' + res);                        
+         })  //remplissageHistoriquePage  
+
     // getAllFamille
 
         this.service.getAllFamille().subscribe((res: any) => {

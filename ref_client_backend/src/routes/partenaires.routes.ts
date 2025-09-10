@@ -17,7 +17,7 @@ function Apostrophe (texte : any ) : string {
 
   return texte.replace("'","''")
 
-} // fonction
+} // fonction Apostrophe 
 
 
 

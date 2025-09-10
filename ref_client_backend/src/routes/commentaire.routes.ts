@@ -1145,6 +1145,50 @@ router.get('/getMaxCommentaire', (req: Request , res: Response) => {
 
 
 
+// remplissageHistoriquePage 
+
+// router.post('/remplissageHistoriquePage',(request, res) => {
+
+router.get('/remplissageHistoriquePage',(request, res) => {    
+
+  console.info(`[post]: remplissageHistoriquePage `);
+
+  let page =  request.query.page;
+  console.log ('page: ' + page)
+   
+  let qr = `
+    INSERT INTO historiquepage
+      (
+        page,
+        dateUtilisateur,
+        tempsUtilisateur
+      )
+    VALUES
+        (
+          '${page}',
+           CURDATE(),
+           CURTIME()
+        );
+   `
+   console.log( 'qr: ',qr)
+
+
+
+    database.query(qr, (err, result) => {
+
+        console.log('data: ', result);
+
+      if (err) {
+          console.log(err, 'dberr');
+      }
+
+      res.send({
+          message: 'data historique',
+          data: result
+      });
+    });  
+ 
+ });
 
 
 

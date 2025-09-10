@@ -133,10 +133,14 @@ export class CommentaireComponent implements OnInit {
 
         ngOnInit(): void {
 
+          console.log ("Gérer les commentaires");
+          
+          this.service.remplissageHistoriquePage("Gérer les commentaires").subscribe
+          ((res: any) => {
+              console.log ('resRemplissageHistoriquePage2: ' + res);                        
+          })  //remplissageHistoriquePage  
         
-          console.log ('fileLabel: ', this.fileLabel);
-
-      
+          console.log ('fileLabel: ', this.fileLabel);      
 
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
           console.log ('identifiantEdit: ', this.identifiantEdit);

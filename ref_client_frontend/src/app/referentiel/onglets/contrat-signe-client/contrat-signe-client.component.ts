@@ -89,6 +89,16 @@ export class ContratSigneClientComponent implements OnInit {
 
   ngOnInit(): void {
 
+
+     // remplissageHistoriquePage    
+  
+     this.contratSigneClientApiService.remplissageHistoriquePage("Onglet Contrats signés avec le client").subscribe
+     ((res: any) => {
+         console.log ('resRemplissageHistoriquePage: ' + res);                        
+     })  //remplissageHistoriquePage  
+
+
+
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
     console.log ('identifiantEdit: ', this.identifiantEdit);
 

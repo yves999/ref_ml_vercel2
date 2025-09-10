@@ -117,6 +117,14 @@ T_verificationEfficacite: string = "";
   ngOnInit(): void {
 
 
+      // remplissageHistoriquePage       
+  
+      this.suiviActionsApiService.remplissageHistoriquePage("Onglet Suivi des actions").subscribe
+      ((res: any) => {
+          console.log ('resRemplissageHistoriquePage: ' + res);                        
+      })  //remplissageHistoriquePage  
+
+
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
     console.log ('identifiantEdit: ', this.identifiantEdit);
 

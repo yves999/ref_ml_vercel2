@@ -211,6 +211,17 @@ export class PartenairesComponent implements OnInit {
 
   ngOnInit(): void {
 
+
+    
+  // remplissageHistoriquePage 
+  
+     this.service.remplissageHistoriquePage("Onglet Partenaire").subscribe
+           ((res: any) => {
+               console.log ('resRemplissageHistoriquePage: ' + res);                        
+      })  //remplissageHistoriquePage  
+ 
+   
+
     this.dateActu = new Date();
 
     

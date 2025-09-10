@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 
 import { ActivatedRoute } from '@angular/router';
 import {  Router } from '@angular/router';
+import { OngletsApiService } from './onglets-api.service';
+
 
 
 @Component({
@@ -14,66 +16,141 @@ export class OngletsComponent implements OnInit {
   edit: any;
 
 
-  constructor(private router: Router) { }
+  constructor(private service: OngletsApiService , private router: Router) { }
 
-  ngOnInit(): void {
+  ngOnInit(): void {   
 
-   
+      // this.editPositionOng = localStorage.getItem('positionOng'); // arborescence.ts
 
- // this.editPositionOng = localStorage.getItem('positionOng'); // arborescence.ts
+          this.editPositionOng = localStorage.getItem('positionOng'); 
 
-    this.editPositionOng = localStorage.getItem('positionOng'); 
+          console.log ('editPositionOng_onglets2: ', this.editPositionOng);
 
-    console.log ('editPositionOng_onglets2: ', this.editPositionOng);
+          // location.reload()
 
-    // location.reload()
+          // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
+                  
+          switch(this.editPositionOng) { 
+              case "Partenaire": { 
 
-    // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
-    
-    switch(this.editPositionOng) { 
-      case "Partenaire": { 
-         this.edit = 0;
-        //  location.reload()
-          break; 
-      } 
-      case "Contacts Partenaires": { 
-        this.edit = 1;
-        break; 
-      } 
-    case "Contacts DSI/DG": { 
-        this.edit = 2;
-        break; 
-    } 
+                  // console.log ("resRemplissageHistoriquePage_Onglet Partenaire"); 
 
- 
-    // case "Suivi des contacts": { 
-    //     this.edit = 3;
-    //     break; 
-    // } 
+                  // // remplissageHistoriquePage 
+                  
+                  // this.service.remplissageHistoriquePage("Onglet Partenaire").subscribe
+                  // ((res0: any) => {
+                  //     console.log ('resRemplissageHistoriquePage: ' + res0);                        
+                  // })  //remplissageHistoriquePage          
 
-    case "Suivi de la relation partenariale": { 
-      this.edit = 3;
-      break; 
-    } 
+                  this.edit = 0;
+                //  location.reload()
+                  break; 
+              } 
+              case "Contacts Partenaires": { 
+
+                console.log ("resRemplissageHistoriquePage_Onglet Contacts partenaires"); 
+
+                // remplissageHistoriquePage 
+
+                this.service.remplissageHistoriquePage("Onglet Contacts partenaires").subscribe
+                ((res: any) => {
+                    console.log ('resRemplissageHistoriquePage: ' + res);                        
+                })  //remplissageHistoriquePage    
 
 
-    case "Contrats signés": { 
-        this.edit = 4;
-        break; 
-    } 
-    case "Suivi des actions": { 
-        this.edit = 5;
-        break; 
-    } 
-    case "Synthèse des services": { 
-        this.edit = 6;
-        break; 
-    } 
-    default: { 
-        console.log ('Aucun onglet ne correspond ');
-        break; 
-    } 
- } 
+                this.edit = 1;
+                break; 
+              } 
+            case "Contacts DSI/DG": { 
+
+                
+                console.log ("resRemplissageHistoriquePage_Onglet Contacts DSI/DG"); 
+
+                // remplissageHistoriquePage 
+
+                this.service.remplissageHistoriquePage("Onglet Contacts DSI/DG").subscribe
+                ((res2: any) => {
+                    console.log ('resRemplissageHistoriquePage: ' + res2);                        
+                })  //remplissageHistoriquePage    
+
+
+                this.edit = 2;
+                break; 
+            } 
+
+        
+            // case "Suivi des contacts": { 
+            //     this.edit = 3;
+            //     break; 
+            // } 
+
+            case "Suivi de la relation partenariale": { 
+
+        
+              console.log ("resRemplissageHistoriquePage_Onglet Suivi de la relation partenariale"); 
+
+              // remplissageHistoriquePage 
+
+              this.service.remplissageHistoriquePage("Onglet Suivi de la relation partenariale").subscribe
+              ((res3: any) => {
+                  console.log ('resRemplissageHistoriquePage: ' + res3);                        
+              })  //remplissageHistoriquePage    
+
+              this.edit = 3;
+              break; 
+            } 
+
+
+            case "Contrats signés": { 
+
+                
+                console.log ("resRemplissageHistoriquePage_Onglet Contrats signés"); 
+
+                // remplissageHistoriquePage 
+
+                this.service.remplissageHistoriquePage("Onglet Contrats signés").subscribe
+                ((res4: any) => {
+                    console.log ('resRemplissageHistoriquePage: ' + res4);                        
+                })  //remplissageHistoriquePage   
+
+                this.edit = 4;
+                break; 
+            } 
+            case "Suivi des actions": { 
+
+                  console.log ("resRemplissageHistoriquePage_Onglet Suivi des actions"); 
+
+                  // remplissageHistoriquePage 
+
+                  this.service.remplissageHistoriquePage("Onglet Suivi des actions").subscribe
+                  ((res5: any) => {
+                      console.log ('resRemplissageHistoriquePage: ' + res5);                        
+                  })  //
+                
+
+                this.edit = 5;
+                break; 
+            } 
+            case "Synthèse des services": { 
+
+                console.log ("resRemplissageHistoriquePage_Onglet Synthèse des services"); 
+
+                // remplissageHistoriquePage 
+
+                this.service.remplissageHistoriquePage("Onglet Synthèse des services").subscribe
+                ((res6: any) => {
+                    console.log ('resRemplissageHistoriquePage: ' + res6);                        
+                })  //
+
+
+                this.edit = 6;
+                break; 
+            } 
+            default: { 
+                console.log ('Aucun onglet ne correspond ');
+                break; 
+            } 
+        } // switch
 
 
 //  location.reload()
@@ -81,9 +158,9 @@ export class OngletsComponent implements OnInit {
 //  this.editPositionOng = 'Partenaire';
 //  this.edit = 1;
 
- }
+ } // ngOnInit
 
-
+ 
 
 
 }

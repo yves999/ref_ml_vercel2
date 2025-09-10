@@ -54,7 +54,17 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
 
   constructor(private service: ExportdonneescontactsdsidgApiService) { }
 
-  ngOnInit(): void {  }
+  ngOnInit(): void { 
+
+         // remplissageHistoriquePage 
+  
+         this.service.remplissageHistoriquePage("Exportation des données de la Table contactsDsiDg en fichier Excel").subscribe
+         ((res: any) => {
+             console.log ('resRemplissageHistoriquePage: ' + res);                        
+         })  //remplissageHistoriquePage  
+
+
+   }
 
   onExcel():void {
         this.service.getRecherche().subscribe((res: any) => {

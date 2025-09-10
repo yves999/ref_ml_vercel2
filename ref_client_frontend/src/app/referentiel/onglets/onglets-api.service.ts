@@ -1,0 +1,42 @@
+
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { catchError, map, Observable, throwError } from 'rxjs';
+import { environment } from 'src/environments/environment';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+
+
+export class OngletsApiService {
+  service: any;
+  baseURL: string;
+
+      constructor(private http: HttpClient) {
+      
+        let BACKEND_PORT = environment.backendConfiguration.PORT;
+        let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+        this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+        
+      }
+
+      
+  // remplissageHistoriquePage 
+
+
+    remplissageHistoriquePage(page: any): Observable<any> {      
+        
+        let  params = new HttpParams().set('page', page);
+
+        console.log(" params_OngletsApiService: " + params); 
+                                                    
+
+        return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+    }
+
+
+ }

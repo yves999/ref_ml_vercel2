@@ -1,6 +1,6 @@
 
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { NatureDeLaRencontreInfomation } from '@sharedModels/natureDeLaRencontre.models';
@@ -273,6 +273,19 @@ getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
       return this.http.get(`${this.baseURL}/backend/utilisateurs/getRecherche`);
 
     }
+
+
+  // remplissageHistoriquePage 
+
+  remplissageHistoriquePage(page: any): Observable<any> {      
+        
+    let  params = new HttpParams().set('page', page);
+
+    console.log(" params: " + params);  
+
+    return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+  } // remplissageHistoriquePage 
 
 
 

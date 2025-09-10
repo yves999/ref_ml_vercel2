@@ -29,11 +29,24 @@ export class ExportdonneessuiviApiService {
 
      getRecherche(): Observable<any> {    
 
-      console.log ('getRechercheApi '); 
+          console.log ('getRechercheApi '); 
 
-      return this.http.get(this.baseURL + '/backend/exportDonneesSuivi/getRecherche');
+          return this.http.get(this.baseURL + '/backend/exportDonneesSuivi/getRecherche');
 
-}
+     }
+
+        
+      // remplissageHistoriquePage 
+
+      remplissageHistoriquePage(page: any): Observable<any> {      
+            
+        let  params = new HttpParams().set('page', page);
+
+        console.log(" params: " + params);  
+
+        return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+      } // remplissageHistoriquePage 
 
 
 }  

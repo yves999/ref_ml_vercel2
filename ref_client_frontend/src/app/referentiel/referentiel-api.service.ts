@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ApiResponse } from '@sharedModels/api.models';
 import { Famille, SocietesParId } from '@sharedModels/societe.models';
@@ -50,6 +50,22 @@ export class ReferentielApiService {
         })
       )
   }
+
+
+    remplissageHistoriquePage(page: any): Observable<any> {      
+          
+      let  params = new HttpParams().set('page', page);
+
+      console.log(" params: " + params);  
+
+      return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+    } // remplissageHistoriquePage 
+
+
+
+
+
 
 }
 

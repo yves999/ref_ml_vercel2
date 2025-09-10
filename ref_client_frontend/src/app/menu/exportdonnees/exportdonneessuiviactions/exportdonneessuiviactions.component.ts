@@ -32,7 +32,16 @@ export class ExportdonneessuiviactionsComponent implements OnInit {
 
   constructor(private service: ExportdonneessuiviactionsApiService) { }
 
-  ngOnInit(): void {  }
+  ngOnInit(): void {
+
+           // remplissageHistoriquePage 
+  
+           this.service.remplissageHistoriquePage("Exportation des données de la Table suiviActions en fichier Excel").subscribe
+           ((res: any) => {
+               console.log ('resRemplissageHistoriquePage: ' + res);                        
+           })  //remplissageHistoriquePage 
+
+  }
 
   onExcel():void {
         this.service.getRecherche().subscribe((res: any) => {

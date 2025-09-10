@@ -35,6 +35,20 @@ export class ExportdonneessuiviactionsApiService {
 
     }
 
+        
+      // remplissageHistoriquePage 
+
+      remplissageHistoriquePage(page: any): Observable<any> {      
+            
+        let  params = new HttpParams().set('page', page);
+
+        console.log(" params: " + params);  
+
+        return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+      } // remplissageHistoriquePage 
+
+
 
 }  
 

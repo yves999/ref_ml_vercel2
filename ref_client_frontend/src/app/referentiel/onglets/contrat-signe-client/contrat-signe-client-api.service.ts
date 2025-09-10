@@ -1,6 +1,6 @@
 
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { ContratSigneClientInfomation, CreatedContratSigneClientOutput } from '@sharedModels/contratSigneClient.models';
@@ -138,16 +138,34 @@ export class ContratSigneClientApiService {
 
 
 
-// updatePartenaireInfomation
+      // updatePartenaireInfomation
 
-updatePartenaireInfomation( societeId : number, updatedContratSigneClient: ContratSigneClientInfomation): Observable<any> {
+      updatePartenaireInfomation( societeId : number, updatedContratSigneClient: ContratSigneClientInfomation): Observable<any> {
 
-        
-        console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+              
+              console.log ("societeId_updatePartenaireInfomation : "  + societeId);
 
-        return this.http.put(
-        `${this.baseURL}/backend/contratSigneClient/updatePartenaireInfomation/${societeId}`, updatedContratSigneClient)
-    }
+              return this.http.put(
+              `${this.baseURL}/backend/contratSigneClient/updatePartenaireInfomation/${societeId}`, updatedContratSigneClient)
+      }
+
+
+      
+              
+           // remplissageHistoriquePage 
+      
+            remplissageHistoriquePage(page: any): Observable<any> {      
+                  
+              let  params = new HttpParams().set('page', page);
+      
+              console.log(" params: " + params);  
+      
+              return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+      
+            } // remplissageHistoriquePage 
+      
+
+
 }
 
 

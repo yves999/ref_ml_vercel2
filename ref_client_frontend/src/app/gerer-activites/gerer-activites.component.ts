@@ -69,6 +69,13 @@ export class GererActivitesComponent implements OnInit {
 
 
 ngOnInit() {
+   
+  this.service.remplissageHistoriquePage("Gérer le référentiel des activités").subscribe
+      ((res: any) => {
+          console.log ('resRemplissageHistoriquePage: ' + res);                        
+   })  //remplissageHistoriquePage  
+
+
    this.service.getAllDataNatureDeLaRencontre().subscribe((res:  ResultAllActivities) => {
      this.activitiesBackendData = res.data;
     //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);

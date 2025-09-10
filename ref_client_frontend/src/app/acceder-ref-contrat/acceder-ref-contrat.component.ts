@@ -92,6 +92,12 @@ export class AccederRefContratComponent implements OnInit {
 
   ngOnInit(): void {
 
+    
+    this.service.remplissageHistoriquePage("Accés direct au contrat de service").subscribe
+    ((res: any) => {
+        console.log ('resRemplissageHistoriquePage: ' + res);                        
+    })  //remplissageHistoriquePage  
+
 
     
     this.service.getAllDataIndicateurFamille().subscribe((res: any) => {

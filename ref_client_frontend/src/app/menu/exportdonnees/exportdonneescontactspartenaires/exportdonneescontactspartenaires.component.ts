@@ -37,7 +37,18 @@ export class ExportdonneescontactspartenairesComponent implements OnInit {
 
   constructor(private service: ExportdonneescontactspartenairesApiService) { }
 
-  ngOnInit(): void {  }
+  ngOnInit(): void { 
+
+        // remplissageHistoriquePage 
+  
+        this.service.remplissageHistoriquePage("Exportation des données de la Table contactsPartenaires en fichier Excel").subscribe
+        ((res: any) => {
+            console.log ('resRemplissageHistoriquePage: ' + res);                        
+        })  //remplissageHistoriquePage  
+
+
+
+   }
 
   onExcel():void {
         this.service.getRecherche().subscribe((res: any) => {

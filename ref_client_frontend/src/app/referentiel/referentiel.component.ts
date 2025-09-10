@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {  Router } from '@angular/router';
+import { ReferentielApiService } from './referentiel-api.service';
 
 @Component({
   selector: 'app-referentiel',
@@ -15,14 +16,31 @@ export class ReferentielComponent implements OnInit {
 
  
 
-  constructor(private router: Router) {
+  // constructor(private router: Router) {
+    
+  //   // window.location.reload()
+
+  //  }
+
+
+   
+  constructor(private service: ReferentielApiService,private router: Router) {
     
     // window.location.reload()
 
    }
 
 
+
   ngOnInit(): void {
+
+
+     
+    this.service.remplissageHistoriquePage("Accéder au Référentiel").subscribe
+    ((res: any) => {
+        console.log ('resRemplissageHistoriquePage: ' + res);                        
+    })  //remplissageHistoriquePage  
+
 
     // this.editPositionArbo = parseInt(localStorage.getItem('positionArbo')!,10); 
     

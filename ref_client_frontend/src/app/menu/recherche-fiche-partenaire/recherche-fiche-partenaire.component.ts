@@ -45,6 +45,14 @@ export class RechercheFichePartenaireComponent implements OnInit {
 
   ngOnInit(): void {
 
+    
+    
+      this.service.remplissageHistoriquePage("Pilotage Partenaires").subscribe
+      ((res: any) => {
+          console.log ('resRemplissageHistoriquePage: ' + res);                        
+      })  //remplissageHistoriquePage  
+
+
     this.service.getAllFamille().subscribe((res: any) => {
       this.rechercheFichePartenaireBackendData = res.data;
       console.log ('this.rechercheFichePartenaireBackendData: ', this.rechercheFichePartenaireBackendData )

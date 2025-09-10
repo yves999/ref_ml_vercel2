@@ -1,11 +1,5 @@
 
 
-
-
-
-
-
-
 import { Injectable } from '@angular/core';
 import { HttpClient,HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
@@ -93,6 +87,17 @@ export class AccederRefContratApiService {
 
 
 
+  // remplissageHistoriquePage 
+
+  remplissageHistoriquePage(page: any): Observable<any> {      
+        
+    let  params = new HttpParams().set('page', page);
+
+    console.log(" params: " + params);  
+
+    return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+  } // remplissageHistoriquePage 
 
 
 }

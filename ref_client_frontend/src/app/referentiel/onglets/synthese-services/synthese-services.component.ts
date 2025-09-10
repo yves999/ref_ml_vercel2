@@ -151,6 +151,16 @@ export class SyntheseServicesComponent implements OnInit {
   ngOnInit(): void {
 
 
+    
+      // remplissageHistoriquePage      
+  
+      this.syntheseServicesApiService.remplissageHistoriquePage("Onglet Synthèse des services").subscribe
+      ((res: any) => {
+          console.log ('resRemplissageHistoriquePage: ' + res);                        
+      })  //remplissageHistoriquePage  
+
+
+
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
     console.log ('identifiantEdit: ', this.identifiantEdit);
 

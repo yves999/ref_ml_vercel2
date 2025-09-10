@@ -39,9 +39,25 @@ export class ExportdonneesindicateurComponent implements OnInit {
 
   constructor(private service: ExportdonneesindicateurApiService) { }
 
-  ngOnInit(): void {  }
+  ngOnInit(): void {
+
+
+      
+           // remplissageHistoriquePage 
+  
+           this.service.remplissageHistoriquePage("Exportation des données de la Table Partenaires en fichier Excel").subscribe
+           ((res: any) => {
+               console.log ('resRemplissageHistoriquePage: ' + res);                        
+           })  //remplissageHistoriquePage  
+
+
+    }
 
   onExcel():void {
+
+
+        console.log ('onExcel_Partenaires');              
+
         this.service.getRecherche().subscribe((res: any) => {
 
             this.rechercheBackendData = res.data;

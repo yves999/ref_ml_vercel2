@@ -104,18 +104,27 @@ export class SuiviComponent implements OnInit {
   ngOnInit(): void {
 
 
-    
-  this.identifiantEdit = localStorage.getItem('identifiantEdit');
-  console.log ('identifiantEdit: ', this.identifiantEdit);
+      // remplissageHistoriquePage       
+  
+      this.suiviApiService.remplissageHistoriquePage("Onglet Suivi de la relation partenariale").subscribe
+      ((res: any) => {
+          console.log ('resRemplissageHistoriquePage: ' + res);                        
+      })  //remplissageHistoriquePage  
 
-  this.suiviApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
-    this.statutBackendData = res.data;
 
-    console.log ('res.data[0].statut: ', (res.data[0].statut));
 
-    console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+        
+      this.identifiantEdit = localStorage.getItem('identifiantEdit');
+      console.log ('identifiantEdit: ', this.identifiantEdit);
 
-  })
+      this.suiviApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
+        this.statutBackendData = res.data;
+
+        console.log ('res.data[0].statut: ', (res.data[0].statut));
+
+        console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+
+      })
   
 
   this.suiviApiService.getFamille(this.selectedSocieteId).subscribe((res: any) => {

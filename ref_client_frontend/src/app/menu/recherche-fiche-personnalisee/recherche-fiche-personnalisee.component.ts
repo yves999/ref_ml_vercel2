@@ -185,6 +185,17 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
       ngOnInit(): void {
 
+           
+           // remplissageHistoriquePage 
+  
+          this.service.remplissageHistoriquePage("Pilotage Recherche personnalisée des fiches dans le Référentiel").subscribe
+          ((res: any) => {
+              console.log ('resRemplissageHistoriquePage: ' + res);                        
+          })  //remplissageHistoriquePage  
+
+
+           
+
           // getAllFamille
 
           this.service.getAllFamille().subscribe((res: any) => {

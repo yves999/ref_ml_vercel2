@@ -40,7 +40,18 @@ export class ExportdonneescontratComponent implements OnInit {
 
   constructor(private service: ExportdonneescontratApiService) { }
 
-  ngOnInit(): void {  }
+  ngOnInit(): void { 
+
+              
+          // remplissageHistoriquePage 
+          
+          this.service.remplissageHistoriquePage("Exportation des données de la Table contratSigneClient en fichier Excel").subscribe
+          ((res: any) => {
+              console.log ('resRemplissageHistoriquePage: ' + res);                        
+          })  //remplissageHistoriquePage  
+
+
+   }
 
   onExcel():void {
         this.service.getRecherche().subscribe((res: any) => {

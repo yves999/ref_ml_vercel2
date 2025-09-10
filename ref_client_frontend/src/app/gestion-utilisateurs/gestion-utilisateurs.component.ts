@@ -123,6 +123,14 @@ export class GestionUtilisateursComponent implements OnInit {
 
      ngOnInit(): void {
 
+      
+      this.service.remplissageHistoriquePage("Gestion des utilisateurs").subscribe
+      ((res: any) => {
+          console.log ('resRemplissageHistoriquePage: ' + res);                        
+      })  //remplissageHistoriquePage  
+
+
+
     
       this.service.getAllDataPrenomNom().subscribe((res: ResultAllNom) => {
           this.nomBackendData = res.data;

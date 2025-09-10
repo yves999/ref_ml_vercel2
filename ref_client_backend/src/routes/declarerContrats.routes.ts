@@ -997,7 +997,6 @@ router.delete('/contactsDsiDg/:idCible', (req, res) => {
 });
 
 
-
 // DELETE suivi  
 
 router.delete('/suivi/:idCible', (req, res) => { 
@@ -2411,5 +2410,65 @@ router.get('/getRecherche', (request: Request, response: Response) => {
 
 
 
+// remplissageHistoriquePage 
+
+// router.post('/remplissageHistoriquePage',(request, res) => {
+
+router.get('/remplissageHistoriquePage',(request, res) => {    
+
+    console.info(`[post]: remplissageHistoriquePage `);
+  
+    // let page =  request.query.page;
+
+    let page =  Apostrophe(request.query.page);
+
+    console.log ('page: ' + page)
+     
+    let qr = `
+      INSERT INTO historiquepage
+        (
+          page,
+          dateUtilisateur,
+          tempsUtilisateur
+        )
+      VALUES
+          (
+            '${page}',
+             CURDATE(),
+             CURTIME()
+          );
+     `
+     console.log( 'qr: ',qr)
+  
+  
+  
+      database.query(qr, (err, result) => {
+  
+          console.log('data: ', result);
+  
+        if (err) {
+            console.log(err, 'dberr');
+        }
+  
+        res.send({
+            message: 'data historique',
+            data: result
+        });
+      });
+  
+  
+   
+   });
+  
+
+    
+    // Apostrophe
+
+    function Apostrophe (texte : any ) : string {
+
+        return texte.replace("'","''")
+    
+    } // fonction Apostrophe 
+    
 
   export { router as declarerContratsRoutes };
