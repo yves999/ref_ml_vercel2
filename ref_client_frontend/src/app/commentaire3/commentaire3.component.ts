@@ -121,7 +121,6 @@ export class Commentaire3Component implements OnInit {
 
               // allFieldsCommentairePj
 
-
               this.identifiantEdit = localStorage.getItem('identifiantEdit');
               console.log ('identifiantEdit: ', this.identifiantEdit);
 
