@@ -105,6 +105,14 @@ export class Commentaire3Component implements OnInit {
       ngOnInit(): void {
 
 
+                  
+              this.service.remplissageHistoriquePage("Fiche d'un commentaire").subscribe
+              ((res: any) => {
+                  console.log ('resRemplissageHistoriquePage: ' + res);                        
+              })  //remplissageHistoriquePage  
+        
+
+
               // this.identifiantChoix = this.commentaireForm.controls['selectedChoix'].value;
 
               //  console.log (' this.identifiantChoix: ',  this.identifiantChoix.value);

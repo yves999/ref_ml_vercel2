@@ -133,9 +133,12 @@ export class CommentaireComponent implements OnInit {
 
         ngOnInit(): void {
 
-          console.log ("Gérer les commentaires");
+
+
+
+          console.log ("Déposer un commentaire");
           
-          this.service.remplissageHistoriquePage("Gérer les commentaires").subscribe
+          this.service.remplissageHistoriquePage("Déposer un commentaire").subscribe
           ((res: any) => {
               console.log ('resRemplissageHistoriquePage2: ' + res);                        
           })  //remplissageHistoriquePage  
