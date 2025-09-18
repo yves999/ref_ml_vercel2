@@ -709,10 +709,10 @@ router.get('/getIdentifiant/:id', (request: Request, response: Response) => {
       console.log('data: ', result)
 
       response.send({
-          message: `get Identifiant`,
+          message: `get Identifiant ${result}`,
           data: result
+           
       })
-
   })
 
 })    

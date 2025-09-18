@@ -271,13 +271,13 @@ export class PartenairesComponent implements OnInit {
 
 
 
-    console.log ('this.selectedSocieteId2: ', this.selectedSocieteId);
+    console.log ('this.selectedSocieteId_allFieldsIndicateursPj: ', this.selectedSocieteId);
 
-    this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
+    this.service.allFieldsIndicateursPj(this.selectedSocieteId).subscribe((res:  any) => {
       this.indicateursPjBackendData = res.data;
       this.indicateursPjBackendData4 = res.data;
-      console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData8822: ',   this.indicateursPjBackendData);
+      console.log ('this.selectedSocieteId_allFieldsIndicateursPj_2: ', this.selectedSocieteId); 
+      console.log('this.indicateursPjBackend: ',   this.indicateursPjBackendData);
       console.log('res.data: ',  res.data);
       console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
      
@@ -425,17 +425,26 @@ export class PartenairesComponent implements OnInit {
 
       // let z =   this.partenaireInformation.societe;
 
-      let z =  this.Apostrophe(this.partenaireInformation.societe);
+      // let z =  this.Apostrophe(this.partenaireInformation.societe);
+
+      this.Apostrophe(this.partenaireInformation.societe)
+
+      let z = this.Chaine_T ;
+
+      console.log ('z: ' + z);
 
 
 
       console.log ('getIdentifiant ' );
-      // getIdentifiant
 
-     this.service.getIdentifiant(z).subscribe((res: any) => {  
-        this.indicateursPjBackendData = res.data;
+
+      this.service.getIdentifiant(z).subscribe((res: any) => {  
 
         console.log ('getIdentifiant2' );
+
+        this.indicateursPjBackendData = res.data;
+
+        console.log ('getIdentifiant22' );
 
         console.log ('res.data: ', res.data );
 
@@ -447,6 +456,7 @@ export class PartenairesComponent implements OnInit {
 
         console.log ('this.identifiant: ', this.identifiant);
 
+
         this.service.allFieldsIndicateursPj(this.identifiant).subscribe((res:  any) => {
           this.indicateursPjBackendData = res.data;
           this.indicateursPjBackendData4 = res.data;
@@ -454,15 +464,39 @@ export class PartenairesComponent implements OnInit {
           console.log('this.indicateursPjBackendData8823: ',   this.indicateursPjBackendData);
           console.log('res.data: ',  res.data);
           console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
-        })    
+        })  //allFieldsIndicateursPj  
      
-     })
+
+        this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
+          this.editNbPiecesJointes = res.data[0].compteur;
+          console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+         }) // getRechercheNbPiecesJointes
+
+
+
+
+
+      }) // this.service.getIdentifiant
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
 
 
 
      console.log ('getIdentifiant3' );
    
-      console.log ('z:' + this.partenaireInformation.societe )
+      console.log ('z2:' + this.partenaireInformation.societe )
       
       this.partenaireForm.controls['presentationDuClient'].setValue(
         this.partenaireInformation.presentationDuClient
@@ -512,7 +546,7 @@ export class PartenairesComponent implements OnInit {
        this.onAnnuler(); 
  
 
-     });
+     }); // partenaireInformation$.subscribe
 
 
     //  getRechercheNbPiecesJointes
@@ -1398,9 +1432,9 @@ onExcel() {
 
     this.Chaine_T = this.Chaine_T2.trim()
 
-    // console.log (' Chaine_T: ', Chaine_T);
+    // console.log (' Chaine_T: ', this.Chaine_T);
 
-    // console.log (' J: ', this.Chaine_T);
+   
   }
     
 
