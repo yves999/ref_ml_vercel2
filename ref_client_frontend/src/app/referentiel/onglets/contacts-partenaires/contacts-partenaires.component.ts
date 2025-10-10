@@ -246,7 +246,7 @@ T_probleme: string = "";
   }
 
 
-  
+
 
   bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {
     this.contactFormAttributes.forEach((attribute: string) => {
@@ -262,7 +262,6 @@ T_probleme: string = "";
     })
 
     console.log(`newContact_delete: `, newContact);
-
 
     return newContact
   }
