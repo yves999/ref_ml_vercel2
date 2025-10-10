@@ -59,6 +59,19 @@ export class OngletsComponent implements OnInit {
 
 
                 this.edit = 1;
+
+                console.log ('this.edit: ' + this.edit); 
+
+                if  (this.edit = 1) {
+
+                    this.service.remplissageHistoriquePage("Onglet Contacts partenaires").subscribe
+                    ((res: any) => {
+                        console.log ('resRemplissageHistoriquePage: ' + res);                        
+                    })  
+
+                }
+
+
                 break; 
               } 
             case "Contacts DSI/DG": { 
@@ -75,6 +88,20 @@ export class OngletsComponent implements OnInit {
 
 
                 this.edit = 2;
+
+                console.log ('this.edit: ' + this.edit); 
+
+
+
+                if  (this.edit = 2) {
+
+                    this.service.remplissageHistoriquePage("Onglet Contacts DSI/DG").subscribe
+                    ((res: any) => {
+                        console.log ('resRemplissageHistoriquePage: ' + res);                        
+                    })  
+
+                }
+
                 break; 
             } 
 
@@ -97,6 +124,18 @@ export class OngletsComponent implements OnInit {
               })  //remplissageHistoriquePage    
 
               this.edit = 3;
+
+              console.log ('this.edit: ' + this.edit); 
+
+              if  (this.edit = 3) {
+
+                this.service.remplissageHistoriquePage("Onglet Suivi de la relation partenariale").subscribe
+                ((res: any) => {
+                    console.log ('resRemplissageHistoriquePage: ' + res);                        
+                })  
+
+             }
+
               break; 
             } 
 
@@ -114,6 +153,18 @@ export class OngletsComponent implements OnInit {
                 })  //remplissageHistoriquePage   
 
                 this.edit = 4;
+
+                console.log ('this.edit: ' + this.edit); 
+
+                if  (this.edit = 4) {
+
+                    this.service.remplissageHistoriquePage("Onglet Contrats signés").subscribe
+                    ((res: any) => {
+                        console.log ('resRemplissageHistoriquePage: ' + res);                        
+                    })  
+    
+                }
+
                 break; 
             } 
             case "Suivi des actions": { 
@@ -129,6 +180,19 @@ export class OngletsComponent implements OnInit {
                 
 
                 this.edit = 5;
+
+                console.log ('this.edit: ' + this.edit); 
+
+
+                if  (this.edit = 5) {
+
+                    this.service.remplissageHistoriquePage("Onglet Suivi des actions").subscribe
+                    ((res: any) => {
+                        console.log ('resRemplissageHistoriquePage: ' + res);                        
+                    })  
+    
+                }
+
                 break; 
             } 
             case "Synthèse des services": { 
@@ -144,6 +208,18 @@ export class OngletsComponent implements OnInit {
 
 
                 this.edit = 6;
+
+                console.log ('this.edit: ' + this.edit); 
+
+                if  (this.edit = 6) {
+
+                    this.service.remplissageHistoriquePage("Onglet Synthèse des services").subscribe
+                    ((res: any) => {
+                        console.log ('resRemplissageHistoriquePage: ' + res);                        
+                    })  
+    
+                }
+
                 break; 
             } 
             default: { 

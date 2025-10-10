@@ -68,11 +68,6 @@ export class ContactsPartenairesApiService {
 
 
 
-
-
-
-
-
   deleteContact(contactId: number): Observable<Object>  {
     return this.http.delete(
       `${this.baseURL}/backend/contactsPartenaires/${contactId}`

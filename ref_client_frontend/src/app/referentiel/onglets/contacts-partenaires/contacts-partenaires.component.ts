@@ -70,7 +70,7 @@ T_probleme: string = "";
     this.referentielInternalService.selectedSocieteId$.subscribe(
       (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
     )
-    this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
+    this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$; 
     this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
 
     this.contactFormAttributes = [
@@ -122,18 +122,9 @@ T_probleme: string = "";
       this.contactsPartenairesApiService.remplissageHistoriquePage("Onglet Contacts partenaires").subscribe
       ((res: any) => {
           console.log ('resRemplissageHistoriquePage: ' + res);                        
-      })  //remplissageHistoriquePage  
+      })  //remplissageHistoriquePage        
 
-
-      
-
-       console.log (' ngOnInit-contacts-partenaires.component');
-
-
-
-
-
-
+       console.log ('ngOnInit-contacts-partenaires.component');
 
 
       this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -211,22 +202,29 @@ T_probleme: string = "";
     if (confirm("Confirmez-vous la suppression ?")) {
       // Remove the contact from the UI
 
-      console.log(`clickedContact: `, clickedContact);
+      console.log(`clickedContact_delete: ` , clickedContact);
 
 
       this.contactsData = this.contactsData.filter((contact: ContactPartenaireOfTable) =>
         contact.id !== clickedContact.id
       );
 
+      console.log(`this.contactsData_delete: `, this.contactsData);
+
       // If the contact has previously been stored in database, then call the API
       if (clickedContact.isInDatabase) {
 
-        console.log(`clickedContact888.id: `, clickedContact.id);
+        console.log(`clickedContact888.id_delete: `, clickedContact.id);
 
         this.contactsPartenairesApiService.deleteContact(clickedContact.id).subscribe();
       }
 
       let updatedContact = this.buildContactWithForm();
+
+      
+      console.log(`updatedContact_delete: `, updatedContact);
+
+
 
       this.contactsPartenairesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
           console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
@@ -248,6 +246,8 @@ T_probleme: string = "";
   }
 
 
+  
+
   bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {
     this.contactFormAttributes.forEach((attribute: string) => {
       this.editingContractForm.controls[attribute]
@@ -260,6 +260,10 @@ T_probleme: string = "";
     this.contactFormAttributes.forEach((attribute: string) => {
       newContact[attribute] = this.editingContractForm.get(attribute)?.value;
     })
+
+    console.log(`newContact_delete: `, newContact);
+
+
     return newContact
   }
 
