@@ -246,8 +246,6 @@ T_probleme: string = "";
   }
 
 
-
-
   bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {
     this.contactFormAttributes.forEach((attribute: string) => {
       this.editingContractForm.controls[attribute]
