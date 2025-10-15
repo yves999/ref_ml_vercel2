@@ -240,14 +240,13 @@ T_probleme: string = "";
   }  
 
 
+
+  
   onClickEditContact2(clickedContact: ContactPartenaireOfTable): void {
     this.selectedContactId = clickedContact.id;
     this.bondValuesOfContactToForm(clickedContact);    
   }
 
-
-
-  
 
   bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {
     this.contactFormAttributes.forEach((attribute: string) => {
