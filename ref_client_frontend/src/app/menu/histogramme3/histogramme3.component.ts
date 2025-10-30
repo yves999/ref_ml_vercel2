@@ -18,7 +18,7 @@ export class Histogramme3Component implements OnInit {
   barChartOptions: ChartConfiguration<'bar'>['options'] = {
     responsive: true,
     plugins: {
-      title: { display: true, text: 'Fréquence des pages du site Ref_client' }
+      title: { display: true, text: 'Fréquence des pages consultées du site Ref_client' }
     }
   };
 
