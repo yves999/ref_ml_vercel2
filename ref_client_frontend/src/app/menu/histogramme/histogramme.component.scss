@@ -1,0 +1,78 @@
+
+#pole-emploi-img {
+    height: 4rem;
+    width: auto;
+  }
+  
+  
+  #pole-emploi-link {
+    margin-left: 1rem;
+  }
+
+  #image14 {
+    height: 6rem;
+    width: auto;
+  }
+
+
+
+    
+  h1 {
+      color: #0000FF
+   }
+  
+   h3 {
+    color: #000000
+  }
+  
+  
+   .text-left {
+      text-align: left;
+    }
+    
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+      text-align: center;
+   } 
+  
+   .bouton {
+    background-color: #0000FF;
+    border: .1rem solid #0000FF;
+    color: white;
+    padding: .5rem;
+    margin: .5rem;
+    font-size: 12px;
+    height: 2rem;
+    width: 10rem;
+  
+  
+    &:hover {
+      background-color: white;
+      color:  #0000FF;
+      cursor: pointer;
+      border: .13rem solid #0000FF;
+    }
+  
+  } 
+
+
+  .link-button {
+    height: 4rem;
+    width: 60rem;
+    font-weight: 600;
+    border: .1rem solid grey;
+    border-radius: 4rem;
+    padding: 1rem;
+    background: linear-gradient(45deg, white, lightgrey);
+  
+    &:hover {
+      cursor: pointer;
+      background: linear-gradient(-45deg, white, lightgrey);
+    }
+  }
+  
+  
+    

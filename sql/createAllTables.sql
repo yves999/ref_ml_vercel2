@@ -342,6 +342,16 @@ CREATE TABLE IF NOT EXISTS historiquePage(
 
 
 
+-- journalLog
+
+CREATE TABLE IF NOT EXISTS journalLog(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    log               VARCHAR(400) 
+);
+
+
+
+
 
 
 

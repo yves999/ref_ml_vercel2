@@ -25,33 +25,6 @@ export class GererActivitesApiService {
   }
 
 
- // get all data NatureDeLaRencontre
-
-//  getAllDataNatureDeLaRencontre(): Observable<NatureDeLaRencontreInfomation> {
-
-
-//   console.log('a2: ');
-  
-
-//   // return this.http.get<ApiResponse<NatureDeLaRencontreInfomation>>(
-//   //   `${this.baseURL}/natureDeLaRencontre/allFieldsNatureDeLaRencontre`
-//   // )
-//   // .pipe(
-//   //       map(response => response.data),
-//   //       catchError((error) => {
-//   //         console.error(error);
-//   //         return throwError(() => error);
-//   //       })
-//   //      )
-
-
-
-    
-    
-       
-
-//  }
-
 // getAllDataNatureDeLaRencontre
 
     getAllDataNatureDeLaRencontre(): Observable<any> {
@@ -77,17 +50,6 @@ export class GererActivitesApiService {
     }
 
 
-    // compteurActivityCreate(ActivityCreate: any): Observable<any> {
-      
-    //   //console.log ('ActivityCreate: ', ActivityCreate );
-
-    //   return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_2/${ActivityCreate}`);
-    // }
-
-
-
-
-
     
     // create data  Nature_de_la_rencontre
 
@@ -110,7 +72,7 @@ export class GererActivitesApiService {
 
 
 
-      // update data  Nature_de_la_rencontre
+    // update data  Nature_de_la_rencontre
       
       updateData(data: any, oldName : string): Observable<any> {
 
@@ -139,9 +101,7 @@ export class GererActivitesApiService {
     
     // getRecherche
 
-    getRecherche(): Observable<any> {
-
-      console.log( 'getRecherche');           
+    getRecherche(): Observable<any> {              
 
       return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/getRecherche`);
 
@@ -154,25 +114,33 @@ export class GererActivitesApiService {
             
         let  params = new HttpParams().set('page', page);
 
-        console.log(" params: " + params);  
-
         return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
       }   
 
+
+      
+      // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }  
+
+
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+      }
+
+
+
+
 }
 
 
-
-
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class GererActivitesApiService {
-
-//   constructor() { }
-// }
-//

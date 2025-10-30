@@ -123,55 +123,32 @@ export class DeclarerContratsComponent implements OnInit {
 
 
           console.log ('resRemplissageHistoriquePage: ');   
-
-          // let page = "Gestion des contrats de service";
-          // remplissageHistoriquePage 
-                          
-          // this.service.remplissageHistoriquePage(page).subscribe
-
-          
+                 
           this.service.remplissageHistoriquePage("Gestion des contrats de service").subscribe
           ((res: any) => {
               console.log ('resRemplissageHistoriquePage2: ' + res);                        
           })  //remplissageHistoriquePage  
 
 
-        let familleCible = this.indicateurForm.controls['familleSelect'].value
-         console.log ('familleCible: ', familleCible )
+          let familleCible = this.indicateurForm.controls['familleSelect'].value
+          
 
 
+         familleCible = "A";
+
+         this.Apostrophe(familleCible)
 
         
-
-        console.log ('familleCible2: ', familleCible )
-
-        // this.service.getSociete(familleCible).subscribe((res: ResultAllIndicateur) => {
-        //   this.indicateurBackendData = res.data;
-        // })
-
-        familleCible = "A";
-
-        this.Apostrophe(familleCible)
-
-         console.log ('familleCible3: ', this.Chaine_T)
-
         this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
-          this.indicateurBackendData = res.data;
-
-          console.log ('this.indicateurBackendData: ', this.indicateurBackendData )
+          this.indicateurBackendData = res.data;        
 
         })
 
 
         this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllFamille) => {
-          this.familleBackendData = res.data;
-
-           console.log ('this.familleBackendData: ', this.familleBackendData )
+          this.familleBackendData = res.data;         
         })
 
-        // console.log ('familleCible: ', familleCible )
-
-        // console.log ('this.indicateurBackendData: ', this.indicateurBackendData )
   }
 
   getSelectedFamille(event:any):void{
@@ -179,7 +156,6 @@ export class DeclarerContratsComponent implements OnInit {
 
 
     let familleCible = this.indicateurForm.controls['familleSelect'].value;
-
     
 
     this.Apostrophe(this.indicateurForm.controls['familleSelect'].value);
@@ -190,32 +166,15 @@ export class DeclarerContratsComponent implements OnInit {
 
     this.indicateurForm.controls['familleSelect'].setValue(familleCible);
 
-    //  console.log ('familleCible: ', familleCible )
-
    
     this.Apostrophe(familleCible_2)
-
-    console.log ('familleCible_2: ', this.Chaine_T)
-
-
-    //  this.onAnnuler();
-    
-    // this.service.getSociete(familleCible_2).subscribe((res: ResultAllIndicateur) => {
-    //   this.indicateurBackendData = res.data;
-    // })
-
+  
 
     this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
-      this.indicateurBackendData = res.data;
-
-      console.log ('this.indicateurBackendData: ', this.indicateurBackendData)
-
+      this.indicateurBackendData = res.data;    
     })
 
     this.indicateurForm.controls['familleSelect'].setValue(familleCible);
-
- 
-
 
   }
 
@@ -225,86 +184,38 @@ export class DeclarerContratsComponent implements OnInit {
 
      this.indicateurForm.controls['selectedIndicateur'].setValue(event.target.value);
 
-    // // this.getSelectedFamille(event);
-
    
-
-    // this.indicateurForm.controls['indicateurSelect'].setValue(event.target.value);
-
-    // // console.log ('familleSelect: ', this.indicateurForm.controls['familleSelect'].value );
-
-
-    // // console.log ('selectedFamille: ', this.indicateurForm.controls['selectedFamille'].value)
-
-    // // console.log ('selectedIndicateur: ', this.indicateurForm.controls['selectedIndicateur'].value)
-
-
-
     this.Apostrophe(this.indicateurForm.controls['selectedIndicateur'].value);
-    // this.indicateurForm.controls['selectedIndicateur'].setValue(this.Chaine_T);
-
-     console.log (' Chaine_T_ getSelectedIndicateur: ', this.Chaine_T);
-
+   
     let indicateurCible = this.Chaine_T;
-
-    
-
-    // this.indicateurForm.controls['indicateurSelect'].setValue(indicateurCible.value);
-
-    // //  this.indicateurForm.controls['selectedIndicateur'].setValue(event.target.value);
-
-    // // this.indicateurForm.controls['indicateurSelect'].setValue(indicateurCible);
-
-    // console.log (' indicateurCible: ', indicateurCible);
-
-
-
-    // this.service.getPresentationDuClient(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-    //       // this.indicateurBackendData = res.data;
-    //       // console.log ('res.data: ', this.indicateurBackendData[0]);
-    //       // this.indicateurForm.controls['selectedPresentationPartenaire'].setValue(res.data[0].presentationDuClient);
-    // })
 
 
     this.service.getPresentationDuClient(indicateurCible).subscribe((res: any) => {
-      // this.indicateurBackendData = res.data;
-      // console.log ('res.data: ', res.data);
-      // console.log ('this.indicateurBackendData[0]: ', this.indicateurBackendData[0]);
-
+      
       this.indicateurForm.controls['selectedPresentationPartenaire'].setValue(res.data[0].presentationDuClient);
     })
 
 
     this.service.getInteretASuivreLeClient(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      // this.indicateurBackendData = res.data;
-      // console.log ('res.data: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedPresentationContrat'].setValue(res.data[0].interetASuivreLeClient);
+         this.indicateurForm.controls['selectedPresentationContrat'].setValue(res.data[0].interetASuivreLeClient);
     });
 
 
     
     this.service.getContraintes(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      // this.indicateurBackendData = res.data;
-      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedContraintes'].setValue(res.data[0].contraintesDuClient);
+        this.indicateurForm.controls['selectedContraintes'].setValue(res.data[0].contraintesDuClient);
     })
 
     this.service.getContacts(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      // this.indicateurBackendData = res.data;
-      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedContacts'].setValue(res.data[0].contactsPrivilegies);
+       this.indicateurForm.controls['selectedContacts'].setValue(res.data[0].contactsPrivilegies);
     })
 
     this.service.getPrincipale(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      // this.indicateurBackendData = res.data;
-      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedPrincipale'].setValue(res.data[0].principaleAction);
+       this.indicateurForm.controls['selectedPrincipale'].setValue(res.data[0].principaleAction);
     })
     
     this.service.getAlertes(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      // this.indicateurBackendData = res.data;
-      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedAlertes'].setValue(res.data[0].alertes);
+        this.indicateurForm.controls['selectedAlertes'].setValue(res.data[0].alertes);
     }) 
 
 

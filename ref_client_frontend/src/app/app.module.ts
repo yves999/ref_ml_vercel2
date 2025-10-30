@@ -75,6 +75,16 @@ import { LoginComponent } from './login/login.component';
 import { Operationexcel5Component } from './menu/operationexcel5/operationexcel5.component';
 import { Operationexcel6Component } from './menu/operationexcel6/operationexcel6.component';
 import { AccederRefContratComponent } from './acceder-ref-contrat/acceder-ref-contrat.component';
+import { HistogrammeComponent } from './menu/histogramme/histogramme.component';
+
+import { NgChartsModule } from 'ng2-charts';
+import { Histogramme2Component } from './menu/histogramme2/histogramme2.component';
+import { Histogramme3Component } from './menu/histogramme3/histogramme3.component';
+
+
+
+
+
 
 @NgModule({
   declarations: [
@@ -126,7 +136,10 @@ import { AccederRefContratComponent } from './acceder-ref-contrat/acceder-ref-co
     LoginComponent,  
     Operationexcel5Component,
     Operationexcel6Component,
-    AccederRefContratComponent
+    AccederRefContratComponent,
+    HistogrammeComponent,
+    Histogramme2Component,  
+    Histogramme3Component
    
    
     
@@ -149,6 +162,7 @@ import { AccederRefContratComponent } from './acceder-ref-contrat/acceder-ref-co
     ReactiveFormsModule,
     MatSelectModule,
     PdfViewerModule,
+    NgChartsModule,
   ],
   providers: [],
   bootstrap: [AppComponent]

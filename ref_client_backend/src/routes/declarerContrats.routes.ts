@@ -17,10 +17,10 @@ router.get('/indicateurFamille', (request: Request, response: Response) => {
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
-        console.error(`[database]: on getting all fields of indicateurs : ${error}`);
+             console.error(`[database]: on getting all fields of indicateurs : ${error}`);
         }
         if (result.length == 0) {
-        console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
+            console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
         }
 
 
@@ -2451,10 +2451,54 @@ router.get('/remplissageHistoriquePage',(request, res) => {
         }
   
         res.send({
-            message: 'data historique',
+            message: 'data Historique Page ',
             data: result
         });
       });
+  
+  
+   
+   });
+
+
+
+   
+// remplissageJournalLog
+
+
+
+router.get('/remplissageJournalLog',(request, res) => {    
+
+                console.info(`[post]: remplissageJournalLog`);
+            
+                // let page =  request.query.page;
+
+                let log =  Apostrophe(request.query.log);
+
+                console.log ('log: ' + log)
+                
+                let qr = `
+                INSERT INTO journallog (log)
+                VALUES
+                    (
+                        '${log}'
+                    );
+                `
+                console.log( 'qr: ',qr); 
+            
+                database.query(qr, (err, result) => {
+            
+                    console.log('data: ', result);
+            
+                    if (err) {
+                        console.log(err, 'dberr');
+                    }
+            
+                    res.send({
+                        message: 'data Journal Log',
+                        data: result
+                    });
+                });
   
   
    

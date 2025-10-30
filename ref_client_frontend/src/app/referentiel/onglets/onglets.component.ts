@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {  Router } from '@angular/router';
 import { OngletsApiService } from './onglets-api.service';
+import { MatButton } from '@angular/material/button';
 
 
 
@@ -26,12 +27,35 @@ export class OngletsComponent implements OnInit {
 
           console.log ('editPositionOng_onglets2: ', this.editPositionOng);
 
+
+
+          
+
+        //    let btn = document.querySelector('MatButton');
+
+        //    this.btn.addEventListener('oncchange',start);
+
           // location.reload()
 
           // this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
                   
           switch(this.editPositionOng) { 
               case "Partenaire": { 
+
+
+// /mat-tab-group
+
+                    
+
+                    // let btn = document.querySelector('button');
+
+                    // let interval;
+
+                    // let secondes = 10;
+
+
+                    // btn.addEventListener('click',start);
+
 
                   // console.log ("resRemplissageHistoriquePage_Onglet Partenaire"); 
 

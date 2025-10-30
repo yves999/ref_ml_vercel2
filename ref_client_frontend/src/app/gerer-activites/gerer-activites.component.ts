@@ -6,6 +6,7 @@ import { NatureDeLaRencontreInfomation } from '@sharedModels/natureDeLaRencontre
 import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
 
+
 interface ActivityBackendData {
   Compteur: number;
   id : number;
@@ -27,9 +28,8 @@ interface ResultAllActivities{
 
 
 export class GererActivitesComponent implements OnInit {
+  // [x: string]: any;
 
-
-  // natureDeLaRencontreInformation: NatureDeLaRencontreInfomation | undefined;
 
   activitiesBackendData: ActivityBackendData[] =[];
   successmsg: string = "";
@@ -46,6 +46,17 @@ export class GererActivitesComponent implements OnInit {
 
   rechercheBackendData: any[] =[];
 
+
+  identifiantEdit:  any;
+
+  nom: string | undefined;
+
+  prenom : string | undefined;
+
+  d: any;
+
+
+
   activityForm = new UntypedFormGroup({
     'activitySelect': new UntypedFormControl('', Validators.required),
     'selectedActivity': new UntypedFormControl('', Validators.required),
@@ -58,53 +69,120 @@ export class GererActivitesComponent implements OnInit {
   data: any;
 
   
-
-  // constructor(private service: GererActivitesApiService  ) {}
-
-
   
-  constructor(private service: GererActivitesApiService  ) { }
+
+    
+  constructor(private service: GererActivitesApiService ) { }
 
 
+//ngOnInit
 
+// permet d'initialiser le programme
 
 ngOnInit() {
-   
-  this.service.remplissageHistoriquePage("Gérer le référentiel des activités").subscribe
-      ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
-   })  //remplissageHistoriquePage  
+
+     
+
+         this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                      
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Description d'une activité: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Description d'une activité: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage  
+
+              
+          })        
+
+          this.service.remplissageHistoriquePage("Gérer le référentiel des activités").subscribe
+              ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+          })  //remplissageHistoriquePage  
+
+          this.service.getAllDataNatureDeLaRencontre().subscribe((res:  ResultAllActivities) => {
+            this.activitiesBackendData = res.data;    
+          }) // //getAllDataNatureDeLaRencontre
+
+} //ngOnInit
 
 
-   this.service.getAllDataNatureDeLaRencontre().subscribe((res:  ResultAllActivities) => {
-     this.activitiesBackendData = res.data;
-    //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
-  })
-}
-
+ // getSelectedActivity
 
 getSelectedActivity(event:any){
   this.activityForm.controls['selectedActivity'].setValue(event.target.value);
   let activityToDelete: string = this.activityForm.value;
-}
+}  // getSelectedActivity
 
-  
-onAnnuler() {
  
+//onAnnuler
 
-    // this.activityForm.reset();
-    // this.activityForm.controls['activitySelect'].setValue("");
-    this.activityForm.reset();
-    this.service.getAllDataNatureDeLaRencontre().subscribe((res: ResultAllActivities) => {
-      this.activitiesBackendData = res.data;
-      this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});    // this.activityForm.controls['selectedActivity'].setValue("", {onlySelf: true});   
-    });
-   
-  
-}
+// permet de mettre à blanc les rubriques du formulaire présent
 
+onAnnuler() { 
+
+
+         this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                      
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Annuler: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Annuler: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+          })  
+
+
+
+        this.activityForm.reset();
+        this.service.getAllDataNatureDeLaRencontre().subscribe((res: ResultAllActivities) => {
+          this.activitiesBackendData = res.data;
+          this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});    
+        }); //getAllDataNatureDeLaRencontre
+
+}  //onAnnuler
+
+
+// onUpdate
+
+// permet de modifier le contenu d'une activité du formulaire présent
 
 onUpdate() {
+    
+
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Modification d'une activité: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Modification d'une activité: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })  
+      
+
  
     let oldName: string = this.activityForm.value.activitySelect;
     let newData: any = this.activityForm.value;
@@ -123,90 +201,81 @@ onUpdate() {
 
     this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
     this.T = this.Chaine_T ;
-    console.log ('T: ', this.T);
+    // console.log ('T: ', this.T);
 
     this.Apostrophe(this.activityForm.value.activitySelect);
     this.T2 = this.Chaine_T ;
-    console.log ('T2: ', this.T2);
+    // console.log ('T2: ', this.T2);
 
 
 
     if  (this.activityForm.value.activitySelect != this.activityForm.controls['selectedActivity'].value)
     {
-          // this.service.compteurActivityUpdate(this.activityForm.controls['selectedActivity'].value).subscribe((res: ResultAllActivities) => {
-          // this.service.compteurActivityUpdate(this.T).subscribe((res: ResultAllActivities) => {  
+        
           this.service.compteurActivityCreate(this.T).subscribe((res: ResultAllActivities) => {    
-            this.activitiesBackendData = res.data;
+          this.activitiesBackendData = res.data;
             if (res.data[0].Compteur === 0 ) {
                         this.successmsg = " L'activité  "   + this.activityForm.controls['selectedActivity'].value + " est modifiée"
                         this.activityForm.controls['selectedActivity'].setValue(this.T); 
-                        // this.activityForm.value.activitySelect.setValue(this.T2); 
-                        // console.log (' Chaine_T2: ', this.activityForm.controls['selectedActivity'].value);
-
-                  
+                        
                         this.service.updateData(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {
-
-                          
-                              // this.service.updateData(newData,oldName).subscribe((res: ResultAllActivities) => {  
-                                this.onAnnuler();
-                            // this.successmsg = res.message;
-
+                               this.onAnnuler(); 
                         });
 
+                        this.service.updateData2(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {  
+                            this.onAnnuler();   
+                        });
 
-                        this.service.updateData2(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {                          
-                          
-                            this.onAnnuler();
-                        
-
-                         });
-
-
-                // this.activityForm.reset();
-                // this.service.getAllData_Nature_de_la_rencontre().subscribe((res: ResultAllActivities) => {
-                //   this.activitiesBackendData = res.data;
-                //   this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});   
-                // });
             }   
             else {
                 this.errormsg = " L'activité  " + this.activityForm.controls['selectedActivity'].value + "  ne peut pas être enregistrée parce qu'elle existe déjà !";
                 this.onAnnuler();
             }
-            // this.activityForm.reset();
-            // this.service.getAllData_Nature_de_la_rencontre().subscribe((res: ResultAllActivities) => {
-            //       this.activitiesBackendData = res.data;
-            //       this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});   
-            // });
+           
           }); 
     }
     else {
             this.successmsg = " L'activité  "   + this.activityForm.controls['selectedActivity'].value + " est modifiée"
             
             this.activityForm.controls['selectedActivity'].setValue(this.T); 
-            // this.activityForm.value.activitySelect.setValue(this.T2);
-            // this.activityForm.controls['selectedActivity'].setValue(this.Chaine_T); 
-            // this.service.updateData(newData,oldName).subscribe((res: ResultAllActivities) => {
-
-            this.service.updateData(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {  
-                // this.successmsg = res.message;
+           
+            this.service.updateData(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {              
                  this.onAnnuler();
             });
-
-
-            // this.activityForm.reset();
-            // this.service.getAllData_Nature_de_la_rencontre().subscribe((res: ResultAllActivities) => {
-            //    this.activitiesBackendData = res.data;
-            //    this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});   
-            // });
      }
- }
+ } // onUpdate
 
 
 
 
+//onCreate
+
+
+// permet de créer une activité du formulaire présent
 
 
   onCreate() {
+    
+      
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'une activité: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'une activité: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })  
+      
+
+
+
     
     let activity: string = this.activityForm.value.selectedActivity;
 
@@ -216,39 +285,15 @@ onUpdate() {
       return;
     }
 
-    console.log (' activity2: ', activity);
-    
-    
+     
     if (this.activityForm.value.selectedActivity.substr(0, 1) ===  "'") {
       alert( "Il est inderdit d'introduire dans le libellé de l'activité, comme premier caractère, le caractère 'Apostrophe'.");
       this.onAnnuler();
       return;
     }
 
-    // console.log ('a: ',this.activityForm.controls['selectedActivity'].value);
-
-    // console.log ('a2: ',this.Apostrophe('e'));
-
    
      this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
-
-    // //  console.log (' Chaine_T2: ', this.Chaine_T2.trim());
-
-    //  console.log (' Chaine_T: ', this.Chaine_T);
-
-    // //  console.log ('a3: ',this.Apostrophe(this.activityForm.controls['selectedActivity'].value));
-
-    // // let z = this.Chaine_T2.trim();
-    
-    // //  let z_2 = this.activityForm.controls['selectedActivity'].value;
-
-    // // z_2 = z;
-
-    // // console.log ('z_2 : ',z_2 );
-
-    // //  this.service.compteurActivityCreate( this.Apostrophe(this.activityForm.controls['selectedActivity'].value)).subscribe((res: ResultAllActivities) => {
-
-    // //  this.service.compteurActivityCreate(this.activityForm.controls['selectedActivity'].value).subscribe((res: ResultAllActivities) => {
 
     this.service.compteurActivityCreate(this.Chaine_T).subscribe((res: ResultAllActivities) => {
 
@@ -257,10 +302,9 @@ onUpdate() {
       if (res.data[0].Compteur === 0 ) {
                    this.successmsg = " L'activité  "   + this.activityForm.controls['selectedActivity'].value + " est  créée"
                    this.activityForm.controls['selectedActivity'].setValue(this.Chaine_T);
-                   this.service.createData(this.activityForm.value).subscribe((res: ResultAllActivities) => {
-                  // this.successmsg = res.message;
-                    this.onAnnuler();
-                 });
+                   this.service.createData(this.activityForm.value).subscribe((res: ResultAllActivities) => {               
+                        this.onAnnuler();
+                   });
       }   
       else {
              this.errormsg = " L'activité  " + this.activityForm.controls['selectedActivity'].value + " ne peut pas être créée parce qu'elle existe déjà !";
@@ -270,32 +314,52 @@ onUpdate() {
        this.service.getAllDataNatureDeLaRencontre().subscribe((res: ResultAllActivities) => {
          this.activitiesBackendData = res.data;
          this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});   
-       });
-       
-
+       });    
     }); 
-  }
+  } //onCreate
 
+
+  //onDelete
+
+
+  // permet de supprimer une activité du formulaire présent
 
   onDelete() {
 
+
+       
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Suppression d'une activité: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Suppression d'une activité: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })  
+      
+
     let activityToDelete: string = this.activityForm.value.selectedActivity;
 
+    // this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
+    // this.T = this.Chaine_T ;
+    
 
-    this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
-    this.T = this.Chaine_T ;
-    console.log ('T: ', this.T);
-
-    this.Apostrophe(this.activityForm.value.activitySelect);
-    this.T2 = this.Chaine_T ;
-    console.log ('T2: ', this.T2);
+    // this.Apostrophe(this.activityForm.value.activitySelect);
+    // this.T2 = this.Chaine_T ;
+   
 
     if ((this.activityForm.controls['selectedActivity'].value ===  null) || (this.activityForm.controls['selectedActivity'].value ===  '') ) { 
       alert( " Activité manquante");
       this.onAnnuler();
       return;
     }
-
 
     if (this.activityForm.value.selectedActivity.substr(0, 1) ===  "'") {
       alert( "Il est inderdit d'introduire dans le libellé de l'activité, comme premier caractère, le caractère 'Apostrophe'.");
@@ -306,122 +370,78 @@ onUpdate() {
     this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
 
 
-    console.log (' Chaine_T: ', this.Chaine_T);
 
     if (confirm("Confirmez-vous la suppression ?")) {
             this.service.deleteData(this.Chaine_T).subscribe((res: ResultAllActivities) => {  
                         this.successmsg = " L'activité  " + this.activityForm.controls['selectedActivity'].value + " est supprimée"
-                        this.onAnnuler();
-                        // this.successmsg = res.message;
-                        // this.activityForm.reset();
-                        // this.service.getAllData_Nature_de_la_rencontre().subscribe((res: ResultAllActivities) => {
-                        //   this.activitiesBackendData = res.data;
-                        //   this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});      
-                        // })
+                        this.onAnnuler();                        
               });
 
-              this.service.delete2(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {                          
-                          
-                this.onAnnuler();
-            
-
-             });
-
-
-
-    }  
-  }
+              //  this.service.delete2(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {  
+              //        this.onAnnuler();      
+              //  });
+    }      
+  }  //onDelete
 
   onExcel():void {
 
 
+    const now = new Date();
+    const dateFr = now.toLocaleString('fr-FR', {
+      dateStyle: 'short',
+      timeStyle: 'short'
+    });   
+        
+    console.log ("onExcel: ",  dateFr );
+
+
+
     this.service.getRecherche().subscribe((res: any) => {
             this.rechercheBackendData = res.data;
-            console.log ('res.data: ', res.data);           
-  
+           
             // Création du workbook Excel
-  
+
             const workbook = new Excel.Workbook();
-  
-            //  const worksheet = workbook.addWorksheet(sheetName);
-  
             const usagers  = workbook.addWorksheet('Usagers');
             const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
             const EXCEL_EXTENSION = '.xlsx';
   
             let excelFileName: string = "FichierActivites";
   
-            usagers.getColumn("A").width = 100;        
-  
+            usagers.getColumn("A").width = 100;      
             usagers.getCell('A1').value = "Activités";
-           
-          
             usagers.getCell('A1').font = {bold:true};
-           
-  
-  
             usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
           
-             let ligne = 2;
-  
-              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);    
-               
+            let ligne = 2;
     
-               this.rechercheBackendData.forEach(function (rechercheBackendData) {      
-                              
-                     console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
-        
-                    usagers.getCell(ligne,1).value = rechercheBackendData.nom;               
-                     
-                                    
-                    usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                 
+            this.rechercheBackendData.forEach(function (rechercheBackendData) {   
+                   
+                    usagers.getCell(ligne,1).value = rechercheBackendData.nom;  
+                    usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};                 
                     ligne ++;
         
-                });
+             });
   
                   /*Save Excel File*/
   
-                workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+             workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
                       const blob = new Blob([data], { type: EXCEL_TYPE });
                       saveAs(blob, excelFileName + EXCEL_EXTENSION);               
-               });
-  
+             });  
           })
-  
-  
+
     }  // onExcel
   
-  
-  
-  
-
   
 
   Apostrophe(Chaine_T: any) {
 
-    
           this.Chaine_T2 = " ";
-
           this.I = 0;
           this.J = 0;
-
-          // console.log ('f: ', Chaine_T);
-
-          // console.log ('g: ', Chaine_T.substr(1, 1));
-
-          // console.log ('this.Chaine_T2: ', this.Chaine_T2);
-
-          
-
           this.J = Chaine_T.length;
-
-          // console.log(`${str} ${str.length}`);
-
-          // console.log ('Chaine_T.length: ', Chaine_T.length);
-
-          // console.log ('this.J: ', this.J);
-
+        
           while (this.I < (this.J + 1)) {
               if (Chaine_T.substr(this.I, 1) ===  "'") {
                     this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
@@ -429,16 +449,11 @@ onUpdate() {
               else {
                     this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
               }
-              this.I++
-              // console.log ('this.Chaine_T2: ', this.Chaine_T2);
-          }
-        
-        //  console.log ('h: ',  this.Chaine_T2);
-        
-          this.Chaine_T = this.Chaine_T2.trim()
-
-          console.log (' J: ', this.Chaine_T);
-  } 
+              this.I++          
+          }       
+      
+          this.Chaine_T = this.Chaine_T2.trim()        
+  }  //  Apostrophe
 
 
 

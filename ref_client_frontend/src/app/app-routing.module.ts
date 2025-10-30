@@ -43,6 +43,9 @@ import { LoginComponent } from './login/login.component';
 import { Operationexcel5Component } from './menu/operationexcel5/operationexcel5.component';
 import { Operationexcel6Component } from './menu/operationexcel6/operationexcel6.component';
 import { AccederRefContratComponent } from './acceder-ref-contrat/acceder-ref-contrat.component';
+import { HistogrammeComponent} from './menu/histogramme/histogramme.component';
+import { Histogramme2Component} from './menu/histogramme2/histogramme2.component';
+import { Histogramme3Component} from './menu/histogramme3/histogramme3.component';
 
 
 
@@ -91,7 +94,10 @@ const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'operationexcel5', component:  Operationexcel5Component },
   { path: 'operationexcel6', component:  Operationexcel6Component },
-  { path: 'acceder-ref-contrat', component:  AccederRefContratComponent }
+  { path: 'acceder-ref-contrat', component:  AccederRefContratComponent },
+  { path: 'histogramme', component:  HistogrammeComponent },
+  { path: 'histogramme2', component:  Histogramme2Component },
+  { path: 'histogramme3', component:  Histogramme3Component }
 
 ];
 

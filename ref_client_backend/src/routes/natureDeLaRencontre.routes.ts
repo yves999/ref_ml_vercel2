@@ -175,9 +175,7 @@ router.post('/', (request: Request, response: Response) => {
  router.delete('/allFieldsNatureDeLaRencontre_3/:activite', (req: Request, res: Response) => { 
 
 
-    console.info(`[delete]: NatureDeLaRencontre`);
-
-  
+    console.info(`[delete]: NatureDeLaRencontre`);  
    
     // router.delete('/:contactId', (request: Request, response: Response) => {
 
