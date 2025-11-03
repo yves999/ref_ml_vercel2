@@ -48,9 +48,7 @@ export class GererActivitesComponent implements OnInit {
 
 
   identifiantEdit:  any;
-
   nom: string | undefined;
-
   prenom : string | undefined;
 
   d: any;
@@ -79,9 +77,7 @@ export class GererActivitesComponent implements OnInit {
 
 // permet d'initialiser le programme
 
-ngOnInit() {
-
-     
+ngOnInit() {     
 
          this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
@@ -98,9 +94,7 @@ ngOnInit() {
                this.service.remplissageJournalLog("Description d'une activité: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage  
-
-              
+               })  //remplissageHistoriquePage                
           })        
 
           this.service.remplissageHistoriquePage("Gérer le référentiel des activités").subscribe
@@ -111,7 +105,6 @@ ngOnInit() {
           this.service.getAllDataNatureDeLaRencontre().subscribe((res:  ResultAllActivities) => {
             this.activitiesBackendData = res.data;    
           }) // //getAllDataNatureDeLaRencontre
-
 } //ngOnInit
 
 
@@ -124,7 +117,6 @@ getSelectedActivity(event:any){
 
  
 //onAnnuler
-
 // permet de mettre à blanc les rubriques du formulaire présent
 
 onAnnuler() { 
@@ -140,15 +132,13 @@ onAnnuler() {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Annuler: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Annuler Description d'une activité: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Annuler: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Annuler Description d'une activité: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
           })  
-
-
 
         this.activityForm.reset();
         this.service.getAllDataNatureDeLaRencontre().subscribe((res: ResultAllActivities) => {
@@ -160,11 +150,9 @@ onAnnuler() {
 
 
 // onUpdate
-
 // permet de modifier le contenu d'une activité du formulaire présent
 
-onUpdate() {
-    
+onUpdate() {    
 
          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
@@ -180,9 +168,7 @@ onUpdate() {
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
-         })  
-      
-
+         })      
  
     let oldName: string = this.activityForm.value.activitySelect;
     let newData: any = this.activityForm.value;
@@ -206,8 +192,6 @@ onUpdate() {
     this.Apostrophe(this.activityForm.value.activitySelect);
     this.T2 = this.Chaine_T ;
     // console.log ('T2: ', this.T2);
-
-
 
     if  (this.activityForm.value.activitySelect != this.activityForm.controls['selectedActivity'].value)
     {
@@ -249,13 +233,9 @@ onUpdate() {
 
 
 //onCreate
-
-
 // permet de créer une activité du formulaire présent
 
-
-  onCreate() {
-    
+  onCreate() {    
       
         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
@@ -271,10 +251,7 @@ onUpdate() {
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
-         })  
-      
-
-
+         })      
 
     
     let activity: string = this.activityForm.value.selectedActivity;
@@ -284,16 +261,14 @@ onUpdate() {
       this.onAnnuler();
       return;
     }
-
      
     if (this.activityForm.value.selectedActivity.substr(0, 1) ===  "'") {
       alert( "Il est inderdit d'introduire dans le libellé de l'activité, comme premier caractère, le caractère 'Apostrophe'.");
       this.onAnnuler();
       return;
     }
-
    
-     this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
+    this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
 
     this.service.compteurActivityCreate(this.Chaine_T).subscribe((res: ResultAllActivities) => {
 
@@ -320,13 +295,9 @@ onUpdate() {
 
 
   //onDelete
-
-
   // permet de supprimer une activité du formulaire présent
 
   onDelete() {
-
-
        
         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
@@ -383,18 +354,28 @@ onUpdate() {
     }      
   }  //onDelete
 
+// onExcel
+// permet de créer un fichier 'Excel' contenant la liste des activités présentes dans le site 'Ref_client'
+
   onExcel():void {
 
+       
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("onExcel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-    const now = new Date();
-    const dateFr = now.toLocaleString('fr-FR', {
-      dateStyle: 'short',
-      timeStyle: 'short'
-    });   
-        
-    console.log ("onExcel: ",  dateFr );
-
-
+               this.service.remplissageJournalLog("onExcel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+      })  
+      
 
     this.service.getRecherche().subscribe((res: any) => {
             this.rechercheBackendData = res.data;
@@ -433,7 +414,8 @@ onUpdate() {
 
     }  // onExcel
   
-  
+  // Apostrophe
+  // permet de transformer ' par "" 
 
   Apostrophe(Chaine_T: any) {
 

@@ -89,6 +89,11 @@ export class DeclarerContratsComponent implements OnInit {
 
   rechercheBackendData: any[] =[];
 
+  
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
+
   indicateurForm = new UntypedFormGroup({
     'indicateurSelect': new UntypedFormControl('', Validators.required),
     'familleSelect': new UntypedFormControl('', Validators.required),
@@ -122,48 +127,55 @@ export class DeclarerContratsComponent implements OnInit {
   ngOnInit(): void {
 
 
-          console.log ('resRemplissageHistoriquePage: ');   
+         this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                      
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Gestion du contenu des fiches 'Partenaire/Contrat: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Gestion du contenu des fiches 'Partenaire/Contrat: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+          })    
                  
           this.service.remplissageHistoriquePage("Gestion des contrats de service").subscribe
           ((res: any) => {
-              console.log ('resRemplissageHistoriquePage2: ' + res);                        
+              // console.log ('resRemplissageHistoriquePage2: ' , res);                        
           })  //remplissageHistoriquePage  
 
 
-          let familleCible = this.indicateurForm.controls['familleSelect'].value
-          
+        // let familleCible = this.indicateurForm.controls['familleSelect'].value       
 
-
-         familleCible = "A";
-
-         this.Apostrophe(familleCible)
+        // //  familleCible = "A";
+        //  this.Apostrophe(familleCible)
 
         
-        this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
-          this.indicateurBackendData = res.data;        
-
-        })
-
+        // this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
+        //   this.indicateurBackendData = res.data;
+        // })
 
         this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllFamille) => {
           this.familleBackendData = res.data;         
         })
 
-  }
+  } //ngOnInit
 
   getSelectedFamille(event:any):void{
 
 
-
-    let familleCible = this.indicateurForm.controls['familleSelect'].value;
-    
-
+    let familleCible = this.indicateurForm.controls['familleSelect'].value;   
     this.Apostrophe(this.indicateurForm.controls['familleSelect'].value);
     // this.indicateurForm.controls['familleSelect'].setValue(this.Chaine_T);
 
 
     let familleCible_2 = this.indicateurForm.controls['familleSelect'].value
-
     this.indicateurForm.controls['familleSelect'].setValue(familleCible);
 
    
@@ -176,7 +188,7 @@ export class DeclarerContratsComponent implements OnInit {
 
     this.indicateurForm.controls['familleSelect'].setValue(familleCible);
 
-  }
+  } //getSelectedFamille
 
   getSelectedIndicateur(event:any) {
   
@@ -218,100 +230,76 @@ export class DeclarerContratsComponent implements OnInit {
         this.indicateurForm.controls['selectedAlertes'].setValue(res.data[0].alertes);
     }) 
 
-
-
     this.service.getId(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-      // this.indicateurBackendData = res.data;
-      //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
-      this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
+       this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
     })
-
-    // this.indicateurForm.controls['indicateurSelect'].setValue(indicateurCible2);
 
   }
 
-  // onRecherche() {}
+  // onRecherche() 
 
   onRecherche() {
 
     let indicateurCible_2 = this.indicateurForm.controls['selectedFiche'].value;
-
     this.Apostrophe(this.indicateurForm.controls['selectedFiche'].value);
-
-    let indicateurCible = this.Chaine_T;
-
-    console.log ('indicateurCible:  ', indicateurCible );
+    let indicateurCible = this.Chaine_T;    
 
     this.service.compteurSociete(indicateurCible).subscribe((res: ResultAllIndicateur) => {
         this.indicateurBackendData = res.data;
 
-        console.log ('indicateurCible2: ', indicateurCible);
-
         if (res.data[0].Compteur === 1 ) {
-
-               console.log ('indicateurCible2: ', indicateurCible);
-
+         
               this.service.getFamille(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-                this.indicateurBackendData = res.data;
-                // console.log ('Famille: ', res.data[0].famille);
+                this.indicateurBackendData = res.data;               
                 this.indicateurForm.controls['selectedFamille'].setValue(res.data[0].famille);
               })
 
               this.indicateurForm.controls['selectedIndicateur'].setValue(indicateurCible_2);
 
               this.service.getPresentationClient(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-                this.indicateurBackendData = res.data;
-                // console.log ('res.data: ', this.indicateurBackendData[0]);
+                this.indicateurBackendData = res.data;              
                 this.indicateurForm.controls['selectedPresentationPartenaire'].setValue(res.data[0].presentationDuClient);
               })
 
               this.service.getInteretSuivreLeClient(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-                this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getInteret_a_suivre_le_client: ', this.indicateurBackendData[0]);
+                this.indicateurBackendData = res.data;               
                 this.indicateurForm.controls['selectedPresentationContrat'].setValue(res.data[0].interetASuivreLeClient);
               })
 
               this.service.getContraintes(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-                this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+                this.indicateurBackendData = res.data;               
                 this.indicateurForm.controls['selectedContraintes'].setValue(res.data[0].contraintesDuClient);
               })
           
               this.service.getContacts(indicateurCible).subscribe((res: ResultAllIndicateur) => {
                 this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
                 this.indicateurForm.controls['selectedContacts'].setValue(res.data[0].contactsPrivilegies);
               })
           
               this.service.getPrincipale(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-                this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+                this.indicateurBackendData = res.data;              
                 this.indicateurForm.controls['selectedPrincipale'].setValue(res.data[0].principaleAction);
               })
               
               this.service.getAlertes(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-                this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+                this.indicateurBackendData = res.data;               
                 this.indicateurForm.controls['selectedAlertes'].setValue(res.data[0].alertes);
               })
 
 
               this.service.getNomPieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
                 this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
                 this.indicateurForm.controls['selectedNomPieceJointe'].setValue(res.data[0].nomPieceJointe);
               })
 
 
               this.service.getTypeMimePieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
                 this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
                 this.indicateurForm.controls['selectedTypeMimePieceJointe'].setValue(res.data[0].typeMimePieceJointe);
               })
 
               this.service.getPieceJointe(indicateurCible).subscribe((res: ResultAllIndicateur) => {
                 this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
                 this.indicateurForm.controls['selectedPieceJointe'].setValue(res.data[0].pieceJointe);
               })
 
@@ -319,8 +307,7 @@ export class DeclarerContratsComponent implements OnInit {
 
 
               this.service.getId(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-                this.indicateurBackendData = res.data;
-                //  console.log ('res.data_getContraintes: ', this.indicateurBackendData[0]);
+                this.indicateurBackendData = res.data;               
                 this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
               })
 
@@ -416,16 +403,10 @@ export class DeclarerContratsComponent implements OnInit {
     this.indicateurForm.controls['selectedAlertes'].setValue(this.Chaine_T);
 
 
-    //  this.service.compteurIndicateurCreate(this.indicateurForm.controls['selectedIndicateur'].value + "_dup").subscribe((res: ResultAllIndicateur) => {
-    this.service.compteurIndicateurCreate(indicateurCible + "_dup").subscribe((res: ResultAllIndicateur) => {
+     this.service.compteurIndicateurCreate(indicateurCible + "_dup").subscribe((res: ResultAllIndicateur) => {
         this.indicateurBackendData = res.data;
         if (res.data[0].Compteur === 0 ) {
-              this.service.duplicaData_Indicateur(this.indicateurForm.value).subscribe((res: ResultAllIndicateur) => {
-                    // this.successmsg = res.message;
-                    //  selectedIndicateur this.successmsg = "La fiche 'Partenaire/Contrat'  " + this.indicateurForm.controls['selectedIndicateur'].value + "_dup" + " est  créée"
-
-                    // get indicateurs Id
-
+              this.service.duplicaData_Indicateur(this.indicateurForm.value).subscribe((res: ResultAllIndicateur) => {                   
                     this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + "_dup" + " est  créée"
                     this.onAnnuler();
               });
@@ -433,47 +414,32 @@ export class DeclarerContratsComponent implements OnInit {
  
 
                this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
-
-                  console.log("indicateurCible_getindicateursId: ",indicateurCible);
-
-                  this.indicateurBackendData = res.data;
-
-                  console.log("idCible: ",res.data[0].id);
-
-                  let idCible =  res.data[0].id;
-
-                  this.service.getIndicateursId(indicateurCible + "_dup" ).subscribe((res2: any) => {
-
-                    console.log("indicateurCible_getindicateursId: ",indicateurCible);
-
-                    this.indicateurBackendData = res2.data;
-                    let idCibleDup =  res2.data[0].id;
-                    console.log("idCibleDup: ",idCibleDup);
-
-
-                    // create createAllDataIndicateursPj (duplicata)
-                    this.service.createAllDataIndicateursPj(this.indicateurForm.value,idCible,idCibleDup).subscribe((res3: any) => {
+                   this.indicateurBackendData = res.data;
+                   let idCible =  res.data[0].id;
+                   this.service.getIndicateursId(indicateurCible + "_dup" ).subscribe((res2: any) => {
+                      this.indicateurBackendData = res2.data;
+                      let idCibleDup =  res2.data[0].id;
+                      console.log("idCibleDup: ",idCibleDup);
+                    
+                      this.service.createAllDataIndicateursPj(this.indicateurForm.value,idCible,idCibleDup).subscribe((res3: any) => {
                           this.indicateurBackendData = res3.data;
-                     });
+                      });
 
 
                     // create contactsPartenaires (duplicata)
                     this.service.createAllDataContactsPartenaires(this.indicateurForm.value,idCible,idCibleDup).subscribe((res3: any) => {
-                           this.indicateurBackendData = res3.data;
-                          //  console.log("res3.data: ",res3.data);
+                           this.indicateurBackendData = res3.data;                         
                     });
 
                     // create contactsDsiDg (duplicata)
                     this.service.createAllDataContactsDsiDg(this.indicateurForm.value,idCible,idCibleDup).subscribe((res3: any) => {
-                       this.indicateurBackendData = res3.data;
-                        // console.log("res3.data: ",res3.data);
+                       this.indicateurBackendData = res3.data;                       
                     });
 
                     // create suivi (duplicata)
                     this.service.createAllDataSuivi(this.indicateurForm.value,idCible,idCibleDup).subscribe((res3: any) => {
                         this.indicateurBackendData = res3.data;
                      });
-
 
                     // create contratSigneClient (duplicata)
                     this.service.createAllDataContratSigneClient(this.indicateurForm.value,idCible,idCibleDup).subscribe((res3: any) => {
@@ -492,64 +458,14 @@ export class DeclarerContratsComponent implements OnInit {
                     });
 
                   })
-               })
-
-
-
-
-                 
-                  // this.service.selectContactsPartenaires(idCible).subscribe((res2: any) => {
-                  //        this.indicateurBackendData = res2.data;
-                  //        console.log("res2.dataSelectContactsPartenaires: ",res2.data);
-
-                  //   // let ContactsPartenairesdata = res2.data;
-                  
-
-                  
-            
-                  //       this.service.getIndicateursId(indicateurCible + "_dup" ).subscribe((res3: any) => {
-
-                  //         console.log("indicateurCible_getindicateursId: ",indicateurCible);
-
-                  //         this.indicateurBackendData = res3.data;
-                  //         let idCibleDup =  res3.data[0].id;
-                  //         console.log("idCibleDup: ",idCibleDup);
-
-                  //         this.service.createAllDataContact(this.indicateurForm.value,idCible,idCibleDup).subscribe((res4: any) => {
-  
-                  //                this.indicateurBackendData = res4.data;
-                       
-                  //                console.log("res4.data: ",res4.data);
-                       
-                  //         });
-
-                  //       })
-                                    
-                  //   })
-            
-
-              // create contactsPartenaires
-              // this.service.createContactsPartenaires(this.indicateurBackendData2,this.res.data[0].id).subscribe((res: any) => {
-              //   this.indicateurBackendData = res.data;
-              //   console.log("res.data_createContactsPartenaires: ",res.data);
-              // })
-
-                // select contactsPartenaires
-
-             
-          
-
-
-
+               })    
         }
-        else {
-              // this.errormsg = " La fiche 'Partenaire/Contrat'  " + this.indicateurForm.controls['selectedIndicateur'].value + "_dup" + " ne peut pas être créée parce qu'elle existe déjà !";
+        else {             
                this.errormsg = " La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + "_dup" + " ne peut pas être créée parce qu'elle existe déjà !";
                this.onAnnuler();
              }
     });
   }
-
 
   onRestore() {
 
@@ -641,26 +557,22 @@ export class DeclarerContratsComponent implements OnInit {
     else {
 
          let indicateurCible = this.indicateurForm.controls['selectedIndicateur'].value;
-          console.log ('indicateurCible: ', this.indicateurForm.controls['selectedIndicateur'].value);
-
-    //  this.service.getFamille_Archive(indicateurCible).subscribe((res: ResultAllIndicateur) => {
+         
+   
           this.service.getFamille_Archive(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
-          this.indicateurBackendData = res.data;
-          console.log ('Famille_Archive: ', res.data[0].familleArchive);
+            this.indicateurBackendData = res.data;       
 
-          this.indicateurForm.controls['selectedFamille'].setValue(res.data[0].familleArchive);
-           this.Apostrophe(this.indicateurForm.controls['selectedFamille'].value);
-           this.indicateurForm.controls['selectedFamille'].setValue(this.Chaine_T);
+            this.indicateurForm.controls['selectedFamille'].setValue(res.data[0].familleArchive);
+            this.Apostrophe(this.indicateurForm.controls['selectedFamille'].value);
+            this.indicateurForm.controls['selectedFamille'].setValue(this.Chaine_T);
 
 
-          let newData: any = this.indicateurForm.value;
-          let familleArchive = res.data[0].familleArchive;
-          console.log ('familleArchive: ', familleArchive);
-          this.Apostrophe(familleArchive);
+            let newData: any = this.indicateurForm.value;
+            let familleArchive = res.data[0].familleArchive;
+            console.log ('familleArchive: ', familleArchive);
+            this.Apostrophe(familleArchive);
 
           this.service.updateData_Famille_Archive(newData,this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
-          // this.service.updateData_Famille_Archive(newData,familleArchive).subscribe((res: ResultAllIndicateur) => {
-          // this.service.updateData_Famille_Archive(this.indicateurForm,this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
                 this.successmsg = res.message;
                 this.onAnnuler();
           })
@@ -727,62 +639,6 @@ export class DeclarerContratsComponent implements OnInit {
     this.Apostrophe(indicateurToDelete);
 
 
-    console.log ("this.indicateurForm.controls['selectedFamille'].value : ", this.indicateurForm.controls['selectedFamille'].value ) ;
-
-    console.log ("this.indicateurForm.controls['familleSelect'].value : ", this.indicateurForm.controls['familleSelect'].value ) ;
-
-
-  
-    // if ( (this.indicateurForm.controls['familleSelect'].value != 'z_Archives') || (this.indicateurForm.controls['selectedFamille'].value != 'z_Archives' )) {
-
-    //     if (confirm("Confirmez-vous la suppression de la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "?")) {
-    //         this.service.deleteData_Indicateur_2(this.indicateurForm.value,indicateurCible).subscribe((res: ResultAllIndicateur) => {
-    //         this.successmsg = "'Partenaire/Contrat' supprimé, le 'Partenaire/Contrat' '" + indicateurCible_2 + "' a été inséré dans le répertoire 'z_Archives'"
-    //         this.onAnnuler();
-    //       });
-    //       alert( " 'Partenaire/Contrat' supprimé, le 'Partenaire/Contrat' '" + indicateurCible_2 + "' a été inséré dans le répertoire 'z_Archives'")
-    //     }
-    // }
-    // else {
-
-    //   if (confirm("Confirmez-vous la suppression de la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "?")) {
-          
-    //         if (confirm("Attention, la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
-    //             this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
-
-    //                 this.indicateurBackendData = res.data;
-
-    //                 console.log("idCible: ",res.data[0].id);
-
-    //                 let idCible =  res.data[0].id;
-
-    //                   this.service.deleteData_Indicateur(idCible).subscribe((res: any) => {
-    //                     this.service.deleteData_IndicateurContactsPartenaires(idCible).subscribe((res: any) => {})
-    //                     this.service.deleteData_IndicateurContactsDsiDg(idCible).subscribe((res: any) => {})
-    //                     this.service.deleteData_IndicateurSuivi(idCible).subscribe((res: any) => {})
-    //                     this.service.deleteData_IndicateurContratSigneClient(idCible).subscribe((res: any) => {})
-    //                     this.service.deleteData_IndicateurSuiviActions(idCible).subscribe((res: any) => {})
-    //                     this.service.deleteData_IndicateurSyntheseServices(idCible).subscribe((res: any) => {})
-    //                     this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  supprimée."
-    //                     this.onAnnuler();
-    //                   });
-    //             })
-    //         }
-    //   }
-
-
-    //   // if (confirm("Confirmez-vous la suppression de la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "?")) {
-    //   //    if (confirm("Attention, la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
-    //   //         this.service.deleteData_Indicateur(indicateurCible).subscribe((res: ResultAllIndicateur) => {
-    //   //         this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  supprimée"
-    //   //         this.onAnnuler();
-    //   //       });
-    //   //     }
-    //   // }
-
-
-    // }
-
 
         if ( (this.indicateurForm.controls['familleSelect'].value === 'z_Archives') || (this.indicateurForm.controls['selectedFamille'].value === 'z_Archives' )) {
 
@@ -791,24 +647,10 @@ export class DeclarerContratsComponent implements OnInit {
             if (confirm("Attention, la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
                 this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
 
-                    this.indicateurBackendData = res.data;
-
-                    console.log("idCible: ",res.data[0].id);
+                    this.indicateurBackendData = res.data;                  
 
                     let idCible =  res.data[0].id;
 
-                      // this.service.deleteIndicateur(idCible).subscribe((res: any) => {  
-                      //   this.service.deleteIndicateursPj(idCible).subscribe((res: any) => {})                      
-                      //   this.service.deleteData_IndicateurContactsPartenaires(idCible).subscribe((res: any) => {})
-                      //   this.service.deleteData_IndicateurContactsDsiDg(idCible).subscribe((res: any) => {})
-                      //   this.service.deleteData_IndicateurSuivi(idCible).subscribe((res: any) => {})
-                      //   this.service.deleteData_IndicateurContratSigneClient(idCible).subscribe((res: any) => {})
-                      //   this.service.deleteData_IndicateurSuiviActions(idCible).subscribe((res: any) => {})
-                      //   this.service.deleteData_IndicateurSyntheseServices(idCible).subscribe((res: any) => {})
-                      //   this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  supprimée."
-                      //   this.onAnnuler();
-                      // });
-                      // this.service.deleteIndicateur(idCible).subscribe((res: any) => {});
 
 
                       this.service.deleteIndicateur(idCible).subscribe((res: any) => {});
@@ -873,17 +715,7 @@ export class DeclarerContratsComponent implements OnInit {
       return;
     }
 
-    // if (this.indicateurForm.controls['selectedFamille'].value.includes("/")) {
-    //   alert("Présence du slash interdite dans la rubrique 'Partenaire' ");
-    //   return;
-    // }
-
-    // if (this.indicateurForm.controls['selectedIndicateur'].value.includes("/")) {
-    //   alert("Présence du slash interdite dans la rubrique 'Intitulé du contrat de service ' ");
-    //   return;
-    // }
-
-
+    
     this.Apostrophe(this.indicateurForm.controls['selectedFamille'].value);
     this.indicateurForm.controls['selectedFamille'].setValue(this.Chaine_T);
 
@@ -941,23 +773,7 @@ export class DeclarerContratsComponent implements OnInit {
               }
               else
               {
-                // console.log("A");
-
-                  // this.service.compteurIndicateurCreate(this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
-                  //   this.indicateurBackendData = res.data;
-
-                  //     if (res.data[0].Compteur === 0 ) {
-                  //           this.service.updateDataIndicateur(this.indicateurForm.value,f).subscribe((res: ResultAllIndicateur) => {
-                  //               this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  modifiée"
-                  //               this.onAnnuler();
-                  //           });
-                  //     }
-                  //     else {
-                  //         this.errormsg = " La fiche 'Partenaire/Contrat'   " + indicateurCible_2 + "  ne peut pas être enregistrée parce qu'elle existe déjà !";
-                  //         this.onAnnuler();
-                  //     }
-
-                  // });
+             
 
 
                   this.service.updateDataIndicateur(this.indicateurForm.value,f).subscribe((res: ResultAllIndicateur) => {
@@ -966,19 +782,6 @@ export class DeclarerContratsComponent implements OnInit {
                   });
 
                 }
-
-
-
-
-
-              // {
-              //         this.service.updateDataIndicateur(this.indicateurForm.value,this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
-              //                   this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  modifiée"
-              //                   this.onAnnuler();
-              //         })
-              // }
-
-
 
         }
         else
@@ -1064,16 +867,34 @@ export class DeclarerContratsComponent implements OnInit {
 
 
   onAnnuler():void {
-    this.indicateurForm.reset();
-    this.indicateurForm.controls['familleSelect'].setValue("");
-    this.indicateurForm.controls['indicateurSelect'].setValue("");
-    this.indicateurForm.controls['selectedFiche'].setValue("");
-    this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllFamille) => {
-      this.familleBackendData = res.data;
-    });
-    this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllIndicateur) => {
-      this.indicateurBackendData = res.data;
-    });
+
+       this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                      
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Annuler Gestion du contenu des fiches 'Partenaire/Contrat: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Annuler: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+          })  
+
+          this.indicateurForm.reset();
+          this.indicateurForm.controls['familleSelect'].setValue("");
+          this.indicateurForm.controls['indicateurSelect'].setValue("");
+          this.indicateurForm.controls['selectedFiche'].setValue("");
+          this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllFamille) => {
+            this.familleBackendData = res.data;
+          });
+          this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllIndicateur) => {
+            this.indicateurBackendData = res.data;
+          });
+
   }
 
 
@@ -1143,9 +964,7 @@ export class DeclarerContratsComponent implements OnInit {
      
             // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
   
-             this.rechercheBackendData.forEach(function (rechercheBackendData) {      
-                            
-                   console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+             this.rechercheBackendData.forEach(function (rechercheBackendData) {   
       
                   usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                   usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -1186,8 +1005,7 @@ export class DeclarerContratsComponent implements OnInit {
 
 // Place dans une chaine de caractères deux guillemets à la place d'une
 
-  Apostrophe(Chaine_T: any) {   
-    
+  Apostrophe(Chaine_T: any) {       
 
     this.Chaine_T2 = " ";
     this.I = 0;
@@ -1207,13 +1025,7 @@ export class DeclarerContratsComponent implements OnInit {
         this.I++
     }
 
-
-    this.Chaine_T = this.Chaine_T2.trim()
-
-
-  //  console.log (' Chaine_T: ', this.Chaine_T);
-
-  //   console.log (' J: ',  this.J);
+    this.Chaine_T = this.Chaine_T2.trim();
 
 }
 

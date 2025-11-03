@@ -80,6 +80,7 @@ import { HistogrammeComponent } from './menu/histogramme/histogramme.component';
 import { NgChartsModule } from 'ng2-charts';
 import { Histogramme2Component } from './menu/histogramme2/histogramme2.component';
 import { Histogramme3Component } from './menu/histogramme3/histogramme3.component';
+import { JournalLogComponent } from './menu/journal-log/journal-log.component';
 
 
 
@@ -139,7 +140,8 @@ import { Histogramme3Component } from './menu/histogramme3/histogramme3.componen
     AccederRefContratComponent,
     HistogrammeComponent,
     Histogramme2Component,  
-    Histogramme3Component
+    Histogramme3Component,
+    JournalLogComponent
    
    
     

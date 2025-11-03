@@ -66,7 +66,7 @@ export class DeclarerContratsApiService {
      
       let  params = new HttpParams().set('familleCible', familleCible);
 
-      console.log(" params: " + params); 
+      // console.log(" params: " + params); 
                                                    
 
       return this.http.get(`${this.baseURL}/backend/declarerContrats/indicateurSociete/`,{params});
@@ -743,22 +743,36 @@ createAllDataSyntheseServices(data: any,idCible: any,idCibleDup :any): Observabl
 
     
 
-  // remplissageHistoriquePage 
+      // remplissageHistoriquePage 
 
-  remplissageHistoriquePage(page: any): Observable<any> {      
+      remplissageHistoriquePage(page: any): Observable<any> {      
+            
+        let  params = new HttpParams().set('page', page);  
+        return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+
+      }
+
+
         
-    let  params = new HttpParams().set('page', page);
+      // remplissageJournalLog
 
-    console.log(" params: " + params); 
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
 
-    // return this.http.post(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage/`,{params});
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
 
-    // return this.http.post(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+      }  
+
+
+      //getNomPrenom
  
+      getNomPrenom(identifiant: any): Observable<any> {
 
-    return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+      }
 
-  }
+
 
 
 

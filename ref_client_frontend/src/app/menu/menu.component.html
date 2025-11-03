@@ -460,6 +460,17 @@
        &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/histogramme3" id="histogramme3"><b>Graphiques (Fréquence des pages consultées du site Ref_client)  </b></a>      
       
     </p>  
+
+
+   <!-- <p align = "center" >      -->
+   <p align = "center" *ngIf="statutBackendData[0].statut === 2 && (identifiantEdit === 'iylo9390' || identifiantEdit === 'IYLO9390' || identifiantEdit === 'ipdu4060'  ||    identifiantEdit === 'IPDU4060' || identifiantEdit === 'isbo5440' || identifiantEdit === 'ISBO5440' )  ">     
+   
+          
+       &nbsp;&nbsp;&nbsp;&nbsp; <a routerLink="/journal-log" id="journal-log"><b>Journal des Logs du site 'Ref_client' </b></a>      
+      
+    </p>
+
+
     
     <p align = "center" *ngIf="statutBackendData[0].statut === 2"hidden>
     <!-- <p align = "center" *ngIf="statutBackendData[0].statut === 2">   -->

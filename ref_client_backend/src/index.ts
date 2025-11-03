@@ -43,6 +43,7 @@ import { operationExcel5Routes } from './routes/operationExcel5.routes';
 import { accederRefContratRoutes } from './routes/accederRefContrat.routes';
 import { histogramme2Routes } from './routes/histogramme2.routes';
 import { histogramme3Routes } from './routes/histogramme3.routes';
+import { journallogRoutes } from './routes/journal-log.routes';
 
 
 
@@ -105,6 +106,8 @@ app.use('/backend/operationExcel5', operationExcel5Routes);
 app.use('/backend/accederRefContrat', accederRefContratRoutes);
 app.use('/backend/histogramme2', histogramme2Routes );
 app.use('/backend/histogramme3', histogramme3Routes );
+app.use('/backend/journal-log', journallogRoutes );
+
 
 
 

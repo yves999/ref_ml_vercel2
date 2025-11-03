@@ -46,6 +46,7 @@ import { AccederRefContratComponent } from './acceder-ref-contrat/acceder-ref-co
 import { HistogrammeComponent} from './menu/histogramme/histogramme.component';
 import { Histogramme2Component} from './menu/histogramme2/histogramme2.component';
 import { Histogramme3Component} from './menu/histogramme3/histogramme3.component';
+import { JournalLogComponent} from './menu/journal-log/journal-log.component';
 
 
 
@@ -97,7 +98,8 @@ const routes: Routes = [
   { path: 'acceder-ref-contrat', component:  AccederRefContratComponent },
   { path: 'histogramme', component:  HistogrammeComponent },
   { path: 'histogramme2', component:  Histogramme2Component },
-  { path: 'histogramme3', component:  Histogramme3Component }
+  { path: 'histogramme3', component:  Histogramme3Component },
+  { path: 'journal-log', component:  JournalLogComponent }
 
 ];
 
