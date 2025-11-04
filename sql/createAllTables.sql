@@ -340,14 +340,14 @@ CREATE TABLE IF NOT EXISTS historiquePage(
     tempsUtilisateur   TIME    
 );
 
-
-
 -- journalLog
 
 CREATE TABLE IF NOT EXISTS journalLog(
     id INT AUTO_INCREMENT PRIMARY KEY,
     log               VARCHAR(400) 
 );
+
+
 
 
 
