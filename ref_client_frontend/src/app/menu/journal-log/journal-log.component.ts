@@ -25,6 +25,7 @@ rechercheBackendData2: any[] =[];
       this.rechercheBackendData = res.data;
       console.log ('res.data: ', res.data);
     })
+    
 
   }
 
