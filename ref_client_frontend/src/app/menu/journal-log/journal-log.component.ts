@@ -86,6 +86,7 @@ rechercheBackendData2: any[] =[];
        }  // onExcel
 
 
+       
 
   Effacer() {
 
