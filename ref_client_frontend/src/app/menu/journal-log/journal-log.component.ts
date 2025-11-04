@@ -70,7 +70,7 @@ rechercheBackendData2: any[] =[];
                     usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                 
                     ligne ++;
-                    
+
         
                 });
 
@@ -80,6 +80,8 @@ rechercheBackendData2: any[] =[];
                       const blob = new Blob([data], { type: EXCEL_TYPE });
                       saveAs(blob, excelFileName + EXCEL_EXTENSION);               
                });
+
+               
 
           })
               
