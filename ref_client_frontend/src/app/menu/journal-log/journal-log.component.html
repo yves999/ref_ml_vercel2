@@ -37,6 +37,54 @@
        </div>    
 
 
+       
+                <br>
+                <br>
+
+                <div class=text-center> 
+
+                        <img align = "center" id="image4" src="assets/image4.png">                        
+                        
+                        &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;
+
+                        <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+                    
+                        &nbsp;    
+
+                        <button type="submit" class="bouton" (click)="Effacer()" >Effacer</button>
+                    
+                        &nbsp;    
+
+                       
+                    
+                        <button routerLink="/menu" class="bouton" >Retour</button>
+            
+                </div>
+
+                <br>
+                <br>     
+
+
+                <TABLE BORDER=1 align="center">  
+        
+                    <TR>                 
+                    
+                        <TH>Contenu du journal des Logs </TH>
+                                              
+                                    
+                    </TR>          
+
+
+                    <tr *ngFor="let us of rechercheBackendData">     
+                    
+                            <td>{{us.log}}</td>
+                            
+                                                                        
+                    </tr>  
+        
+                </TABLE>
+
+
 </div>
 
 

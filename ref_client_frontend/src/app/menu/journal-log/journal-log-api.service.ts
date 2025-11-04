@@ -28,11 +28,20 @@ export class JournalLogApiService {
   
      // getAffichage
 
-    getRecherche(): Observable<any> {                             
+    getAffichage(): Observable<any> {                             
 
                       return this.http.get(this.baseURL + '/backend/journal-log/getAffichage');
 
     }      
+
+
+    // getEffacer
+
+    getEffacer(): Observable<any> {                             
+
+                      return this.http.get(this.baseURL + '/backend/journal-log/getEffacer');
+
+    }     
     
   }
     
