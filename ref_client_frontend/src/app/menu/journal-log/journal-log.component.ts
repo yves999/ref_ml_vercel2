@@ -79,9 +79,7 @@ rechercheBackendData2: any[] =[];
                 workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
                       const blob = new Blob([data], { type: EXCEL_TYPE });
                       saveAs(blob, excelFileName + EXCEL_EXTENSION);               
-               });
-
-               
+               });              
 
           })
               
