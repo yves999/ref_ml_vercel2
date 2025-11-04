@@ -25,7 +25,7 @@ rechercheBackendData2: any[] =[];
       this.rechercheBackendData = res.data;
       console.log ('res.data: ', res.data);
     })
-    
+
 
   }
 
@@ -65,13 +65,12 @@ rechercheBackendData2: any[] =[];
                      console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
         
                     usagers.getCell(ligne,1).value = rechercheBackendData.log;
-                   
-                     
+                                       
                                     
                     usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                 
-
                     ligne ++;
+                    
         
                 });
 
