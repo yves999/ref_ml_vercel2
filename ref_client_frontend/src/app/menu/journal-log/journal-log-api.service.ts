@@ -28,7 +28,7 @@ export class JournalLogApiService {
   
      // getAffichage
 
-    getAffichage(): Observable<any> {                             
+    getAffichage(): Observable<any> {                            
 
                       return this.http.get(this.baseURL + '/backend/journal-log/getAffichage');
 

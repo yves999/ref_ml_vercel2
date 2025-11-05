@@ -88,17 +88,18 @@ rechercheBackendData2: any[] =[];
 
        
 
-  Effacer() {
+   Effacer() {
 
         this.service.getEffacer().subscribe((res2: any) => {
                this.rechercheBackendData2 = res2.data;
                 console.log ('res.data: ', res2.data);
-         })
+        
 
-       this.service.getAffichage().subscribe((res: any) => {
+          this.service.getAffichage().subscribe((res: any) => {
               this.rechercheBackendData = res.data;
              console.log ('res.data: ', res.data);
-        })
+          })
+     })
 
   }
 
