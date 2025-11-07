@@ -122,7 +122,7 @@ export class ReferentielInternalService {
   
   
 }
-console.log ('a2: ', parseInt(localStorage.getItem('positionArbo')!,10));
+// console.log ('a2: ', parseInt(localStorage.getItem('positionArbo')!,10));
 
 
-console.log ('a: ', localStorage.getItem('positionArbo'));
+// console.log ('a: ', localStorage.getItem('positionArbo'));

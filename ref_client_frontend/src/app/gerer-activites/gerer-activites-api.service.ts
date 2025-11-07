@@ -6,7 +6,6 @@ import { environment } from 'src/environments/environment';
 import { NatureDeLaRencontreInfomation } from '@sharedModels/natureDeLaRencontre.models';
 import { ApiResponse } from '@sharedModels/api.models';
 
-
 @Injectable({
   providedIn: 'root'
 })
@@ -24,34 +23,25 @@ export class GererActivitesApiService {
 
   }
 
-
 // getAllDataNatureDeLaRencontre
 
     getAllDataNatureDeLaRencontre(): Observable<any> {
 
-        return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre`)
-      
+        return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre`)      
 
     }
 
+ // compteurActivityCreate
 
     compteurActivityCreate(ActivityCreate: any): Observable<any> {
       
-      //console.log ('ActivityCreate: ', ActivityCreate );
-
-
-      let  params = new HttpParams().set('ActivityCreate', ActivityCreate)
-
-      console.log(" params: " + params); 
-                                                   
+      let  params = new HttpParams().set('ActivityCreate', ActivityCreate)                                                   
 
       return this.http.get(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_2`,{params});
 
     }
-
-
     
-    // create data  Nature_de_la_rencontre
+ // create data  Nature_de_la_rencontre
 
     createData(data: any): Observable<any> {
 
@@ -59,29 +49,23 @@ export class GererActivitesApiService {
 
     } 
 
+  // delete Data Nature_de_la_rencontre
 
-    // delete Data Nature_de_la_rencontre
-
-    deleteData( activite: any): Observable<any> {
-
-      console.log ('activite: ', activite );
+    deleteData( activite: any): Observable<any> {     
 
       return this.http.delete(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_3/${activite}`);
 
     }
 
-
-
-    // update data  Nature_de_la_rencontre
+  // update data  Nature_de_la_rencontre
       
       updateData(data: any, oldName : string): Observable<any> {
 
         return this.http.put(`${this.baseURL}/backend/natureDeLaRencontre/allFieldsNatureDeLaRencontre_4/${oldName}`, data);
 
       }
-
       
-      // updateData2  suivi
+    // updateData2  suivi
       
       updateData2(data: any, oldName : string): Observable<any> {
 
@@ -89,15 +73,13 @@ export class GererActivitesApiService {
 
       }
 
-    // updateData2  suivi
+   // updateData2  suivi
           
     delete2(data: any, oldName : string): Observable<any> {
 
       return this.http.put(`${this.baseURL}/backend/natureDeLaRencontre/delete2/${oldName}`, data);
 
     }
-
-
     
     // getRecherche
 
@@ -107,29 +89,23 @@ export class GererActivitesApiService {
 
     }
 
+     // remplissageHistoriquePage 
 
-      // remplissageHistoriquePage 
-
-      remplissageHistoriquePage(page: any): Observable<any> {      
+     remplissageHistoriquePage(page: any): Observable<any> {      
             
         let  params = new HttpParams().set('page', page);
-
         return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
       }   
-
-
       
       // remplissageJournalLog
 
       remplissageJournalLog(log: any): Observable<any> {      
             
           let  params = new HttpParams().set('log', log);
-
           return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
 
       }  
-
 
       //getNomPrenom
  
@@ -137,9 +113,6 @@ export class GererActivitesApiService {
 
               return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
       }
-
-
-
 
 }
 

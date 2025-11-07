@@ -1,11 +1,9 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { ApiResponse } from '@sharedModels/api.models';
-
 
 const httpOptions = { headers : new HttpHeaders({'Content-Type' : 'application/json' }) };
 
@@ -27,6 +25,8 @@ export class LoginApiService {
 
   }
 
+  // checkUtilisateurExistance
+
   checkUtilisateurExistance(data:any): Observable<Boolean> {
 
     // Initialize Params Object
@@ -47,19 +47,20 @@ export class LoginApiService {
         return throwError(() => error);
       })
     )
-  }
+
+  } // checkUtilisateurExistance
 
    
    // remplissageHistorique 
 
       remplissageHistorique(data: any): Observable<any> {
 
-          console.log ('dataRemplissageHistorique: ' + data); 
+          // console.log ('dataRemplissageHistorique: ' + data); 
 
           return this.http.post(`${this.baseURL}/backend/login/remplissageHistorique`, data);
           
 
-        } 
+        } // remplissageHistorique 
 
         
     // getNomUtilisateur
@@ -68,12 +69,11 @@ export class LoginApiService {
         
           let  params = new HttpParams().set('identifiant', identifiant);
 
-          console.log(" params: " + params); 
-                                                      
+          // console.log(" params: " + params);                                                       
 
           return this.http.get(`${this.baseURL}/backend/login/getNomUtilisateur/`,{params});
 
-    }
+    }  // getNomUtilisateur
 
          
     // getPrenomUtilisateur
@@ -82,12 +82,29 @@ export class LoginApiService {
         
       let  params = new HttpParams().set('identifiant', identifiant);
 
-      console.log(" params: " + params); 
+      // console.log(" params: " + params); 
                                                   
 
       return this.http.get(`${this.baseURL}/backend/login/getPrenomUtilisateur/`,{params});
 
-}
+    }  // getPrenomUtilisateur
+    
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+      }  //getNomPrenom
+
+
+      // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }  // remplissageJournalLog
 
 
 }

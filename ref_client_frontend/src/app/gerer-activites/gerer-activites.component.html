@@ -1,6 +1,5 @@
 
- <div class="container">
-   
+ <div class="container">   
  
   <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">  
       <strong>{{errormsg}}</strong>
@@ -11,7 +10,6 @@
       <strong>{{successmsg}}</strong>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
-
 
   <div>
       <img align = "right"  id="image" src="assets/image.png" >         
@@ -26,10 +24,7 @@
       <BR>
       <!-- <BR>
       <BR>       
-      <BR>  -->
-        
-
-
+      <BR>  -->       
 
     <div class=text-center>
         
@@ -41,6 +36,7 @@
 
         <table align = "center" border = 0 width= '820'>
               <tr>
+
                   <td width= '200' >&nbsp;</td>
                   <!-- <td width= '20' align = "right" > <img  id="image5" src="assets/image5.png" ></td> -->
                   <td width= '20' align = "right" > <img  id="image12" src="assets/image12.png" ></td>
@@ -48,7 +44,6 @@
                     <hr   width="160px;"   >
                   </td>   
                    
-
                   <td width= '200' >
                     <div  align = "right">
                       <h2>                          
@@ -72,8 +67,7 @@
       
     <BR>
     <BR>
-      <BR>
-
+    <BR>
           
     <div class=text-center> 
               
@@ -82,7 +76,6 @@
            
             &nbsp;
             <select formControlName="activitySelect"   id="activitySelect" (change)="getSelectedActivity($event) ">
-
                       
               <option  selected disabled value="" >Faites votre sélection</option> 
          
@@ -91,8 +84,6 @@
             </select>
 
      </div>
-
-
 
     <BR>
     <BR>
@@ -109,9 +100,6 @@
     <BR>
     <BR>
 
-
-  
-
     <table border = 0 width= '1600'>
           <tr>
              <td width= '1400' >&nbsp;</td>
@@ -124,7 +112,6 @@
 
 
     <div class=text-center> 
-
 
       <button type="submit" class="bouton" (click)="onDelete()" >Suppression d'une activité</button>  
         
@@ -142,9 +129,7 @@
 
       &nbsp;
 
-      <button routerLink="/menu" class="bouton" >Retour au menu</button>      
-
-        
+      <button routerLink="/menu" class="bouton" >Retour au menu</button>              
            
     </div>
 
@@ -152,10 +137,10 @@
 
   </form>
 
-</div>
+</div> <!-- div class="container" -->
 
 
 
 
 
- <!-- <p>gerer-activites works!</p> --> 
+

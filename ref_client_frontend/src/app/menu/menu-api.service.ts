@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient,HttpParams } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { Observable } from 'rxjs';
+
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +26,7 @@ export class MenuApiService {
 
       getStatut(identifiant: any): Observable<any> {
 
-        console.log( 'identifiantgetStatut: ',identifiant)
+        // console.log( 'identifiantgetStatut: ',identifiant)
 
         return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
       }
@@ -35,11 +36,19 @@ export class MenuApiService {
  
       getNomPrenom(identifiant: any): Observable<any> {
 
-          console.log( 'identifiantgetNomPrenom: ',identifiant)
+          // console.log( 'identifiantgetNomPrenom: ',identifiant)
 
           return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
       }
 
+ // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }  
 
 
 

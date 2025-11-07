@@ -27,7 +27,8 @@ export class LoginComponent implements OnInit {
   prenomUtilisateurBackendData: any[] =[]; 
   
   identifiantEdit:  any;  
-
+  nom: string | undefined;
+  prenom : string | undefined;
 
   nomUtilisateur: any;
   nomUtilisateur_2: any;
@@ -41,7 +42,6 @@ export class LoginComponent implements OnInit {
   I: number = 0;
   J: number = 0;
 
-
   loginInformation: LoginInfomation;
   errorMessage: string;
 
@@ -54,13 +54,16 @@ export class LoginComponent implements OnInit {
        this.errorMessage = '';    
   }
 
+// ngOnInit()
+// permet d'initialiser le programme
+
   ngOnInit(): void {           
 
-              console.log('getDataFromURL ');
+              // console.log('getDataFromURL ');
 
               this.getDataFromURL();
 
-              console.log('getDataAndHeadersFromURL() ');
+              // console.log('getDataAndHeadersFromURL() ');
 
               this.getDataAndHeadersFromURL();
 
@@ -68,7 +71,7 @@ export class LoginComponent implements OnInit {
 
   }
 
-
+  // getDataFromURL
   
   getDataFromURL() {
     const url = 'https://partenaires-habilitations-qualif.beta.francetravail.fr/identification2';
@@ -87,8 +90,10 @@ export class LoginComponent implements OnInit {
         console.error('Une erreur s\'est produite : ', error);
       }
     );
-  }
 
+  } // getDataFromURL
+  
+  // getDataAndHeadersFromURL()
 
   getDataAndHeadersFromURL() {
     const url = 'https://partenaires-habilitations-qualif.beta.francetravail.fr/identification';
@@ -96,7 +101,8 @@ export class LoginComponent implements OnInit {
       (response: HttpResponse<any>) => {
         // Récupérer les en-têtes de la réponse
         const headers = response.headers;
-        console.log('En-têtes de la réponse : ', headers);
+
+        // console.log('En-têtes de la réponse : ', headers);
 
              // Lisez le header X-Forwarded-Login
         
@@ -104,10 +110,9 @@ export class LoginComponent implements OnInit {
         
                // Affichez le header dans la console ou effectuez d'autres traitements
         
-                          console.log('X-Forwarded-Login: ', forwardedLogin);
+                          // console.log('X-Forwarded-Login: ', forwardedLogin);
 
                           this.utilisateurForm.controls['identifiant'].setValue(forwardedLogin);
-
 
                           const bouton = document.getElementById('onValiderSelect');
 
@@ -134,7 +139,11 @@ export class LoginComponent implements OnInit {
         console.error('Une erreur s\'est produite : ', error);
       }
     );
-  }
+
+  }  // getDataAndHeadersFromURL()
+
+
+// getDataAndHeadersFromURLProd()
 
   getDataAndHeadersFromURLProd() {
     const url = 'https://partenaires-habilitations.beta.francetravail.fr/identification';
@@ -142,7 +151,8 @@ export class LoginComponent implements OnInit {
       (response: HttpResponse<any>) => {
         // Récupérer les en-têtes de la réponse
         const headers = response.headers;
-        console.log('En-têtes de la réponse : ', headers);
+
+        // console.log('En-têtes de la réponse : ', headers);
 
              // Lisez le header X-Forwarded-Login
         
@@ -150,14 +160,14 @@ export class LoginComponent implements OnInit {
         
                // Affichez le header dans la console ou effectuez d'autres traitements
         
-                          console.log('X-Forwarded-Login: ', forwardedLogin);
+                          // console.log('X-Forwarded-Login: ', forwardedLogin);
 
                           this.utilisateurForm.controls['identifiant'].setValue(forwardedLogin);
 
 
                           const bouton = document.getElementById('onValiderSelect');
 
-                          console.log ('bouton: ', bouton);
+                          // console.log ('bouton: ', bouton);
 
                           // Vérifiez si le bouton existe
                           if (bouton) {
@@ -182,12 +192,13 @@ export class LoginComponent implements OnInit {
         console.error('Une erreur s\'est produite : ', error);
       }
     );
+
   }
 
+  // onValider()
 
     onValider() {
-
-      
+               
              this.service.checkUtilisateurExistance(this.utilisateurForm.value)
                   .subscribe((utilisateurExists: Boolean) => {
 
@@ -197,16 +208,34 @@ export class LoginComponent implements OnInit {
 
                     this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
+                      
+                    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                                this.nom = (res.data[0].nom);          
+                                this.prenom = (res.data[0].prenom);                      
+                                const now = new Date();
+                                const dateFr = now.toLocaleString('fr-FR', {
+                                  dateStyle: 'short',
+                                  timeStyle: 'short'
+                                });                   
+                                console.log ("Login du site Ref_client: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-                    console.log ('identifiantEdit2: ', this.identifiantEdit);
+                                this.service.remplissageJournalLog("Login du site Ref_client: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                    ((res: any) => {
+                                    // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                                })  //remplissageHistoriquePage                
+                      })  
+
+
+                    // console.log ('identifiantEdit2: ', this.identifiantEdit);
 
                     
                     // getNomUtilisateur
 
                       this.service.getNomUtilisateur(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => {
                         this.nomUtilisateurBackendData = res.data;
-                        console.log ('this.nomUtilisateurBackendData: ', this.nomUtilisateurBackendData)
-                        console.log ('this.nomUtilisateurBackendData[0].nom: ', this.nomUtilisateurBackendData[0].nom)
+
+                        // console.log ('this.nomUtilisateurBackendData: ', this.nomUtilisateurBackendData)
+                        // console.log ('this.nomUtilisateurBackendData[0].nom: ', this.nomUtilisateurBackendData[0].nom)
 
                         this.nomUtilisateur = this.nomUtilisateurBackendData[0].nom;
 
@@ -221,8 +250,9 @@ export class LoginComponent implements OnInit {
 
                         this.service.getPrenomUtilisateur(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => {
                           this.prenomUtilisateurBackendData = res.data;
-                          console.log ('this.prenomUtilisateurBackendData: ', this.prenomUtilisateurBackendData)
-                          console.log ('this.prenomUtilisateurBackendData[0].prenom: ', this.prenomUtilisateurBackendData[0].prenom) 
+
+                          // console.log ('this.prenomUtilisateurBackendData: ', this.prenomUtilisateurBackendData)
+                          // console.log ('this.prenomUtilisateurBackendData[0].prenom: ', this.prenomUtilisateurBackendData[0].prenom) 
                           
                           this.prenomUtilisateur = this.prenomUtilisateurBackendData[0].prenom;
 
@@ -237,17 +267,14 @@ export class LoginComponent implements OnInit {
                           
                               this.service.remplissageHistorique(this.utilisateurForm.value).subscribe
                               ((res: any) => {
-                                  console.log ('resRemplissageHistorique: ' + res);                        
+                                  // console.log ('resRemplissageHistorique: ' + res);                        
                               })  //remplissageHistorique  
 
                         })  //getPrenomUtilisateur
 
                       }) // getNomUtilisateur
-
-
                
                       this.router.navigate(['/menu']);
-
 
                   } else {
                     this.errorMessage = `
@@ -257,23 +284,21 @@ export class LoginComponent implements OnInit {
 
              });
 
-    }
+    } // onValider()
+  
 
-
+//  Apostrophe(Chaine_T: any)
 // Place dans une chaine de caractères deux guillemets à la place d'une
 
-    Apostrophe(Chaine_T: any) {   
-          
+    Apostrophe(Chaine_T: any) {             
 
-        console.log ('Chaine_T_Apostrophe : ',  Chaine_T);
+        // console.log ('Chaine_T_Apostrophe : ',  Chaine_T);
 
         this.Chaine_T2 = " ";
         this.I = 0;
         this.J = 0;
 
         this.J = Chaine_T.length;
-
-
 
         while (this.I < (this.J + 1)) {
             if (Chaine_T.substr(this.I, 1) ===  "'") {
@@ -285,15 +310,12 @@ export class LoginComponent implements OnInit {
             this.I++
         }
 
-
-        this.Chaine_T = this.Chaine_T2.trim()
-
+        this.Chaine_T = this.Chaine_T2.trim();
 
           //  console.log (' Chaine_T: ', this.Chaine_T);
+          // console.log (' J: ',  this.J);
 
-            console.log (' J: ',  this.J);
-
-    }
+    } //  Apostrophe(Chaine_T: any)
 
 
     // onConnect = (token: any, refreshToken: boolean) => {

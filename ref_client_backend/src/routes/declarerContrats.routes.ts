@@ -14,7 +14,6 @@ router.get('/indicateurFamille', (request: Request, response: Response) => {
 
     // console.log ('query: ', query);
 
-
     database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
              console.error(`[database]: on getting all fields of indicateurs : ${error}`);
@@ -22,7 +21,6 @@ router.get('/indicateurFamille', (request: Request, response: Response) => {
         if (result.length == 0) {
             console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
         }
-
 
         // console.log('data: ', result)
 
@@ -33,10 +31,9 @@ router.get('/indicateurFamille', (request: Request, response: Response) => {
 
     })
 
-});
+}); // getAllDataIndicateurFamille
 
-
-//get Societe
+// get Societe
 
 router.get('/indicateurSociete', (req: Request , res: Response) => {
 
@@ -66,50 +63,13 @@ router.get('/indicateurSociete', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }          
   
         });
   
-  });
-
-
-
-
-
-
-// router.get('/indicateur/:familleCible', (req, res) => {
-
-  
-//     console.info(`[get]: Societe `);
-
-//     let familleCible = req.params.familleCible;
-
-//     let qr = `select societe from indicateurs where famille = '${familleCible}' order by societe`;
-
-//      console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-
-        
-//         console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get Societe',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
-
+  }); // get Societe
 
 //get PresentationDuClient
-
-
 
 router.get('/indicateurPresentation', (req: Request , res: Response) => {
 
@@ -117,7 +77,7 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
 
     let indicateurCible = req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible)
   
     let qr = `select presentationDuClient from indicateurs where societe = '${indicateurCible}'`;
     
@@ -139,61 +99,25 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }       
   
         });
   
-  });
+  }); //get PresentationDuClient
 
-
-
-    // router.get('/indicateurPresentation/:indicateurCible', (req, res) => {
-   
-    //     let indicateurCible = req.params.indicateurCible;
-
-    //     console.info(`[get]: PresentationDuClient `);
-    
-    //     let qr = `select presentationDuClient from indicateurs where societe = '${indicateurCible}'`;
-    
-    //      console.log( 'qr: ',qr)
-
-    //     database.query(qr, (err, result) => {
-    
-    //         if (err) { console.log(err); }
-              
-    
-    //          console.log('data: ', result);
-    
-    //         res.send(
-    //             {
-    //                 message: 'get Presentation_du_client',
-    //                 data: result
-    //             }
-    //         )
-    
-    //     });
-    // });
-    
-
-
-
-
-    //get InteretASuivreLeClient
-
+   //get InteretASuivreLeClient
 
     router.get('/indicateurInteret', (req: Request , res: Response) => {
-    
 
         console.info(`[get]: InteretASuivreLeClient `);
 
         let indicateurCible = req.query.indicateurCible;
     
-        console.log( 'indicateurCible: ',indicateurCible)
+        // console.log( 'indicateurCible: ',indicateurCible)
       
         let qr = `select interetASuivreLeClient from indicateurs where societe = '${indicateurCible}'`;
         
-        console.log( 'qr: ',qr)
+        // console.log( 'qr: ',qr)
       
             database.query(qr, (err, result) => {
               
@@ -211,59 +135,20 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                         data:  result
                 
                     });
-                // }
-              
+                // }             
       
-            });
-      
-      });
-
-
-
-
-
-
-    // router.get('/indicateurInteret/:indicateurCible', (req, res) => {
-
-   
-    //         let indicateurCible = req.params.indicateurCible;
-
-    //         console.info(`[get]: InteretASuivreLeClient `);
-
-    //         let qr = `select interetASuivreLeClient from indicateurs where societe = '${indicateurCible}'`;
-
-    //         console.log( 'qr: ',qr)
-
-    //         database.query(qr, (err, result) => {
-
-    //             if (err) { console.log(err); }
-
-                
-
-    //             console.log('data: ', result);
-
-    //             res.send(
-    //                 {
-    //                     message: 'get Interet_a_suivre_le_client',
-    //                     data: result
-    //                 }
-    //             )
-
-    //         });
-    // });
-
+            });      
+      });   //get InteretASuivreLeClient
 
  //get Contraintes
 
-
- router.get('/indicateurContraintes', (req: Request , res: Response) => {
-    
+ router.get('/indicateurContraintes', (req: Request , res: Response) => {    
 
     console.info(`[get]: indicateurContraintes `);
 
     let indicateurCible = req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible);
   
     let qr = `select contraintesDuClient from indicateurs where societe = '${indicateurCible}'`;
     
@@ -285,52 +170,16 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }          
   
         });
   
-  });
-
-
-
-
-
-
-//  router.get('/indicateurContraintes/:indicateurCible', (req, res) => {
-
-//     console.info(`[get]: Contraintes `);
-   
-//     let indicateurCible = req.params.indicateurCible;    
-
-//     let qr = `select contraintesDuClient from indicateurs where societe = '${indicateurCible}'`;
-
-//      console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-
-//          console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get Contraintes',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
-
-
+  });  //get Contraintes
+ 
 
  //get Contacts
 
-
-
- router.get('/indicateurContacts', (req: Request , res: Response) => {
-    
+ router.get('/indicateurContacts', (req: Request , res: Response) => {    
 
     console.info(`[get]: indicateurContacts `);
 
@@ -358,56 +207,25 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }        
   
         });
   
-  });
-
-
-//  router.get('/indicateurContacts/:indicateurCible', (req, res) => {
-
-//     console.info(`[get]: Contacts `);
-   
-//     let indicateurCible = req.params.indicateurCible;   
-
-//     let qr = `select contactsPrivilegies from indicateurs where societe = '${indicateurCible}'`;
-
-//      console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-
-//          console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get Contacts',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
-
-
+  });  //get Contacts
 
  //get Principale
 
- router.get('/indicateurPrincipale', (req: Request , res: Response) => {
-    
+ router.get('/indicateurPrincipale', (req: Request , res: Response) => {    
 
     console.info(`[get]: indicateurPrincipale `);
 
     let indicateurCible = req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible)
   
     let qr = `select principaleAction from indicateurs where societe = '${indicateurCible}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -425,61 +243,25 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }         
   
         });
   
-  });
-
-
-
-
-
-
-//  router.get('/indicateurPrincipale/:indicateurCible', (req, res) => {
-
-   
-    
-//     let indicateurCible = req.params.indicateurCible;
-
-//     console.info(`[get]: Principale `);
-
-//     let qr = `select principaleAction from indicateurs where societe = '${indicateurCible}'`;
-
-//      console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-
-//          console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get Principale',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
-
+  });  //get Principale
 
  //get Alertes
 
  router.get('/indicateurAlertes', (req: Request , res: Response) => {
-    
 
     console.info(`[get]: indicateurAlertes `);
 
     let indicateurCible = req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible)
   
     let qr = `select alertes from indicateurs where societe = '${indicateurCible}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -502,14 +284,11 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
   
         });
   
-  });
-
-
+  });  //get Alertes
   
  //get nomPieceJointe
 
- router.get('/indicateurNomPieceJointe', (req: Request , res: Response) => {
-    
+ router.get('/indicateurNomPieceJointe', (req: Request , res: Response) => {    
 
     console.info(`[get]: indicateurNomPieceJointe`);
 
@@ -537,26 +316,22 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }         
   
         });
   
-  });
-
-
+  });  //get nomPieceJointe
 
     
  //get indicateurTypeMimePieceJointe
 
  router.get('/indicateurTypeMimePieceJointe', (req: Request , res: Response) => {
-    
 
     console.info(`[get]: indicateurTypeMimePieceJointe`);
 
     let indicateurCible = req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible)
   
     let qr = `select typeMimePieceJointe from indicateurs where societe = '${indicateurCible}'`;
     
@@ -578,28 +353,26 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }         
   
         });
   
-  });
+  }); //get indicateurTypeMimePieceJointe
 
 
 //get indicateurPieceJointe
 
-router.get('/indicateurPieceJointe', (req: Request , res: Response) => {
-    
+router.get('/indicateurPieceJointe', (req: Request , res: Response) => {    
 
     console.info(`[get]: indicateurPieceJointe`);
 
     let indicateurCible = req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible)
   
     let qr = `select pieceJointe from indicateurs where societe = '${indicateurCible}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -617,54 +390,26 @@ router.get('/indicateurPieceJointe', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }          
   
         });
   
-  });
+  }); //get indicateurPieceJointe
 
-
-//  router.get('/indicateurAlertes/:indicateurCible', (req, res) => {
-
-//     console.info(`[get]: get Alertes`);
-   
-//     let indicateurCible = req.params.indicateurCible;    
-
-//     let qr = `select alertes from indicateurs where societe = '${indicateurCible}'`;
-
-//      console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-
-//          console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get Alertes',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
 
  //get Id
 
- router.get('/indicateurId', (req: Request , res: Response) => {
-    
+ router.get('/indicateurId', (req: Request , res: Response) => {    
 
     console.info(`[get]: indicateurId `);
 
     let indicateurCible = req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible)
   
     let qr = `select id from indicateurs where societe = '${indicateurCible}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -682,41 +427,12 @@ router.get('/indicateurPieceJointe', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }          
   
         });
   
-  });
+  }); //get Id
 
-
-
-//  router.get('/indicateurId/:indicateurCible', (req, res) => {
-
-//     console.info(`[get]: get Id `)
-   
-//     let indicateurCible = req.params.indicateurCible;
-
-    
-//     let qr = `select id from indicateurs where societe = '${indicateurCible}'`;
-
-//      console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-
-//          console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get Id',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
 
 
 //  compteur Indicateur Create
@@ -729,7 +445,7 @@ router.get('/indicateurCompteurCreate', (req: Request , res: Response) => {
   
     let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${IndicateurCreate}'`
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -745,80 +461,32 @@ router.get('/indicateurCompteurCreate', (req: Request , res: Response) => {
                     messages: 'compteur',
                     data:  result            
                 });
-            // }
-          
+            // }          
   
         });
   
-  });
-
-
-
-
-
-
-
-// router.get('/indicateurCompteurCreate/:IndicateurCreate', (req, res) => {
-
-
-//     console.info(`[get]: CompteurCreate `);
-
-
-//     let IndicateurCreate = req.params.IndicateurCreate;
-
-
-//     let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${IndicateurCreate}'`
-    
-//     console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-      
-//         if (err) {
-//             console.log(err, 'dberr');
-//         }
-                   
-//         console.log('data: ', result);
-
-       
-//         res.send({
-//                 messages: 'compteur',
-//                 data:  result
-//                  });
-        
-//     });
-
-// });
+  }); //  compteur Indicateur Create
 
 // create data indicateur
 
 router.post('/indicateur', (req, res) => {
 
-
     console.info(`[post]: create data indicateur `);
-
-    // //console.log('postdata');
-
-    // console.log(req.body, 'createdata');
 
     let Famille = req.body['selectedFamille'];
     let Societe = req.body['selectedIndicateur']; 
     let Presentation_du_client = req.body['selectedPresentationPartenaire'];
     let Interet_a_suivre_le_client = req.body['selectedPresentationContrat'];
 
-    // //console.log('createdata', Societe);
-
     let qr = `INSERT INTO indicateurs (famille,societe,presentationDuClient,interetASuivreLeClient) values('${Famille}','${Societe}','${Presentation_du_client}','${Interet_a_suivre_le_client}')`;
 
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
 
-        if (err) { console.log(err); }
+        if (err) { console.log(err); }        
         
-        // //console.log('Result:', result)
-
-        console.log('data: ', result);
-
+        // console.log('data: ', result);
 
         res.send({
             message: 'data indicateur created',
@@ -826,12 +494,9 @@ router.post('/indicateur', (req, res) => {
         });
     });
 
-});
-
+}); // create data indicateur
 
 //  UPDATE indicateur data
-
-// router.put('/indicateurUpdate/:oldSociete', (req, res) => { 
 
 router.put('/indicateurUpdate', (req, res) => { 
 
@@ -852,10 +517,7 @@ router.put('/indicateurUpdate', (req, res) => {
     let qr = `UPDATE indicateurs SET famille = '${newFamille}',societe = '${newSociete}',presentationDuClient = '${newPresentation_du_client}',interetASuivreLeClient = '${newInteret_a_suivre_le_client}'       
                WHERE id = '${newId}'`;	
 
-    // let qr = `UPDATE indicateurs SET famille = '${newFamille}',societe = '${newSociete}',presentationDuClient = '${newPresentation_du_client}',interetASuivreLeClient = '${newInteret_a_suivre_le_client}'       
-    //            WHERE societe = '${oldSociete}'`;	
-   
-     console.log ( 'qr: ' , qr)
+    //  console.log ( 'qr: ' , qr)
 
      database.query(qr, (err, result) => {
    
@@ -869,11 +531,10 @@ router.put('/indicateurUpdate', (req, res) => {
            });
        });
    
-   });
+   }); //  UPDATE indicateur data
 
    
 // DELETE indicateur  
-
 
 router.delete('/deleteIndicateur/:idCible', (req, res) => { 
    
@@ -883,7 +544,7 @@ router.delete('/deleteIndicateur/:idCible', (req, res) => {
 
     let idCible= req.params.idCible;
 
-     console.log ('idCible: ', idCible)
+    //  console.log ('idCible: ', idCible)
 
     let qr = `DELETE FROM indicateurs WHERE id = '${idCible}'`;
 
@@ -901,11 +562,10 @@ router.delete('/deleteIndicateur/:idCible', (req, res) => {
                data: result
            });
     });
-});
+}); // DELETE indicateur  
 
    
 //  deleteIndicateursPj
-
 
 router.delete('/deleteIndicateursPj/:idCible', (req, res) => {    
      
@@ -913,12 +573,11 @@ router.delete('/deleteIndicateursPj/:idCible', (req, res) => {
 
     let idCible= req.params.idCible;
 
-    console.log ('idCible: ', idCible)
+    // console.log ('idCible: ', idCible)
 
     let qr = `DELETE FROM indicateurspj WHERE idIndicateurs = '${idCible}'`;
 
-
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
 
     database.query(qr, (err, result) => {
    
@@ -931,27 +590,22 @@ router.delete('/deleteIndicateursPj/:idCible', (req, res) => {
                data: result
            });
     });
-});
-   
 
-
+});//  deleteIndicateursPj  
 
 // DELETE contactspartenaires  
 
-router.delete('/contactsPartenaires/:idCible', (req, res) => { 
-   
+router.delete('/contactsPartenaires/:idCible', (req, res) => {    
      
     console.info(`[delete]: DELETE id contactsPartenaires`);
 
-
     let idCible= req.params.idCible;
 
-     console.log ('idCible: ', idCible)
+    //  console.log ('idCible: ', idCible)
 
     let qr = `DELETE FROM contactspartenaires WHERE indicateurId = '${idCible}'`;
 
-
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
 
     database.query(qr, (err, result) => {
    
@@ -964,20 +618,19 @@ router.delete('/contactsPartenaires/:idCible', (req, res) => {
                data: result
            });
     });
-});
+
+}); // DELETE contactspartenaires  
 
 
 // DELETE contactsdsidg  
 
-router.delete('/contactsDsiDg/:idCible', (req, res) => { 
-   
+router.delete('/contactsDsiDg/:idCible', (req, res) => {    
      
     console.info(`[delete]: DELETE id contactsDsiDg`);
 
-
     let idCible= req.params.idCible;
 
-     console.log ('idCible: ', idCible)
+    //  console.log ('idCible: ', idCible)
 
     let qr = `DELETE FROM contactsdsidg WHERE indicateurId = '${idCible}'`;
 
@@ -994,25 +647,22 @@ router.delete('/contactsDsiDg/:idCible', (req, res) => {
                data: result
            });
     });
-});
 
+}); // DELETE contactsdsidg  
 
 // DELETE suivi  
 
-router.delete('/suivi/:idCible', (req, res) => { 
-   
+router.delete('/suivi/:idCible', (req, res) => {    
      
     console.info(`[delete]: DELETE id suivi`);
 
-
     let idCible= req.params.idCible;
 
-     console.log ('idCible: ', idCible)
+    //  console.log ('idCible: ', idCible)
 
     let qr = `DELETE FROM suivi WHERE indicateurId = '${idCible}'`;
 
-
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
 
     database.query(qr, (err, result) => {
    
@@ -1025,25 +675,23 @@ router.delete('/suivi/:idCible', (req, res) => {
                data: result
            });
     });
-});
+
+}); // DELETE suivi  
 
 
 // DELETE contratSigneClient
 
-router.delete('/contratSigneClient/:idCible', (req, res) => { 
-   
+router.delete('/contratSigneClient/:idCible', (req, res) => {    
      
     console.info(`[delete]: DELETE id contratsigneclient`);
 
-
     let idCible= req.params.idCible;
 
-     console.log ('idCible: ', idCible)
+    //  console.log ('idCible: ', idCible)
 
     let qr = `DELETE FROM contratsigneclient WHERE indicateurId = '${idCible}'`;
 
-
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
 
     database.query(qr, (err, result) => {
    
@@ -1056,57 +704,50 @@ router.delete('/contratSigneClient/:idCible', (req, res) => {
                data: result
            });
     });
-});
+
+}); // DELETE contratSigneClient
 
 
 // DELETE suiviActions
 
-router.delete('/suiviActions/:idCible', (req, res) => { 
-   
+router.delete('/suiviActions/:idCible', (req, res) => {    
      
     console.info(`[delete]: DELETE id suiviActions`);
 
-
     let idCible= req.params.idCible;
 
-     console.log ('idCible: ', idCible)
+    //  console.log ('idCible: ', idCible)
 
     let qr = `DELETE FROM suiviactions WHERE indicateurId = '${idCible}'`;
 
-
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
 
     database.query(qr, (err, result) => {
    
            if (err) { console.log(err); }
 
-           console.log('data: ', result);
+        //    console.log('data: ', result);
    
            res.send({
                message: 'data id suiviactions deleted',
                data: result
            });
     });
-});
-
-
+}); // DELETE suiviActions
 
 // DELETE syntheseServices
 
-router.delete('/syntheseServices/:idCible', (req, res) => { 
-   
+router.delete('/syntheseServices/:idCible', (req, res) => {    
      
     console.info(`[delete]: DELETE id syntheseServices`);
 
-
     let idCible= req.params.idCible;
 
-     console.log ('idCible: ', idCible)
+    //  console.log ('idCible: ', idCible)
 
     let qr = `DELETE FROM syntheseservices WHERE indicateurId = '${idCible}'`;
 
-
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
 
     database.query(qr, (err, result) => {
    
@@ -1119,42 +760,11 @@ router.delete('/syntheseServices/:idCible', (req, res) => {
                data: result
            });
     });
-});
-
-
-// router.delete('/indicateur/:societe', (req, res) => { 
-   
-     
-//     console.info(`[delete]: DELETE indicateur `);
-
-
-//     let societe= req.params.societe;
-
-//     // console.log ('societe: ', societe)
-
-//     let qr = `DELETE FROM indicateurs WHERE societe = '${societe}'`;
-
-
-//     console.log ( 'qr: ' , qr)
-
-//     database.query(qr, (err, result) => {
-   
-//            if (err) { console.log(err); }
-
-//            console.log('data: ', result);
-   
-//            res.send({
-//                message: 'data indicateur deleted',
-//                data: result
-//            });
-//     });
-// });
-
+}); // DELETE syntheseServices
 
 // delete Data Indicateur_2
 
-router.put('/indicateur/:societe', (req, res) => {
-  
+router.put('/indicateur/:societe', (req, res) => {  
 
     console.info(`[put]: delete Data Indicateur_2 `);
 
@@ -1164,14 +774,13 @@ router.put('/indicateur/:societe', (req, res) => {
  
     let qr = `UPDATE indicateurs SET famille = 'z_Archives', familleArchive = '${Famille}'  WHERE societe='${Societe}'`;
  
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
 
     database.query(qr, (err, result) => {
 
-
         if (err) { console.log(err); }
 
-        console.log('data: ', result);
+        // console.log('data: ', result);
 
         res.send({
             message: 'data updated',
@@ -1179,24 +788,21 @@ router.put('/indicateur/:societe', (req, res) => {
         });
     });
 
-});
+}); // delete Data Indicateur_2
+
 
 
 // get FamilleArchive
-
-
-
 
 router.get('/indicateurFamilleArchive', (req: Request , res: Response) => {
 
     console.info(`[get]: get FamilleArchive `);
 
-
     let indicateurCible =  req.query.indicateurCible;
   
     let qr = `select familleArchive from indicateurs where societe= '${indicateurCible}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -1204,7 +810,7 @@ router.get('/indicateurFamilleArchive', (req: Request , res: Response) => {
                 console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           
@@ -1213,54 +819,17 @@ router.get('/indicateurFamilleArchive', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }        
   
         });
   
-  });
-  
-
-
-
-
-// router.get('/indicateur_Famille_Archive/:indicateurCible', (req, res) => {
-
-//     let indicateurCible = req.params.indicateurCible;
-
-//     console.info(`[get]: Famille_Archive `);
-
-//     //console.log('indicateurCible: ',  indicateurCible);
-   
-//     let qr = `select familleArchive from indicateurs where societe= '${indicateurCible}'`;
-
-//     console.log('qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-//         // console.log('data: ', result);
-//         res.send(
-//             {
-//                 message: 'get Famille_Archive',
-//                 data: result
-//             }
-//         )
-//     });
-// });
+  }); // get FamilleArchive
 
 // UPDATE Famille_Archive
 
-
-// return this._http.put(`${this.apiurl}/indicateur_Famille_Archive/${familleArchive}`, data);
-
-// return this._http.put(`${this.apiurl}/indicateur_Famille_Archive_2/${familleArchive}`, data);
-
 router.put('/indicateur_Famille_Archive/:familleArchive', (req, res) => { 
-    
 
-
-     console.info(`[put]: Famille_Archive `);
+    console.info(`[put]: Famille_Archive `);
 
     let newFamille = req.body['selectedFamille'];
   
@@ -1287,23 +856,13 @@ router.put('/indicateur_Famille_Archive/:familleArchive', (req, res) => {
            });
        });
    
-   });
-
-   
-
-
-
+   }); // UPDATE Famille_Archive
 
 // duplicata indicateur
 
 router.post('/indicateur_2', (req, res) => {
 
-
     console.info(`[post]: duplicata indicateur `);
-
-    // //console.log('postdata');
-
-    // console.log(req.body, 'duplicata');
 
     let Famille = req.body['selectedFamille'];
 
@@ -1319,22 +878,18 @@ router.post('/indicateur_2', (req, res) => {
     let Alertes = req.body['selectedAlertes'];
     let nomPieceJointe = req.body['selectedNomPieceJointe'];
     let typeMimePieceJointe = req.body['selectedTypeMimePieceJointe'];
-    let pieceJointe = req.body['selectedPieceJointe'];
-    
-    // //console.log('duplicata : ', Societe);
-
-//    let qr = `INSERT INTO indicateurs (famille,societe,presentationDuClient,interetASuivreLeClient) values('${Famille}','${Societe}','${Presentation_du_client}','${Interet_a_suivre_le_client}')`;
-  
+    let pieceJointe = req.body['selectedPieceJointe'];    
+   
     let qr = `INSERT INTO indicateurs (famille,societe,presentationDuClient,interetASuivreLeClient,contraintesDuClient,
               contactsPrivilegies,principaleAction,alertes,nomPieceJointe,typeMimePieceJointe,pieceJointe)
      values('${Famille}','${Societe}','${Presentation_du_client}','${Interet_a_suivre_le_client}','${Contraintes}','${Contacts}'
      ,'${Principale}','${Alertes}','${nomPieceJointe}','${typeMimePieceJointe}','${pieceJointe}')`;
     
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
 
     database.query(qr, (err, result) => {
 
-         console.log('data: ', result);
+        //  console.log('data: ', result);
 
         if (err) {
             console.log(err, 'dberr');
@@ -1346,14 +901,11 @@ router.post('/indicateur_2', (req, res) => {
         });
     });
 
-});
+}); // duplicata indicateur
 
 // get indicateurs Id
 
-
-
 router.get('/indicateursId', (req: Request , res: Response) => {
-
 
     console.info(`[get]: get indicateurs Id `);
 
@@ -1378,41 +930,14 @@ router.get('/indicateursId', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }         
   
         });
   
-  });
+  }); // get indicateurs Id
 
-
-
-// router.get('/indicateursId/:indicateurCible', (req, res) => {
- 
-//     let indicateurCible = req.params.indicateurCible;
-
-//     let qr = `SELECT id FROM indicateurs WHERE societe = '${indicateurCible}'`;
-
-//     console.log('qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-
-//          console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get id indicateurs',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
 
 // get indicateurs AllDataContact
-
 
 router.get('/indicateurAllDataContact', (req: Request , res: Response) => {
 
@@ -1423,7 +948,7 @@ router.get('/indicateurAllDataContact', (req: Request , res: Response) => {
     let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
        FROM contactspartenaires,indicateurs WHERE contactspartenaires.indicateurId = '${idCible}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -1431,7 +956,7 @@ router.get('/indicateurAllDataContact', (req: Request , res: Response) => {
                 console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           
@@ -1440,88 +965,10 @@ router.get('/indicateurAllDataContact', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
-  
+            // }  
         });
   
-  });
-
-
-// router.get('/indicateurAllDataContact/:idCible', (req, res) => {
-
-//     let idCible = req.params.idCible;
-
-//     let qr = `SELECT nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
-//        FROM contactspartenaires,indicateurs WHERE contactspartenaires.indicateurId = '${idCible}'`;
-
-//     console.log('qr: ',qr);
-
-//     database.query(qr, (err, result) =>  {
-
-//         if (err) { console.log(err); }
-
-//         console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get All Data Contact',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
-
-
-
-
-
-
-// create contactsPartenaires (duplicata)
-
-
-// router.post('/contactsPartenaires/:id', (req, res) => {
-
-
-//     console.info(`[post]: create contactsPartenaires (duplicata) `);
-
-//     let indicateurCible = req.params.id;
-
- 
-//     // //console.log('createdata', Societe);
-
-     
-// // let qr = `INSERT INTO contactspartenaires SELECT  indicateurId,nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme
-// //  FROM Indicateur,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
-// //  And  indicateurs.id = '${indicateurCible}' ORDER BY contactspartenaires.id`;
-
-
-//  let qr = `INSERT INTO contactspartenaires(indicateurId,nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme)
-//   SELECT  indicateurId,nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme
-//    FROM Indicateur,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
-//    And  indicateurs.id = '${indicateurCible}'`;
-
-
-
-
-
-//     console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-
-     
-//         console.log('data: ', result);
-
-
-//         res.send({
-//             message: 'data indicateur created',
-//         });
-//     });
-
-// });
-
-
+  }); // get indicateurs AllDataContact
 
 // get contactsPartenaires (duplicata)
 
@@ -1531,7 +978,7 @@ router.get('/contactsPartenaires', (req: Request , res: Response) => {
 
     let indCible =  req.query.indCible;
 
-    console.log( 'familleCible: ',indCible)
+    // console.log( 'familleCible: ',indCible)
   
     let qr = `SELECT  nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
      FROM Indicateurs,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
@@ -1545,7 +992,7 @@ router.get('/contactsPartenaires', (req: Request , res: Response) => {
                 console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           
@@ -1555,45 +1002,11 @@ router.get('/contactsPartenaires', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
-  
+            // }    
+
         });
   
-  });
-
-
-
-
-
-// router.get('/contactsPartenaires/:indCible', (req, res) => {
-
-
-//     console.info(`[get]: select contactsPartenaires (duplicata) `);
-
-//     let indicateurCible = req.params.indCible;
-
- 
-//     // //console.log('createdata', Societe);
-
-//  let qr = `SELECT  nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
-//  FROM Indicateurs,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
-//  And  indicateurs.id = '${indicateurCible}' ORDER BY contactspartenaires.id`;
-
-//     console.log( 'qr: ',qr)
-
-//     database.query(qr, (err, result) => {
-     
-//         console.log('data: ', result);
-
-//         res.send({
-//             message: 'data indicateur created',
-//             data:  result
-//         });
-//     });
-
-// });
-
+  }); // get contactsPartenaires (duplicata)
 
 
 //  compteur Indicateur
@@ -1604,7 +1017,7 @@ router.get('/indicateurCompteur', (req: Request , res: Response) => {
 
     let indicateurCible =  req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible)
   
     let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${indicateurCible}'`
     
@@ -1616,7 +1029,7 @@ router.get('/indicateurCompteur', (req: Request , res: Response) => {
                 console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           
@@ -1626,47 +1039,11 @@ router.get('/indicateurCompteur', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }          
   
         });
   
-  });
-
-
-
-
-
-
-
-// router.get('/indicateur_Compteur/:indicateurCible', (req, res) => {
-
-
-//     console.info(`[get]: compteur Indicateur `);
-
-//     let Societe = req.params.indicateurCible;
-
-//     let qr = `SELECT COUNT(*) AS Compteur FROM indicateurs WHERE societe = '${Societe}'`
-    
-//      console.log ( 'qr: ' , qr)
-
-//     database.query(qr, (err, result) => {
-      
-//         if (err) {
-//             console.log(err, 'dberr');
-//         }
-                   
-//         // console.log('data: ', result);
-       
-//         res.send({
-//                 messages: 'compteur',
-//                 data:  result
-        
-//         });
-//     });
-
-// });
-
+  }); //  compteur Indicateur
 
 
 // get Famille
@@ -1675,14 +1052,13 @@ router.get('/indicateurFamille2', (req: Request , res: Response) => {
 
     console.info(`[get]: get Famille `);
 
-
     let societeCible =  req.query.societeCible;
 
-    console.log( 'societeCible: ',societeCible)
+    // console.log( 'societeCible: ',societeCible)
   
     let qr = `select famille from indicateurs where societe = '${societeCible}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -1700,49 +1076,14 @@ router.get('/indicateurFamille2', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }         
   
         });
   
-  });
-
-
-
-
-// router.get('/indicateur_Famille/:societeCible', (req, res) => {
-
-//     console.info(`[get]: Famille `);
-
-//     let societeCible = req.params.societeCible;
-
-//     // console.log('societeCible: ', societeCible);
-   
-//     let qr = `select famille from indicateurs where societe = '${societeCible}'`;
-
-//     console.log('qr: ',qr);
-
-//     database.query(qr, (err, result) => {
-
-//         if (err) { console.log(err); }
-
-//           //console.log('get Famille_Archive');
-
-//         console.log('data: ', result);
-
-//         res.send(
-//             {
-//                 message: 'get Famille',
-//                 data: result
-//             }
-//         )
-
-//     });
-// });
+  }); // get Famille
 
 
 //get PresentationClient
-
 
 router.get('/indicateurPresentation', (req: Request , res: Response) => {
 
@@ -1751,11 +1092,11 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
 
     let indicateurCible =  req.query.indicateurCible;
 
-    console.log( 'indicateurCible: ',indicateurCible)
+    // console.log( 'indicateurCible: ',indicateurCible)
   
     let qr = `select presentationDuClient from indicateurs where Societe = '${indicateurCible}'`;
     
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
   
         database.query(qr, (err, result) => {
           
@@ -1763,7 +1104,7 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                 console.log(err, 'dberr');
             }
                       
-            console.log( 'data: ',result)
+            // console.log( 'data: ',result)
   
             // if (result.length > 0) {
           
@@ -1773,56 +1114,26 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                     data:  result
             
                 });
-            // }
-          
+            // }         
   
         });
   
-  });
-
-
-    
-//    router.get('/indicateur_Presentation/:indicateurCible', (req, res) => {
-
-//         console.info(`[get]: Presentation_du_client `);
-   
-//         let indicateurCible = req.params.indicateurCible;
-    
-//         let qr = `select presentationDuClient from indicateurs where Societe = '${indicateurCible}'`;
-    
-//         console.log('qr: ',qr);
-
-//         database.query(qr, (err, result) => {
-    
-//             if (err) { console.log(err); }
-          
-//             console.log('data: ', result);
-    
-//             res.send(
-//                 {
-//                     message: 'get Presentation_du_client',
-//                     data: result
-//                 }
-//             )
-    
-//         });
-//     });
+  }); //get PresentationClient
 
 
     //get InteretSuivreLeclient 
 
     router.get('/indicateurInteret', (req: Request , res: Response) => {
 
-        console.info(`[get]: get InteretSuivreLeclient `);
-    
+        console.info(`[get]: get InteretSuivreLeclient `);    
     
         let indicateurCible =  req.query.indicateurCible;
     
-        console.log( 'indicateurCible: ',indicateurCible)
+        // console.log( 'indicateurCible: ',indicateurCible)
 
         let qr = `select interetASuivreLeClient from indicateurs where societe = '${indicateurCible}'`;
         
-        console.log( 'qr: ',qr)
+        // console.log( 'qr: ',qr)
       
             database.query(qr, (err, result) => {
               
@@ -1840,17 +1151,13 @@ router.get('/indicateurPresentation', (req: Request , res: Response) => {
                         data:  result
                 
                     });
-                // }
-              
+                // }              
       
             });
       
-      });
+      });  //get InteretSuivreLeclient 
 
-// createAllDataIndicateursPj (duplicata)
-
-//  return this.http.post(`${this.baseURL}/backend/declarerContrats/createAllDataIndicateursPj/${idCible},${idCibleDup}`,data);
- 
+// createAllDataIndicateursPj (duplicata) 
 
 router.post('/createAllDataIndicateursPj/:id', (req, res) => {
 
@@ -1873,7 +1180,7 @@ router.post('/createAllDataIndicateursPj/:id', (req, res) => {
         idCibleDup = idCibleDup + indicateurId[j];
     }
 
-    console.log(" idCibleDup: "  + idCibleDup); 
+    // console.log(" idCibleDup: "  + idCibleDup); 
 
 
     let qr = `
@@ -1889,8 +1196,7 @@ router.post('/createAllDataIndicateursPj/:id', (req, res) => {
                 And  indicateurs.id = '${idCible}' order by indicateurspj.id`;
 
   
-    console.log ( 'qr: ' , qr)
-  
+    // console.log ( 'qr: ' , qr)  
   
     database.query(qr, (err, result) => {
     
@@ -1898,8 +1204,7 @@ router.post('/createAllDataIndicateursPj/:id', (req, res) => {
                 console.log(err, 'dberr');
             }
     
-            console.log('data: ', result);
-    
+            // console.log('data: ', result);    
     
             res.send({
                 message: 'data indicateurspj created',
@@ -1907,45 +1212,9 @@ router.post('/createAllDataIndicateursPj/:id', (req, res) => {
             });
     });
 
-});
-
-
-
-
-
-    // router.get('/indicateur_Interet/:indicateurCible', (req, res) => {
-
-
-    //     console.info(`[get]: Interet_a_suivre_le_client  `);
-    
-    //     let indicateurCible = req.params.indicateurCible;
-
-    //     let qr = `select interetASuivreLeClient from indicateurs where societe = '${indicateurCible}'`;
-
-    //     console.log('qr: ',qr);
-
-    //     database.query(qr, (err, result) => {
-
-    //         if (err) { console.log(err); }
-
-    //         // //console.log('get Interet_a_suivre_le_client');
-
-    //         console.log('data: ', result);
-
-    //         res.send(
-    //             {
-    //                 message: 'get Interet_a_suivre_le_client',
-    //                 data: result
-    //             }
-    //         )
-
-    //     });
-    // });
+}); // createAllDataIndicateursPj (duplicata) 
 
  // create contactsPartenaires (duplicata)
-
-// return this.http.post(`${this.baseURL}/identicateurs/ContactPartenaires/${idCible},${idCibleDup}`,data);
- 
 
   router.post('/ContactsPartenaires/:id', (req, res) => {
 
@@ -1962,13 +1231,13 @@ router.post('/createAllDataIndicateursPj/:id', (req, res) => {
             i++;
         }
 
-        console.log(" idCible: "    + idCible); 
+        // console.log(" idCible: "    + idCible); 
 
         for (let j = i + 1; j < indicateurId.length; j++ ) {
             idCibleDup = idCibleDup + indicateurId[j];
         }
 
-        console.log(" idCibleDup: "  + idCibleDup); 
+        // console.log(" idCibleDup: "  + idCibleDup); 
 
         let qr = `
                 INSERT INTO contactspartenaires
@@ -1987,10 +1256,8 @@ router.post('/createAllDataIndicateursPj/:id', (req, res) => {
                     SELECT  '${idCibleDup}',nom,prenom,fonction,direction,email,telephoneMobile,telephoneFixe,probleme,envoiCommunication
                     FROM indicateurs,contactspartenaires WHERE indicateurs.id = contactspartenaires.indicateurId
                     And  indicateurs.id = '${idCible}' order by contactspartenaires.id`;
-
       
-        console.log ( 'qr: ' , qr)
-      
+        // console.log ( 'qr: ' , qr)      
       
         database.query(qr, (err, result) => {
         
@@ -2007,14 +1274,9 @@ router.post('/createAllDataIndicateursPj/:id', (req, res) => {
                 });
         });
 
-  });
+  }); // createAllDataIndicateursPj (duplicata) 
 
-
-
-   // create contactsDsiDg (duplicata)
-
-// return this.http.post(`${this.baseURL}/identicateurs/ContactsDsiDg/${idCible},${idCibleDup}`,data);
- 
+// create contactsDsiDg (duplicata)
 
 router.post('/ContactsDsiDg/:id', (req, res) => {
 
@@ -2057,8 +1319,7 @@ router.post('/ContactsDsiDg/:id', (req, res) => {
                 And  indicateurs.id = '${idCible}' order by contactsdsidg.id`;
 
   
-    console.log ( 'qr: ' , qr)
-  
+    // console.log ( 'qr: ' , qr)
   
     database.query(qr, (err, result) => {
     
@@ -2075,13 +1336,9 @@ router.post('/ContactsDsiDg/:id', (req, res) => {
             });
     });
 
-});
-
+}); // create contactsDsiDg (duplicata)
 
 // create suivi (duplicata)
-
-// return this.http.post(`${this.baseURL}/identicateurs/suivi/${idCible},${idCibleDup}`,data);
- 
 
 router.post('/suivi/:id', (req, res) => {
 
@@ -2123,8 +1380,7 @@ router.post('/suivi/:id', (req, res) => {
                 And  indicateurs.id = '${idCible}' order by suivi.id`;
 
   
-    console.log ( 'qr: ' , qr)
-  
+    // console.log ( 'qr: ' , qr);  
   
     database.query(qr, (err, result) => {
     
@@ -2132,23 +1388,18 @@ router.post('/suivi/:id', (req, res) => {
                 console.log(err, 'dberr');
             }
     
-            console.log('data: ', result);
-    
-    
+            // console.log('data: ', result);
+
             res.send({
                 message: 'data suivi created',
                 // data: result
             });
     });
 
-});
-
+}); // create suivi (duplicata)
 
 
  // create contratSigneClient (duplicata)
-
-// return this.http.post(`${this.baseURL}/identicateurs/contratSigneClient/${idCible},${idCibleDup}`,data);
- 
 
 router.post('/contratSigneClient/:id', (req, res) => {
 
@@ -2165,13 +1416,13 @@ router.post('/contratSigneClient/:id', (req, res) => {
         i++;
     }
 
-    console.log(" idCible: "    + idCible); 
+    // console.log(" idCible: "    + idCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         idCibleDup = idCibleDup + indicateurId[j];
     }
 
-    console.log(" idCibleDup: "  + idCibleDup); 
+    // console.log(" idCibleDup: "  + idCibleDup); 
 
 
     let qr = `
@@ -2188,7 +1439,7 @@ router.post('/contratSigneClient/:id', (req, res) => {
                 And  indicateurs.id = '${idCible}' order by contratsigneclient.id`;
 
   
-    console.log ( 'qr: ' , qr)
+    // console.log ( 'qr: ' , qr)
   
   
     database.query(qr, (err, result) => {
@@ -2197,7 +1448,7 @@ router.post('/contratSigneClient/:id', (req, res) => {
                 console.log(err, 'dberr');
             }
     
-            console.log('data: ', result);
+            // console.log('data: ', result);
     
     
             res.send({
@@ -2206,12 +1457,9 @@ router.post('/contratSigneClient/:id', (req, res) => {
             });
     });
 
-});
+}); // create contratSigneClient (duplicata)
 
  // create suiviActions (duplicata)
-
-// return this.http.post(`${this.baseURL}/identicateurs/suiviActions/${idCible},${idCibleDup}`,data);
- 
 
 router.post('/suiviActions/:id', (req, res) => {
 
@@ -2228,16 +1476,13 @@ router.post('/suiviActions/:id', (req, res) => {
         i++;
     }
 
-    console.log(" idCible: "    + idCible); 
+    // console.log(" idCible: "    + idCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         idCibleDup = idCibleDup + indicateurId[j];
     }
 
-    console.log(" idCibleDup: "  + idCibleDup); 
-
-
-
+    // console.log(" idCibleDup: "  + idCibleDup); 
 
     let qr = `
             INSERT INTO suiviactions
@@ -2261,35 +1506,9 @@ router.post('/suiviActions/:id', (req, res) => {
                 avancement,suiviAction,closLe,datePriseAction,echeanceInitiale,echeanceActualisee,
                 porteSur, verificationEfficacite
                 FROM indicateurs,suiviactions WHERE indicateurs.id = suiviactions.indicateurId
-                And  indicateurs.id = '${idCible}' order by suiviactions.id`;
-                
-
-
-                // let qr = `
-                // INSERT INTO syntheseservices
-                //     (
-                //     indicateurId,
-                //     flux,
-                //     descriptionFlux,
-                //     typeEchange,
-                //     frequenceEchange,
-                //     aPreciser,
-                //     sensEchange,
-                //     communicationDISI,
-                //     nColibri
-                //     )
-                //     SELECT  '${idCibleDup}',flux,descriptionFlux,typeEchange,frequenceEchange,
-                //     aPreciser,sensEchange,communicationDISI,nColibri
-                //     FROM indicateurs,syntheseservices WHERE indicateurs.id = syntheseservices.indicateurId
-                //     And  indicateurs.id = '${idCible}' order by syntheseservices.id`;
-
-
-
-
-
+                And  indicateurs.id = '${idCible}' order by suiviactions.id`;               
   
-    console.log ( 'qr: ' , qr)
-  
+    // console.log ( 'qr: ' , qr);  
   
     database.query(qr, (err, result) => {
     
@@ -2297,9 +1516,8 @@ router.post('/suiviActions/:id', (req, res) => {
                 console.log(err, 'dberr');
             }
     
-            console.log('data: ', result);
-    
-    
+            // console.log('data: ', result);
+
             res.send({
                 message: 'data suiviactions created',
                 // data: result
@@ -2310,9 +1528,6 @@ router.post('/suiviActions/:id', (req, res) => {
 
 
  // create syntheseServices (duplicata)
-
-// return this.http.post(`${this.baseURL}/identicateurs/syntheseServices/${idCible},${idCibleDup}`,data);
- 
 
 router.post('/syntheseServices/:id', (req, res) => {
 
@@ -2329,15 +1544,13 @@ router.post('/syntheseServices/:id', (req, res) => {
         i++;
     }
 
-    console.log(" idCible: "    + idCible); 
+    // console.log(" idCible: "    + idCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         idCibleDup = idCibleDup + indicateurId[j];
     }
 
-    console.log(" idCibleDup: "  + idCibleDup); 
-
-
+    // console.log(" idCibleDup: "  + idCibleDup); 
 
     let qr = `
             INSERT INTO syntheseservices
@@ -2359,10 +1572,8 @@ router.post('/syntheseServices/:id', (req, res) => {
                 aPreciser,sensEchange,communicationDISI,nColibri,aPreciser2,circuitIncident,aPreciser3
                 FROM indicateurs,syntheseservices WHERE indicateurs.id = syntheseservices.indicateurId
                 And  indicateurs.id = '${idCible}' order by syntheseservices.id`;
-
   
-    console.log ( 'qr: ' , qr)
-  
+    // console.log ( 'qr: ' , qr)  
   
     database.query(qr, (err, result) => {
     
@@ -2378,19 +1589,17 @@ router.post('/syntheseServices/:id', (req, res) => {
             });
     });
 
-});
+}); // create syntheseServices (duplicata)
 
 // getRecherche
 
 router.get('/getRecherche', (request: Request, response: Response) => {
-
   
-    console.info(`[get]: getRecherche }`);
-  
+    console.info(`[get]: getRecherche }`);  
   
     let query = `SELECT * FROM indicateurs ORDER BY famille,societe`
   
-     console.log( 'query: ',query )
+    //  console.log( 'query: ',query )
   
       database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
@@ -2406,13 +1615,10 @@ router.get('/getRecherche', (request: Request, response: Response) => {
         })
         console.log(`data: `, result);
       })
-  });
 
-
+  }); // getRecherche
 
 // remplissageHistoriquePage 
-
-// router.post('/remplissageHistoriquePage',(request, res) => {
 
 router.get('/remplissageHistoriquePage',(request, res) => {    
 
@@ -2438,13 +1644,11 @@ router.get('/remplissageHistoriquePage',(request, res) => {
              CURTIME()
           );
      `
-     console.log( 'qr: ',qr)
-  
-  
-  
+    //  console.log( 'qr: ',qr)
+    
       database.query(qr, (err, result) => {
   
-          console.log('data: ', result);
+        //   console.log('data: ', result);
   
         if (err) {
             console.log(err, 'dberr');
@@ -2455,27 +1659,19 @@ router.get('/remplissageHistoriquePage',(request, res) => {
             data: result
         });
       });
-  
-  
    
-   });
-
-
-
+   }); // remplissageHistoriquePage 
    
 // remplissageJournalLog
-
-
 
 router.get('/remplissageJournalLog',(request, res) => {    
 
                 console.info(`[post]: remplissageJournalLog`);
             
-                // let page =  request.query.page;
-
+               
                 let log =  Apostrophe(request.query.log);
 
-                console.log ('log: ' + log)
+                // console.log ('log: ' + log)
                 
                 let qr = `
                 INSERT INTO journallog (log)
@@ -2499,19 +1695,25 @@ router.get('/remplissageJournalLog',(request, res) => {
                         data: result
                     });
                 });
-  
-  
    
-   });
+   }); // remplissageJournalLog
   
 
     
     // Apostrophe
 
-    function Apostrophe (texte : any ) : string {
+    // function Apostrophe (texte : any ) : string {
 
-        return texte.replace("'","''")
+    //     return texte.replace("'","''")
     
+    // } // fonction Apostrophe 
+
+// fonction Apostrophe    
+
+    function Apostrophe(texte: any): string {
+
+       return String(texte).replace(/'/g, "''");
+
     } // fonction Apostrophe 
     
 

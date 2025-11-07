@@ -1,18 +1,12 @@
 
 <div class="container">
 
-
-
     <!-- errormsg -->
-
 
   <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
       <strong>{{errormsg}}</strong>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
-
-
-
 
   <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
       <strong>{{successmsg}}</strong>
@@ -27,23 +21,11 @@
         <img  id="pole-emploi-img" src="assets/image13.jpg" >
       </a> 
 
-  </div>     
-
-
+  </div>  
 
   <form [formGroup]="indicateurForm">
 
     <BR>
-
-    <!-- <div class=text-center>
-       <h1 >Gestion du contenu des fiches 'Partenaire/Contrat'</h1>
-       <hr   width="500px"   >
-   </div>
-
-
-    <BR>
-    <BR> -->
-      
 
       <div class=text-center> 
         <table align = "center" border = 0 width= '1480'>
@@ -76,14 +58,14 @@
          </table>
          <!-- <hr   width="500px"> -->
          <!-- <br> -->
-         <!-- <br> -->
-         <!-- <br> -->
+         
       </div>
       
       <div class=text-right> 
 
         <h5><B>(*): Champ obligatoire</B></h5>
-     </div>   
+
+      </div>   
 
 
       <div class=text-center>
@@ -102,55 +84,26 @@
 
       </div>
 
-     <BR>
+      <BR>
 
-    <div class=text-center>
+      <div class=text-center>
             <label><B>Choisir une fiche 'Partenaire/Contrat'</B></label>
 
              &nbsp;
 
             <select formControlName="indicateurSelect" id="indicateurSelect" (change)="getSelectedIndicateur($event) ">
 
-                <!-- <select formControlName="indicateurSelect" id="indicateurSelect" >   -->
-
-                  <!-- <option  selected disabled value="" >Faites votre sélection</option> -->
-
+              
                   <option  selected  value="" >Faites votre sélection</option>
 
-                  <!-- <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option> -->
-          
-
+                  
                   <option *ngFor="let indicateur of indicateurBackendData" [value]="indicateur.societe">{{indicateur.societe}}</option>
 
             </select>
+             
+      </div>
 
-            
-     </div>
-
-
-  
-
-     <!-- <div class=text-center> 
-           
-          <label>Choisir une activité (*)</label>
-          
-          &nbsp;
-          <select formControlName="activitySelect"   id="activitySelect" (change)="getSelectedActivity($event) ">
-
-          
-             <option  selected disabled value="" >Faites votre sélection</option> 
-  
-             <option *ngFor="let activity of activitiesBackendData" [value]="activity.nom">{{activity.nom}}</option>
-      
-
-          </select>
-
-     </div> -->
-
-
-
-
-    <br>
+      <br>
 
      <div class=text-center>   
 
@@ -158,205 +111,97 @@
     
         &nbsp;
     
-        <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche 'Partenaire/Contrat'" >
+        <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche 'Partenaire/Contrat'" >    
     
+        <button type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>        
     
-         <button type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>        
-    
-     </div>    
-
-
-    <!-- <div class=text-center>
-        
-        
-            <table   border = 0 width= '1600'>
-                <tr>
-                    <td width= '800' >&nbsp;</td>
-                    <td  width='240'>
-                      <label><B>Saisir une fiche 'Partenaire/Contrat'</B></label>
-                    </td>
-                    &nbsp;
-                    <td width= '40' height = '40'>
-                        <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche 'Partenaire/Contrat'" >
-                    </td>
-                    <td  width= '100'>
-                      
-                        <button type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>
-
-                  </td>
-                    <td width= '100'>
-                      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    </td>
-                    <td width= '300'>
-                      <h5><B>(*): Champ obligatoire</B></h5>
-                    </td>
-                </tr>
-            </table>
-
-            
-
-    </div>    -->
-
-<!-- 
-      <table  border = 0 width= '1600'>
-        <tr>
-            <td width= '800' >&nbsp;</td>
-            <td  width='240'>
-              <label><B>Saisir une fiche 'Partenaire/Contrat'</B></label>
-            </td>
-            &nbsp;
-            <td width= '40' height = '40'>
-                <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche 'Partenaire/Contrat'" >
-            </td>
-            <td  width= '100'>
-                &nbsp;&nbsp;&nbsp;
-              
-
-                <button type="submit"    class="bouton2" (click)="onRecherche()" >Recherche</button>
-
-              
-
-            </td>
-            <td width= '100'>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            </td>
-            <td width= '300'>
-              <h5><B>(*): Champ obligatoire</B></h5>
-            </td>
-        </tr>
-    </table> -->
-
-
+     </div>   
 
      <br>
      <br>     
 
-  <div class=text-center>    
+     <div class=text-center>    
 
-       <table  border = 0 width= '820'>
-            <tr>
-                <td width= '300' >&nbsp;</td>
-                <!-- <td width= '60' > <img id="image3" src="assets/image3.png" ></td> -->
-                <td  width='460' style = "color: blue"> <h2><U>Description d'une fiche 'Partenaire/Contrat'</U></h2></td>
-            </tr>
-       </table>
+        <table  border = 0 width= '820'>
+              <tr>
+                  <td width= '300' >&nbsp;</td>
+                  <!-- <td width= '60' > <img id="image3" src="assets/image3.png" ></td> -->
+                  <td  width='460' style = "color: blue"> <h2><U>Description d'une fiche 'Partenaire/Contrat'</U></h2></td>
+              </tr>
+        </table>      
 
-       
+      </div>
 
-    </div>
+      <br>
+    
+      <div class=text-center>     
 
-        <!-- <table  border = 0 width= '800'>
-        <tr>
+      <table  border = 0 width= '1600'>
+          <tr>
+              <td width= '400' >&nbsp;</td>
+              <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Partenaire (*)</B></label></td>
+              <td  width='200'>  <input type="text" size="100" formControlName="selectedFamille" placeholder="Partenaire (*)" ></td>
+          </tr>
+          <tr>
+              <td width= '400' >&nbsp;</td>
+          </tr>
+          <tr>
+              <td width= '400' >&nbsp;</td>
+              <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Intitulé du contrat de service (*)</B></label></td>
+              <td  width='200'>  <input type="text" size="100" formControlName="selectedIndicateur" placeholder="Intitulé du contrat de service (*)" ></td>
+          </tr>
+          <tr>
             <td width= '400' >&nbsp;</td>
-            <td  width='300'> <h2><U>Description d'une fiche 'Partenaire/Contrat'</U></h2></td>
-        </tr>
-       </table> -->
-
-
-    <br>
-
-    <!-- <div class="col-lg-4 mt-2"  >
-          <input type="text" class="form-control" formControlName="selectedFamille" placeholder="Partenaire (*)" >
-    </div>
-   -->
-
-    <!-- <div class=text-center>
-      &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;
-      <label >Partenaire (*)</label>
-
-      &nbsp;
-      <input type="text" formControlName="selectedFamille" placeholder="Partenaire (*)" >
-    </div> -->
-
-   <div class=text-center>     
-
-    <table  border = 0 width= '1600'>
-        <tr>
+          </tr>
+          <tr>         
+            <td width= '400' > <img align = "right" id="image4" src="assets/image4.png">&nbsp;</td>          
+            <td  width='200'> <label ><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation du partenaire</B></label></td>
+            <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationPartenaire"   placeholder="Présentation du partenaire"> </textarea></td>
+          </tr>
+          <tr>
             <td width= '400' >&nbsp;</td>
-            <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Partenaire (*)</B></label></td>
-            <td  width='200'>  <input type="text" size="100" formControlName="selectedFamille" placeholder="Partenaire (*)" ></td>
-        </tr>
-        <tr>
+          </tr>          
+          <tr>
             <td width= '400' >&nbsp;</td>
-        </tr>
-        <tr>
-            <td width= '400' >&nbsp;</td>
-            <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Intitulé du contrat de service (*)</B></label></td>
-            <td  width='200'>  <input type="text" size="100" formControlName="selectedIndicateur" placeholder="Intitulé du contrat de service (*)" ></td>
-        </tr>
+            <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation du contrat de service</B></label></td>
+            <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationContrat"   placeholder="Présentation du contrat de service"> </textarea></td>
+          </tr>    
+          <tr>
+            <td  width='200'>  <input type="hidden" size="100" formControlName="selectedContraintes" placeholder="Contraintes" ></td>
+          </tr>        
+          <tr>
+            <td  width='200'>  <input type="hidden" size="100" formControlName="selectedContacts" placeholder="Contacts priviligiés" ></td>
+          </tr>
+          <tr>
+            <td  width='200'>  <input type="hidden" size="100" formControlName="selectedPrincipale" placeholder="Principale Action" ></td>
+          </tr>
 
-        <tr>
-          <td width= '400' >&nbsp;</td>
-        </tr>
+          <tr>
+              <td  width='200'>  <input type="hidden" size="100" formControlName="selectedAlertes" placeholder="Principales alertes" ></td>
+          </tr>
+  <!-- 
+          <tr>
+            <td  width='200'>  <input type="hidden" size="100" formControlName="nomPieceJointe" placeholder="nomPieceJointe" ></td>
+          </tr> -->
 
-        <tr>         
-          <td width= '400' > <img align = "right" id="image4" src="assets/image4.png">&nbsp;</td>          
-          <td  width='200'> <label ><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation du partenaire</B></label></td>
-          <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationPartenaire"   placeholder="Présentation du partenaire"> </textarea></td>
-        </tr>
+          <!-- <tr>
+            <td  width='200'>  <input type="hidden" size="100" formControlName="typeMimePieceJointe" placeholder="typeMimePieceJointe" ></td>
+          </tr> -->
 
+          <!-- <tr>
+            <td  width='200'>  <input type="hidden" size="100" formControlName="pieceJointe" placeholder="pieceJointe" ></td>
+          </tr> -->
+          <tr>
+            <td  width='200'>  <input type="hidden" size="100" formControlName="selectedId" placeholder="id" ></td>
+          </tr>  
 
-        <!-- <tr>
-          <td width= '400' >&nbsp;</td>
-          <td  width='200'> <label ><B>Présentation du partenaire</B></label></td>
-          <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationPartenaire"   placeholder="Présentation du partenaire"> </textarea></td>
-        </tr> -->
+      </table>
 
-        <tr>
-          <td width= '400' >&nbsp;</td>
-        </tr>
-        
-        <tr>
-          <td width= '400' >&nbsp;</td>
-          <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation du contrat de service</B></label></td>
-          <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationContrat"   placeholder="Présentation du contrat de service"> </textarea></td>
-        </tr>
-   
-        <tr>
-          <td  width='200'>  <input type="hidden" size="100" formControlName="selectedContraintes" placeholder="Contraintes" ></td>
-        </tr>
-       
-        <tr>
-          <td  width='200'>  <input type="hidden" size="100" formControlName="selectedContacts" placeholder="Contacts priviligiés" ></td>
-        </tr>
+      </div >   <!--  class=text-center -->
 
-        <tr>
-          <td  width='200'>  <input type="hidden" size="100" formControlName="selectedPrincipale" placeholder="Principale Action" ></td>
-        </tr>
-
-        <tr>
-            <td  width='200'>  <input type="hidden" size="100" formControlName="selectedAlertes" placeholder="Principales alertes" ></td>
-        </tr>
-
-        <tr>
-          <td  width='200'>  <input type="hidden" size="100" formControlName="nomPieceJointe" placeholder="nomPieceJointe" ></td>
-        </tr>
-
-        <tr>
-          <td  width='200'>  <input type="hidden" size="100" formControlName="typeMimePieceJointe" placeholder="typeMimePieceJointe" ></td>
-        </tr>
-
-        <tr>
-          <td  width='200'>  <input type="hidden" size="100" formControlName="pieceJointe" placeholder="pieceJointe" ></td>
-        </tr>
-
-
-
-        <tr>
-          <td  width='200'>  <input type="hidden" size="100" formControlName="selectedId" placeholder="id" ></td>
-        </tr>
-
-        <!-- <tr>
-          <td  width='200'>  <input type="number" size="100" formControlName="selectedId" placeholder="id" ></td>
-        </tr> -->
-
-     </table>
-
-    </div >   <!--  class=text-center -->
-
-     <br>
-     <br>
-     <br>
+      <br>
+      <br>
+      <br>
 
 
 
@@ -450,24 +295,8 @@
 
     <br>
 
-
   </form>
 
  </div> <!-- class="container" -->
 
 
-
-
-
-
-
-
-
-
-<!-- <p>declarer-contrat works!</p> -->
-
-
-
-
-
-<!-- <p>declarer-contrats works!</p> -->

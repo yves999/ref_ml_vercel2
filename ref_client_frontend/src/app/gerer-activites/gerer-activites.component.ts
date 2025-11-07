@@ -26,10 +26,8 @@ interface ResultAllActivities{
 })
 
 
-
 export class GererActivitesComponent implements OnInit {
   // [x: string]: any;
-
 
   activitiesBackendData: ActivityBackendData[] =[];
   successmsg: string = "";
@@ -54,7 +52,6 @@ export class GererActivitesComponent implements OnInit {
   d: any;
 
 
-
   activityForm = new UntypedFormGroup({
     'activitySelect': new UntypedFormControl('', Validators.required),
     'selectedActivity': new UntypedFormControl('', Validators.required),
@@ -66,15 +63,11 @@ export class GererActivitesComponent implements OnInit {
   readData: any;
   data: any;
 
-  
-  
-
-    
+      
   constructor(private service: GererActivitesApiService ) { }
 
 
 //ngOnInit
-
 // permet d'initialiser le programme
 
 ngOnInit() {     
@@ -117,7 +110,7 @@ getSelectedActivity(event:any){
 
  
 //onAnnuler
-// permet de mettre à blanc les rubriques du formulaire présent
+// permet de mettre à blanc les rubriques du formulaire 'Description d'une activité'
 
 onAnnuler() { 
 
@@ -150,7 +143,7 @@ onAnnuler() {
 
 
 // onUpdate
-// permet de modifier le contenu d'une activité du formulaire présent
+// permet de modifier le contenu d'une activité du formulaire 'Description d'une activité'
 
 onUpdate() {    
 
@@ -174,7 +167,7 @@ onUpdate() {
     let newData: any = this.activityForm.value;
 
     if ((this.activityForm.controls['selectedActivity'].value ===  null) || (this.activityForm.controls['selectedActivity'].value ===  '') ) { 
-      alert( " Activité manquante");
+      alert( "Activité manquante");
       this.onAnnuler();
       return;
     }
@@ -194,8 +187,7 @@ onUpdate() {
     // console.log ('T2: ', this.T2);
 
     if  (this.activityForm.value.activitySelect != this.activityForm.controls['selectedActivity'].value)
-    {
-        
+    {        
           this.service.compteurActivityCreate(this.T).subscribe((res: ResultAllActivities) => {    
           this.activitiesBackendData = res.data;
             if (res.data[0].Compteur === 0 ) {
@@ -228,9 +220,6 @@ onUpdate() {
             });
      }
  } // onUpdate
-
-
-
 
 //onCreate
 // permet de créer une activité du formulaire présent
@@ -272,7 +261,6 @@ onUpdate() {
 
     this.service.compteurActivityCreate(this.Chaine_T).subscribe((res: ResultAllActivities) => {
 
-
       this.activitiesBackendData = res.data;
       if (res.data[0].Compteur === 0 ) {
                    this.successmsg = " L'activité  "   + this.activityForm.controls['selectedActivity'].value + " est  créée"
@@ -291,11 +279,12 @@ onUpdate() {
          this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});   
        });    
     }); 
+
   } //onCreate
 
 
   //onDelete
-  // permet de supprimer une activité du formulaire présent
+  // permet de supprimer une activité du formulaire 'Description d'une activité'
 
   onDelete() {
        
@@ -317,6 +306,8 @@ onUpdate() {
       
 
     let activityToDelete: string = this.activityForm.value.selectedActivity;
+
+
 
     // this.Apostrophe(this.activityForm.controls['selectedActivity'].value);
     // this.T = this.Chaine_T ;
@@ -368,9 +359,9 @@ onUpdate() {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("onExcel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Création d'un fichier 'Excel' contenant toutes les activités: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("onExcel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant toutes les activités: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
@@ -437,44 +428,10 @@ onUpdate() {
           this.Chaine_T = this.Chaine_T2.trim()        
   }  //  Apostrophe
 
-
-
-
-}
-
+} // export class GererActivitesComponent
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-  // function onCreate() {
-  //   throw new Error('Function not implemented.');
-  // }
-
-
-
-// import { Component, OnInit } from '@angular/core';
-
-// @Component({
-//   selector: 'app-gerer-activites',
-//   templateUrl: './gerer-activites.component.html',
-//   styleUrls: ['./gerer-activites.component.scss']
-// })
-// export class GererActivitesComponent implements OnInit {
-
-//   constructor() { }
-
-//   ngOnInit(): void {
-//   }
-
-// }

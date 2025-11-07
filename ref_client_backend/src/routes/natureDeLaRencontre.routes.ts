@@ -5,18 +5,15 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
-
 // allFieldsNatureDeLaRencontre
 
 router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Response) => {
 
   console.info(`[get]: allFieldsNatureDeLaRencontre `);
 
-
   let query = ` SELECT DISTINCT nom FROM naturedelarencontre order by nom`;
 
   //  console.log ('query: ', query);
-
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {
@@ -26,7 +23,6 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
       console.warn(`[database]: on getting all fields of naturedelarencontre: no data retrieved`);
     }
 
-
     // console.log('data: ', result)
 
     response.send({
@@ -34,24 +30,19 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
       data: result
     })
 
-
-
   })
 });
-
-
 
 
 //  compteur Activity Create 
 
 router.get('/allFieldsNatureDeLaRencontre_2', (req: Request , res: Response) => {
 
-
   let ActivityCreate =  req.query.ActivityCreate;
 
   let qr = `SELECT COUNT(*) AS Compteur FROM naturedelarencontre WHERE nom = '${ActivityCreate}'`
   
-  console.log( 'qr: ',qr)
+  // console.log( 'qr: ',qr)
 
       database.query(qr, (err, result) => {
         
@@ -59,7 +50,7 @@ router.get('/allFieldsNatureDeLaRencontre_2', (req: Request , res: Response) => 
               console.log(err, 'dberr');
           }
                     
-          console.log( 'data: ',result)
+          // console.log( 'data: ',result)
 
           // if (result.length > 0) {
         
@@ -68,74 +59,22 @@ router.get('/allFieldsNatureDeLaRencontre_2', (req: Request , res: Response) => 
                   data:  result
           
               });
-          // }
-        
+          // }      
 
       });
 
-});
-
-
-
-
-
-// router.get('/allFieldsNatureDeLaRencontre_2/:ActivityCreate', (req, res) => {
-
-
-
-// router.get('/allFieldsNatureDeLaRencontre_2/:ActivityCreate', (req, res) => {
-
-
-//       let ActivityCreate = req.params.ActivityCreate;
-
-//       let qr = `SELECT COUNT(*) AS Compteur FROM naturedelarencontre WHERE nom = '${ActivityCreate}'`
-      
-//       console.log( 'qr: ',qr)
-
-//           database.query(qr, (err, result) => {
-            
-//               if (err) {
-//                   console.log(err, 'dberr');
-//               }
-                        
-//               console.log( 'data: ',result)
-
-//               // if (result.length > 0) {
-            
-//                   res.send({
-//                       messages: 'compteur',
-//                       data:  result
-              
-//                   });
-//               // }
-            
-
-//           });
-
-//  });
-
-
-
-
+}); //  compteur Activity Create 
 
 
 // create data Nature_de_la_rencontre
 
 router.post('/', (request: Request, response: Response) => {
 
-  console.info(`[post]: NatureDeLaRencontre`);
-
-  // //console.log('postdata');
-
-  // console.log(req.body, 'createdata');
-
-  // let Nom = request.body['selectedActivity'];
-  
-  
+  console.info(`[post]: NatureDeLaRencontre`);  
 
   let insertQuery = `INSERT INTO naturedelarencontre (nom) values('${request.body['selectedActivity']}')`;
 
-   console.log('qr: ',insertQuery)
+  //  console.log('qr: ',insertQuery)
 
       database.query(insertQuery, (error: QueryError, result: RowDataPacket) => {
         if (error) {
@@ -150,7 +89,7 @@ router.post('/', (request: Request, response: Response) => {
             console.error(`[database]: on getting lastContactId error: ${error}`);
           }
 
-          console.log( 'data: ',result)
+          // console.log( 'data: ',result)
 
           // Transform the output
           //  [ { 'LAST_INSERT_ID()': 56 } ] => {'createdContactId': '56' }
@@ -165,15 +104,11 @@ router.post('/', (request: Request, response: Response) => {
           })
         });
 
- });
-
-
-
+ }); // create data Nature_de_la_rencontre
  
 // DELETE Nature_de_la_rencontre 
 
  router.delete('/allFieldsNatureDeLaRencontre_3/:activite', (req: Request, res: Response) => { 
-
 
     console.info(`[delete]: NatureDeLaRencontre`);  
    
@@ -185,7 +120,7 @@ router.post('/', (request: Request, response: Response) => {
 
       let qr = `DELETE FROM naturedelarencontre  WHERE nom = '${activite}'`;
 
-      console.log('qr: ',qr);
+      // console.log('qr: ',qr);
 
       database.query(qr, (err, result) => {
     
@@ -195,9 +130,8 @@ router.post('/', (request: Request, response: Response) => {
                 message: 'naturedelarencontre deleted',
             });
       }); 
-  });
 
-
+  }); // DELETE Nature_de_la_rencontre 
 
 
 // UPDATE Nature_de_la_rencontre data
@@ -212,18 +146,17 @@ router.put('/allFieldsNatureDeLaRencontre_4/:oldName', (req, res) => {
   
   let oldName = req.params.oldName;
 
-  console.log ( 'oldName: ' , oldName)
+  // console.log ( 'oldName: ' , oldName);
 
   
   let Nom = req.body['selectedActivity'];
   
-  console.log ( 'Nom: ' , Nom)
-
+  // console.log ( 'Nom: ' , Nom);
  
   let qr = `UPDATE naturedelarencontre SET nom = '${Nom}'      
              WHERE nom = '${oldName}'`;	
  
-   console.log ( 'qr: ' , qr)
+  //  console.log ( 'qr: ' , qr)
 
   database.query(qr, (err, result) => {
  
@@ -234,31 +167,25 @@ router.put('/allFieldsNatureDeLaRencontre_4/:oldName', (req, res) => {
          });
   });
  
-});
+}); // UPDATE Nature_de_la_rencontre data
 
 
 // updateData2 
 
-router.put('/updateData2/:oldName', (req, res) => { 
-
-    
+router.put('/updateData2/:oldName', (req, res) => {   
  
-
-  
   let oldName = req.params.oldName;
 
-  console.log ( 'oldName: ' , oldName)
+  // console.log ( 'oldName: ' , oldName);
 
-  
   let Nom = req.body['selectedActivity'];
   
-  console.log ( 'Nom: ' , Nom)
-
+  console.log ( 'Nom: ' , Nom);
  
   let qr = `UPDATE suivi SET nature = '${Nom}'      
              WHERE nature = '${oldName}'`;	
  
-   console.log ( 'qr: ' , qr)
+  //  console.log ( 'qr: ' , qr)
 
   database.query(qr, (err, result) => {
  
@@ -269,10 +196,7 @@ router.put('/updateData2/:oldName', (req, res) => {
          });
   });
  
-});
-
-
-
+}); // updateData2 
 
 
 // delete2 
@@ -282,18 +206,16 @@ router.put('/delete2/:oldName', (req, res) => {
     
   let oldName = req.params.oldName;
 
-  console.log ( 'oldName: ' , oldName)
+  // console.log ( 'oldName: ' , oldName);
 
-  
   let Nom = req.body['selectedActivity'];
-  
-  console.log ( 'Nom: ' , Nom)
 
+  console.log ( 'Nom: ' , Nom);
  
   let qr = `UPDATE suivi SET nature = ''      
              WHERE nature = '${oldName}'`;	
  
-   console.log ( 'qr: ' , qr)
+  //  console.log ( 'qr: ' , qr)
 
   database.query(qr, (err, result) => {
  
@@ -304,17 +226,18 @@ router.put('/delete2/:oldName', (req, res) => {
          });
   });
  
-});
+}); // delete2 
+
+
+// getAllDataNatureDeLaRencontre
 
 router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Response) => {
 
   console.info(`[get]: allNatureDeLaRencontre `);
 
-
   let query = ` SELECT DISTINCT nom FROM naturedelarencontre order by nom`;
 
   //  console.log ('query: ', query);
-
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {
@@ -323,7 +246,6 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
     if (result.length == 0) {
       console.warn(`[database]: on getting all fields of naturedelarencontre: no data retrieved`);
     }
-
 
     // console.log('data: ', result)
 
@@ -334,16 +256,14 @@ router.get('/allFieldsNatureDeLaRencontre', (request: Request, response: Respons
 
   })
 
-});
+}); // getAllDataNatureDeLaRencontre
 
 
 // getRecherche
 
 router.get('/getRecherche', (request: Request, response: Response) => {
-
   
   console.info(`[get]: getRecherche }`);
-
 
   let query = `SELECT * FROM naturedelarencontre order by nom`
 
@@ -363,12 +283,11 @@ router.get('/getRecherche', (request: Request, response: Response) => {
       })
       console.log(`data: `, result);
     })
-});
+
+}); // getRecherche
 
 
 // remplissageHistoriquePage 
-
-// router.post('/remplissageHistoriquePage',(request, res) => {
 
 router.get('/remplissageHistoriquePage',(request, res) => {    
 
@@ -391,9 +310,7 @@ router.get('/remplissageHistoriquePage',(request, res) => {
              CURTIME()
           );
      `
-     console.log( 'qr: ',qr)
-  
-  
+    //  console.log( 'qr: ',qr); 
   
       database.query(qr, (err, result) => {
   
@@ -408,9 +325,8 @@ router.get('/remplissageHistoriquePage',(request, res) => {
             data: result
         });
       });
-  
-  
    
-   });
+   }); // remplissageHistoriquePage 
+
 
 export { router as natureDeLaRencontreRoutes };

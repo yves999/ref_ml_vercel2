@@ -5,6 +5,9 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
+
+// checkUtilisateurExistance
+
 router.get('/utilisateurExists', (request: Request, response: Response) => {
 
   // TODO: Add type
@@ -18,7 +21,7 @@ router.get('/utilisateurExists', (request: Request, response: Response) => {
     FROM
       Utilisateurs WHERE Utilisateurs.identifiant = '${identifiant}' `;
 
-  console.log( 'query: ',query )
+  // console.log( 'query: ',query )
 
   database.query(query, (error: QueryError, result: RowDataPacket) => {
     if (error) {
@@ -32,28 +35,27 @@ router.get('/utilisateurExists', (request: Request, response: Response) => {
       data: utilisateurExists
     })
   });
+
 });
 
 
 // remplissageHistorique 
 
-router.post('/remplissageHistorique',(request, res) => {
-
- 
+router.post('/remplissageHistorique',(request, res) => { 
 
   console.info(`[post]: remplissageHistorique `);
 
   let ident = request.body['identifiant'];
-  console.log ('ident: ' + ident)
+  // console.log ('ident: ' + ident)
 
 
   let nomUtilisateur = request.body['nomUtilisateur'];
-  console.log ('nomUtilisateur: ' + nomUtilisateur);
+  // console.log ('nomUtilisateur: ' + nomUtilisateur);
 
   let prenomUtilisateur = request.body['prenomUtilisateur'];
-  console.log ('prenomUtilisateur: ' + prenomUtilisateur);
+  // console.log ('prenomUtilisateur: ' + prenomUtilisateur);
 
-  console.log ('request.body:' + request.body)
+  // console.log ('request.body:' + request.body)
 
   
   let query = `
@@ -74,9 +76,7 @@ router.post('/remplissageHistorique',(request, res) => {
            CURTIME()
         );
    `
-   console.log( 'query: ',query)
-
-
+  //  console.log( 'query: ',query);
 
     database.query(query, (err, result) => {
 
@@ -91,8 +91,6 @@ router.post('/remplissageHistorique',(request, res) => {
           data: result
       });
     });
-
-
  
  });
 
@@ -130,8 +128,7 @@ router.get('/getNomUtilisateur', (req: Request , res: Response) => {
 
       });
 
-});
-
+}); //getNomUtilisateur
 
 
 //getPrenomUtilisateur
@@ -166,7 +163,7 @@ router.get('/getPrenomUtilisateur', (req: Request , res: Response) => {
 
       });
 
-});
+}); //getPrenomUtilisateur
 
 
 

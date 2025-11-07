@@ -23,7 +23,7 @@ rechercheBackendData2: any[] =[];
       
     this.service.getAffichage().subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);
+      // console.log ('res.data: ', res.data);
     })
 
 
@@ -33,7 +33,7 @@ rechercheBackendData2: any[] =[];
 
     this.service.getAffichage().subscribe((res: any) => {
             this.rechercheBackendData = res.data;
-            console.log ('res.data: ', res.data);           
+            // console.log ('res.data: ', res.data);           
 
             // Création du workbook Excel
 
@@ -56,13 +56,12 @@ rechercheBackendData2: any[] =[];
 
              let ligne = 2;
 
-              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
-       
+              // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);     
                     
     
                this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                     console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                    //  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
         
                     usagers.getCell(ligne,1).value = rechercheBackendData.log;
                                        
@@ -92,12 +91,12 @@ rechercheBackendData2: any[] =[];
 
         this.service.getEffacer().subscribe((res2: any) => {
                this.rechercheBackendData2 = res2.data;
-                console.log ('res.data: ', res2.data);
+                // console.log ('res2.data: ', res2.data);
         
 
           this.service.getAffichage().subscribe((res: any) => {
               this.rechercheBackendData = res.data;
-             console.log ('res.data: ', res.data);
+            //  console.log ('res.data: ', res.data);
           })
      })
 

@@ -14,10 +14,9 @@ export class MenuComponent implements OnInit {
 
   identifiantEdit:  any;
 
-
   pdfSrc: string | undefined;
 
-   nom: string | undefined;
+  nom: string | undefined;
 
   prenom : string | undefined;
 
@@ -42,44 +41,50 @@ export class MenuComponent implements OnInit {
   ngOnInit(): void {
 
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
-          console.log ('identifiantEdit: ', this.identifiantEdit);
+          // console.log ('identifiantEdit: ', this.identifiantEdit);
 
           this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
-          console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+          // console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
 
           this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
               this.statutBackendData = res.data;
   
-              console.log ('res.data[0].statut: ', (res.data[0].statut));
+              // console.log ('res.data[0].statut: ', (res.data[0].statut));
   
-              console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
-
-
-            // this.statutBackendData = res.data[0].statut;
-
-            // console.log ('res.data[0].statut: ', (res.data[0].statut));
-
-            // console.log ('statutBackendData: ', (this.statutBackendData));
-              
-            // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
-
+              // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
           })
 
-           //getNomPrenom
+         // getNomPrenom
+
+        //  this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {
+        //     this.nomPrenomBackendData = res.data;
+
+        //     console.log ('res.data[0].nom: ', (res.data[0].nom));
+        //     this.nom = (res.data[0].nom);
+
+        //     console.log ('res.data[0].prenom: ', (res.data[0].prenom));
+        //     this.prenom = (res.data[0].prenom);   
+
+        //   })
 
 
-         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {
-            this.nomPrenomBackendData = res.data;
+          
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                      
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Menu du site 'Ref_client: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-            console.log ('res.data[0].nom: ', (res.data[0].nom));
-            this.nom = (res.data[0].nom);
+               this.service.remplissageJournalLog("Menu du site 'Ref_client:" +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+          })   
 
-            console.log ('res.data[0].prenom: ', (res.data[0].prenom));
-            this.prenom = (res.data[0].prenom);          
-
-
-
-        })
 
           this.route.url.subscribe(url => {
                this.pdfSrc = '/assets/Manuel_Ref_Client_Web'  + '.pdf';
@@ -90,12 +95,12 @@ export class MenuComponent implements OnInit {
 
           localStorage.setItem('positionOng', this.id2);  
 
-          console.log ('this.id2: ', this.id2);
+          // console.log ('this.id2: ', this.id2);
       
       
           this.editPositionOng = localStorage.getItem('positionOng'); 
       
-           console.log ('editPositionOng_recherche: ', this.editPositionOng);
+          //  console.log ('editPositionOng_recherche: ', this.editPositionOng);
    }
    
 

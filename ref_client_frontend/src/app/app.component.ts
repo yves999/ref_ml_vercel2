@@ -10,9 +10,9 @@ export class AppComponent implements OnInit {
   title = 'ref_client_frontend';
   ngOnInit() {
     if (isDevMode()) {
-      console.log('Development!');
+      console.log('Développement!');
     } else {
-      console.log('Production!');
+      console.log('Production !');
     }
   }
 }
