@@ -6,21 +6,11 @@ let router: Router = express.Router({ mergeParams: true });
 
 
 
-// import express, { Request, Response, Router } from 'express';
-// import { QueryError, RowDataPacket } from 'mysql2';
-// import { database } from '../databaseConnection';
-
-// let router: Router = express.Router({ mergeParams: true });
-
-
-
 // getRecherche
 
 router.get('/getRecherche', (request: Request, response: Response) => {
 
-  // console.info(`[get]: getRecherche`);
-
-    // let query = ` SELECT * FROM commentaire`; 
+  console.info(`[get]: getRecherche`);
 
     let query = ` SELECT  id,nomIdentifiant,prenomIdentifiant,famille,societe,
                           dateIdentifiant,commentaire,nomPieceJointe,reponse,dateIdentifiant2,
@@ -37,7 +27,6 @@ router.get('/getRecherche', (request: Request, response: Response) => {
         if (result.length == 0) {
         console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
         }
-
 
       //  console.log('data: ', result)
 
@@ -88,9 +77,7 @@ router.delete('/:delId', (request: Request, response: Response) => {
     });
   });
 
-  // deleteCommentaire2Pj
-
-  
+  // deleteCommentaire2Pj  
 router.delete('/deleteCommentaire2Pj/:delId', (request: Request, response: Response) => {
 
   let delId: string = request.params.delId;
@@ -121,7 +108,7 @@ router.delete('/deleteCommentaire2Pj/:delId', (request: Request, response: Respo
 
 router.get('/getRechercheNbFichesComNonTraitee', (request: Request, response: Response) => {
 
-    console.info(`[get]: getRechercheNbFichesCommNonTraitee`);
+      console.info(`[get]: getRechercheNbFichesCommNonTraitee`);
   
       let query = ` SELECT count(*) as compteur FROM commentaire where dateIdentifiant2 is null `; 
   
@@ -135,7 +122,6 @@ router.get('/getRechercheNbFichesComNonTraitee', (request: Request, response: Re
           if (result.length == 0) {
         //   console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
           }
-  
   
         //  console.log('data: ', result)
   
@@ -180,8 +166,6 @@ router.get('/getRecherche', (request: Request, response: Response) => {
 
     // remplissageHistoriquePage 
 
-    // router.post('/remplissageHistoriquePage',(request, res) => {
-
     router.get('/remplissageHistoriquePage',(request, res) => {    
 
       console.info(`[post]: remplissageHistoriquePage `);
@@ -203,13 +187,11 @@ router.get('/getRecherche', (request: Request, response: Response) => {
               CURTIME()
             );
       `
-      console.log( 'qr: ',qr)
+      // console.log( 'qr: ',qr)
 
+      database.query(qr, (err, result) => {
 
-
-        database.query(qr, (err, result) => {
-
-            console.log('data: ', result);
+            // console.log('data: ', result);
 
           if (err) {
               console.log(err, 'dberr');

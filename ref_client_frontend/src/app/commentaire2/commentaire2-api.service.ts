@@ -1,17 +1,11 @@
-
-
-
 import { Injectable } from '@angular/core';
 import { HttpClient,HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
-
-
 @Injectable({
   providedIn: 'root'
 })
-
 
 export class Commentaire2ApiService {
 
@@ -27,11 +21,9 @@ export class Commentaire2ApiService {
 
   }
 
-  // getRecherche
+ // getRecherche
 
  getRecherche(): Observable<any> {  
-
-    console.log ('getRecherche ');
    
     return this.http.get(`${this.baseURL}/backend/commentaire2/getRecherche`);
     
@@ -40,8 +32,6 @@ export class Commentaire2ApiService {
   // deleteCommentaire2
 
   deleteCommentaire2(id: number): Observable<Object>  {
-
-    console.log ("id: ", id)
 
     return this.http.delete(
       `${this.baseURL}/backend/commentaire2/${id}`
@@ -52,39 +42,47 @@ export class Commentaire2ApiService {
 
   deleteCommentaire2Pj(id: number): Observable<Object>  {
 
-    console.log ("id: ", id)
-
     return this.http.delete(
       `${this.baseURL}/backend/commentaire2/deleteCommentaire2Pj/${id}`
     )
   }
 
+ // getRechercheNbFichesCommNonTraitee
 
-      // getRechercheNbFichesCommNonTraitee
+  getRechercheNbFichesComNonTraitee(): Observable<any> {  
 
-
-      getRechercheNbFichesComNonTraitee(): Observable<any> {  
-
-        console.log (' getRechercheNbFichesCommNonTraitee ');
-      
         return this.http.get(`${this.baseURL}/backend/commentaire2/getRechercheNbFichesComNonTraitee`);
         
-        
-      }
+  }
 
+  // remplissageHistoriquePage 
 
-
-      // remplissageHistoriquePage 
-
-      remplissageHistoriquePage(page: any): Observable<any> {      
+   remplissageHistoriquePage(page: any): Observable<any> {      
             
         let  params = new HttpParams().set('page', page);
 
-        console.log(" params: " + params);  
+        // console.log(" params: " + params);  
 
         return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
-      } // remplissageHistoriquePage 
+   } // remplissageHistoriquePage 
+
+   //getNomPrenom
+ 
+    getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+    }  //getNomPrenom
+
+   // remplissageJournalLog
+
+   remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+   }  // remplissageJournalLog
 
 
 }

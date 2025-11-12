@@ -4,9 +4,6 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
-
-
-
 // allFieldsCommentairePj
 
 router.get('/allFieldsCommentairePj/:indCible', (request: Request, response: Response) => {
@@ -34,22 +31,16 @@ router.get('/allFieldsCommentairePj/:indCible', (request: Request, response: Res
             message: `all fields of ncommentairepj  ${result} created`,
             data: result
             })
-
   })
-});
-
-
-
+}); // allFieldsCommentairePj
 
 // getInformationCommentaire
 
-// return this.http.get(`${this.baseURL}/backend/commentaire3/getInformationCommentaire/${indCible}`);
-
 router.get('/getInformationCommentaire/:indCible', (request: Request, response: Response) => {
 
-      console.info(`[get]: getRecherche`);
+   console.info(`[get]: getRecherche`);
 
-      let indCible = request.params.indCible;
+   let indCible = request.params.indCible;
   
     //   let query = ` SELECT * FROM commentaire WHERE id = '${indCible}'`; 
     
@@ -68,8 +59,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
           if (result.length == 0) {
           console.warn(`[database]: on getting all fields of indicateurs: no data retrieved`);
           }
-  
-  
+
         //  console.log('data: ', result)
   
           response.send({
@@ -79,7 +69,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
   
       })
   
-  });
+  }); // getInformationCommentaire
 
 
 // getInformationCommentaire2
@@ -133,11 +123,9 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
             // Envoyer le contenu du blob directement dans la réponse
             response.send(result[0].pieceJointe);
 
-          
+    }) 
 
-    })
-
-});
+});  // getInformationCommentaire2
 
 
  // getRecherchCommentaireIdPj
@@ -146,21 +134,11 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
 
     console.info(`[get]: getRecherchCommentaireIdPj`);   
 
-    // let identifiantEdit =  req.query.identifiantEdit;
-    
-   
+    // let identifiantEdit =  req.query.identifiantEdit; 
 
     let commentaireNomPj = request.query.commentaireNomPj; 
 
     let idCommentaire = request.query.idCommentaire; 
-
-    // console.log("  commentaireNomPj: " +  commentaireNomPj);  
-
-    // console.log("  idCommentaire: " +  idCommentaire);  
-
-
-  
-
        
      let query = ` SELECT id FROM commentairepj                                               
                     WHERE idCommentaire = '${idCommentaire}' AND  nomPieceJointe = '${commentaireNomPj}'   ` 
@@ -183,14 +161,7 @@ router.get('/getInformationCommentaire/:indCible', (request: Request, response: 
   
       });
   
-    })
-
-
-
-
-
-
-
+    }) // getRecherchCommentaireIdPj
   
   
  //getInformationCommentaireIdentifiant2
@@ -224,14 +195,11 @@ router.get('/getInformationCommentaireIdentifiant2', (req: Request , res: Respon
                     data:  result
             
                 });
-            // }
-          
+            // }          
   
         });
   
-  });
-
-
+  }); //getInformationCommentaireIdentifiant2
   
 // modifCommentaire
 
@@ -241,12 +209,10 @@ router.put('/modifCommentaire/:id', (request: Request, response: Response) => {
  
     let id = request.params.id;
  
-    // console.log ( 'id: ' , id)
-   
+       
     let reponse = request.body['selectedReponse'];
    
-    // console.log ( 'reponse: ' , reponse)
-
+   
     let nomIdentifiant2 = request.body['selectedNomReponse'];
 
     let prenomIdentifiant2 = request.body['selectedPrenomReponse'];
@@ -270,12 +236,7 @@ router.put('/modifCommentaire/:id', (request: Request, response: Response) => {
  
     });
 
-});
-
-
-  
-
-
+}); // modifCommentaire
 
 export { router as commentaire3Routes };
 

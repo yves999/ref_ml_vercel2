@@ -1,35 +1,26 @@
 <div class="container">
 
-    
     <!-- errormsg -->
-
 
   <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
     <strong>{{errormsg}}</strong>
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
 
-
-
-
-    <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
+   <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
         <strong>{{successmsg}}</strong>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+   </div>
 
-   
     <div>
         <img align = "right"  id="image" src="assets/image.png" >   
         <a routerLink="/menu" id="pole-emploi-link">
           <img  id="pole-emploi-img" src="assets/image13.jpg" >
         </a> 
-    </div>    
-  
+    </div>      
 
     <form [formGroup]="commentaireForm">
 
-   
-  
         <BR>
     
         <!-- <div class=text-center>
@@ -39,21 +30,15 @@
            <br>
         </div> -->
 
-
         <table align = "center" border = 0 width= '820'>
             <tr>
                 <td width= '200' >&nbsp;</td>
                 <td width= '20' align = "right" > <img  id="image5" src="assets/image5.png" ></td>
                 <td  width='460' align = "left"> <h1>&nbsp;&nbsp;&nbsp;&nbsp;Déposer un commentaire</h1></td>             
             </tr>
-      </table>
+        </table>
 
-
-      <hr   width="600px;"   >
-
-
-
-
+        <hr   width="600px;"   >
 
         <BR>
         <BR>
@@ -62,8 +47,7 @@
         <BR>
 
         <BR>
-        <BR>
-      
+        <BR>      
 
         <table border = 0 align = center >
             <tr  valign = top >
@@ -189,19 +173,12 @@
 
         <br>
         <br>
-
-
         <br>
-        <br>
- 
- 
+        <br> 
  
         <div align = center class=text-center> 
- 
-                 
- 
-                <!-- <button  type="submit" class="bouton" (click)="onAfficher()"  >Afficher les pièces jointes</button> -->
             
+                <!-- <button  type="submit" class="bouton" (click)="onAfficher()"  >Afficher les pièces jointes</button> -->            
 
                 <button hidden type="submit" class="bouton" (click)="onAfficher()" id="onAfficherSelect" >Afficher les pièces jointes</button>
             
@@ -220,27 +197,10 @@
                 <!-- <button routerLink="/referentiel" class="bouton" >Retour</button> -->
     
         </div> 
-
-    
-
   
     </form>
 
-
-
-</div>
-
+</div> <!--  div class="container" -->
 
 
 
-
-
-
-
-
-
-
-
-
-
-<!-- <p>commentaire works!</p> -->

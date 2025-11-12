@@ -38,6 +38,10 @@ export class MenuComponent implements OnInit {
 
   constructor(private service: MenuApiService,private route: ActivatedRoute, private router: Router) {}
 
+
+// ngOnInit()
+// permet d'initialiser le programme
+
   ngOnInit(): void {
 
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -77,7 +81,7 @@ export class MenuComponent implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Menu du site 'Ref_client: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Menu du site 'Ref_client': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
                this.service.remplissageJournalLog("Menu du site 'Ref_client:" +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
@@ -118,9 +122,6 @@ export class MenuComponent implements OnInit {
    onCommentaire() {
     alert( " Bouton 'Gérer les commentaires' Inactif  ");
    }
-
-
-
 
 
 }

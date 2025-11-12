@@ -4,12 +4,9 @@ import { HttpClient,HttpParams } from '@angular/common/http';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
-
-
 @Injectable({
   providedIn: 'root'
 })
-
 
 export class Commentaire3ApiService {
 
@@ -23,7 +20,7 @@ export class Commentaire3ApiService {
 
     this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
-  }
+  } // constructor
 
 
   
@@ -38,67 +35,23 @@ allFieldsCommentairePj(indCible: any): Observable<any> {
 
 // getRecherchCommentaireIdPj
 
-
-
-// getRecherchCommentaireIdPj(commentaireNomPj:any): Observable<any> {       
-
-//   console.log(" commentaireNomPj: " + commentaireNomPj); 
-//   // console.log(" idCommentaire: " + idCommentaire); 
-
-
-//   // let  params = new HttpParams()
-//   // .set('commentaireNomPj', commentaireNomPj)
-//   // .set('idCommentaire', idCommentaire)
-
-
-//   // console.log(" params: " + params); 
-
-//   // return this.http.get(this.baseURL + '/backend/commentaire3/getRecherchCommentaireIdPj',{params});
-
-//   return this.http.get(this.baseURL + '/backend/commentaire3/getRecherchCommentaireIdPj');
-
-// }
-
-
 getRecherchCommentaireIdPj(commentaireNomPj:any,idCommentaire:any): Observable<any> {       
-
-  console.log(" commentaireNomPj: " + commentaireNomPj); 
-  console.log(" idCommentaire: " + idCommentaire); 
-
 
   let  params = new HttpParams()
   .set('commentaireNomPj', commentaireNomPj)
   .set('idCommentaire', idCommentaire)
 
-
-  console.log(" params: " + params); 
-
   return this.http.get(this.baseURL + '/backend/commentaire3/getRecherchCommentaireIdPj',{params});
+ 
+}  // getRecherchCommentaireIdPj
 
-  // return this.http.get(this.baseURL + '/backend/commentaire3/getRecherchCommentaireIdPj');
+ // getInformationCommentaire
 
-}
-
-  // getInformationCommentaire
-
-      getInformationCommentaire(indCible: any): Observable<any> {  
-
-          console.log ('indCible: ', indCible );
-      
+  getInformationCommentaire(indCible: any): Observable<any> {  
+     
           return this.http.get(`${this.baseURL}/backend/commentaire3/getInformationCommentaire/${indCible}`);
       
-      }
-
-      // getInformationCommentaire2
-      
-      // getInformationCommentaire2(indCible: any): Observable<any> {  
-
-      //   console.log ('indCible: ', indCible );
-    
-      //   return this.http.get(`${this.baseURL}/backend/commentaire3/getInformationCommentaire2/${indCible}`);
-    
-      // }
-
+  }  // getInformationCommentaire
 
     //getInformationCommentaireIdentifiant2
 
@@ -106,78 +59,66 @@ getRecherchCommentaireIdPj(commentaireNomPj:any,idCommentaire:any): Observable<a
         
       let  params = new HttpParams().set('identifiantEdit', identifiantEdit);
 
-      console.log(" params: " + params); 
-                                                  
-
       return this.http.get(`${this.baseURL}/backend/commentaire3/getInformationCommentaireIdentifiant2`,{params});
 
-    }
+    }  //getInformationCommentaireIdentifiant2
 
-
-        // modifCommentaire
+    // modifCommentaire
           
     modifCommentaire(data: any, id:any): Observable<any> {
-
-      console.log(" data: " + data); 
-
-      console.log(" id: " + id); 
-
+      
       return this.http.put(`${this.baseURL}/backend/commentaire3/modifCommentaire/${id}`, data);
 
-    }
+    }   // modifCommentaire
 
     
    // sendMail
 
    sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
           
-        console.log ('expediteurCibleSendMail: ', expediteurCible );
-
-        console.log ('destinataireCibleSendMail: ', destinataireCible );
-
-        console.log ('sujetCibleSendMail: ', sujetCible);
-
-        console.log ('messageCibleSendMail: ', messageCible );
-
         const email = {from: expediteurCible, to: destinataireCible, subject: sujetCible, htmlbody: messageCible};
-
 
         return this.http.put( this.baseURL + '/backend/identifiants/mail/', email);
 
-    }
-
-
+    }  // sendMail
         
       // getRechercheNbFichesCommNonTraitee
 
-
       getRechercheNbFichesComNonTraitee(): Observable<any> {  
 
-        console.log (' getRechercheNbFichesCommNonTraitee ');
-      
         return this.http.get(`${this.baseURL}/backend/commentaire2/getRechercheNbFichesComNonTraitee`);
         
-      }
-
-
+      }  // getRechercheNbFichesCommNonTraitee
             
         // remplissageHistoriquePage 
 
-        remplissageHistoriquePage(page: any): Observable<any> {      
+       remplissageHistoriquePage(page: any): Observable<any> {      
               
           let  params = new HttpParams().set('page', page);
-
-          console.log(" params: " + params);  
 
           return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
         } // remplissageHistoriquePage 
 
 
+         
+      // remplissageJournalLog
 
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
 
+      }  
 
-}
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+      }
+
+} // export
 
 
 

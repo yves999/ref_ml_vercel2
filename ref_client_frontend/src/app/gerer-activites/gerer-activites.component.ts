@@ -88,7 +88,7 @@ ngOnInit() {
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
-          })        
+          }) //  getNomPrenom     
 
           this.service.remplissageHistoriquePage("Gérer le référentiel des activités").subscribe
               ((res: any) => {

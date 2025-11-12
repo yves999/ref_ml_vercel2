@@ -1,23 +1,17 @@
 
 <div class="container">
 
-    
     <!-- errormsg -->
-
-
-  <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
-    <strong>{{errormsg}}</strong>
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-  </div>
-
-
-
+        
+    <div *ngIf="errormsg" class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>{{errormsg}}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
 
     <div *ngIf="successmsg" class="alert alert-success alert-dismissible fade show" role="alert">
         <strong>{{successmsg}}</strong>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-
    
     <div>
         <img align = "right"  id="image" src="assets/image.png" >   
@@ -29,16 +23,7 @@
 
     <form [formGroup]="commentaireForm">
 
-
-        <BR>
-    
-            <!-- <div class=text-center>
-               <h1 >Déposer un commentaire&nbsp;&nbsp;<img  id="image6" src="assets/image6.png" ></h1>
-               <hr   width="500px;"   >        
-               <br>
-               <br>
-            </div> -->
-    
+        <BR>       
     
             <table align = "center" border = 0 width= '820'>
                 <tr>
@@ -46,47 +31,24 @@
                     <td width= '20' align = "right" > <img  id="image5" src="assets/image5.png" ></td>
                     <td  width='460' align = "left"> <h1>&nbsp;&nbsp;&nbsp;&nbsp;Fiche d'un commentaire</h1></td>             
                 </tr>
-          </table>
+             </table>    
     
-    
-          <hr   width="600px;"   >
-
-
+             <hr   width="600px;"   >
           
-            <BR>
-            <BR>
+             <BR>
+             <BR>
 
-                <table border = 0 align = right width= '1600'>
+             <table border = 0 align = right width= '1600'>
                     <tr>
                       <td width= '1400' >&nbsp;</td>
                       <td width= '200'>  <h4  style = 'color: #0000FF' ><B>(*): Champ obligatoire</B></h4>  </td>
                     </tr>    
-                </table>   
+             </table>   
          
-            <BR>
-            <BR>
-    
-            
-          
+             <BR>
+             <BR>
     
             <table border = 0 align = center >
-                <!-- <tr  valign = top >
-                    <td ></td>
-                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        Nom :</h2></td>
-                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                    <td  ><b><input  formControlName="selectedNom" SIZE="40" MAXLENGTH="60" placeholder="Nom (*)" READONLY></b></td> 
-                </tr>    
-                <tr>
-                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                </tr>
-                <tr  valign = top >
-                    <td ></td>
-                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        Prénom :</h2></td>
-                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                    <td  ><b><input  formControlName="selectedPrenom" SIZE="40" MAXLENGTH="60" placeholder="Prénom (*)" READONLY></b></td> 
-                </tr>     -->
                 <tr>
                     <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                 </tr> 
@@ -137,44 +99,12 @@
                           Nom des pièces jointes :</h2></td>
                     <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 
-                    <!-- <td  ><b><input type="text"  formControlName="selectedChoix" SIZE="40" MAXLENGTH="60" placeholder="Nom de la pièce jointe" READONLY></b> -->
-
-                        <td  >   <select formControlName="selectedCommentairePj"  id="selectedCommentairePj" (change)="getSelectedCommentairePj($event) ">         
+                    <td  >   <select formControlName="selectedCommentairePj"  id="selectedCommentairePj" (change)="getSelectedCommentairePj($event) ">         
                                      <option  selected disabled value="" >Faites votre sélection</option>                        
                                      <option *ngFor="let nomCommentairePj of commentairePjBackendData" [value]="nomCommentairePj.nomPieceJointe">
                                         {{nomCommentairePj.nomPieceJointe}}</option> 
                                   </select>
-                        
-                    <!-- <td >&nbsp;</td> -->
-                    <!-- <td ><a id="Visualiser" style = 'color: #0000FF' href ="C:\\uploads"><b>Visualiser la Pièce Jointe...</b></a></td>  -->
-
-                         <!-- &nbsp;&nbsp; &nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="https://file:///C:/uploads/mail.txt "><b>Visualiser la Pièce Jointe...</b></a> -->
-
-
-                         <!-- &nbsp;&nbsp; &nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="https://file:///C:/uploads/{{identifiantChoix}}"><b>Visualiser la Pièce Jointe...</b></a> -->
-
-                         <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a id="Manuel" href ="/assets/Manuel_Ref_Client_Web.pdf" target="_blank"><b>Manuel</b></a>  -->
-
-                         <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a id="Manuel" href ="/assets/{{identifiantChoix}}" target="_blank"><b>Manuel</b></a> -->
-                         
-                         <!-- selectedFile -->
-
-                         <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="/ref_client_frontend/assets/commentaire/{{identifiantChoix}}" target="_blank"><b>Visualiser la Pièce Jointe...</b></a>  -->
-
-                         
-                         <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="/assets/{{identifiantChoix}}" target="_blank"><b>Visualiser la Pièce Jointe...</b></a>  -->
-
-
-                          <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a id="Visualiser" style = 'color: #0000FF' href ="/assets/commentaire/{{identifiantChoix}}" target="_blank"><b>Visualiser la Pièce Jointe...</b></a>  -->
-
-                          <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a href="http://localhost/backend/commentaire3/getInformationCommentaire2/{{identifiantId}}" target="_blank"><b>Visualiser la pièce jointe...</b></a> -->
-
-                          <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a href="http://{{host}}/backend/commentaire3/getInformationCommentaire2/{{identifiantId}}" target="_blank"><b>Visualiser la pièce jointe...</b></a> -->
-
-                           <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a href="https://{{host}}/backend/commentaire3/getInformationCommentaire2/{{identifiantId}}" target="_blank"><b>Visualiser la pièce jointe...</b></a> -->
-
-                           <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a href="//{{host}}/backend/commentaire3/getInformationCommentaire2/{{identifiantId}}" target="_blank"><b>Visualiser la pièce jointe...</b></a> -->
-
+                  
                            &nbsp;&nbsp;&nbsp;&nbsp; <a href="//{{host}}/backend/commentaire3/getInformationCommentaire2/{{commentaireIdPj}}" target="_blank"><b>Visualiser la pièce jointe...</b></a>
 
              
@@ -186,8 +116,6 @@
 
 
                          <!-- &nbsp;&nbsp;&nbsp;&nbsp; <a id="Visualiser" style = 'color: #0000FF' href = "/backend/load?id={{identifiantId}}" target="_blank"><b>Visualiser la Pièce Jointe...</b></a>  -->
-
-                                                  
                         
 
                     </td>              
@@ -210,18 +138,9 @@
                     <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         Réponse le :</h2></td>
                     <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                    <!-- <td  ><b><input formControlName="selectedDateEmission" SIZE="40" MAXLENGTH="60" placeholder="Date d'émission (*)" READONLY></b></td>  -->
                     <td  ><b>{{dateReponse | date: "dd/MM/yyyy"}}</b></td> 
                     <td  ><b><input type="hidden"  formControlName="selectedDateReponse" SIZE="40" MAXLENGTH="60" placeholder="Date de la réponse (*)" READONLY></b></td> 
                 </tr>     
-                <!-- <tr  valign = top >
-                    <td ></td>
-                    <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        Traité par :</h2></td>                   
-                </tr>   -->
-                <!-- <tr>
-                    <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-                </tr>  -->
                 <tr  valign = top >
                     <td ></td>
                     <td ><h2>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
