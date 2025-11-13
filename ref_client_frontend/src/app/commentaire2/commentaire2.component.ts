@@ -139,22 +139,6 @@ export class Commentaire2Component implements OnInit {
    onDel(id:any): void {
 
 
-    
-    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
-              this.nom = (res.data[0].nom);          
-              this.prenom = (res.data[0].prenom);                                    
-              const now = new Date();
-              const dateFr = now.toLocaleString('fr-FR', {
-                dateStyle: 'short',
-                timeStyle: 'short'
-              });                   
-               console.log ("Annulation d'une suppression d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
-
-               this.service.remplissageJournalLog("Annulation d'une suppression d'un commentaire: : " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
-                  ((res: any) => {
-                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
-      })    
   
     if (confirm("Confirmez-vous la suppression ?")) {     
       
