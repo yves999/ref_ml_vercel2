@@ -232,6 +232,7 @@ export class Commentaire3Component implements OnInit {
           this.commentaireForm.controls['selectedReponse'].setValue("");
 
       }  //  onAnnuler()
+      
 
       // onValider
      // permet d'envoyer la réponnse du commentaire en question, à l'usager concerné
