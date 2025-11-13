@@ -151,7 +151,8 @@ export class Commentaire2Component implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Suppression d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Suppression d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr ); 
+                                 
 
                this.service.remplissageJournalLog("Suppression d'un commentaire: : " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
