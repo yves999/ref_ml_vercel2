@@ -50,9 +50,10 @@ export class Commentaire2Component implements OnInit {
 
   constructor(private service: Commentaire2ApiService,private router: Router) { }
 
+  //  ngOnInit()
+  // permet d'initialiser le programme
  
   ngOnInit() { 
-
 
      this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
@@ -74,34 +75,53 @@ export class Commentaire2Component implements OnInit {
           }) // getNomPrenom     
     
 
-    this.service.remplissageHistoriquePage("Gérer les commentaires").subscribe
-    ((res: any) => {
-        // console.log ('resRemplissageHistoriquePage2: ' + res);                        
-    })  //remplissageHistoriquePage  
+          this.service.remplissageHistoriquePage("Gérer les commentaires").subscribe
+          ((res: any) => {
+              // console.log ('resRemplissageHistoriquePage2: ' + res);                        
+          })  //remplissageHistoriquePage  
+        
+          this.service.getRecherche().subscribe((res: any) => {
+            this.rechercheBackendData = res.data;
+            //  console.log ('res.data: ', res.data);
+          })
 
+          // getRechercheNbFichesComNonTraitee
 
+          this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
 
-   
-    this.service.getRecherche().subscribe((res: any) => {
-      this.rechercheBackendData = res.data;
-      //  console.log ('res.data: ', res.data);
-    })
+              this.rechercheBackendData2 = res.data[0].compteur;
+                    
+              localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
 
-    // getRechercheNbFichesComNonTraitee
+              this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee');       
 
-    this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
-
-        this.rechercheBackendData2 = res.data[0].compteur;
-               
-        localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
-
-        this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee');       
-
-    })
+          })
   
-  }
+  }  //  ngOnInit()     
+
+   // onGo
+   // permet d'accéder au formulaire 'Fiche d'un commentaire'
 
    onGo(id:any) {
+
+             
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Action du bouton 'Go': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Action du bouton 'Go': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })     
+        
+
 
         this.id = id;
 
@@ -111,11 +131,32 @@ export class Commentaire2Component implements OnInit {
         
         this.router.navigate(['/commentaire3'])
 
-   }
+   } // onGo
+
+  //  onDel(id:any)
+  // permet de supprimer la fiche de commentaire en question
 
    onDel(id:any): void {
+
+
+    
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Annulation d'une suppression d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Annulation d'une suppression d'un commentaire: : " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+      })    
   
-    if (confirm("Confirmez-vous la suppression ?")) {
+    if (confirm("Confirmez-vous la suppression ?")) {                          
 
          // var f = myObject.GetFile("c:\\mytest.txt");
         // f.Delete();
@@ -124,31 +165,50 @@ export class Commentaire2Component implements OnInit {
 
         this.service.deleteCommentaire2Pj(id).subscribe();
 
-        this.router.navigate(['/commentaire2']).then(() => { window.location.reload(); });
+        this.router.navigate(['/commentaire2']).then(() => { window.location.reload(); });               
 
     }
 
        // getRechercheNbFichesComNonTraitee
 
-       this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
+      this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
           this.rechercheBackendData2 = res.data[0].compteur;
       
           localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
           this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
          
-      })
-   
-  } // onDel
+      })  // getRechercheNbFichesComNonTraitee
 
+   
+  } // onDel(id:any)
+
+  
+// onExcel()
+// permet de créer un fichier 'Excel' contenant la Liste des commentaires présents dans le site 'Ref_client'
 
   onExcel() {
         
-    console.log ("onExcel()");  
+    // console.log ("onExcel()");  
+    
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant tous les commentaires: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant tous les commentaires: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+     })    
         
     this.service.getRecherche().subscribe((res: any) => {
       this.rechercheBackendData3 = res.data;
-      console.log ('res.data: ', res.data);  
-
+        
             // Création du workbook Excel
 
             const workbook = new Excel.Workbook();

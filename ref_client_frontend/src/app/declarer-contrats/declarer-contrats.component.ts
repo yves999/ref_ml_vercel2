@@ -633,6 +633,8 @@ export class DeclarerContratsComponent implements OnInit {
     this.Apostrophe(this.indicateurForm.controls['selectedIndicateur'].value);
     let indicateurCible = this.Chaine_T;
 
+
+    
     if ((this.indicateurForm.controls['selectedFamille'].value ===  null) || (this.indicateurForm.controls['selectedFamille'].value ===  '') ) {
       alert( " Partenaire  manquant");
       return;
@@ -642,6 +644,17 @@ export class DeclarerContratsComponent implements OnInit {
       alert( " Intitulé du contrat de service manquant");
       return;
     }
+
+
+    // if ((this.indicateurForm.controls['selectedFamille'].value ===  null) || (this.indicateurForm.controls['selectedFamille'].value ===  '') ) {
+    //   alert( " Partenaire  manquant");
+    //   return;
+    // }
+
+    // if ((this.indicateurForm.controls['selectedIndicateur'].value ===  null) || (this.indicateurForm.controls['selectedIndicateur'].value ===  '') ) {
+    //   alert( " Intitulé du contrat de service manquant");
+    //   return;
+    // }
 
     if (this.indicateurForm.controls['selectedFamille'].value.includes(",")) {
       alert("Présence de la virgule interdite dans la rubrique 'Partenaire' ");

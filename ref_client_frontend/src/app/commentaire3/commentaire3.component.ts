@@ -91,6 +91,10 @@ export class Commentaire3Component implements OnInit {
 
       constructor(private service: Commentaire3ApiService) { }
 
+
+      //  ngOnInit()
+      // permet d'initialiser le programme
+
       ngOnInit(): void {
                   
               this.service.remplissageHistoriquePage("Fiche d'un commentaire").subscribe
@@ -201,20 +205,55 @@ export class Commentaire3Component implements OnInit {
        
       } // getSelectedCommentairePj
 
-      //  onAnnuler
+      //  onAnnuler()
+      // permet de mettre à blanc les rubriques du formulaire 'Fiche d'un commentaire'
 
       onAnnuler() {  
           
            // this.commentaireForm.reset();
+           
+            this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                  this.nom = (res.data[0].nom);          
+                  this.prenom = (res.data[0].prenom);                                    
+                  const now = new Date();
+                  const dateFr = now.toLocaleString('fr-FR', {
+                    dateStyle: 'short',
+                    timeStyle: 'short'
+                  });                   
+                  console.log ("Annuler Fiche d'un commentaire",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                  this.service.remplissageJournalLog("Validation de la fiche d'un commentaire"+  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                      ((res: any) => {
+                      // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                  })  //remplissageHistoriquePage                
+            })      
 
           this.commentaireForm.controls['selectedCommentairePj'].setValue("");
           this.commentaireForm.controls['selectedReponse'].setValue("");
 
-      }  //  onAnnuler
+      }  //  onAnnuler()
 
       // onValider
+     // permet d'envoyer la réponnse du commentaire en question, à l'usager concerné
 
       onValider() {
+
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Validation de la fiche d'un commentaire",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Validation de la fiche d'un commentaire"+  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })      
+
 
         if ((this.commentaireForm.controls['selectedReponse'].value ===  null) || (this.commentaireForm.controls['selectedReponse'].value ===  '') ) {
           alert( " Réponse manquante");

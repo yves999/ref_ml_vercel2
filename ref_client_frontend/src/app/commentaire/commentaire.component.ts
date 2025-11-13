@@ -91,8 +91,10 @@ export class CommentaireComponent implements OnInit {
 
         constructor(private service: CommentaireApiService) { }
 
-        ngOnInit(): void {
-          
+        // ngOnInit()    
+        // permet d'initialiser le programme
+
+        ngOnInit(): void {          
 
           // console.log ("Déposer un commentaire");
           
@@ -106,7 +108,6 @@ export class CommentaireComponent implements OnInit {
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
           // console.log ('identifiantEdit: ', this.identifiantEdit);
           this.commentaireForm.controls['selectedIdentifiant'].setValue(this.identifiantEdit);
-
 
              this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
@@ -122,11 +123,7 @@ export class CommentaireComponent implements OnInit {
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
-          }) // getNomPrenom          
-
-
-
-
+             }) // getNomPrenom   
 
 
           this.familleEdit = localStorage.getItem('familleEdit');
@@ -136,7 +133,6 @@ export class CommentaireComponent implements OnInit {
           this.societeEdit = localStorage.getItem('societeEdit');
           // console.log ('societeEdit: ', this.societeEdit);
           this.commentaireForm.controls['selectedSociete'].setValue(this.societeEdit);
-
 
           // getRechercheNbFichesComNonTraitee
           
@@ -172,7 +168,6 @@ export class CommentaireComponent implements OnInit {
             this.commentaireForm.controls['selectedPrenom'].setValue(res.data[0].prenom);
           }) //get Prenom
 
-
         } // ngOnInit()             
 
         // onFileSelect(fileData: any): void { this.fileSet = true; this.fileToLoad = fileData.target.files[0];
@@ -194,8 +189,26 @@ export class CommentaireComponent implements OnInit {
         }   // onFileSelect
 
   // onValider
+  // permet d'envoyer le commentaire du contrat en question, aux administrateurs du site 'Ref_client'
 
    onValider () {
+
+           this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Validation d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Validation d'un commentaire: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+            })      
+
              
               if ((this.commentaireForm.controls['selectedFamille'].value ===  null) || (this.commentaireForm.controls['selectedFamille'].value ===  '') ) {
                 alert( " Partenaire et Intitulé du contrat manquants");
@@ -390,7 +403,8 @@ export class CommentaireComponent implements OnInit {
               //      console.error('Le bouton spécifié est introuvable.');
               //    }
              
-    }
+    } //  onValider ()   
+
 
     // getSelectedCommentairePj(event:any){
 
@@ -419,8 +433,10 @@ export class CommentaireComponent implements OnInit {
     //  }
 
     //  effacer()
+    // Effacement de toutes les pièces jointes
 
     effacer() {
+
       if (confirm("Confirmez-vous l'effacement ?")) {
 
           this.service.deleteCommentairePj(this.idCommentaire).subscribe((res: any) => {  
@@ -442,9 +458,9 @@ export class CommentaireComponent implements OnInit {
 
           }); //  this.service.deleteCommentairePj(this.idCommentaire)
 
-      }  //  effacer()
+      }  
 
-  } //  onValider ()     
+  }   //  effacer()
 
 
 // getSelectedCommentairePj
@@ -480,9 +496,26 @@ getSelectedCommentairePj(event:any){
     
         
       // onAnnuler()
+      // permet de mettre à blanc les rubriques du formulaire 'Déposer un commentaire'
 
         onAnnuler() {  
-          
+               
+              this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                      this.nom = (res.data[0].nom);          
+                      this.prenom = (res.data[0].prenom);                                    
+                      const now = new Date();
+                      const dateFr = now.toLocaleString('fr-FR', {
+                        dateStyle: 'short',
+                        timeStyle: 'short'
+                      });                   
+                      console.log ("Annuler Déposer un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                      this.service.remplissageJournalLog("Annuler Déposer un commentaire: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                          ((res: any) => {
+                          // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                      })  //remplissageHistoriquePage                
+                })         
+                
                 // this.commentaireForm.reset();
 
                 this.commentaireForm.controls['selectedCommentairePj'].setValue("");
@@ -527,11 +560,10 @@ getSelectedCommentairePj(event:any){
                  alert( "Utilisez la liste déroulante pour les afficher ");
 
          } //  onAfficher()
-
         
-        // Place dans une chaine de caractères deux guillemets à la place d'une
-
+       
         // Apostrophe
+         // Place dans une chaine de caractères deux guillemets à la place d'une
 
         Apostrophe(Chaine_T: any) {
     
@@ -556,10 +588,9 @@ getSelectedCommentairePj(event:any){
               // console.log (' J: ', this.Chaine_T);
 
         }   // Apostrophe
-
-    // Vérifie si une chaine de caractères est vide
-
+    
     // VerifNul
+    // Vérifie si une chaine de caractères est vide
 
     VerifNul(Chaine_U: any) {
 

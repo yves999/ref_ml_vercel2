@@ -109,11 +109,10 @@ getSelectedActivity(event:any){
 }  // getSelectedActivity
 
  
-//onAnnuler
+// onAnnuler
 // permet de mettre à blanc les rubriques du formulaire 'Description d'une activité'
 
 onAnnuler() { 
-
 
          this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
@@ -130,8 +129,8 @@ onAnnuler() {
                this.service.remplissageJournalLog("Annuler Description d'une activité: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
-          })  
+               })  // remplissageHistoriquePage                
+          })  // getNomPrenom
 
         this.activityForm.reset();
         this.service.getAllDataNatureDeLaRencontre().subscribe((res: ResultAllActivities) => {
@@ -345,7 +344,7 @@ onUpdate() {
     }      
   }  //onDelete
 
-// onExcel
+// onExcel()
 // permet de créer un fichier 'Excel' contenant la liste des activités présentes dans le site 'Ref_client'
 
   onExcel():void {
