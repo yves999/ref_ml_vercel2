@@ -156,7 +156,25 @@ export class Commentaire2Component implements OnInit {
                })  //remplissageHistoriquePage                
       })    
   
-    if (confirm("Confirmez-vous la suppression ?")) {                          
+    if (confirm("Confirmez-vous la suppression ?")) {     
+      
+      
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Suppression d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Suppression d'un commentaire: : " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    
+  
 
          // var f = myObject.GetFile("c:\\mytest.txt");
         // f.Delete();

@@ -634,7 +634,6 @@ export class DeclarerContratsComponent implements OnInit {
     let indicateurCible = this.Chaine_T;
 
 
-    
     if ((this.indicateurForm.controls['selectedFamille'].value ===  null) || (this.indicateurForm.controls['selectedFamille'].value ===  '') ) {
       alert( " Partenaire  manquant");
       return;
