@@ -83,7 +83,7 @@ export class MenuComponent implements OnInit {
               });                   
                console.log ("Menu du site 'Ref_client': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Menu du site 'Ref_client:" +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Menu du site 'Ref_client: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                

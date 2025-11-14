@@ -8,16 +8,13 @@ let router: Router = express.Router({ mergeParams: true });
 
 // get all data prenomNom
 
-// return this.http.get(`${this.baseURL}/utilisateurs/prenomNom`)
-
 router.get('/prenomNom', (request: Request, response: Response) => {
 
   console.info(`[get]: prenomNom `);
 
     let query = `select DISTINCT nom from utilisateurs order by nom`;
 
-     console.log ('query: ', query);
-
+    //  console.log ('query: ', query);
 
     database.query(query, (error: QueryError, result: RowDataPacket) => {
         if (error) {
@@ -26,7 +23,6 @@ router.get('/prenomNom', (request: Request, response: Response) => {
         if (result.length == 0) {
         console.warn(`[database]: on getting all fields of utilisateurs: no data retrieved`);
         }
-
 
         // console.log('data: ', result)
 
@@ -37,9 +33,9 @@ router.get('/prenomNom', (request: Request, response: Response) => {
 
     })
 
-});
+}); // get all data prenomNom
 
-//get Prenom
+// get Prenom
 
 router.get('/prenom/:nomCible', (req, res) => {
   
@@ -49,7 +45,7 @@ router.get('/prenom/:nomCible', (req, res) => {
 
               let qr = `select prenom from utilisateurs where nom = '${nomCible}' order by prenom`;
 
-               console.log( 'qr: ',qr)
+            //    console.log( 'qr: ',qr)
 
               database.query(qr, (err, result) => {
 
@@ -65,35 +61,32 @@ router.get('/prenom/:nomCible', (req, res) => {
                   )
 
               });
-});
 
+}); // get Prenom
 
-
-//get Identifiant
+// get Identifiant
 
 router.get('/prenomIdentifiant/:id', (req, res) => {
    
     // let prenomCible = req.params.prenomCible;
-
 
     let indicateurId = req.params.id;
     let i = 0;
     let nomCible ='';
     let prenomCible ='';
 
-
     while (indicateurId[i] !== ',') {
         nomCible= nomCible + indicateurId[i];
         i++;
     }
 
-    console.log(" nomCible: " + nomCible); 
+    // console.log(" nomCible: " + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: " + prenomCible); 
+    // console.log(" prenomCible: " + prenomCible); 
 
     console.info(`[get]: Identifiant `);
 
@@ -106,7 +99,7 @@ router.get('/prenomIdentifiant/:id', (req, res) => {
         if (err) { console.log(err); }
           
 
-         console.log('data: ', result);
+        //  console.log('data: ', result);
 
         res.send(
             {
@@ -116,12 +109,10 @@ router.get('/prenomIdentifiant/:id', (req, res) => {
         )
 
     });
-});
 
+}); // get Identifiant
 
-
-
-//get MotPasse
+// get MotPasse
 
 router.get('/prenomMotPasse/:id', (req, res) => {
    
@@ -139,7 +130,7 @@ router.get('/prenomMotPasse/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: "    + nomCible); 
+    // console.log(" nomCible: "    + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
@@ -168,48 +159,45 @@ router.get('/prenomMotPasse/:id', (req, res) => {
         )
 
     });
-});
+
+}); // get MotPasse
 
 
-
-//getEmail
+// getEmail
 
 router.get('/prenomEmail/:id', (req, res) => {
    
     // let prenomCible = req.params.prenomCible;
-
 
     let indicateurId = req.params.id;
     let i = 0;
     let nomCible ='';
     let prenomCible ='';
 
-
     while (indicateurId[i] !== ',') {
         nomCible= nomCible + indicateurId[i];
         i++;
     }
 
-    console.log(" nomCible: "    + nomCible); 
+    // console.log(" nomCible: "    + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
+    // console.log(" prenomCible: "    + prenomCible); 
 
     console.info(`[get]: Email `);
 
     let qr = `select prenom,email from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
 
-     console.log( 'qr: ',qr)
+    //  console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
 
-        if (err) { console.log(err); }
-          
+        if (err) { console.log(err); }          
 
-         console.log('data: ', result);
+        //  console.log('data: ', result);
 
         res.send(
             {
@@ -217,13 +205,11 @@ router.get('/prenomEmail/:id', (req, res) => {
                 data: result
             }
         )
-
     });
-});
 
+}); // getEmail
 
-
-//getFonction
+// getFonction
 
 router.get('/prenomFonction/:id', (req, res) => {
  
@@ -238,26 +224,25 @@ router.get('/prenomFonction/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: " + nomCible); 
+    // console.log(" nomCible: " + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
+    // console.log(" prenomCible: "    + prenomCible); 
 
-    console.info(`[get]: Fonction `);
+     console.info(`[get]: Fonction `);
 
     let qr = `select prenom,fonction from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
 
-     console.log( 'qr: ',qr)
+    //  console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
 
-        if (err) { console.log(err); }
-          
+        if (err) { console.log(err); }          
 
-         console.log('data: ', result);
+        //  console.log('data: ', result);
 
         res.send(
             {
@@ -267,11 +252,10 @@ router.get('/prenomFonction/:id', (req, res) => {
         )
 
     });
-});
 
+}); // getFonction
 
-
-//getDescriptionFonction
+// getDescriptionFonction
 
 router.get('/prenomDescriptionFonction/:id', (req, res) => {
    
@@ -287,26 +271,25 @@ router.get('/prenomDescriptionFonction/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: " + nomCible); 
+    // console.log(" nomCible: " + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
+    // console.log(" prenomCible: "    + prenomCible); 
 
-    console.info(`[get]: DescriptionFonction `);
+     console.info(`[get]: DescriptionFonction `);
 
     let qr = `select prenom,descriptionFonction from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
 
-     console.log( 'qr: ',qr)
+    //  console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
 
-        if (err) { console.log(err); }
-          
+        if (err) { console.log(err); }          
 
-         console.log('data: ', result);
+        //  console.log('data: ', result);
 
         res.send(
             {
@@ -316,15 +299,11 @@ router.get('/prenomDescriptionFonction/:id', (req, res) => {
         )
 
     });
-});
+
+}); // getDescriptionFonction
 
 
-
-
-
-
-
-//getAdministrateur
+// getAdministrateur
 
 router.get('/prenomAdministrateur/:id', (req, res) => {
    
@@ -340,26 +319,25 @@ router.get('/prenomAdministrateur/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: " + nomCible); 
+    // console.log(" nomCible: " + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
+    // console.log(" prenomCible: "    + prenomCible); 
 
     console.info(`[get]: getAdministrateur `);
 
     let qr = `select prenom,statut from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
 
-     console.log( 'qr: ',qr)
+    //  console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
 
         if (err) { console.log(err); }
-          
 
-         console.log('data: ', result);
+        //  console.log('data: ', result);
 
         res.send(
             {
@@ -369,7 +347,8 @@ router.get('/prenomAdministrateur/:id', (req, res) => {
         )
 
     });
-});
+
+}); // getAdministrateur
 
 
 
@@ -384,27 +363,25 @@ router.get('/compteurNomPrenom/:id', (req, res) => {
     let nomCible ='';
     let prenomCible ='';
 
-
     while (indicateurId[i] !== ',') {
         nomCible= nomCible + indicateurId[i];
         i++;
     }
 
-    console.log(" nomCible: " + nomCible); 
+    // console.log(" nomCible: " + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: " + prenomCible); 
+    // console.log(" prenomCible: " + prenomCible); 
 
     console.info(`[get]: compteurNomPrenom `);
 
 
     let qr = `SELECT COUNT(*) AS Compteur FROM utilisateurs where nom = '${nomCible}' and prenom = '${prenomCible}'`
-
    
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
       
@@ -422,25 +399,21 @@ router.get('/compteurNomPrenom/:id', (req, res) => {
         
     });
 
-});
+}); //  compteurNomPrenom
 
 
 
 //  compteurIdentifiant
 
-
 router.get('/compteurIdentifiant/:id', (req, res) => {
 
-    let id = req.params.id;
-    
+    let id = req.params.id;    
 
     console.info(`[get]: compteurIdentifiant`);
 
-
-    let qr = `SELECT COUNT(*) AS Compteur FROM utilisateurs where Identifiant = '${id}'`
-
+    let qr = `SELECT COUNT(*) AS Compteur FROM utilisateurs where Identifiant = '${id}'`;
    
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
       
@@ -448,18 +421,16 @@ router.get('/compteurIdentifiant/:id', (req, res) => {
             console.log(err, 'dberr');
         }
                    
-        console.log('data: ', result);
-
+        // console.log('data: ', result);
        
         res.send({
                 messages: 'compteurIdentifiant',
                 data:  result
         });
         
-   });
- 
+   }); 
 
-});
+}); //  compteurIdentifiant
 
 
 // createDataUtilisateur
@@ -488,13 +459,13 @@ router.post('/utilisateurCreate', (req, res) => {
                                   '${Identifiant}','${Email}','${Fonction}','${DescriptionFonction}','${Statut}','${Abonnement}')`;
 
    
-    console.log( 'qr: ',qr)
+    // console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
 
         // console.log('Result:', result)
 
-        console.log('data: ', result);
+        // console.log('data: ', result);
 
         res.send({
             message: 'data utilisateur created',
@@ -502,7 +473,7 @@ router.post('/utilisateurCreate', (req, res) => {
         });
     });
 
-});
+}); // createDataUtilisateur
 
 
 //  updateDataUtilisateur
@@ -520,13 +491,13 @@ router.put('/utilisateurUpdate/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: "    + nomCible); 
+    // console.log(" nomCible: "    + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
+    // console.log(" prenomCible: "    + prenomCible); 
 
     console.info(`[put]: updateDataUtilisateur `);
     
@@ -559,7 +530,7 @@ router.put('/utilisateurUpdate/:id', (req, res) => {
    
            if (err) { console.log(err); }
 
-            console.log('data: ', result);
+            // console.log('data: ', result);
    
            res.send({
                message: 'data utilisateur updated',
@@ -567,7 +538,7 @@ router.put('/utilisateurUpdate/:id', (req, res) => {
            });
        });
    
- });
+ }); //  updateDataUtilisateur
 
 
  
@@ -597,7 +568,7 @@ router.put('/updateDataIdUtilisateur/:id', (req, res) => {
                     WHERE id = '${indicateurId}' `;	
 
 
-     console.log('qr: ', qr);
+    //  console.log('qr: ', qr);
 
 
      database.query(qr, (err, result) => {
@@ -612,9 +583,7 @@ router.put('/updateDataIdUtilisateur/:id', (req, res) => {
            });
        });
    
- });
-
-
+ }); //  updateDataIdUtilisateur
 
 
 
@@ -633,28 +602,25 @@ router.get('/getIdUtilisateur/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: "    + nomCible); 
+    // console.log(" nomCible: "    + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
+    // console.log(" prenomCible: "    + prenomCible); 
 
-    console.info(`[get]: getIdUtilisateur `);
-    
+    console.info(`[get]: getIdUtilisateur `);    
    
     let qr = `SELECT id FROM utilisateurs where nom = '${nomCible}' and prenom = '${prenomCible}'`
    
-    console.log ( 'qr: ' , qr)
-              
-   
+    // console.log ( 'qr: ' , qr)    
     
      database.query(qr, (err, result) => {
    
            if (err) { console.log(err); }
 
-            console.log('data: ', result);
+            // console.log('data: ', result);
    
            res.send({
                message: '[get]: getIdUtilisateur',
@@ -662,14 +628,13 @@ router.get('/getIdUtilisateur/:id', (req, res) => {
            });
        });
    
- });
+ });  //  getIdUtilisateur
 
 
 
-//deleteDataUtilisateur
+// deleteDataUtilisateur
 
 router.delete('/utilisateurDelete/:id', (req, res) => { 
-
 
     console.info(`[delete]: Utilisateur`);
 
@@ -684,18 +649,17 @@ router.delete('/utilisateurDelete/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: "    + nomCible); 
+    // console.log(" nomCible: "    + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
-
+    // console.log(" prenomCible: "    + prenomCible); 
 
     let qr = `DELETE FROM utilisateurs WHERE nom = '${nomCible}' and prenom = '${prenomCible}'`;
 
-      console.log('qr: ',qr);
+    //   console.log('qr: ',qr);
 
       database.query(qr, (err, result) => {
     
@@ -706,7 +670,7 @@ router.delete('/utilisateurDelete/:id', (req, res) => {
             });
       });
  
-});
+}); // deleteDataUtilisateur
 
 
 
@@ -726,15 +690,14 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
 
     console.info(`[get]: compteurIdentifiantModif`);
 
-
-    console.log("indicateurId: " + indicateurId); 
+    // console.log("indicateurId: " + indicateurId); 
 
     while (indicateurId[i] !== ',') {
         nomCible = nomCible + indicateurId[i];
         i++;
     }
 
-    console.log(" nomCibleModif: " + nomCible); 
+    // console.log(" nomCibleModif: " + nomCible); 
 
     let j = i + 1
 
@@ -743,7 +706,7 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
         j++;
     }
 
-    console.log(" prenomCibleModif: " + prenomCible); 
+    // console.log(" prenomCibleModif: " + prenomCible); 
 
      let l = j + 1
 
@@ -752,7 +715,7 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
         l++;
      }
     
-    console.log(" identifiantCibleModif: " + identifiantCible); 
+    // console.log(" identifiantCibleModif: " + identifiantCible); 
 
 
      let m = l + 1
@@ -762,7 +725,7 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
         m++;
      }
     
-    console.log(" motPasseCibleModif: " + motPasseCible); 
+    // console.log(" motPasseCibleModif: " + motPasseCible); 
 
    
  
@@ -778,7 +741,7 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
             console.log(err, 'dberr');
         }
                    
-        console.log('data: ', result);
+        // console.log('data: ', result);
 
        
         res.send({
@@ -788,12 +751,12 @@ router.get('/compteurNomPrenomModif/:id', (req, res) => {
         
     });
 
-});
+}); //  compteurIdentifiantModif
 
-//getAbonnement
 
-router.get('/prenomAbonnement/:id', (req, res) => {
-   
+// getAbonnement
+
+router.get('/prenomAbonnement/:id', (req, res) => {   
    
     let indicateurId = req.params.id;
     let i = 0;
@@ -805,26 +768,25 @@ router.get('/prenomAbonnement/:id', (req, res) => {
         i++;
     }
 
-    console.log(" nomCible: " + nomCible); 
+    // console.log(" nomCible: " + nomCible); 
 
     for (let j = i + 1; j < indicateurId.length; j++ ) {
         prenomCible = prenomCible + indicateurId[j];
     }
 
-    console.log(" prenomCible: "    + prenomCible); 
+    // console.log(" prenomCible: "    + prenomCible); 
 
     console.info(`[get]: getAbonnement `);
 
     let qr = `select prenom,rEmail from utilisateurs where prenom = '${prenomCible}' and nom = '${nomCible}'`;
 
-     console.log( 'qr: ',qr)
+    //  console.log( 'qr: ',qr)
 
     database.query(qr, (err, result) => {
 
-        if (err) { console.log(err); }
-          
+        if (err) { console.log(err); }          
 
-         console.log('data: ', result);
+        //  console.log('data: ', result);
 
         res.send(
             {
@@ -834,21 +796,19 @@ router.get('/prenomAbonnement/:id', (req, res) => {
         )
 
     });
-});
 
-// return this.http.get(`${this.baseURL}/backend/utilisateurs/getRecherche}`);
+}); // getAbonnement
+
 
   // getRecherche
 
   router.get('/getRecherche', (request: Request, response: Response) => {
-
-    
   
-    console.info(`[get]: getRecherche `);
+     console.info(`[get]: getRecherche `);
       
-   let query = `SELECT * FROM utilisateurs ORDER BY nom,prenom`     
+     let query = `SELECT * FROM utilisateurs ORDER BY nom,prenom`     
       
-      console.log( 'query: ',query )
+    //   console.log( 'query: ',query )
   
         database.query(query, (error: QueryError, result: RowDataPacket) => {
           if (error) {
@@ -862,16 +822,11 @@ router.get('/prenomAbonnement/:id', (req, res) => {
             message: `all fields of utilisateurs `,
             data: result,
           })
-          console.log(`data: `, result);
+        //   console.log(`data: `, result);
         })
     
-  });
+  });  // getRecherche
    
-
-
-
-
-
 
 
 
@@ -883,17 +838,3 @@ export { router as utilisateursRoutes };
 
 
 
-
-
-
-
-// import { UtilisateursInfomation } from '@sharedModels/utilisateurs.models';
-// import express, { Request, Response, Router } from 'express';
-// import { QueryError, RowDataPacket } from 'mysql2';
-// import { database } from '../databaseConnection';
-
-// let router: Router = express.Router({ mergeParams: true });
-
-
-
-// export { router as utilisateursRoutes };

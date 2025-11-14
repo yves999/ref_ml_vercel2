@@ -24,125 +24,126 @@ export class GestionUtilisateursApiService {
     this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
   }
 
-
-
     // get all data prenomNom
 
       getAllDataPrenomNom(): Observable<any> {
+
         return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomNom`)
-      }
+
+      }  // get all data prenomNom
+
 
 
     //    getPrenom
 
      getPrenom(nomCible: any): Observable<any> {      
-        console.log ('nomCible3: ', nomCible );
+
+        // console.log ('nomCible3: ', nomCible );
+
          return this.http.get(`${this.baseURL}/backend/utilisateurs/prenom/${nomCible}`);
-      }
+
+      } // getPrenom
 
       
     // getIdentifiant
 
     getIdentifiant(nomCible: any,prenomCible: any): Observable<any> {
       
-       console.log ('nomCible_getIdentifiant: ', nomCible );
+      //  console.log ('nomCible_getIdentifiant: ', nomCible );
 
-       console.log ('prenomCible_getIdentifiant: ', prenomCible );
+      //  console.log ('prenomCible_getIdentifiant: ', prenomCible );
 
       return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomIdentifiant/${nomCible},${prenomCible}`);
    
-    }
-
+    }   // getIdentifiant
 
      // getMotPasse
 
      getMotPasse(nomCible: any,prenomCible: any): Observable<any> {
       
-          console.log ('nomCible: ', nomCible );
+          // console.log ('nomCible: ', nomCible );
 
-          console.log ('prenomCible: ', prenomCible );
+          // console.log ('prenomCible: ', prenomCible );
 
           return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomMotPasse/${nomCible},${prenomCible}`);
   
-    }
-
-
+    } // getMotPasse
 
   // getEmail
 
      getEmail(nomCible: any,prenomCible: any): Observable<any> {
       
-      console.log ('nomCible: ', nomCible );
+      // console.log ('nomCible: ', nomCible );
 
-      console.log ('prenomCible: ', prenomCible );
+      // console.log ('prenomCible: ', prenomCible );
 
       return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomEmail/${nomCible},${prenomCible}`);
 
-     }
+     }  // getEmail
 
 // getFonction
 
 getFonction(nomCible: any,prenomCible: any): Observable<any> {
       
-  console.log ('nomCible: ', nomCible );
+  // console.log ('nomCible: ', nomCible );
 
-  console.log ('prenomCible: ', prenomCible );
+  // console.log ('prenomCible: ', prenomCible );
 
   return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomFonction/${nomCible},${prenomCible}`);
 
- }
+ } // getFonction
 
 
 // getDescriptionFonction
 
 getDescriptionFonction(nomCible: any,prenomCible: any): Observable<any> {
       
-  console.log ('nomCible: ', nomCible );
+  // console.log ('nomCible: ', nomCible );
 
-  console.log ('prenomCible: ', prenomCible );
+  // console.log ('prenomCible: ', prenomCible );
 
   return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomDescriptionFonction/${nomCible},${prenomCible}`);
 
- }
+ } // getDescriptionFonction
+
 
 // getAdministrateur
 
 getAdministrateur(nomCible: any,prenomCible: any): Observable<any> {
       
-  console.log ('nomCible: ', nomCible );
+  // console.log ('nomCible: ', nomCible );
 
-  console.log ('prenomCible: ', prenomCible );
+  // console.log ('prenomCible: ', prenomCible );
 
   return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomAdministrateur/${nomCible},${prenomCible}`);
 
- }
+ } // getAdministrateur
 
 
 // getAbonnement
 
 getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
       
-  console.log ('nomCible: ', nomCible );
+  // console.log ('nomCible: ', nomCible );
 
-  console.log ('prenomCible: ', prenomCible );
+  // console.log ('prenomCible: ', prenomCible );
 
   return this.http.get(`${this.baseURL}/backend/utilisateurs/prenomAbonnement/${nomCible},${prenomCible}`);
 
- }
-
-
-
+ } // getAbonnement
 
  // compteurNomPrenom
 
       compteurNomPrenomCreate(nomCible: any,prenomCible: any): Observable<any> {
           
-         console.log ('nomCible: ', nomCible );
+        //  console.log ('nomCible: ', nomCible );
 
-         console.log ('prenomCible: ', prenomCible );
+        //  console.log ('prenomCible: ', prenomCible );
 
          return this.http.get(`${this.baseURL}/backend/utilisateurs/compteurNomPrenom/${nomCible},${prenomCible}`);
-       }
+
+       } // compteurNomPrenom
+
 
 
 
@@ -150,14 +151,14 @@ getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
 
       getIdUtilisateur(nomCible: any,prenomCible: any): Observable<any> {
           
-        console.log ('nomCible: ', nomCible );
+        // console.log ('nomCible: ', nomCible );
 
-        console.log ('prenomCible: ', prenomCible );
+        // console.log ('prenomCible: ', prenomCible );
 
         return this.http.get(`${this.baseURL}/backend/utilisateurs/getIdUtilisateur/${nomCible},${prenomCible}`);
-      }
-       
 
+      }  // getIdUtilisateur
+       
 
 
    // createDataUtilisateur
@@ -166,71 +167,65 @@ getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
 
             return this.http.post(`${this.baseURL}/backend/utilisateurs/utilisateurCreate`, data);
 
-          } 
+          }   // createDataUtilisateur
 
 
     // updateDataUtilisateur
         
         updateDataUtilisateur(data: any, nomCible: any,prenomCible: any): Observable<any> {
 
-              console.log ('nomCible: ', nomCible );
+              // console.log ('nomCible: ', nomCible );
 
-              console.log ('prenomCible: ', prenomCible );
+              // console.log ('prenomCible: ', prenomCible );
 
               return this.http.put(`${this.baseURL}/backend/utilisateurs/utilisateurUpdate/${nomCible},${prenomCible}`, data);
 
-        }
+        } // updateDataUtilisateur
 
 
         //  updateDataIdUtilisateur
         
-        updateDataIdUtilisateur(data: any, id: any): Observable<any> {
+     updateDataIdUtilisateur(data: any, id: any): Observable<any> {
 
-          console.log ('updateDataIdUtilisateur: ', id );
+          // console.log ('updateDataIdUtilisateur: ', id );
        
           return this.http.put(`${this.baseURL}/backend/utilisateurs/updateDataIdUtilisateur/${id}`, data);
 
-    }
-
+    }  //  updateDataIdUtilisateur   
 
       //deleteDataUtilisateur
 
         deleteDataUtilisateur(nomCible: any,prenomCible: any): Observable<any> {
 
-          console.log ('nomCible: ', nomCible );
+          // console.log ('nomCible: ', nomCible );
 
-          console.log ('prenomCible: ', prenomCible );
+          // console.log ('prenomCible: ', prenomCible );
 
           return this.http.delete(`${this.baseURL}/backend/utilisateurs/utilisateurDelete/${nomCible},${prenomCible}`);
 
-        }
-
-
+        }  //deleteDataUtilisateur
        
       //  compteurIdentifiant
 
       compteurIdentifiant(identifiantCible: any): Observable<any> {
           
-        console.log ('identifiantCible: ', identifiantCible);    
+        // console.log ('identifiantCible: ', identifiantCible);    
 
         return this.http.get(`${this.baseURL}/backend/utilisateurs/compteurIdentifiant/${identifiantCible}`);
        
-      }
-
-
-      
+      }  //  compteurIdentifiant
 
       //  compteurIdentifiantModif
 
-      compteurIdentifiantModif(nomCible: any,prenomCible: any,identifiantCible: any,motPasseCible: any): Observable<any> {
+    compteurIdentifiantModif(nomCible: any,prenomCible: any,identifiantCible: any,motPasseCible: any): Observable<any> {
           
-        console.log ('nomCibleModif: ', nomCible );
+        // console.log ('nomCibleModif: ', nomCible );
 
-        console.log ('prenomCibleModif: ', prenomCible );
+        // console.log ('prenomCibleModif: ', prenomCible );
 
-        console.log ('identifiantCibleModif: ', identifiantCible );
+        // console.log ('identifiantCibleModif: ', identifiantCible );
 
-        console.log ('motPasseCibleModif: ', motPasseCible );
+        // console.log ('motPasseCibleModif: ', motPasseCible );
 
         return this.http.get(`${this.baseURL}/backend/utilisateurs/compteurNomPrenomModif/${nomCible},${prenomCible},${identifiantCible},${motPasseCible}`);
     }
@@ -241,38 +236,34 @@ getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
 
     sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
               
-      console.log ('expediteurCibleSendMail: ', expediteurCible );
+      // console.log ('expediteurCibleSendMail: ', expediteurCible );
 
-      console.log ('destinataireCibleSendMail: ', destinataireCible );
+      // console.log ('destinataireCibleSendMail: ', destinataireCible );
 
-      console.log ('sujetCibleSendMail: ', sujetCible);
+      // console.log ('sujetCibleSendMail: ', sujetCible);
 
-      console.log ('messageCibleSendMail: ', messageCible );
+      // console.log ('messageCibleSendMail: ', messageCible );
 
       // const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
 
       const email = {from: expediteurCible, to: destinataireCible, subject: sujetCible, htmlbody: messageCible};
-
-
 
       // return this.http.put(`${this.baseURL}/backend/identifiants/mail/${expediteurCible},${destinataireCible},${sujetCible},${messageCible}`, email);
 
       return this.http.put( this.baseURL + '/backend/identifiants/mail/'  , email);
 
 
-    }
+    }  // sendMail
 
-
-    
     // getRecherche
 
     getRecherche(): Observable<any> {
 
-      console.log( 'getRecherche');      
+      // console.log( 'getRecherche');      
 
       return this.http.get(`${this.baseURL}/backend/utilisateurs/getRecherche`);
 
-    }
+    } // getRecherche
 
 
   // remplissageHistoriquePage 
@@ -281,17 +272,32 @@ getAbonnement(nomCible: any,prenomCible: any): Observable<any> {
         
     let  params = new HttpParams().set('page', page);
 
-    console.log(" params: " + params);  
+    // console.log(" params: " + params);  
 
     return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
   } // remplissageHistoriquePage 
 
 
+   // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
 
 
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
 
-}
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } //getNomPrenom
+
+} // export class GestionUtilisateursApiService
 
 
 

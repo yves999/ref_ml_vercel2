@@ -48,25 +48,20 @@ interface ResultAllPrenom{
 export class GestionUtilisateursComponent implements OnInit {
 
   mailHost: string = 'vipsmtphub2.sip91.pole-emploi.intra';
-  mailPort: string = '25';
+  mailPort: string = '25';  
 
-  
+  a: boolean | undefined;
 
-   a: boolean | undefined;
-
-
-    successmsg: string = "";
-    errormsg: string = "";
-
+  successmsg: string = "";
+  errormsg: string = "";
    
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
-
-    nomBackendData: NomBackendData[] =[];
-
-    prenomBackendData: PrenomBackendData[] =[];
-
-    prenomBackendData2: PrenomBackendData[] =[];
-
+  nomBackendData: NomBackendData[] =[];
+  prenomBackendData: PrenomBackendData[] =[];
+  prenomBackendData2: PrenomBackendData[] =[];
 
   Chaine_T: string = "";
   Chaine_T1: string = "";
@@ -79,9 +74,7 @@ export class GestionUtilisateursComponent implements OnInit {
 
   Chaine_U: string = "";
 
-
   T2: string = "";
- 
 
   I: number = 0;
   J: number = 0;
@@ -102,8 +95,7 @@ export class GestionUtilisateursComponent implements OnInit {
   message2: string | undefined ;
   message3: string | undefined ;
 
-
-    utilisateursForm = new UntypedFormGroup({
+  utilisateursForm = new UntypedFormGroup({
         'nomSelect': new UntypedFormControl('', Validators.required),
         'prenomSelect': new UntypedFormControl('', Validators.required),
         'selectedNom': new UntypedFormControl('', Validators.required),
@@ -117,28 +109,49 @@ export class GestionUtilisateursComponent implements OnInit {
         'selectedDescriptionFonction': new UntypedFormControl('', Validators.required),
         'selectedUtilisateur': new UntypedFormControl('', Validators.required),
         'selectedAbonnement': new UntypedFormControl('', Validators.required)
-      });
+   });
 
-     constructor(private service: GestionUtilisateursApiService  ) {}
+   constructor(private service: GestionUtilisateursApiService  ) {}
+
+    //  ngOnInit
+    // permet d'initialiser le programme
 
      ngOnInit(): void {
+
+      this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+      this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log (" Gestion du contenu des usagers: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog(" Gestion du contenu des usagers: "+  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);  
+
+               })  //remplissageHistoriquePage     
+
+         })    //  getNomPrenom  
+
 
       
       this.service.remplissageHistoriquePage("Gestion des utilisateurs").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
-
-
-
     
       this.service.getAllDataPrenomNom().subscribe((res: ResultAllNom) => {
           this.nomBackendData = res.data;
-          console.log ('this.nomBackendData: ', this.nomBackendData )
+          // console.log ('this.nomBackendData: ', this.nomBackendData )
       })
 
       let nomCible = this.utilisateursForm.controls['nomSelect'].value
-      console.log ('nomCible: ', nomCible )
+      // console.log ('nomCible: ', nomCible )
 
       //  nomCible = "a";
 
@@ -147,16 +160,17 @@ export class GestionUtilisateursComponent implements OnInit {
       this.Chaine_T1 = this.Chaine_T;
 
 
-      console.log ('this.Chaine_T1: ', this.Chaine_T1 );
-
+      // console.log ('this.Chaine_T1: ', this.Chaine_T1 );
        
 
       // this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
-      this.service.getPrenom(this.Chaine_T1).subscribe((res: ResultAllPrenom) => {  
-          this.prenomBackendData = res.data;
-          console.log ('this.prenomBackendData: ', this.prenomBackendData )
-      })
 
+      if (this.Chaine_T1 != '') {
+            this.service.getPrenom(this.Chaine_T1).subscribe((res: ResultAllPrenom) => {  
+                this.prenomBackendData = res.data;
+                // console.log ('this.prenomBackendData: ', this.prenomBackendData )
+            })
+      }
 
 
         // this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
@@ -171,12 +185,9 @@ export class GestionUtilisateursComponent implements OnInit {
       //  this.prenomBackendData = res.data;
         //    })
 
+  }  //  ngOnInit
 
-  }
-
-      // getSelectedNom(event:any):void{}
-
-
+  // getSelectedNom
       
  getSelectedNom(event:any):void{
 
@@ -188,26 +199,14 @@ export class GestionUtilisateursComponent implements OnInit {
 
   // this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
 
+  this.utilisateursForm.controls['nomSelect'].setValue(nomCible);  
 
-
-
-
-  this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
-  
-
-  //  console.log ('nomCible: ', nomCible )
-
- 
+  //  console.log ('nomCible: ', nomCible ) 
   // this.Apostrophe(nomCible_2)
-
   // console.log ('nomCible_2: ', this.Chaine_T)
-
-
   // this.service.getSociete(familleCible_2).subscribe((res: ResultAllIndicateur) => {
   //   this.indicateurBackendData = res.data;
   // })
-
-
   // this.service.getSociete(this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
   //   this.indicateurBackendData = res.data;
   //  })
@@ -216,25 +215,22 @@ export class GestionUtilisateursComponent implements OnInit {
   this.Apostrophe(this.utilisateursForm.controls['nomSelect'].value);
   this.Chaine_T1 = this.Chaine_T;
 
-  console.log ('this.Chaine_T1: ', this.Chaine_T1 );
+  //  console.log ('this.Chaine_T1: ', this.Chaine_T1 );
 
-
-    // this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
-    this.service.getPrenom(this.Chaine_T1).subscribe((res: ResultAllPrenom) => {  
+  // this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
+  this.service.getPrenom(this.Chaine_T1).subscribe((res: ResultAllPrenom) => {  
         this.prenomBackendData = res.data;
-        console.log ('this.prenomBackendData: ', this.prenomBackendData )
-    })
+        // console.log ('this.prenomBackendData: ', this.prenomBackendData )
+  })
 
-    this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
+  this.utilisateursForm.controls['nomSelect'].setValue(nomCible);
+
+}  // getSelectedNom
 
 
-}
+    // getSelectedPrenom
 
-
-      // getSelectedPrenom(event:any):void{}
-
-      getSelectedPrenom(event:any) {
-
+    getSelectedPrenom(event:any) {
 
             let nomCible = this.utilisateursForm.controls['nomSelect'].value;
 
@@ -244,9 +240,7 @@ export class GestionUtilisateursComponent implements OnInit {
       
             this.utilisateursForm.controls['selectedPrenom'].setValue(event.target.value);
 
-                console.log ('prenomCible: ', prenomCible )
-
-
+                // console.log ('prenomCible: ', prenomCible )
                 
                this.Apostrophe(this.utilisateursForm.controls['nomSelect'].value);
                this.Chaine_T1 = this.Chaine_T;
@@ -255,7 +249,7 @@ export class GestionUtilisateursComponent implements OnInit {
                this.Chaine_T2 = this.Chaine_T;
 
 
-               console.log (' this.Chaine_T2: ',  this.Chaine_T2 )
+              //  console.log (' this.Chaine_T2: ',  this.Chaine_T2 )
 
               //  this.Apostrophe(this.utilisateursForm.controls['selectedIdentifiant'].value);
               //  this.Chaine_T3 = this.Chaine_T;
@@ -294,16 +288,15 @@ export class GestionUtilisateursComponent implements OnInit {
 
               // this.service.getIdentifiant(nomCible,prenomCible).subscribe((res: ResultAllPrenom) => {
 
-                console.log (' this.Chaine_T22: ',  this.Chaine_T2 )
-
+                // console.log (' this.Chaine_T22: ',  this.Chaine_T2 )
 
               this.service.getIdentifiant(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {  
                   this.prenomBackendData2 = res.data;
-                  console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
+                  // console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
 
-                  console.log ('(res.data[0].identifiant: ', (res.data[0].identifiant));
+                  // console.log ('(res.data[0].identifiant: ', (res.data[0].identifiant));
 
-                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+                  // console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
              
                   this.utilisateursForm.controls['selectedIdentifiant'].setValue(res.data[0].identifiant);
 
@@ -314,11 +307,11 @@ export class GestionUtilisateursComponent implements OnInit {
 
                this.service.getMotPasse(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
                     this.prenomBackendData2 = res.data;
-                    console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
+                    // console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
 
-                    console.log ('(res.data[0].identifiant: ', (res.data[0].identifiant));
+                    // console.log ('(res.data[0].identifiant: ', (res.data[0].identifiant));
 
-                    console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+                    // console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
               
                     this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
 
@@ -329,11 +322,11 @@ export class GestionUtilisateursComponent implements OnInit {
 
                 this.service.getEmail(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
                   this.prenomBackendData2 = res.data;
-                  console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
+                  // console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
 
-                  console.log ('(res.data[0].email: ', (res.data[0].email));
+                  // console.log ('(res.data[0].email: ', (res.data[0].email));
 
-                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+                  // console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
             
                   this.utilisateursForm.controls['selectedEmail'].setValue(res.data[0].email);
 
@@ -343,11 +336,11 @@ export class GestionUtilisateursComponent implements OnInit {
 
                 this.service.getFonction(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
                   this.prenomBackendData2 = res.data;
-                  console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
+                  // console.log ('this.prenomBackendData2: ', this.prenomBackendData2 );
 
-                  console.log ('(res.data[0].fonction: ', (res.data[0].fonction));
+                  // console.log ('(res.data[0].fonction: ', (res.data[0].fonction));
 
-                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+                  // console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
             
                   this.utilisateursForm.controls['selectedFonction'].setValue(res.data[0].fonction);
 
@@ -358,11 +351,11 @@ export class GestionUtilisateursComponent implements OnInit {
                 
                 this.service.getDescriptionFonction(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
                   this.prenomBackendData2 = res.data;
-                  console.log ('this.prenomBackendData: ', this.prenomBackendData2 );
+                  // console.log ('this.prenomBackendData: ', this.prenomBackendData2 );
 
-                  console.log ('(res.data[0].descriptionFonction: ', (res.data[0].descriptionFonction));
+                  // console.log ('(res.data[0].descriptionFonction: ', (res.data[0].descriptionFonction));
 
-                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+                  // console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
             
                   this.utilisateursForm.controls['selectedDescriptionFonction'].setValue(res.data[0].descriptionFonction);
 
@@ -374,15 +367,15 @@ export class GestionUtilisateursComponent implements OnInit {
 
                 this.service.getAdministrateur(this.Chaine_T1,this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
                   this.prenomBackendData2 = res.data;
-                  console.log ('this.prenomBackendData: ', this.prenomBackendData2 );
+                  // console.log ('this.prenomBackendData: ', this.prenomBackendData2 );
 
-                  console.log ('(res.data[0].statut: ', (res.data[0].statut));
+                  // console.log ('(res.data[0].statut: ', (res.data[0].statut));
 
-                  console.log ('prenomBackendData2[0].statut: ', (this.prenomBackendData2[0].statut));
+                  // console.log ('prenomBackendData2[0].statut: ', (this.prenomBackendData2[0].statut));
 
-                  console.log ('res.data[0].statut >=  1: ', (res.data[0].statut >=  "1"));
+                  // console.log ('res.data[0].statut >=  1: ', (res.data[0].statut >=  "1"));
 
-                  console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
+                  // console.log ('(res.data[0].prenom: ', (res.data[0].prenom));
               
                   this.utilisateursForm.controls['selectedUtilisateur'].setValue(res.data[0].statut);
                   
@@ -404,22 +397,34 @@ export class GestionUtilisateursComponent implements OnInit {
                     this.prenomBackendData2 = res.data;                              
                      this.idUtilisateur = res.data[0].id     
                      
-                     console.log ('(this.idUtilisateur: ', this.idUtilisateur);
+                    //  console.log ('(this.idUtilisateur: ', this.idUtilisateur);
                  })
+      }  // getSelectedPrenom
+
+  // onAnnuler()
+  // permet de mettre à blanc les rubriques du formulaire 'Gestion du contenu des usagers'
 
 
 
-
-
-      }  
-
-
-
-      // onAnnuler() {
-      // }
-
-      
  onAnnuler():void {
+
+
+  this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Annuler Gestion du contenu des usagers: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Annuler Gestion du contenu des usagers: "+  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+  })    //  getNomPrenom  
+
 
   this.utilisateursForm.reset();
 
@@ -438,28 +443,39 @@ export class GestionUtilisateursComponent implements OnInit {
   //  this.utilisateursForm.reset();
 
 
-  this.service.getAllDataPrenomNom().subscribe((res: ResultAllNom) => {
+    this.service.getAllDataPrenomNom().subscribe((res: ResultAllNom) => {
         this.nomBackendData = res.data;
-        console.log ('this.nomBackendData: ', this.nomBackendData )
-    })
+        // console.log ('this.nomBackendData: ', this.nomBackendData )
+    }) // getAllDataPrenomNom
 
-  //  this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
-  //       this.prenomBackendData = res.data;
-  //       console.log ('this.prenomBackendData: ', this.prenomBackendData )
-  //   })
+      //  this.service.getPrenom(nomCible).subscribe((res: ResultAllPrenom) => {
+      //       this.prenomBackendData = res.data;
+      //       console.log ('this.prenomBackendData: ', this.prenomBackendData )
+      //   })
+
+}  // onAnnuler()
 
 
-}
+  // onCreate() 
+  // permet de créer un usager
 
+ onCreate() {
 
-      // onCreate() {
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un usager: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-      //   console.log ('a');
-      // }
-
-      onCreate() {
-        
-
+               this.service.remplissageJournalLog("Création d'un usager: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
 
         
         let nomCible = this.utilisateursForm.controls['selectedNom'].value;
@@ -470,57 +486,53 @@ export class GestionUtilisateursComponent implements OnInit {
    
         let motPasse = this.utilisateursForm.controls['selectedMotPasse'].value;
 
-        let email = this.utilisateursForm.controls['selectedEmail'].value;
+        let email = this.utilisateursForm.controls['selectedEmail'].value;   
    
-   
-               if ((this.utilisateursForm.controls['selectedNom'].value ===  null) || (this.utilisateursForm.controls['selectedNom'].value ===  '') ) {
+        if ((this.utilisateursForm.controls['selectedNom'].value ===  null) || (this.utilisateursForm.controls['selectedNom'].value ===  '') ) {
                  alert( " Nom manquant");
                  return;
-               }
+        }
           
-               if ((this.utilisateursForm.controls['selectedPrenom'].value ===  null) || (this.utilisateursForm.controls['selectedPrenom'].value ===  '') ) {
+        if ((this.utilisateursForm.controls['selectedPrenom'].value ===  null) || (this.utilisateursForm.controls['selectedPrenom'].value ===  '') ) {
                  alert( " Prénom manquant");
                  return;
-               }
+         }
                 
-               if ((this.utilisateursForm.controls['selectedIdentifiant'].value ===  null) || (this.utilisateursForm.controls['selectedIdentifiant'].value ===  '') ) {
+         if ((this.utilisateursForm.controls['selectedIdentifiant'].value ===  null) || (this.utilisateursForm.controls['selectedIdentifiant'].value ===  '') ) {
                  alert( " Identifiant manquant");
                  return;
-               }
+          }
           
               //  if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
               //    alert( " Mot de passe manquant");
               //    return;
               //  }
           
-               if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
+          if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
                  alert( " Email manquant");
                  return;
-               }
-
+           }
             
-               let emailCible = this.utilisateursForm.controls['selectedEmail'].value;     
+           let emailCible = this.utilisateursForm.controls['selectedEmail'].value;     
        
-               if (!(emailCible.includes("@"))) {
+           if (!(emailCible.includes("@"))) {
                       alert("Adresse 'email' incorrecte ! ");
                       return;
-               }
+           }
 
 
               //  console.log (' selectedUtilisateur22: ', this.utilisateursForm.controls['selectedUtilisateur'].value);
 
-              if ((this.utilisateursForm.controls['selectedUtilisateur'].value != 1) && (this.utilisateursForm.controls['selectedUtilisateur'].value != 2))  {
+           if ((this.utilisateursForm.controls['selectedUtilisateur'].value != 1) && (this.utilisateursForm.controls['selectedUtilisateur'].value != 2))  {
                       alert( " La valeur de la catégorie d'utilisateur n'est ni 1 ni 2.");
                       return;
-              }
+           }
 
-              if ((this.utilisateursForm.controls['selectedAbonnement'].value != 1) && (this.utilisateursForm.controls['selectedAbonnement'].value != 2))  {
+           if ((this.utilisateursForm.controls['selectedAbonnement'].value != 1) && (this.utilisateursForm.controls['selectedAbonnement'].value != 2))  {
                 alert( " La valeur de la notification n'est ni 1 ni 2.");
                 return;
-              }
+           }
               
-
-
                this.Apostrophe(this.utilisateursForm.controls['selectedNom'].value);
                this.Chaine_T1 = this.Chaine_T;
 
@@ -547,9 +559,9 @@ export class GestionUtilisateursComponent implements OnInit {
                this.Chaine_T7 = this.Chaine_T;
     
         
-         console.log ('nomCible: ', nomCible );
+        //  console.log ('nomCible: ', nomCible );
 
-         console.log ('prenomCible: ', prenomCible );
+        //  console.log ('prenomCible: ', prenomCible );
    
         // this.service.compteurNomPrenomCreate(nomCible,prenomCible).subscribe((res: ResultAllPrenom) => {
         this.service.compteurNomPrenomCreate(this.Chaine_T1, this.Chaine_T2).subscribe((res: ResultAllPrenom) => {
@@ -630,13 +642,7 @@ export class GestionUtilisateursComponent implements OnInit {
                               + "L’équipe Relation Partenaire    " 
                               + "<BR>" 
                               + "<BR>" 
-                              
-                             
-
-
-
-
-
+          
 
                               // this.message2 = 
                               // '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient):'+
@@ -662,7 +668,7 @@ export class GestionUtilisateursComponent implements OnInit {
                               //                 "Cordialement, "+ "<BR>" +
                               //                 "L’équipe Relation Partenaire" 
 
-                                console.log ('this.message + this.message2 + this.message3: ', this.message + this.message2 + this.message3 );
+                                // console.log ('this.message + this.message2 + this.message3: ', this.message + this.message2 + this.message3 );
 
                                 // this.service.sendMail(this.expediteur,email,this.sujet,this.message + this.message2 + this.message3).subscribe((res: any) => {})
 
@@ -685,27 +691,37 @@ export class GestionUtilisateursComponent implements OnInit {
                     
        });
 
-
-     }
-
-
-      // onUpdate(){
-
-      //   console.log ('nom: ');
-
-      // }
+     }  // onCreate() 
 
 
-
+      // onUpdate()
+      // permet de modifier les critères d'un usager
+      
       onUpdate() {
+
+         
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Modification du contenu d'un usager: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Modification du contenu d'un usager: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
+
 
         let oldNom: string = this.utilisateursForm.value.nomSelect;
         let oldPrenom: string = this.utilisateursForm.value.prenomSelect;
 
-
         let oldNom2 = this.utilisateursForm.controls['selectedNom2'].value;
-        let oldPrenom2 = this.utilisateursForm.controls['selectedPrenom2'].value;
-        
+        let oldPrenom2 = this.utilisateursForm.controls['selectedPrenom2'].value;        
 
         this.Apostrophe(oldNom);
         oldNom = this.Chaine_T;
@@ -713,14 +729,13 @@ export class GestionUtilisateursComponent implements OnInit {
         this.Apostrophe(oldPrenom);
         oldPrenom = this.Chaine_T;
 
-
         this.VerifNul(oldNom2);
         oldNom2 = this.Chaine_U;
 
         this.VerifNul(oldPrenom2);
         oldPrenom2 = this.Chaine_U;
 
-        console.log (' oldNom2: ',  oldNom2);
+        // console.log (' oldNom2: ',  oldNom2);
 
         this.Apostrophe(oldNom2);
         oldNom2 = this.Chaine_T;
@@ -735,9 +750,6 @@ export class GestionUtilisateursComponent implements OnInit {
         let prenom = this.utilisateursForm.controls['selectedPrenom'].value;
         let identifiant = this.utilisateursForm.controls['selectedIdentifiant'].value;
         let motPasse = this.utilisateursForm.controls['selectedMotPasse'].value;
-
-
-
 
         this.Apostrophe(nom);
         nom = this.Chaine_T;
@@ -794,14 +806,12 @@ export class GestionUtilisateursComponent implements OnInit {
           return;
         }
        
-        console.log ('nom: ', nom );
-        console.log ('prenomCible: ', prenom );
+        // console.log ('nom: ', nom );
+        // console.log ('prenomCible: ', prenom );
 
 
-        console.log ('oldNom: ', oldNom );
-        console.log ('oldPrenom: ', oldPrenom );
-
-
+        // console.log ('oldNom: ', oldNom );
+        // console.log ('oldPrenom: ', oldPrenom );
 
         this.Apostrophe(this.utilisateursForm.controls['selectedNom'].value);
         this.utilisateursForm.controls['selectedNom'].setValue(this.Chaine_T);
@@ -853,13 +863,7 @@ export class GestionUtilisateursComponent implements OnInit {
         //             })
               // }
 
-
-          console.log ('AAAAAA ');
-
-          console.log ('(this.idUtilisateur: ', this.idUtilisateur);
-
-      
-
+          // console.log ('(this.idUtilisateur: ', this.idUtilisateur);
 
       if (oldNom) {
 
@@ -872,8 +876,8 @@ export class GestionUtilisateursComponent implements OnInit {
             // })
 
 
-        console.log ('DDDDDD');
-        console.log ('(this.idUtilisateur: ', this.idUtilisateur);
+        
+          //  console.log ('(this.idUtilisateur: ', this.idUtilisateur);
 
           if  (oldNom !== nom  && oldPrenom !== prenom){
               // if  ((oldNom != nom  && oldPrenom != prenom) || (oldNom2 != nom  && oldPrenom2 != prenom)) {
@@ -901,7 +905,6 @@ export class GestionUtilisateursComponent implements OnInit {
                                     this.onAnnuler();
                                   });
 
-
                               }
                             });    
                       }
@@ -912,7 +915,7 @@ export class GestionUtilisateursComponent implements OnInit {
                 });
           }
           else {                  
-                    this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
+                  this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
                               this.prenomBackendData = res.data;
                               if (res.data[0].Compteur === 0 ) {
                                   // this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom,oldPrenom).subscribe((res: ResultAllPrenom) => {
@@ -927,39 +930,25 @@ export class GestionUtilisateursComponent implements OnInit {
                                   this.onAnnuler();
                               }
                     });
-          }   
-      
+          }         
 
         } // if (oldNom)
 
         else {
 
-
-          console.log ('ZZZZZ2 ');
-
-          
-
           this.service.getIdUtilisateur(oldNom2,oldPrenom2).subscribe((res: any) => {
               this.prenomBackendData2 = res.data;                              
-              this.idUtilisateur = res.data[0].id   
-              
-              
-              console.log ('ZZZZZ23 ');
-              console.log ('this.prenomBackendData2: ', this.prenomBackendData2);
-              console.log ('res.data[0].id: ', res.data[0].id);
-              console.log ('this.idUtilisateur: ', this.idUtilisateur);
+              this.idUtilisateur = res.data[0].id               
+              // console.log ('this.prenomBackendData2: ', this.prenomBackendData2);
+              // console.log ('res.data[0].id: ', res.data[0].id);
+              // console.log ('this.idUtilisateur: ', this.idUtilisateur);
           })
-
-
           
-          console.log ('this.idUtilisateur2: ', this.idUtilisateur);
-
-          console.log ('oldNom2: ' , oldNom2);
-
-          console.log ('oldPrenom2: ' ,oldPrenom2);
+          // console.log ('this.idUtilisateur2: ', this.idUtilisateur);
+          // console.log ('oldNom2: ' , oldNom2);
+          // console.log ('oldPrenom2: ' ,oldPrenom2);
 
           if  (oldNom2 !== nom  && oldPrenom2 !== prenom){
-
            
             // if  ((oldNom != nom  && oldPrenom != prenom) || (oldNom2 != nom  && oldPrenom2 != prenom)) {
               this.service.compteurNomPrenomCreate(nom,prenom).subscribe((res: ResultAllPrenom) => {
@@ -968,7 +957,6 @@ export class GestionUtilisateursComponent implements OnInit {
                           this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
                             this.prenomBackendData = res.data;
                             if (res.data[0].Compteur === 0) {
-
                                  
                                   // this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom2,oldPrenom2).subscribe((res: ResultAllPrenom) 
                                   this.service.updateDataIdUtilisateur(this.utilisateursForm.value,this.idUtilisateur).subscribe((res: ResultAllPrenom) => {
@@ -980,19 +968,13 @@ export class GestionUtilisateursComponent implements OnInit {
                               else {  
 
                                   // this.errormsg = " L'utilisateur " + nom_O + " " + prenom_O + " " +  " ne peut pas être enregistré car son identifiant existe déjà !";
-                                  // this.onAnnuler();
-                                
-                                 
+                                  // this.onAnnuler();      
 
                                   this.service.updateDataIdUtilisateur(this.utilisateursForm.value,this.idUtilisateur).subscribe((res: ResultAllPrenom) => {  
                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                     // this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est modifié"
                                     this.onAnnuler();
                                   });
-
-
-
-
                               }
                           });    
                     }
@@ -1005,14 +987,11 @@ export class GestionUtilisateursComponent implements OnInit {
         else {        
                   console.log ('AAZ' );          
                   this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
-                            console.log ('AAZ2' );
+
                             this.prenomBackendData = res.data;
-                            if (res.data[0].Compteur === 0 ) {
-                                  console.log ('AAZ3' );
+                            if (res.data[0].Compteur === 0 ) {                                
 
-                                  console.log ('this.idUtilisateur_AAZ3: ', this.idUtilisateur);
-
-
+                                  // console.log ('this.idUtilisateur_AAZ3: ', this.idUtilisateur);
                                   // this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom2,oldPrenom2).subscribe((res: ResultAllPrenom) => {
                                   this.service.updateDataIdUtilisateur(this.utilisateursForm.value,this.idUtilisateur).subscribe((res: ResultAllPrenom) => {
                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
@@ -1029,28 +1008,37 @@ export class GestionUtilisateursComponent implements OnInit {
 
 
       }  // else (oldNom)
-
-
-
-
-
-
-
             
   } //   onUpdate
     
 
+//  onDelete()
+// permet de supprimer un usager
 
-      onDelete() {
+  onDelete() {
+        
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Suppression d'un usager: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Suppression d'un usager: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
 
 
         let nom_O = this.utilisateursForm.value.nomSelect;
         let prenom_O = this.utilisateursForm.value.prenomSelect;  
-       
 
         let nom: string = this.utilisateursForm.value.nomSelect;
-        let prenom: string = this.utilisateursForm.value.prenomSelect;  
-        
+        let prenom: string = this.utilisateursForm.value.prenomSelect;          
         
         this.Apostrophe(nom);
         nom = this.Chaine_T;
@@ -1058,10 +1046,8 @@ export class GestionUtilisateursComponent implements OnInit {
         this.Apostrophe(prenom);
         prenom = this.Chaine_T;
 
-
         let nom_O2 = this.utilisateursForm.controls['selectedNom'].value;
         let prenom_O2 = this.utilisateursForm.controls['selectedPrenom'].value;  
-
 
         this.Apostrophe(this.utilisateursForm.controls['selectedNom'].value);
         let  nom2 = this.Chaine_T;
@@ -1106,16 +1092,12 @@ export class GestionUtilisateursComponent implements OnInit {
           return;
         }
        
-
-
     // if (confirm("Confirmez-vous la suppression ?")) {
     //    this.service.deleteDataUtilisateur(nom,prenom).subscribe((res: ResultAllPrenom) => {
     //             this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " +" est supprimé"
     //             this.onAnnuler();
     //    });
     // }  
-
-
 
     if (confirm("Confirmez-vous la suppression ?")) {
       this.service.deleteDataUtilisateur(nom2,prenom2).subscribe((res: ResultAllPrenom) => {
@@ -1124,14 +1106,29 @@ export class GestionUtilisateursComponent implements OnInit {
       });
     }  
 
+  } //  onDelete()
 
-
-  }
-
-  // onRecherche() {}
-
+  // onRecherche() 
+  // permet d'obtenir un usager à la suite d'une recherche
 
   onRecherche() {
+
+      this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Recherche d'un usager: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Recherche d'un usager: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+        })    //  getNomPrenom  
+
 
     
     if ((this.utilisateursForm.controls['selectedNom2'].value ===  null) || (this.utilisateursForm.controls['selectedNom2'].value ===  '') ) {
@@ -1151,13 +1148,12 @@ export class GestionUtilisateursComponent implements OnInit {
     this.Apostrophe(nom2);
     nom2 = this.Chaine_T;
 
-    console.log ('nom2: ', nom2);
+    // console.log ('nom2: ', nom2);
  
     this.Apostrophe(prenom2);
     prenom2 = this.Chaine_T;
 
-    console.log ('prenom2: ', prenom2);
- 
+    // console.log ('prenom2: ', prenom2); 
  
     this.service.compteurNomPrenomCreate(nom2,prenom2).subscribe((res: ResultAllPrenom) => {
          this.prenomBackendData = res.data;      
@@ -1221,25 +1217,41 @@ export class GestionUtilisateursComponent implements OnInit {
          else {
                    this.errormsg = " Aucun 'Partenaire/Contrat' ne correspond";
                    this.onAnnuler();
-         }
- 
- 
-     });
- 
+         } 
+     }); 
  
    }  // onRecherche
 
 
+  //  onExcel()
+  // permet de créer un fichier 'Excel' contenant tous les usagers avec leurs critères correspondants
+
    onExcel() {
         
-    console.log ("onExcel()");  
+    // console.log ("onExcel()");  
+
+      this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant tous les usagers: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant tous les usagers: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
+
+
         
     this.service.getRecherche().subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);            
-        
-     
-  
+      // console.log ('res.data: ', res.data);      
+
             // Création du workbook Excel
   
             const workbook = new Excel.Workbook();
@@ -1294,7 +1306,7 @@ export class GestionUtilisateursComponent implements OnInit {
   
              let ligne = 2;
   
-              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+              // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
   
        
               // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
@@ -1314,7 +1326,7 @@ export class GestionUtilisateursComponent implements OnInit {
     
                this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                     console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                    //  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
         
                     usagers.getCell(ligne,1).value = rechercheBackendData.nom;
                     usagers.getCell(ligne,2).value = rechercheBackendData.prenom;
@@ -1346,15 +1358,15 @@ export class GestionUtilisateursComponent implements OnInit {
                       saveAs(blob, excelFileName + EXCEL_EXTENSION);               
                });
   
-          })
-    
+          })    
   
       } // onExcel()
   
   
 
 
-
+// Apostrophe
+// Place dans une chaine de caractères, deux guillemets à la place d'une
 
   Apostrophe(Chaine_T: any) {
 
@@ -1395,28 +1407,31 @@ export class GestionUtilisateursComponent implements OnInit {
   
         this.Chaine_T = this.T2.trim()
 
-        console.log (' J: ', this.Chaine_T);
-  } 
+        // console.log (' J: ', this.Chaine_T);
+
+  } //  Apostrophe
 
 
-      VerifNul(Chaine_U: any) {
+  // VerifNul
+  // Vérifie si une chaine de caractères est vide
+
+  VerifNul(Chaine_U: any) {
 
         if (Chaine_U) {
 
           this.Chaine_U = Chaine_U;
 
-          console.log (' this.Chaine_U : ', this.Chaine_U );
+          // console.log (' this.Chaine_U : ', this.Chaine_U );
 
         }
         else {          
 
           this.Chaine_U = " ";
 
-          console.log (' this.Chaine_U2 : ', this.Chaine_U );
+          // console.log (' this.Chaine_U2 : ', this.Chaine_U );
 
         }
 
       }
 
-
-}
+} // VerifNul

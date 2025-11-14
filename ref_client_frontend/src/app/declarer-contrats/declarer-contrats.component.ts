@@ -741,7 +741,7 @@ export class DeclarerContratsComponent implements OnInit {
 
 
   // onUpdate()
-  // permet de modifier un contrat
+  // permet de modifier le contenu d'un contrat
 
   onUpdate() {
     
@@ -867,7 +867,8 @@ export class DeclarerContratsComponent implements OnInit {
               const dateFr = now.toLocaleString('fr-FR', {
                 dateStyle: 'short',
                 timeStyle: 'short'
-              });                   
+              });    
+
                console.log ("Création d'une fiche 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
                this.service.remplissageJournalLog("Création d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
@@ -1097,8 +1098,8 @@ export class DeclarerContratsComponent implements OnInit {
 
   }  // onExcel
 
-// Place dans une chaine de caractères, deux guillemets à la place d'une
 // Apostrophe(Chaine_T: any)
+// Place dans une chaine de caractères, deux guillemets à la place d'une
 
  Apostrophe(Chaine_T: any) {       
 
