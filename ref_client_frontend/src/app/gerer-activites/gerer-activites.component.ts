@@ -67,7 +67,7 @@ export class GererActivitesComponent implements OnInit {
   constructor(private service: GererActivitesApiService ) { }
 
 
-//ngOnInit
+// ngOnInit
 // permet d'initialiser le programme
 
 ngOnInit() {     
@@ -348,7 +348,6 @@ onUpdate() {
 // permet de créer un fichier 'Excel' contenant la liste des activités présentes dans le site 'Ref_client'
 
   onExcel():void {
-
        
     this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          

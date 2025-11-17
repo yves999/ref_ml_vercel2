@@ -16,38 +16,80 @@ import  { saveAs } from 'file-saver'
 
 export class ExportdonneessuiviComponent implements OnInit {
 
-
-
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
   rechercheBackendData: any[] =[];  
-  
-
-
- 
-  
 
   constructor(private service: ExportdonneessuiviApiService) { }
+  
+
+  
+// ngOnInit
+// permet d'initialiser le programme
 
   ngOnInit(): void { 
-
               
+        
+          this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Exportation des données de la Table Suivi de la relation partenariale en fichier Excel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Exportation des données de la Table Suivi de la relation partenariale en fichier Excel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
+
+
+
         // remplissageHistoriquePage 
         
         this.service.remplissageHistoriquePage("Exportation des données de la Table Suivi de la relation partenariale en fichier Excel").subscribe
         ((res: any) => {
-            console.log ('resRemplissageHistoriquePage: ' + res);                        
-        })  //remplissageHistoriquePage  
-        
+            // console.log ('resRemplissageHistoriquePage: ' , res);                        
+        })  //remplissageHistoriquePage          
 
    }
 
+   
+// onExcel()
+// permet de créer un fichier 'Excel' contenant les données de la Table Suivi de la relation partenariale'
+
   onExcel():void {
+         
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Table Suivi de la relation partenariale: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Table Suivi de la relation partenariale: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
+
+
         this.service.getRecherche().subscribe((res: any) => {
 
             this.rechercheBackendData = res.data;
-            console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
-            console.log ('res.data: ', res.data);        
-            
+
+            // console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+            // console.log ('res.data: ', res.data);  
             
             // Création du workbook Excel
 
@@ -93,12 +135,12 @@ export class ExportdonneessuiviComponent implements OnInit {
 
             let ligne = 2;
 
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
 
         
             this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                  // console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData.id;
                   usagers.getCell(ligne,2).value = rechercheBackendData.indicateurId;

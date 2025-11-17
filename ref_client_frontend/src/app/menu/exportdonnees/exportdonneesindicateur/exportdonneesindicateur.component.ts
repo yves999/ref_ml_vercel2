@@ -17,7 +17,9 @@ import  { saveAs } from 'file-saver'
 
 export class ExportdonneesindicateurComponent implements OnInit {
 
-
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
   rechercheFicheContratsSignesBackendData: any[] =[];
   rechercheFicheContratsSignesBackendData2: any[] =[];
@@ -39,30 +41,68 @@ export class ExportdonneesindicateurComponent implements OnInit {
 
   constructor(private service: ExportdonneesindicateurApiService) { }
 
+  
+// ngOnInit
+// permet d'initialiser le programme
+
   ngOnInit(): void {
 
+          this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Exportation des données de la Table Partenaires en fichier Excel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Exportation des données de la Table Partenaires en fichier Excel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
 
       
            // remplissageHistoriquePage 
   
            this.service.remplissageHistoriquePage("Exportation des données de la Table Partenaires en fichier Excel").subscribe
            ((res: any) => {
-               console.log ('resRemplissageHistoriquePage: ' + res);                        
+              //  console.log ('resRemplissageHistoriquePage: ' , res);                        
            })  //remplissageHistoriquePage  
 
+    } // ngOnInit
 
-    }
+// onExcel()
+// permet de créer un fichier 'Excel' contenant les données de la Table Partenaires'
 
   onExcel():void {
 
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Table Partenaires: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-        console.log ('onExcel_Partenaires');              
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Table Partenaires: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
+
+        // console.log ('onExcel_Partenaires');              
 
         this.service.getRecherche().subscribe((res: any) => {
 
             this.rechercheBackendData = res.data;
-            console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
-            console.log ('res.data: ', res.data);        
+            // console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+            // console.log ('res.data: ', res.data);        
             
             
             // Création du workbook Excel
@@ -79,7 +119,6 @@ export class ExportdonneesindicateurComponent implements OnInit {
 
             let excelFileName: string = "fichierPartenaires";
 
-
             usagers.getColumn("A").width = 30;
             usagers.getColumn("B").width = 60;
             usagers.getColumn("C").width = 60;
@@ -94,9 +133,6 @@ export class ExportdonneesindicateurComponent implements OnInit {
             usagers.getColumn("L").width = 60;
 
 
-      
-
-
             usagers.getCell('A1').value = "id";
             usagers.getCell('B1').value = "famille ";
             usagers.getCell('C1').value = "familleArchive";
@@ -109,9 +145,6 @@ export class ExportdonneesindicateurComponent implements OnInit {
             usagers.getCell('J1').value = "alertes";
             usagers.getCell('K1').value = "nomPieceJointe";
             usagers.getCell('L1').value = "typeMimePieceJointe";
-
-
-
 
             usagers.getCell('A1').font = {bold:true};
             usagers.getCell('B1').font = {bold:true};
@@ -128,12 +161,12 @@ export class ExportdonneesindicateurComponent implements OnInit {
 
             let ligne = 2;
 
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
 
         
             this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                  // console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData.id;
                   usagers.getCell(ligne,2).value = rechercheBackendData.famille;
@@ -162,20 +195,22 @@ export class ExportdonneesindicateurComponent implements OnInit {
                   usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell(ligne,12).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
 
-                  ligne ++;
-                  
+                  ligne ++;                  
  
-            });
+            });  // rechercheBackendData
             
-                       /*Save Excel File*/
-                      workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+             /*Save Excel File*/
+
+             workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
                         const blob = new Blob([data], { type: EXCEL_TYPE });
                         saveAs(blob, excelFileName + EXCEL_EXTENSION);
-                     });    
+             });    
 
         })
-   }
-}
+
+   } // onExcel()
+
+} // export class ExportdonneesindicateurComponent
 
 
 

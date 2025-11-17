@@ -1,24 +1,3 @@
-// import { Component, OnInit } from '@angular/core';
-
-// @Component({
-//   selector: 'app-exportdonneessyntheseservices',
-//   templateUrl: './exportdonneessyntheseservices.component.html',
-//   styleUrls: ['./exportdonneessyntheseservices.component.scss']
-// })
-
-
-// export class ExportdonneessyntheseservicesComponent implements OnInit {
-
-//   constructor() { }
-
-//   ngOnInit(): void {
-//   }
-
-// }
-
-
-
-
 
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -26,12 +5,6 @@ import { ExportdonneessyntheseservicesApiService } from './exportdonneessynthese
 import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
 
-
-// @Component({
-//   selector: 'app-exportdonneessyntheseservices',
-//   templateUrl: './exportdonneessyntheseservices.component.html',
-//   styleUrls: ['./exportdonneessyntheseservices.component.scss']
-// })
 
 
 @Component({
@@ -45,31 +18,74 @@ import  { saveAs } from 'file-saver'
 // export class ExportdonneessyntheseservicesComponent implements OnInit {
 
   export class ExportdonneessyntheseservicesComponent implements OnInit {
+    
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
-  rechercheBackendData: any[] =[];  
-  
+  rechercheBackendData: any[] =[];   
 
   constructor(private service: ExportdonneessyntheseservicesApiService) { }
 
-  ngOnInit(): void { 
+// ngOnInit
+// permet d'initialiser le programme
 
-        
+  ngOnInit(): void {                
+
+       this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Exportation des données de la Table syntheseServices en fichier Excel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Exportation des données de la Table syntheseServices en fichier Excel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
+
       // remplissageHistoriquePage 
       
       this.service.remplissageHistoriquePage("Exportation des données de la Table syntheseServices en fichier Excel").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
 
-   }
+   } // ngOnInit
+
+
+// onExcel()
+// permet de créer un fichier 'Excel' contenant les données de la Table syntheseServices'
 
   onExcel():void {
         this.service.getRecherche().subscribe((res: any) => {
 
+            this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Table syntheseServices: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Table syntheseServices: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
+
             this.rechercheBackendData = res.data;
-            console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
-            console.log ('res.data: ', res.data);        
             
+            // console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+            // console.log ('res.data: ', res.data);    
             
             // Création du workbook Excel
 
@@ -83,7 +99,6 @@ import  { saveAs } from 'file-saver'
 
             let excelFileName: string = "fichierSyntheseServices";
 
-
             usagers.getColumn("A").width = 30;
             usagers.getColumn("B").width = 30;
             usagers.getColumn("C").width = 100;
@@ -96,8 +111,7 @@ import  { saveAs } from 'file-saver'
             usagers.getColumn("J").width = 30;
             usagers.getColumn("K").width = 30;
             usagers.getColumn("L").width = 30;
-            usagers.getColumn("M").width = 30;
-        
+            usagers.getColumn("M").width = 30;        
 
             usagers.getCell('A1').value = "id";
             usagers.getCell('B1').value = "indicateurId";
@@ -111,9 +125,7 @@ import  { saveAs } from 'file-saver'
             usagers.getCell('J1').value = "nColibri";
             usagers.getCell('K1').value = "aPreciser2";
             usagers.getCell('L1').value = "circuitIncident";
-            usagers.getCell('M1').value = "aPreciser3";
-           
-
+            usagers.getCell('M1').value = "aPreciser3";     
 
             usagers.getCell('A1').font = {bold:true};
             usagers.getCell('B1').font = {bold:true};
@@ -132,12 +144,12 @@ import  { saveAs } from 'file-saver'
 
             let ligne = 2;
 
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
 
         
             this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                  // console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData.id;
                   usagers.getCell(ligne,2).value = rechercheBackendData.indicateurId;
@@ -151,9 +163,7 @@ import  { saveAs } from 'file-saver'
                   usagers.getCell(ligne,10).value = rechercheBackendData.nColibri;
                   usagers.getCell(ligne,11).value = rechercheBackendData.aPreciser2;                  
                   usagers.getCell(ligne,12).value = rechercheBackendData.circuitIncident;
-                  usagers.getCell(ligne,13).value = rechercheBackendData.aPreciser3;                  
-                 
-                  
+                  usagers.getCell(ligne,13).value = rechercheBackendData.aPreciser3;   
                                   
                   usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -168,10 +178,8 @@ import  { saveAs } from 'file-saver'
                   usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell(ligne,12).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell(ligne,13).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-              
-              
-                  ligne ++;
-                  
+                            
+                  ligne ++;                 
  
             });
             
@@ -182,5 +190,6 @@ import  { saveAs } from 'file-saver'
                      });    
 
         })
-   }
-}
+   } // onExcel()
+
+} // export class ExportdonneessyntheseservicesComponent

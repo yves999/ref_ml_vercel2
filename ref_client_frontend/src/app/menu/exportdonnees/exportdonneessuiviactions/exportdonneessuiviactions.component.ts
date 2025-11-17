@@ -1,9 +1,4 @@
 
-
-
-
-
-
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ExportdonneessuiviactionsApiService } from './exportdonneessuiviactions-api.service';
@@ -20,35 +15,76 @@ import  { saveAs } from 'file-saver'
 
 export class ExportdonneessuiviactionsComponent implements OnInit {
 
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
-
-
-  rechercheBackendData: any[] =[];  
-  
-
-
- 
-  
+  rechercheBackendData: any[] =[];   
 
   constructor(private service: ExportdonneessuiviactionsApiService) { }
 
+// ngOnInit
+// permet d'initialiser le programme
+
   ngOnInit(): void {
+
+          this.identifiantEdit = localStorage.getItem('identifiantEdit');
+              
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Exportation des données de la Table suiviActions en fichier Excel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Exportation des données de la Table suiviActions en fichier Excel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
+
 
            // remplissageHistoriquePage 
   
            this.service.remplissageHistoriquePage("Exportation des données de la Table suiviActions en fichier Excel").subscribe
            ((res: any) => {
-               console.log ('resRemplissageHistoriquePage: ' + res);                        
+              //  console.log ('resRemplissageHistoriquePage: ' + res);                        
            })  //remplissageHistoriquePage 
 
-  }
+  } // ngOnInit
+
+  
+// onExcel()
+// permet de créer un fichier 'Excel' contenant les données de la Table suiviActions'
 
   onExcel():void {
+
+       this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Table suiviActions: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Table suiviActions: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
+
+
         this.service.getRecherche().subscribe((res: any) => {
 
             this.rechercheBackendData = res.data;
-            console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
-            console.log ('res.data: ', res.data);        
+
+            // console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+            // console.log ('res.data: ', res.data);        
             
             
             // Création du workbook Excel
@@ -62,7 +98,6 @@ export class ExportdonneessuiviactionsComponent implements OnInit {
             const EXCEL_EXTENSION = '.xlsx';
 
             let excelFileName: string = "fichierSuiviActions";
-
 
             usagers.getColumn("A").width = 30;
             usagers.getColumn("B").width = 30;
@@ -79,9 +114,6 @@ export class ExportdonneessuiviactionsComponent implements OnInit {
             usagers.getColumn("M").width = 30;
             usagers.getColumn("N").width = 100;
             usagers.getColumn("O").width = 100;
-       
-        
-
 
             usagers.getCell('A1').value = "id";
             usagers.getCell('B1').value = "indicateurId";
@@ -98,7 +130,6 @@ export class ExportdonneessuiviactionsComponent implements OnInit {
             usagers.getCell('M1').value = "echeanceActualisee";
             usagers.getCell('N1').value = "porteSur";
             usagers.getCell('O1').value = "verificationEfficacite";
-
 
             usagers.getCell('A1').font = {bold:true};
             usagers.getCell('B1').font = {bold:true};
@@ -118,12 +149,11 @@ export class ExportdonneessuiviactionsComponent implements OnInit {
 
             let ligne = 2;
 
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
-
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
         
             this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                  // console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData.id;
                   usagers.getCell(ligne,2).value = rechercheBackendData.indicateurId;
@@ -139,8 +169,7 @@ export class ExportdonneessuiviactionsComponent implements OnInit {
                   usagers.getCell(ligne,12).value = rechercheBackendData.echeanceInitiale;
                   usagers.getCell(ligne,13).value = rechercheBackendData.echeanceActualisee;                  
                   usagers.getCell(ligne,14).value = rechercheBackendData.porteSur;
-                  usagers.getCell(ligne,15).value = rechercheBackendData.verificationEfficacite;
-                  
+                  usagers.getCell(ligne,15).value = rechercheBackendData.verificationEfficacite;                  
                                   
                   usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -156,11 +185,9 @@ export class ExportdonneessuiviactionsComponent implements OnInit {
                   usagers.getCell(ligne,12).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell(ligne,13).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell(ligne,14).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};   
-                  usagers.getCell(ligne,15).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                
+                  usagers.getCell(ligne,15).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};                
               
-                  ligne ++;
-                  
+                  ligne ++;                  
  
             });
             
@@ -171,6 +198,8 @@ export class ExportdonneessuiviactionsComponent implements OnInit {
                      });    
 
         })
-   }
-}
+
+   } // onExcel()
+
+} // export class ExportdonneessuiviactionsComponent
 

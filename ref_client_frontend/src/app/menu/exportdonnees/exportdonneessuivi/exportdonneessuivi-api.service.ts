@@ -29,11 +29,11 @@ export class ExportdonneessuiviApiService {
 
      getRecherche(): Observable<any> {    
 
-          console.log ('getRechercheApi '); 
+          // console.log ('getRechercheApi '); 
 
           return this.http.get(this.baseURL + '/backend/exportDonneesSuivi/getRecherche');
 
-     }
+     }  // getRecherche
 
         
       // remplissageHistoriquePage 
@@ -49,4 +49,22 @@ export class ExportdonneessuiviApiService {
       } // remplissageHistoriquePage 
 
 
-}  
+      // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } //getNomPrenom
+
+
+} // export class ExportdonneessuiviApiService

@@ -31,8 +31,10 @@ import  { saveAs } from 'file-saver'
 
 
 export class ExportdonneescontactsdsidgComponent implements OnInit {
-
-
+    
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
   rechercheFicheContactsDsiDgBackendData: any[] =[];
   rechercheFicheContactsDsiDgBackendData2: any[] =[];
@@ -54,25 +56,50 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
 
   constructor(private service: ExportdonneescontactsdsidgApiService) { }
 
-  ngOnInit(): void { 
+  
+// ngOnInit
+// permet d'initialiser le programme
+
+ngOnInit(): void { 
+  
+          this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Exportation des données de la Table contactsDsiDg en fichier Excel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Exportation des données de la Table contactsDsiDg en fichier Excel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
 
          // remplissageHistoriquePage 
   
          this.service.remplissageHistoriquePage("Exportation des données de la Table contactsDsiDg en fichier Excel").subscribe
          ((res: any) => {
-             console.log ('resRemplissageHistoriquePage: ' + res);                        
+            //  console.log ('resRemplissageHistoriquePage: ', res);                        
          })  //remplissageHistoriquePage  
 
+   } // ngOnInit
 
-   }
+   
+// onExcel()
+// permet de créer un fichier 'Excel' contenant les données de la Table contactsDsiDg'
 
   onExcel():void {
         this.service.getRecherche().subscribe((res: any) => {
 
             this.rechercheBackendData = res.data;
-            console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
-            console.log ('res.data: ', res.data);        
-            
+
+            // console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+            // console.log ('res.data: ', res.data);  
             
             // Création du workbook Excel
 
@@ -98,10 +125,6 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
             usagers.getColumn("I").width = 100;
             usagers.getColumn("J").width = 100;
             usagers.getColumn("K").width = 30;
-           
-
-      
-
 
             usagers.getCell('A1').value = "id";
             usagers.getCell('B1').value = "indicateurId";
@@ -114,8 +137,6 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
             usagers.getCell('I1').value = "telephoneFixe";
             usagers.getCell('J1').value = "probleme";
             usagers.getCell('K1').value = "abonnement";    
-        
-
 
             usagers.getCell('A1').font = {bold:true};
             usagers.getCell('B1').font = {bold:true};
@@ -131,12 +152,11 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
           
             let ligne = 2;
 
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
-
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
         
             this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                  // console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData.id;
                   usagers.getCell(ligne,2).value = rechercheBackendData.indicateurId;
@@ -148,9 +168,7 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
                   usagers.getCell(ligne,8).value = rechercheBackendData.telephoneMobile;
                   usagers.getCell(ligne,9).value = rechercheBackendData.telephoneFixe;
                   usagers.getCell(ligne,10).value = rechercheBackendData.probleme;
-                  usagers.getCell(ligne,11).value = rechercheBackendData.abonnement;
-                             
-   
+                  usagers.getCell(ligne,11).value = rechercheBackendData.abonnement;    
                                   
                   usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -165,18 +183,20 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
                   usagers.getCell(ligne,11).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   
                   ligne ++;
-                  
- 
+
             });
             
                        /*Save Excel File*/
+
                       workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
                         const blob = new Blob([data], { type: EXCEL_TYPE });
                         saveAs(blob, excelFileName + EXCEL_EXTENSION);
                      });    
 
         })
-   }
+
+   } // onExcel()
+
 }
 
 

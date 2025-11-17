@@ -208,7 +208,6 @@ export class LoginComponent implements OnInit {
                     localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value);   
 
                     this.identifiantEdit = localStorage.getItem('identifiantEdit');
-
                       
                     this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
                                 this.nom = (res.data[0].nom);          

@@ -9,7 +9,6 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 
-
 export class ExportdonneescontratApiService {
   service: any;
   baseURL: string;
@@ -23,29 +22,42 @@ export class ExportdonneescontratApiService {
     
   }
 
-
-
    // getRecherche
 
       getRecherche(): Observable<any> {    
 
             return this.http.get(this.baseURL + '/backend/exportDonneesContrat/getRecherche');
   
-      }
+      } // getRecherche
 
-        // remplissageHistoriquePage 
+    // remplissageHistoriquePage 
 
         remplissageHistoriquePage(page: any): Observable<any> {      
                 
           let  params = new HttpParams().set('page', page);
 
-          console.log(" params: " + params);  
+          // console.log(" params: " + params);  
 
           return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
         } // remplissageHistoriquePage 
 
+          //  remplissageJournalLog
 
+           remplissageJournalLog(log: any): Observable<any> {      
+                      
+                    let  params = new HttpParams().set('log', log);
+                    return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
 
+           }   // remplissageJournalLog
 
- }
+           //getNomPrenom
+          
+           getNomPrenom(identifiant: any): Observable<any> {
+
+                        return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+            } //getNomPrenom
+        
+
+ } // export class ExportdonneescontratApiService

@@ -25,17 +25,13 @@ export class ExportdonneescontactspartenairesApiService {
     
   }
 
-
-
    // getRecherche
 
       getRecherche(): Observable<any> {    
 
             return this.http.get(this.baseURL + '/backend/exportDonneesContactsPartenaires/getRecherche');
   
-      }
-
-
+      }   // getRecherche
 
       // remplissageHistoriquePage 
 
@@ -43,13 +39,31 @@ export class ExportdonneescontactspartenairesApiService {
             
         let  params = new HttpParams().set('page', page);
 
-        console.log(" params: " + params);  
+        // console.log(" params: " + params);  
 
         return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
       } // remplissageHistoriquePage 
 
 
+    // remplissageJournalLog
 
- }
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } //getNomPrenom
+
+
+
+ } // export class ExportdonneescontactspartenairesApiService
 

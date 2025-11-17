@@ -37,11 +37,11 @@ export class ExportdonneessyntheseservicesApiService {
 
      getRecherche(): Observable<any> {    
 
-      console.log ('getRechercheApi '); 
+      // console.log ('getRechercheApi '); 
 
       return this.http.get(this.baseURL + '/backend/exportDonneesSyntheseServices/getRecherche');
 
-    }
+    }  // getRecherche
 
      // remplissageHistoriquePage 
 
@@ -49,11 +49,27 @@ export class ExportdonneessyntheseservicesApiService {
               
           let  params = new HttpParams().set('page', page);
 
-          console.log(" params: " + params);  
+          // console.log(" params: " + params);  
 
           return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
         } // remplissageHistoriquePage 
 
+      // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } //getNomPrenom
 
 }  
