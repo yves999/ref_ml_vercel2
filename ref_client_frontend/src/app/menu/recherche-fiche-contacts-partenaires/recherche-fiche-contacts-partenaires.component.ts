@@ -10,7 +10,12 @@ import  { saveAs } from 'file-saver'
   templateUrl: './recherche-fiche-contacts-partenaires.component.html',
   styleUrls: ['./recherche-fiche-contacts-partenaires.component.scss']
 })
+
 export class RechercheFicheContactsPartenairesComponent implements OnInit {
+
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
   successmsg: string = "";
   errormsg: string = "";
@@ -35,8 +40,8 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
   I: number = 0;
   J: number = 0;
 
+  rechercheFicheContactsPartenairesForm = new UntypedFormGroup({        
 
-  rechercheFicheContactsPartenairesForm = new UntypedFormGroup({    
     'nomSelect': new UntypedFormControl('', Validators.required),
     'prenomSelect': new UntypedFormControl('', Validators.required),
     'fonctionSelect': new UntypedFormControl('', Validators.required),
@@ -44,17 +49,36 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
     'directionSelect': new UntypedFormControl('', Validators.required),
     'envoiCommunicationSelect': new UntypedFormControl('', Validators.required),
          
-  });
-  
+  });  
 
   constructor(private service: RechercheFicheContactsPartenairesApiService) { }
 
+  // ngOnInit
+  // permet d'initialiser le programme
 
   ngOnInit(): void {
+        
+        this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Recherche personnalisée des fiches 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Recherche personnalisée des fiches 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+          })    //  getNomPrenom  
 
         this.service.remplissageHistoriquePage("Pilotage Contacts partenaires").subscribe
         ((res: any) => {
-            console.log ('resRemplissageHistoriquePage: ' + res);                        
+            // console.log ('resRemplissageHistoriquePage: ' ,res);                        
         })  //remplissageHistoriquePage  
         
 
@@ -65,40 +89,62 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
           // this.rechercheFicheContactsPartenairesBackendData = res.data.sort((a:any, b:any) => (a['nom'] > b['nom']) ? 1 : -1);
           // console.log ('this.rechercheFicheContactsPartenairesBackendData: ', this.rechercheFicheContactsPartenairesBackendData )
 
-          this.rechercheFicheContactsPartenairesBackendData = res.data;
-          console.log ('this.rechercheFicheContactsPartenairesBackendData: ', this.rechercheFicheContactsPartenairesBackendData )
+         this.rechercheFicheContactsPartenairesBackendData = res.data;
+          //  console.log ('this.rechercheFicheContactsPartenairesBackendData: ', this.rechercheFicheContactsPartenairesBackendData )
         })
 
         this.service.getAllPrenom().subscribe((res: any) => {
           this.rechercheFicheContactsPartenairesBackendData2 = res.data;
-          console.log ('this.rechercheFicheContactsPartenairesBackendData2: ', this.rechercheFicheContactsPartenairesBackendData2 )
+          // console.log ('this.rechercheFicheContactsPartenairesBackendData2: ', this.rechercheFicheContactsPartenairesBackendData2 )
         })
       
         this.service.getAllFonction().subscribe((res: any) => {
           this.rechercheFicheContactsPartenairesBackendData3 = res.data;
-          console.log ('this.rechercheFicheContactsPartenairesBackendData3: ', this.rechercheFicheContactsPartenairesBackendData3 )
+          // console.log ('this.rechercheFicheContactsPartenairesBackendData3: ', this.rechercheFicheContactsPartenairesBackendData3 )
         })
 
 
         this.service.getAllFamille().subscribe((res: any) => {
           this.rechercheFicheContactsPartenairesBackendData4 = res.data;
-          console.log ('this.rechercheFicheContactsPartenairesBackendData4: ', this.rechercheFicheContactsPartenairesBackendData4 )
+          // console.log ('this.rechercheFicheContactsPartenairesBackendData4: ', this.rechercheFicheContactsPartenairesBackendData4 )
         })
 
   
         this.service.getAllDirection().subscribe((res: any) => {
           this.rechercheFicheContactsPartenairesBackendData5 = res.data;
-          console.log ('this.rechercheFicheContactsPartenairesBackendData5: ', this.rechercheFicheContactsPartenairesBackendData5 )
+          // console.log ('this.rechercheFicheContactsPartenairesBackendData5: ', this.rechercheFicheContactsPartenairesBackendData5 )
         })
 
         this.service.getAllEnvoiCommunication().subscribe((res: any) => {
           this.rechercheFicheContactsPartenairesBackendData6 = res.data;
-          console.log ('this.rechercheFicheContactsPartenairesBackendData6: ', this.rechercheFicheContactsPartenairesBackendData6 )
+          // console.log ('this.rechercheFicheContactsPartenairesBackendData6: ', this.rechercheFicheContactsPartenairesBackendData6 )
         })
-  }
 
+  }  // ngOnInit
+
+  
+  //  onAnnuler()
+  //  permet de mettre à blanc les rubriques du formulaire 
+  // 'Recherche personnalisée des fiches 'Partenaire' 
 
   onAnnuler():void {
+        
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });                   
+                        console.log ("Annuler Recherche personnalisée des fiches 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        this.service.remplissageJournalLog("Annuler Recherche personnalisée des fiches 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                        })  //remplissageHistoriquePage                
+     })    //  getNomPrenom  
+
     this.rechercheFicheContactsPartenairesForm.reset();
     this.rechercheFicheContactsPartenairesForm.controls['nomSelect'].setValue("");
     this.rechercheFicheContactsPartenairesForm.controls['prenomSelect'].setValue("");
@@ -106,12 +152,30 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
     this.rechercheFicheContactsPartenairesForm.controls['familleSelect'].setValue("");
     this.rechercheFicheContactsPartenairesForm.controls['directionSelect'].setValue("");
     this.rechercheFicheContactsPartenairesForm.controls['envoiCommunicationSelect'].setValue("");
-  }
 
+  } //  onAnnuler()
 
-  
+  // onRecherche()
+  // Affichage de la recherche personnalisée des fiches 'Contacts partenaires'
 
-  onRecherche():void {       
+  onRecherche():void {     
+    
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Affichage de la recherche personnalisée des fiches 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Affichage de la recherche personnalisée des fiches 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+    })    //  getNomPrenom  
+
 
     let nom = this. rechercheFicheContactsPartenairesForm.controls['nomSelect'].value;
 
@@ -141,24 +205,44 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
     let direction_T = this.Chaine_T;
 
 
-    console.log(" nom: " + nom_T); 
-    console.log(" prenom: " + prenom_T);
-    console.log(" fonction: " + fonction_T);  
-    console.log(" famille: " + famille_T); 
-    console.log(" direction: " + direction_T); 
+    // console.log(" nom: " + nom_T); 
+    // console.log(" prenom: " + prenom_T);
+    // console.log(" fonction: " + fonction_T);  
+    // console.log(" famille: " + famille_T); 
+    // console.log(" direction: " + direction_T); 
 
     // direction_T =  direction_T.replace(/\//g,'\\\\/');
     // console.log("  direction_T: " +  direction_T);
 
     this.service.getRecherche(nom_T,prenom_T,fonction_T,famille_T,direction_T,envoiCommunication).subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);
-     })
+      // console.log ('res.data: ', res.data);
 
-  }
+    })
 
-  onExcel():void {
+  } //  onRecherche
 
+// onExcel()
+// permet de créer un fichier 'Excel'
+//  contenant les données des fiches 'Contacts partenaires''
+
+onExcel():void {
+
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données des fiches 'Contacts partenaires: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données des fiches 'Contacts partenaires: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
 
         let nom = this. rechercheFicheContactsPartenairesForm.controls['nomSelect'].value;
 
@@ -188,16 +272,15 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
         let direction_T = this.Chaine_T;
 
 
-        console.log(" nom: " + nom_T); 
-        console.log(" prenom: " + prenom_T);
-        console.log(" fonction: " + fonction_T);  
-        console.log(" famille: " + famille_T); 
-        console.log(" direction: " + direction_T); 
+        // console.log(" nom: " + nom_T); 
+        // console.log(" prenom: " + prenom_T);
+        // console.log(" fonction: " + fonction_T);  
+        // console.log(" famille: " + famille_T); 
+        // console.log(" direction: " + direction_T); 
 
         this.service.getRecherche(nom_T,prenom_T,fonction_T,famille_T,direction_T,envoiCommunication).subscribe((res: any) => {
               this.rechercheBackendData = res.data;
-              console.log ('res.data: ', res.data);
-
+              // console.log ('res.data: ', res.data);
               
             // Création du workbook Excel
 
@@ -221,8 +304,7 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
                 usagers.getColumn("H").width = 30;
                 usagers.getColumn("I").width = 30;
                 usagers.getColumn("J").width = 30;
-                usagers.getColumn("K").width = 60;
-           
+                usagers.getColumn("K").width = 60;           
            
                 usagers.getCell('A1').value = "Nom du partenaire";
                 usagers.getCell('B1').value = "Contrat de service";
@@ -234,9 +316,7 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
                 usagers.getCell('H1').value = "Envoi communication";
                 usagers.getCell('I1').value = "Téléphone mobile";
                 usagers.getCell('J1').value = "Téléphone fixe";
-                usagers.getCell('K1').value = "Commentaire";   
-           
-           
+                usagers.getCell('K1').value = "Commentaire";    
            
                   usagers.getCell('A1').font = {bold:true};
                   usagers.getCell('B1').font = {bold:true};
@@ -249,8 +329,6 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
                   usagers.getCell('I1').font = {bold:true};
                   usagers.getCell('J1').font = {bold:true};
                   usagers.getCell('K1').font = {bold:true};
-                  
-
            
                   usagers.getCell('A1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell('B1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -262,24 +340,19 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
                   usagers.getCell('H1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell('I1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                   usagers.getCell('J1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-                  usagers.getCell('K1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-           
-           
-           
-                      let ligne = 2;
+                  usagers.getCell('K1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};           
+                      
+                  let ligne = 2;
            
                      //  res.data
                    
-                     console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+                    //  console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
            
                      // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
            
-                      this.rechercheBackendData.forEach(function (rechercheBackendData) {      
-                      
-                      
-                             console.log ('this.rechercheBackendDataEXCEL2: ', rechercheBackendData);
-
-
+                      this.rechercheBackendData.forEach(function (rechercheBackendData) {     
+                     
+                            //  console.log ('this.rechercheBackendDataEXCEL2: ', rechercheBackendData);
            
                             usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                             usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -291,10 +364,7 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
                             usagers.getCell(ligne,8).value = rechercheBackendData.envoiCommunication;
                             usagers.getCell(ligne,9).value = rechercheBackendData.telephoneMobile;
                             usagers.getCell(ligne,10).value = rechercheBackendData.telephoneFixe;
-                            usagers.getCell(ligne,11).value = rechercheBackendData.probleme;
-                                   
-              
-              
+                            usagers.getCell(ligne,11).value = rechercheBackendData.probleme; 
                             
                             usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                             usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -310,19 +380,18 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
               
                             ligne ++;
            
-                     });
-           
+                     });           
            
                  /*Save Excel File*/
                  workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
                    const blob = new Blob([data], { type: EXCEL_TYPE });
                    saveAs(blob, excelFileName + EXCEL_EXTENSION);
                  });
-
-
         })
 
-  }
+  } // onExcel()
+
+  // Apostrophe()
 
   Apostrophe(Chaine_T: any) {
             
@@ -344,10 +413,10 @@ export class RechercheFicheContactsPartenairesComponent implements OnInit {
       }             
     
       this.Chaine_T = this.T2.trim()
-      console.log (' J: ', this.Chaine_T);
+      // console.log (' J: ', this.Chaine_T);
 
-  } 
+  }   // Apostrophe()
 
 
 
-}
+}  // export class RechercheFicheContactsPartenairesComponent 

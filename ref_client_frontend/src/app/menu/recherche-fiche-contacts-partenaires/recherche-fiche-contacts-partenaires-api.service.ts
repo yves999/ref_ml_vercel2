@@ -28,7 +28,7 @@ export class RechercheFicheContactsPartenairesApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllNom`)    
 
-    }
+    } // getAllNom
 
      // getAllPrenom
 
@@ -36,7 +36,7 @@ export class RechercheFicheContactsPartenairesApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllPrenom`)    
 
-    }
+    } // getAllPrenom
 
      // getAllFonction
 
@@ -44,7 +44,7 @@ export class RechercheFicheContactsPartenairesApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllFonction`)    
 
-     }   
+     }   // getAllFonction
 
      // getAllFamille
 
@@ -52,7 +52,7 @@ export class RechercheFicheContactsPartenairesApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllFamille`)    
 
-     }
+     } // getAllFamille
 
       // getAllDirection
 
@@ -60,7 +60,7 @@ export class RechercheFicheContactsPartenairesApiService {
 
         return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllDirection`)    
   
-       }
+       }  // getAllDirection
 
       // getAllEnvoiCommunication
 
@@ -68,21 +68,19 @@ export class RechercheFicheContactsPartenairesApiService {
 
         return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getAllEnvoiCommunication`)    
   
-      }
-
-      
+      } // getAllEnvoiCommunication     
 
 
        // getRecherche
 
         getRecherche(nom:any,prenom:any,fonction:any,famille:any,direction:any,envoiCommunication:any): Observable<any> {       
 
-                console.log(" nom: " + nom); 
-                console.log(" prenom: " + prenom); 
-                console.log(" fonction: " + fonction); 
-                console.log(" famille: " + famille); 
-                console.log(" direction: " + direction); 
-                console.log(" envoiCommunication: " + envoiCommunication); 
+                // console.log(" nom: " + nom); 
+                // console.log(" prenom: " + prenom); 
+                // console.log(" fonction: " + fonction); 
+                // console.log(" famille: " + famille); 
+                // console.log(" direction: " + direction); 
+                // console.log(" envoiCommunication: " + envoiCommunication); 
               
               // return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getRechercheSociete/${nom},${prenom},${fonction},${famille},${direction}`);
 
@@ -94,11 +92,11 @@ export class RechercheFicheContactsPartenairesApiService {
               .set('direction', direction)
               .set('envoiCommunication', envoiCommunication);
 
-              console.log(" params: " + params); 
+              // console.log(" params: " + params); 
 
               return this.http.get(this.baseURL + '/backend/rechercheFicheContactsPartenaires/getRechercheSociete'  ,{params});
 
-        }
+        } // getRecherche
 
 
          // remplissageHistoriquePage 
@@ -107,29 +105,30 @@ export class RechercheFicheContactsPartenairesApiService {
                 
             let  params = new HttpParams().set('page', page);
 
-            console.log(" params: " + params);  
+            // console.log(" params: " + params);  
 
             return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
           } // remplissageHistoriquePage 
 
+          // remplissageJournalLog
 
-}
+          remplissageJournalLog(log: any): Observable<any> {      
+                
+              let  params = new HttpParams().set('log', log);
+              return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+          }   // remplissageJournalLog
+
+          //getNomPrenom
+    
+          getNomPrenom(identifiant: any): Observable<any> {
+
+                  return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+          } //getNomPrenom
 
 
+} // RechercheFicheContactsPartenairesApiService
 
 
-
-
-
-
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class RechercheFicheContactsPartenairesApiService {
-
-//   constructor() { }
-// }

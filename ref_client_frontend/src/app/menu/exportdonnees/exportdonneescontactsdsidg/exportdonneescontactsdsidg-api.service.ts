@@ -34,8 +34,8 @@ export class ExportdonneescontactsdsidgApiService {
   
       }  // getRecherche
             
-        // remplissageHistoriquePage 
-
+      // remplissageHistoriquePage 
+      
         remplissageHistoriquePage(page: any): Observable<any> {      
               
           let  params = new HttpParams().set('page', page);

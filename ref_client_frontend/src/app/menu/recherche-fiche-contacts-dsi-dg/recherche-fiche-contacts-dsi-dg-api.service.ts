@@ -7,6 +7,7 @@ import { environment } from 'src/environments/environment';
 @Injectable({
   providedIn: 'root'
 })
+
 export class RechercheFicheContactsDsiDgApiService {
   service: any;
   baseURL: string;
@@ -27,23 +28,23 @@ export class RechercheFicheContactsDsiDgApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsDsiDg/getAllNom`)    
 
-    }
+    }  // getAllNom
 
-       // getAllPrenom
+    // getAllPrenom
 
        getAllPrenom(): Observable<any> {
 
         return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsDsiDg/getAllPrenom`)    
   
-      }
+      }  // getAllPrenom
 
-        // getAllFonction
+      // getAllFonction
 
         getAllFonction(): Observable<any> {
 
           return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsDsiDg/getAllFonction`)    
 
-        }   
+        }    // getAllFonction
 
         // getAllFamille
 
@@ -51,7 +52,7 @@ export class RechercheFicheContactsDsiDgApiService {
 
           return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsDsiDg/getAllFamille`)    
 
-        }
+        } // getAllFamille
 
       // getAllDirection
 
@@ -59,17 +60,17 @@ export class RechercheFicheContactsDsiDgApiService {
 
         return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsDsiDg/getAllDirection`)    
   
-      }
+      } // getAllDirection
 
       // getRecherche
 
       getRecherche(nom:any,prenom:any,fonction:any,famille:any,direction:any): Observable<any> {       
 
-        console.log(" nom: " + nom); 
-        console.log(" prenom: " + prenom); 
-        console.log(" fonction: " + fonction); 
-        console.log(" famille: " + famille); 
-        console.log(" direction: " + direction); 
+        // console.log(" nom: " + nom); 
+        // console.log(" prenom: " + prenom); 
+        // console.log(" fonction: " + fonction); 
+        // console.log(" famille: " + famille); 
+        // console.log(" direction: " + direction); 
       
       // return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getRechercheSociete/${nom},${prenom},${fonction},${famille},${direction}`);
 
@@ -80,11 +81,11 @@ export class RechercheFicheContactsDsiDgApiService {
       .set('famille', famille)
       .set('direction', direction);
 
-      console.log(" params: " + params); 
+      // console.log(" params: " + params); 
 
       return this.http.get(this.baseURL + '/backend/rechercheFicheContactsDsiDg/getRechercheSociete',{params});
 
-    }
+    } // getRecherche
 
     
     // remplissageHistoriquePage 
@@ -93,12 +94,28 @@ export class RechercheFicheContactsDsiDgApiService {
           
       let  params = new HttpParams().set('page', page);
 
-      console.log(" params: " + params);  
+      // console.log(" params: " + params);  
 
       return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
     } // remplissageHistoriquePage 
 
 
+    // remplissageJournalLog
 
-}
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } //getNomPrenom
+
+}  // export class RechercheFicheContactsDsiDgApiService

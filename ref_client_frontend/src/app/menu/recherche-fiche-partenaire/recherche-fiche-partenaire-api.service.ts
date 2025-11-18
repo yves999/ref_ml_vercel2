@@ -29,7 +29,7 @@ export class RechercheFichePartenaireApiService {
 
                     return this.http.get(`${this.baseURL}/backend/rechercheFichePartenaire/getAllFamille`)    
             
-                  }
+                  }  // getAllFamille
 
           // getAllSociete
 
@@ -37,26 +37,27 @@ export class RechercheFichePartenaireApiService {
 
                     return this.http.get(`${this.baseURL}/backend/rechercheFichePartenaire/getAllSociete`)    
 
-                  }
+                  }   // getAllSociete
 
 
           // getRecherche
 
                   getRecherche(famille:any,societe:any): Observable<any> {       
 
-                        console.log(" famille: " + famille); 
-                        console.log(" societe: " + societe); 
+                        // console.log(" famille: " + famille); 
+                        // console.log(" societe: " + societe); 
                 
             
                       let  params = new HttpParams()
                         .set('famille', famille)
                         .set('societe', societe)         
                   
-                      console.log(" params: " + params); 
+                      // console.log(" params: " + params); 
 
                       return this.http.get(this.baseURL + '/backend/rechercheFichePartenaire/getRechercheSociete',{params});
 
-                  }
+                  }  // getRecherche
+
 
 
             // remplissageHistoriquePage 
@@ -65,15 +66,31 @@ export class RechercheFichePartenaireApiService {
                   
               let  params = new HttpParams().set('page', page);
 
-              console.log(" params: " + params);  
+              // console.log(" params: " + params);  
 
               return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
             } // remplissageHistoriquePage 
 
 
+             // remplissageJournalLog
+
+              remplissageJournalLog(log: any): Observable<any> {      
+                    
+                  let  params = new HttpParams().set('log', log);
+                  return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+              }   // remplissageJournalLog
+
+              //getNomPrenom
+        
+              getNomPrenom(identifiant: any): Observable<any> {
+
+                      return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+              } //getNomPrenom
                   
 
     
-  }
+  }  // export class RechercheFichePartenaireApiService
     

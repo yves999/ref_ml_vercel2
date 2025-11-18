@@ -11,19 +11,18 @@ import  { saveAs } from 'file-saver'
 })
 export class RechercheFichePartenaireComponent implements OnInit {
 
+   identifiantEdit:  any;
+   nom: string | undefined;
+   prenom : string | undefined;
+
   successmsg: string = "";
   errormsg: string = "";
-
-  
-
 
   rechercheFichePartenaireBackendData: any[] =[];
   rechercheFichePartenaireBackendData2: any[] =[];
  
   rechercheBackendData: any[] =[];  
   rechercheBackendData2: any[] =[];
-
-
 
   Chaine_T: string = "";
   Chaine_T2: string = " ";
@@ -43,38 +42,92 @@ export class RechercheFichePartenaireComponent implements OnInit {
 
   constructor(private service: RechercheFichePartenaireApiService) { }
 
-  ngOnInit(): void {
+// ngOnInit
+// permet d'initialiser le programme
 
-    
+  ngOnInit(): void {    
+
+     this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+     this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Recherche personnalisée des fiches 'Partenaire': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Recherche personnalisée des fiches 'Partenaire': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+      })    //  getNomPrenom  
     
       this.service.remplissageHistoriquePage("Pilotage Partenaires").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
 
 
     this.service.getAllFamille().subscribe((res: any) => {
       this.rechercheFichePartenaireBackendData = res.data;
-      console.log ('this.rechercheFichePartenaireBackendData: ', this.rechercheFichePartenaireBackendData )
+      // console.log ('this.rechercheFichePartenaireBackendData: ', this.rechercheFichePartenaireBackendData )
     })
 
     this.service.getAllSociete().subscribe((res: any) => {
       this.rechercheFichePartenaireBackendData2 = res.data;
-      console.log ('this.rechercheFichePartenaireBackendData2: ', this.rechercheFichePartenaireBackendData2 )
+      // console.log ('this.rechercheFichePartenaireBackendData2: ', this.rechercheFichePartenaireBackendData2 )
     })
 
-  }
+  } // ngOnInit
 
-  
+  //  onAnnuler()
+  //  permet de mettre à blanc les rubriques du formulaire 
+  // 'Recherche personnalisée des fiches 'Partenaire'
+
   onAnnuler():void {
-    
-    this.rechercheFichePartenaireForm.reset();   
-    this.rechercheFichePartenaireForm.controls['familleSelect'].setValue("");    
-    this.rechercheFichePartenaireForm.controls['societeSelect'].setValue("");   
+  
+      this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });                   
+                        console.log ("Annuler Recherche personnalisée des fiches 'Partenaire': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        this.service.remplissageJournalLog("Annuler Recherche personnalisée des fiches 'Partenaire': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                        })  //remplissageHistoriquePage                
+        })  // getNomPrenom  
+        
+        this.rechercheFichePartenaireForm.reset();   
+        this.rechercheFichePartenaireForm.controls['familleSelect'].setValue("");    
+        this.rechercheFichePartenaireForm.controls['societeSelect'].setValue("");   
    
-  }
+  } //  onAnnuler()
 
   onRecherche():void {     
+    
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Affichage de la recherche personnalisée des fiches 'Partenaire': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Affichage de la recherche personnalisée des fiches 'Partenaire': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+    })    //  getNomPrenom  
    
     let famille = this.rechercheFichePartenaireForm.controls['familleSelect'].value;
     let societe = this.rechercheFichePartenaireForm.controls['societeSelect'].value;  
@@ -87,12 +140,29 @@ export class RechercheFichePartenaireComponent implements OnInit {
 
     this.service.getRecherche(famille_T,societe_T).subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);
+      // console.log ('res.data: ', res.data);
     })
 
-  }
+  } // onRecherche()
 
   onExcel():void {
+
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Partenaire': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Partenaire': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+     })    //  getNomPrenom  
+
 
     let famille = this.rechercheFichePartenaireForm.controls['familleSelect'].value;
     let societe = this.rechercheFichePartenaireForm.controls['societeSelect'].value;  
@@ -105,7 +175,7 @@ export class RechercheFichePartenaireComponent implements OnInit {
 
     this.service.getRecherche(famille_T,societe_T).subscribe((res: any) => {
             this.rechercheBackendData = res.data;
-            console.log ('res.data: ', res.data);           
+            // console.log ('res.data: ', res.data);           
 
             // Création du workbook Excel
 
@@ -160,14 +230,14 @@ export class RechercheFichePartenaireComponent implements OnInit {
 
              let ligne = 2;
 
-              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+              // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
 
        
               // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
     
                this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                     console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                    //  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
         
                     usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                     usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -203,6 +273,8 @@ export class RechercheFichePartenaireComponent implements OnInit {
               
        }  // onExcel
 
+  // Apostrophe      
+
  Apostrophe(Chaine_T: any) {
             
     this.T2 = " ";
@@ -223,8 +295,8 @@ export class RechercheFichePartenaireComponent implements OnInit {
     }             
   
     this.Chaine_T = this.T2.trim()
-    console.log (' J: ', this.Chaine_T);
+    // console.log (' J: ', this.Chaine_T);
 
-  } 
+  } // Apostrophe 
 
-}
+} // export class RechercheFichePartenaireComponent
