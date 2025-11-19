@@ -11,8 +11,6 @@ import  { saveAs } from 'file-saver'
   styleUrls: ['./recherche-fiche-synthese-services.component.scss']
 })
 
-
-
 export class RechercheFicheSyntheseServicesComponent implements OnInit {
 
     identifiantEdit:  any;
