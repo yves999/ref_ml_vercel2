@@ -56,6 +56,7 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
   ngOnInit(): void {    
 
    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+   
 
           this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
                     this.nom = (res.data[0].nom);          
