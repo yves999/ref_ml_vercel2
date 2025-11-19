@@ -1,5 +1,3 @@
-
-
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -9,17 +7,14 @@ import { ReferentielInternalService } from '../../referentiel-internal.service';
 import { SyntheseServicesApiService } from './synthese-services-api.service';
 import {MatSelectModule} from '@angular/material/select';
 import {MatFormFieldModule} from '@angular/material/form-field';
-import * as Excel from 'exceljs'
-import  { saveAs } from 'file-saver'
-
+import * as Excel from 'exceljs';
+import  { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-synthese-services',
   templateUrl: './synthese-services.component.html',
   styleUrls: ['./synthese-services.component.scss']
 })
-
-
 
 export class SyntheseServicesComponent implements OnInit {
 
@@ -62,12 +57,9 @@ export class SyntheseServicesComponent implements OnInit {
   activitiesBackendData_4: any;
   indicateurBackendData_4: any;
   activitiesBackendData_5: any;
-  activitiesBackendData_6: any
+  activitiesBackendData_6: any;
 
-
-  rechercheBackendData: any[] =[];
-
-  
+  rechercheBackendData: any[] =[];  
 
   constructor(private syntheseServicesApiService: SyntheseServicesApiService,
     private referentielInternalService: ReferentielInternalService,
@@ -91,7 +83,6 @@ export class SyntheseServicesComponent implements OnInit {
       //   "nColibri_2",
       // ];
 
-
       this.syntheseServicesFormAttributes = [
         "flux",
         "descriptionFlux",
@@ -106,8 +97,6 @@ export class SyntheseServicesComponent implements OnInit {
         "nColibri",
         "nColibri_2"        
       ];
-
-
 
       this.displayedColumns = [... this.syntheseServicesFormAttributes];
       this.displayedColumns.push("buttons");
@@ -126,7 +115,6 @@ export class SyntheseServicesComponent implements OnInit {
       //   nColibri_2: "",
       // })
 
-
       this.editingSyntheseServicesForm = this.formBuilder.group({
         flux: "",
         descriptionFlux: "",
@@ -142,15 +130,10 @@ export class SyntheseServicesComponent implements OnInit {
         nColibri_2: ""
       })
 
-
-
   }
 
 
-
   ngOnInit(): void {
-
-
     
       // remplissageHistoriquePage      
   
@@ -159,17 +142,15 @@ export class SyntheseServicesComponent implements OnInit {
           console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
 
-
-
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
-    console.log ('identifiantEdit: ', this.identifiantEdit);
+    // console.log ('identifiantEdit: ', this.identifiantEdit);
 
     this.syntheseServicesApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;
 
-      console.log ('res.data[0].statut: ', (res.data[0].statut));
+      // console.log ('res.data[0].statut: ', (res.data[0].statut));
 
-      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+      // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
     })
 
@@ -179,9 +160,9 @@ export class SyntheseServicesComponent implements OnInit {
   
       this.familleEdit = res.data[0].famille;
   
-      console.log ('res.data[0].famille: ', (res.data[0].famille));
+      // console.log ('res.data[0].famille: ', (res.data[0].famille));
   
-      console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+      // console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
   
     })
 
@@ -190,9 +171,9 @@ export class SyntheseServicesComponent implements OnInit {
   
       this.societeEdit = res.data[0].societe;
   
-      console.log ('res.data[0].societe: ', (res.data[0].societe));
+      // console.log ('res.data[0].societe: ', (res.data[0].societe));
   
-      console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+      // console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
   
     })
   
@@ -206,7 +187,7 @@ export class SyntheseServicesComponent implements OnInit {
               let syntheseServicesTable = {} as SyntheseServicesOfTable;
               syntheseServicesTable = { ...syntheseServices, isInDatabase: true }
                
-               console.log ("syntheseServices: ", syntheseServicesTable)
+              //  console.log ("syntheseServices: ", syntheseServicesTable)
 
               return syntheseServicesTable;
              })
@@ -218,7 +199,8 @@ export class SyntheseServicesComponent implements OnInit {
       syntheseServicesData$.subscribe((syntheseServicesData: SyntheseServicesOfTable[]) => {
           this.syntheseServicesData = syntheseServicesData;      
 
-          console.log ("syntheseServicesData$: ", syntheseServicesData$)
+          // console.log ("syntheseServicesData$: ", syntheseServicesData$)
+
         });
 
         this.syntheseServicesApiService.getAllDataFrequence().subscribe((res: any) => {
@@ -237,14 +219,12 @@ export class SyntheseServicesComponent implements OnInit {
 
          this.syntheseServicesApiService.getAllDataTypeEchange().subscribe((res: any) => {
           this.activitiesBackendData_4 = res.data;
-          console.log('this.activitiesBackendData_4: ',   this.activitiesBackendData_4);
-         })
-    
-
+          // console.log('this.activitiesBackendData_4: ',   this.activitiesBackendData_4);
+         })  
 
         this.syntheseServicesApiService.getAllDataCircuitIncident().subscribe((res: any) => {
           this.activitiesBackendData_5 = res.data;
-            console.log('this.activitiesBackendData_5: ',   this.activitiesBackendData_5);
+            // console.log('this.activitiesBackendData_5: ',   this.activitiesBackendData_5);
         })
 
 
@@ -363,8 +343,7 @@ export class SyntheseServicesComponent implements OnInit {
 
          this.editingSyntheseServicesForm.controls[attribute].setValue(value2);
 
-        console.log("attribute2: ",this.editingSyntheseServicesForm.controls[attribute].value)
-
+        // console.log("attribute2: ",this.editingSyntheseServicesForm.controls[attribute].value)
 
     });
   }
@@ -395,8 +374,8 @@ export class SyntheseServicesComponent implements OnInit {
    
     if (confirm("Confirmez-vous la suppression ?")) {
 
+      // console.log("clickedSyntheseServices: ", clickedSyntheseServices);
 
-      console.log("clickedSyntheseServices: ", clickedSyntheseServices);
       // Remove the syntheseServices from the UI
       this.syntheseServicesData = this.syntheseServicesData.filter((syntheseServices: SyntheseServicesOfTable) =>
         syntheseServices.id !== clickedSyntheseServices.id
@@ -406,16 +385,14 @@ export class SyntheseServicesComponent implements OnInit {
       // If the syntheseServices has previously been stored in database, then call the API
       if (clickedSyntheseServices.isInDatabase) {
 
-        console.log(`clickedSyntheseServices.id_Delete: `, clickedSyntheseServices.id);
+        // console.log(`clickedSyntheseServices.id_Delete: `, clickedSyntheseServices.id);
 
         this.syntheseServicesApiService.deleteSyntheseServices(clickedSyntheseServices.id).subscribe();
-
-
 
         let updatedSyntheseServices = this.buildSyntheseServicesWithForm();
 
         this.syntheseServicesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSyntheseServices).subscribe(() => {
-          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+          // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
         });
         
          // location.reload();
@@ -486,11 +463,10 @@ export class SyntheseServicesComponent implements OnInit {
 
   saveUpdatedSyntheseServices(clickedSyntheseServices: SyntheseServicesOfTable): void {
     let updatedSyntheseServices = this.buildSyntheseServicesWithForm();
-    updatedSyntheseServices.id = clickedSyntheseServices.id;
-  
+    updatedSyntheseServices.id = clickedSyntheseServices.id;  
 
-    console.log("clickedSyntheseServices: ", clickedSyntheseServices);
-    console.log(`clickedSyntheseServices.id_Update: `, clickedSyntheseServices.id);
+    // console.log("clickedSyntheseServices: ", clickedSyntheseServices);
+    // console.log(`clickedSyntheseServices.id_Update: `, clickedSyntheseServices.id);
 
     this.T_flux = updatedSyntheseServices.flux;
 
@@ -631,13 +607,13 @@ export class SyntheseServicesComponent implements OnInit {
 
   onExcel() {
         
-    console.log ("onExcel()");
+    // console.log ("onExcel()");
 
-    console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+    // console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
         
     this.syntheseServicesApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);            
+      // console.log ('res.data: ', res.data);            
         
      
    // Création du workbook Excel
@@ -731,14 +707,14 @@ export class SyntheseServicesComponent implements OnInit {
 
         //  res.data
       
-        console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
+        // console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
 
         // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
 
          this.rechercheBackendData.forEach(function (rechercheBackendData) {      
          
          
-          console.log ('rechercheBackendData: ', rechercheBackendData);
+          // console.log ('rechercheBackendData: ', rechercheBackendData);
 
            usagers.getCell(ligne,1).value = rechercheBackendData.famille;
            usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -753,10 +729,6 @@ export class SyntheseServicesComponent implements OnInit {
            usagers.getCell(ligne,11).value = rechercheBackendData.aPreciser3;
            usagers.getCell(ligne,12).value = rechercheBackendData.communicationDISI;
            usagers.getCell(ligne,13).value = rechercheBackendData.nColibri;
-
-           
-
-
            
            usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
            usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};

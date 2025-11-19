@@ -7,15 +7,11 @@ import { SyntheseServicesInfomation, CreatedSyntheseServicesOutput } from '@shar
 import { ApiResponse } from '@sharedModels/api.models';
 
 
-
-
-
 @Injectable({
   providedIn: 'root'
 })
 export class SyntheseServicesApiService {
  
-
   service: any;
   baseURL: string;
 
@@ -28,13 +24,11 @@ export class SyntheseServicesApiService {
 
   }
 
-
-
-
+  // getSyntheseServicesInfomation
 
   getSyntheseServicesInfomation(societeId: number): Observable<SyntheseServicesInfomation[]> {
 
-      console.log ("societeId: ", societeId)
+      // console.log ("societeId: ", societeId)
 
        return this.http.get<ApiResponse<SyntheseServicesInfomation[]>>(
         `${this.baseURL}/backend/syntheseServices/allFieldsOfSyntheseServices/${societeId}`
@@ -46,12 +40,13 @@ export class SyntheseServicesApiService {
             return throwError(() => error);
           })
         )
-   }
+   }  // getSyntheseServicesInfomation
  
+  //  deleteSyntheseServices
 
    deleteSyntheseServices(syntheseServicesId: number): Observable<Object>  {
 
-    console.log ("syntheseServicesId: ", syntheseServicesId)
+    // console.log ("syntheseServicesId: ", syntheseServicesId)
 
     // return this.http.delete(
     //   `${this.baseURL}/syntheseServices/${syntheseServicesId}`
@@ -61,7 +56,7 @@ export class SyntheseServicesApiService {
       `${this.baseURL}/backend/syntheseServices/${syntheseServicesId}`
     )
     
-  }
+  }   //  deleteSyntheseServices
 
 
   // deleteSuiviActions(suiviActionsId: number): Observable<Object>  {
@@ -93,7 +88,7 @@ export class SyntheseServicesApiService {
 
   updateSyntheseServices(syntheseServicesId: number, updatedSyntheseServices: SyntheseServicesInfomation): Observable<Object> {
 
-    console.log ("syntheseServicesId_Update_2: ", syntheseServicesId);
+    // console.log ("syntheseServicesId_Update_2: ", syntheseServicesId);
 
     return this.http.put(
       `${this.baseURL}/backend/syntheseServices/${syntheseServicesId}`, updatedSyntheseServices
@@ -147,7 +142,8 @@ export class SyntheseServicesApiService {
 
 getFamille(idcible: any): Observable<any> {
 
-  console.log( 'idcible: ',idcible)      
+  // console.log( 'idcible: ',idcible)      
+
   return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
 }
@@ -156,7 +152,8 @@ getFamille(idcible: any): Observable<any> {
 
   getSociete(idcible: any): Observable<any> {
 
-    console.log( 'idcible: ',idcible)      
+    // console.log( 'idcible: ',idcible)
+
     return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
   }
@@ -165,7 +162,7 @@ getFamille(idcible: any): Observable<any> {
 
     getRecherche(societeId: number): Observable<any> {
 
-      console.log( 'societeId: ',societeId)      
+      // console.log( 'societeId: ',societeId)      
 
       return this.http.get(`${this.baseURL}/backend/syntheseServices/getRecherche/${societeId}`);
 
@@ -178,7 +175,7 @@ getFamille(idcible: any): Observable<any> {
 
     updatePartenaireInfomation( societeId : number, updatedSyntheseServices: SyntheseServicesInfomation): Observable<any> {
             
-      console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+      // console.log ("societeId_updatePartenaireInfomation : "  + societeId);
 
       return this.http.put(
           `${this.baseURL}/backend/syntheseServices/updatePartenaireInfomation/${societeId}`, updatedSyntheseServices)
@@ -194,16 +191,11 @@ getFamille(idcible: any): Observable<any> {
                
            let  params = new HttpParams().set('page', page);
    
-           console.log(" params: " + params);  
+          //  console.log(" params: " + params);  
    
            return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
    
          } // remplissageHistoriquePage 
-   
-
-
-
-
 
 }
 
@@ -213,15 +205,6 @@ getFamille(idcible: any): Observable<any> {
 
 
 
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class SyntheseServicesApiService {
-
-//   constructor() { }
-// }
 
 
 
@@ -239,44 +222,3 @@ getFamille(idcible: any): Observable<any> {
 
 
 
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class SyntheseServicesApiService {
-
-//   constructor() { }
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class SyntheseServicesApiService {
-
-//   constructor() { }
-// }

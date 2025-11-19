@@ -28,8 +28,8 @@ export class RechercheFicheContratsSignesApiService {
     getTypeEngagement(): Observable<any> {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheContratsSignes/getTypeEngagement`)    
-
-    }
+ 
+    }  // getTypeEngagement
 
      // getTypeEngagement
 
@@ -37,7 +37,7 @@ export class RechercheFicheContratsSignesApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheContratsSignes/getConclu`)    
 
-     }
+     }  // getTypeEngagement
 
      // getEcheance
 
@@ -45,7 +45,7 @@ export class RechercheFicheContratsSignesApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheContratsSignes/getEcheance`)    
 
-    }
+    }   // getEcheance
 
      // getAllFamille
 
@@ -53,17 +53,16 @@ export class RechercheFicheContratsSignesApiService {
 
        return this.http.get(`${this.baseURL}/backend/rechercheFicheContratsSignes/getAllFamille`)    
 
-     }
+     }  // getAllFamille
 
         // getRecherche
 
         getRecherche(typeEngagement:any,conclu:any,echeance:any,famille:any): Observable<any> {       
 
-          console.log(" typeEngagement: " + typeEngagement); 
-              console.log(" conclu: " + conclu); 
-              console.log(" echeance: " + echeance); 
-              console.log(" famille: " + famille); 
-              
+              // console.log(" typeEngagement: " + typeEngagement); 
+              // console.log(" conclu: " + conclu); 
+              // console.log(" echeance: " + echeance); 
+              // console.log(" famille: " + famille);               
             
             // return this.http.get(`${this.baseURL}/backend/rechercheFicheContactsPartenaires/getRechercheSociete/${nom},${prenom},${fonction},${famille},${direction}`);
       
@@ -73,11 +72,11 @@ export class RechercheFicheContratsSignesApiService {
             .set('echeance', echeance)
             .set('famille', famille);      
       
-          console.log(" params: " + params); 
+          // console.log(" params: " + params); 
   
           return this.http.get(this.baseURL + '/backend/rechercheFicheContratsSignes/getRechercheSociete',{params});
   
-       }
+       }  // getRecherche
 
         // remplissageHistoriquePage 
 
@@ -85,13 +84,29 @@ export class RechercheFicheContratsSignesApiService {
                 
           let  params = new HttpParams().set('page', page);
 
-          console.log(" params: " + params);  
+          // console.log(" params: " + params);  
 
           return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
         } // remplissageHistoriquePage 
 
 
+         // remplissageJournalLog
+
+            remplissageJournalLog(log: any): Observable<any> {      
+                  
+                let  params = new HttpParams().set('log', log);
+                return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+            }   // remplissageJournalLog
+
+            //getNomPrenom
+      
+            getNomPrenom(identifiant: any): Observable<any> {
+
+                    return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+            } //getNomPrenom
 
 }
 

@@ -10,8 +10,14 @@ import  { saveAs } from 'file-saver'
   templateUrl: './recherche-fiche-synthese-services.component.html',
   styleUrls: ['./recherche-fiche-synthese-services.component.scss']
 })
+
+
+
 export class RechercheFicheSyntheseServicesComponent implements OnInit {
 
+    identifiantEdit:  any;
+    nom: string | undefined;
+    prenom : string | undefined;
 
    rechercheFicheSyntheseServicesBackendData: any[] =[];
    rechercheFicheSyntheseServicesBackendData2: any[] =[];
@@ -34,9 +40,7 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
   T2: string = " ";
 
   I: number = 0;
-  J: number = 0;
-
-  
+  J: number = 0;  
 
   rechercheFicheSyntheseServicesForm = new UntypedFormGroup({    
     'frequenceSelect': new UntypedFormControl('', Validators.required),
@@ -46,56 +50,113 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
    
   });
 
-
-  
-
   constructor(private service: RechercheFicheSyntheseServicesApiService) { }
 
   
-  ngOnInit(): void {
+// ngOnInit()
+// permet d'initialiser le programme
+  
+  ngOnInit(): void {    
+
+   this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Recherche personnalisée des fiches 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Recherche personnalisée des fiches 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+            })    //  getNomPrenom            
 
         // remplissageHistoriquePage 
-        
+
           this.service.remplissageHistoriquePage("Pilotage Synthèse des services").subscribe
           ((res: any) => {
-              console.log ('resRemplissageHistoriquePage: ' + res);                        
+              // console.log ('resRemplissageHistoriquePage: ' + res);                        
           })  //remplissageHistoriquePage  
-
-
 
 
         this.service.getAllFrequence().subscribe((res: any) => {
           this.rechercheFicheSyntheseServicesBackendData = res.data;
-          console.log ('this.rechercheFicheSyntheseServicesBackendData: ', this.rechercheFicheSyntheseServicesBackendData )
+          // console.log ('this.rechercheFicheSyntheseServicesBackendData: ', this.rechercheFicheSyntheseServicesBackendData )
         })
 
         this.service.getAllType().subscribe((res: any) => {
           this.rechercheFicheSyntheseServicesBackendData2 = res.data;
-          console.log ('this.rechercheFicheSyntheseServicesBackendData2: ', this.rechercheFicheSyntheseServicesBackendData2 )
+          // console.log ('this.rechercheFicheSyntheseServicesBackendData2: ', this.rechercheFicheSyntheseServicesBackendData2 )
         })
 
         this.service.getAllFamille().subscribe((res: any) => {
           this.rechercheFicheSyntheseServicesBackendData3 = res.data;
-          console.log ('this.rechercheFicheSyntheseServicesBackendData3: ', this.rechercheFicheSyntheseServicesBackendData3 )
+          // console.log ('this.rechercheFicheSyntheseServicesBackendData3: ', this.rechercheFicheSyntheseServicesBackendData3 )
         })
 
         this.service.getAllSens().subscribe((res: any) => {
           this.rechercheFicheSyntheseServicesBackendData4 = res.data;
-          console.log ('this.rechercheFicheSyntheseServicesBackendData4: ', this.rechercheFicheSyntheseServicesBackendData4 )
+          // console.log ('this.rechercheFicheSyntheseServicesBackendData4: ', this.rechercheFicheSyntheseServicesBackendData4 )
         })
 
-  }
+  } // ngOnInit()  
+   
+  //  onAnnuler()
+  //  permet de mettre à blanc les rubriques du formulaire 
+  // 'Recherche personnalisée des fiches 'Synthèse des services'   
 
-  
-  onAnnuler():void {
+  onAnnuler():void {    
+
+      this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                          this.nom = (res.data[0].nom);          
+                          this.prenom = (res.data[0].prenom);                                    
+                          const now = new Date();
+                          const dateFr = now.toLocaleString('fr-FR', {
+                            dateStyle: 'short',
+                            timeStyle: 'short'
+                          });                   
+                          console.log ("Annuler Recherche personnalisée des fiches 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                          this.service.remplissageJournalLog("Annuler Recherche personnalisée des fiches 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                              ((res: any) => {
+                              // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                          })  //remplissageHistoriquePage                
+      })    //  getNomPrenom      
+
     this.rechercheFicheSyntheseServicesForm.reset();
     this.rechercheFicheSyntheseServicesForm.controls['frequenceSelect'].setValue("");
     this.rechercheFicheSyntheseServicesForm.controls['typeSelect'].setValue("");
     this.rechercheFicheSyntheseServicesForm.controls['familleSelect'].setValue("");
     this.rechercheFicheSyntheseServicesForm.controls['sensSelect'].setValue("");
-  }
 
-  onRecherche():void {       
+  } //  onAnnuler()
+
+  
+  // onRecherche()
+  // Affichage de la recherche personnalisée des fiches 'Synthèse des services'
+
+  onRecherche():void {     
+        
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                            this.nom = (res.data[0].nom);          
+                            this.prenom = (res.data[0].prenom);                                    
+                            const now = new Date();
+                            const dateFr = now.toLocaleString('fr-FR', {
+                              dateStyle: 'short',
+                              timeStyle: 'short'
+                            });                   
+                            console.log ("Affichage de la recherche personnalisée des fiches 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                            this.service.remplissageJournalLog("Affichage de la recherche personnalisée des fiches 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                ((res: any) => {
+                                // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                            })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
 
         let frequence = this.rechercheFicheSyntheseServicesForm.controls['frequenceSelect'].value;
 
@@ -108,14 +169,14 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
         this.Apostrophe(famille);
         let famille_T = this.Chaine_T;
 
-        console.log(" frequence: " + frequence); 
-        console.log(" type: " + type); 
-        console.log(" famille_T: " + famille_T); 
-        console.log(" sens: " + sens); 
+        // console.log(" frequence: " + frequence); 
+        // console.log(" type: " + type); 
+        // console.log(" famille_T: " + famille_T); 
+        // console.log(" sens: " + sens); 
 
         this.service.getRecherche(frequence,type,famille_T,sens).subscribe((res: any) => {
           this.rechercheBackendData = res.data;
-          console.log ('res.data: ', res.data);
+          // console.log ('res.data: ', res.data);
          })
 
 
@@ -123,14 +184,35 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
       //   this.rechercheBackendData = res.data;
       //   console.log ('res.data: ', res.data);
       // })
-  }
+
+  }  // onRecherche()
 
 
-  onExcel():void {
+  
+// onExcel()
+// permet de créer un fichier 'Excel' contenant les données des fiches 'Synthèse des services'
+
+onExcel():void {
+  
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
+
 
 
     // console.log ('res.data: ');
-
 
       // Do While this.rechercheBackendData.forEach = False
 
@@ -152,19 +234,16 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
     this.Apostrophe(famille);
     let famille_T = this.Chaine_T;
 
-
-    console.log(" frequence: " + frequence); 
-    console.log(" type: " + type); 
-    console.log(" famille_T: " + famille_T); 
-    console.log(" sens: " + sens); 
-
-  
+    // console.log(" frequence: " + frequence); 
+    // console.log(" type: " + type); 
+    // console.log(" famille_T: " + famille_T); 
+    // console.log(" sens: " + sens);   
 
     this.service.getRecherche(frequence,type,famille_T,sens).subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);
+      // console.log ('res.data: ', res.data);
 
-      console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
+      // console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
   //     console.log(value * value);
           // });
 
@@ -268,14 +347,13 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
 
           //  res.data
         
-          console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
+          // console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
 
           // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
 
-           this.rechercheBackendData.forEach(function (rechercheBackendData) {      
+           this.rechercheBackendData.forEach(function (rechercheBackendData) {                 
            
-           
-            console.log ('rechercheBackendData: ', rechercheBackendData);
+            // console.log ('rechercheBackendData: ', rechercheBackendData);
 
              usagers.getCell(ligne,1).value = rechercheBackendData.famille;
              usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -290,10 +368,6 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
              usagers.getCell(ligne,11).value = rechercheBackendData.aPreciser3;
              usagers.getCell(ligne,12).value = rechercheBackendData.communicationDISI;
              usagers.getCell(ligne,13).value = rechercheBackendData.nColibri;
-
-             
-
-
              
              usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
              usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -309,7 +383,6 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
              usagers.getCell(ligne,12).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
              usagers.getCell(ligne,13).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
 
-
              ligne ++;
 
           });
@@ -319,25 +392,22 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
       workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
         const blob = new Blob([data], { type: EXCEL_TYPE });
         saveAs(blob, excelFileName + EXCEL_EXTENSION);
-      });
-
-      
+      });      
 
     }) 
 
-   }
+   }  // onExcel()
 
+// Apostrophe
 
           Apostrophe(Chaine_T: any) {
             
                 this.T2 = " ";
 
                 this.I = 0;
-                this.J = 0;              
-                
-
+                this.J = 0;            
+             
                 this.J = Chaine_T.length;
-
 
                 while (this.I < (this.J + 1)) {
                     if (Chaine_T.substr(this.I, 1) ===  "'") {
@@ -347,13 +417,13 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
                           this.T2 = this.T2 + Chaine_T.substr(this.I, 1)
                     }
                     this.I++                  
-                }             
-            
+                }       
               
                 this.Chaine_T = this.T2.trim()
 
-                console.log (' J: ', this.Chaine_T);
-          } 
+                // console.log (' J: ', this.Chaine_T);
 
-}
+          }  // Apostrophe
+
+} // export class RechercheFicheSyntheseServicesComponent 
 

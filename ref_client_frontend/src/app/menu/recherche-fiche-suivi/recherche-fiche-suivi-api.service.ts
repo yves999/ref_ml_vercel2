@@ -30,7 +30,8 @@ export class RechercheFicheSuiviApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheSuivi/getAllFamille`)    
 
-    }
+    }  // getAllFamille
+
 
     // getAllDate
 
@@ -46,7 +47,7 @@ export class RechercheFicheSuiviApiService {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFicheSuivi/getAllNature`)    
 
-    }
+    }   // getAllDate
 
 
    // getAllParticipants
@@ -55,7 +56,7 @@ export class RechercheFicheSuiviApiService {
 
     return this.http.get(`${this.baseURL}/backend/rechercheFicheSuivi/getAllParticipants`)    
 
-  }
+  }   // getAllParticipants
 
 
   // getAllparticipantsDSI
@@ -64,18 +65,18 @@ export class RechercheFicheSuiviApiService {
 
     return this.http.get(`${this.baseURL}/backend/rechercheFicheSuivi/getAllParticipantsDSI`)    
 
-  }
+  }   // getAllparticipantsDSI
 
 
   // getRecherche
 
   getRecherche(famille:any,date:any,nature:any,participants:any,participantsDSI:any): Observable<any> {       
 
-    console.log(" famille: " + famille); 
-    console.log(" date: " + date); 
-    console.log(" nature: " + nature); 
-    console.log(" participants: " + participants); 
-    console.log(" participantsDSI: " + participantsDSI); 
+    // console.log(" famille: " + famille); 
+    // console.log(" date: " + date); 
+    // console.log(" nature: " + nature); 
+    // console.log(" participants: " + participants); 
+    // console.log(" participantsDSI: " + participantsDSI); 
   
 
     let  params = new HttpParams()
@@ -85,11 +86,11 @@ export class RechercheFicheSuiviApiService {
       .set('participants', participants)
       .set('participantsDSI', participantsDSI);
 
-      console.log(" params: " + params); 
+      // console.log(" params: " + params); 
 
       return this.http.get(this.baseURL + '/backend/rechercheFicheSuivi/getRechercheSociete',{params});
 
-  }
+  }  // getRecherche
 
 
     // remplissageHistoriquePage 
@@ -98,33 +99,38 @@ export class RechercheFicheSuiviApiService {
           
       let  params = new HttpParams().set('page', page);
 
-      console.log(" params: " + params);  
+      // console.log(" params: " + params);  
 
       return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
-    } // remplissageHistoriquePage 
+    } // remplissageHistoriquePage   
+
+
+    // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } //getNomPrenom
+
+
+}  // export class RechercheFicheSuiviApiService
 
 
 
-  
-
-}
 
 
 
 
 
 
-
-
-
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class RechercheFicheSuiviApiService {
-
-//   constructor() { }
-// }

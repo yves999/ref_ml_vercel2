@@ -5,7 +5,6 @@ import * as Excel from 'exceljs'
 import  { saveAs } from 'file-saver'
 
 
-
 @Component({
   selector: 'app-recherche-fiche-contrats-signes',
   templateUrl: './recherche-fiche-contrats-signes.component.html',
@@ -14,6 +13,10 @@ import  { saveAs } from 'file-saver'
 
 
 export class RechercheFicheContratsSignesComponent implements OnInit {
+  
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
   successmsg: string = "";
   errormsg: string = "";
@@ -47,48 +50,110 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
 
   constructor(private service: RechercheFicheContratsSignesApiService) { }
 
+  // ngOnInit
+  // permet d'initialiser le programme
+
   ngOnInit(): void {
 
+     this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+     this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Recherche personnalisée des fiches 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Recherche personnalisée des fiches 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+      }) //  getNomPrenom 
 
      // remplissageHistoriquePage 
   
      this.service.remplissageHistoriquePage("Pilotage Contrats signés").subscribe
      ((res: any) => {
-         console.log ('resRemplissageHistoriquePage: ' + res);                        
+        //  console.log ('resRemplissageHistoriquePage: ' + res);                        
      })  //remplissageHistoriquePage  
 
 
     this.service.getTypeEngagement().subscribe((res: any) => {
       this.rechercheFicheContratsSignesBackendData = res.data;
-      console.log ('this.rechercheFicheContratsSignesBackendData: ', this.rechercheFicheContratsSignesBackendData)
+      // console.log ('this.rechercheFicheContratsSignesBackendData: ', this.rechercheFicheContratsSignesBackendData)
     }) 
 
     this.service.getConclu().subscribe((res: any) => {
       this.rechercheFicheContratsSignesBackendData2 = res.data;
-      console.log ('this.rechercheFicheContratsSignesBackendData2: ', this.rechercheFicheContratsSignesBackendData2)
+      // console.log ('this.rechercheFicheContratsSignesBackendData2: ', this.rechercheFicheContratsSignesBackendData2)
     }) 
 
     this.service.getEcheance().subscribe((res: any) => {
       this.rechercheFicheContratsSignesBackendData3 = res.data;
-      console.log ('this.rechercheFicheContratsSignesBackendData3: ', this.rechercheFicheContratsSignesBackendData3)
+      // console.log ('this.rechercheFicheContratsSignesBackendData3: ', this.rechercheFicheContratsSignesBackendData3)
     }) 
 
     this.service.getAllFamille().subscribe((res: any) => {
       this.rechercheFicheContratsSignesBackendData4 = res.data;
-      console.log ('this.rechercheFicheContratsSignesBackendData4: ', this.rechercheFicheContratsSignesBackendData4 )
+      // console.log ('this.rechercheFicheContratsSignesBackendData4: ', this.rechercheFicheContratsSignesBackendData4 )
     })
 
-  }
+  } // ngOnInit
+
+  //  onAnnuler()
+  //  permet de mettre à blanc les rubriques du formulaire 
+  // 'Recherche personnalisée des fiches 'Contrats signés' 
 
   onAnnuler():void {
+
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });                   
+                        console.log ("Annuler Recherche personnalisée des fiches 'Contrats signés' : ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        this.service.remplissageJournalLog("Annuler Recherche personnalisée des fiches 'Contrats signés' : " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                        })  //remplissageHistoriquePage                
+     }) //  getNomPrenom      
+
     this.rechercheFicheContratsSignesForm.reset();
     this.rechercheFicheContratsSignesForm.controls['typeEngagementSelect'].setValue("");
     this.rechercheFicheContratsSignesForm.controls['concluSelect'].setValue("");
     this.rechercheFicheContratsSignesForm.controls['familleSelect'].setValue("");
     this.rechercheFicheContratsSignesForm.controls['echeanceSelect'].setValue("");
-  }
 
-  onRecherche():void {       
+  } //  onAnnuler()
+  
+  // onRecherche()
+  // Affichage de la recherche personnalisée des fiches 'Contrats signés'
+
+  onRecherche():void {     
+    
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Affichage de la recherche personnalisée des fiches 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Affichage de la recherche personnalisée des fiches 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+    })    //  getNomPrenom  
+
 
     let typeEngagement = this. rechercheFicheContratsSignesForm.controls['typeEngagementSelect'].value;
 
@@ -111,18 +176,32 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
     this.Apostrophe(famille);
     let famille_T = this.Chaine_T;
 
-          
-
     this.service.getRecherche(typeEngagement_T,conclu_T,echeance_T,famille_T).subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);
+      // console.log ('res.data: ', res.data);
     })
-  }
-
+  }  // onRecherche()
   
+// onExcel()
+// permet de créer un fichier 'Excel' contenant les données des fiches 'Contrats signés'
 
       onExcel():void {
+        
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
 
         let typeEngagement = this. rechercheFicheContratsSignesForm.controls['typeEngagementSelect'].value;
 
@@ -145,13 +224,11 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
         this.Apostrophe(famille);
         let famille_T = this.Chaine_T;
 
-
         this.service.getRecherche(typeEngagement_T,conclu_T,echeance_T,famille_T).subscribe((res: any) => {
           
             this.rechercheBackendData = res.data;
-            console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
-            console.log ('res.data: ', res.data);
-        
+            // console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+            // console.log ('res.data: ', res.data);        
 
             // Création du workbook Excel
 
@@ -194,18 +271,16 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
             usagers.getCell('D1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
             usagers.getCell('E1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
             usagers.getCell('F1').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
-           
-
+        
              let ligne = 2;
 
-              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
-
+              // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
        
               // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
     
                this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                               
-                     console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                    //  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
         
                     usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                     usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -227,20 +302,20 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
                 });
 
                 /*Save Excel File*/
-             workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
+            workbook.xlsx.writeBuffer().then((data: ArrayBuffer) => {
               const blob = new Blob([data], { type: EXCEL_TYPE });
               saveAs(blob, excelFileName + EXCEL_EXTENSION);
             });
 
           })
                
-      }
+      } // onExcel()
  
    
-
+//  Apostrophe
 
   Apostrophe(Chaine_T: any) {
-            
+
     this.T2 = " ";
 
     this.I = 0;
@@ -249,20 +324,20 @@ export class RechercheFicheContratsSignesComponent implements OnInit {
     this.J = Chaine_T.length;
 
     while (this.I < (this.J + 1)) {
+
         if (Chaine_T.substr(this.I, 1) ===  "'") {
               this.T2 = this.T2 + "'" + "'"
         }
         else {
               this.T2 = this.T2 + Chaine_T.substr(this.I, 1)
         }
+
         this.I++                  
     }             
   
     this.Chaine_T = this.T2.trim()
-    console.log (' J: ', this.Chaine_T);
+    // console.log (' J: ', this.Chaine_T);
 
-  } 
+  }  //  Apostrophe 
 
-  
-
-}
+} // export class RechercheFicheContratsSignesComponent
