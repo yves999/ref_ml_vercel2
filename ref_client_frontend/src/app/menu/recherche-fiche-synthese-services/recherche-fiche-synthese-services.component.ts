@@ -49,7 +49,6 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
   });
 
   constructor(private service: RechercheFicheSyntheseServicesApiService) { }
-
   
 // ngOnInit()
 // permet d'initialiser le programme
