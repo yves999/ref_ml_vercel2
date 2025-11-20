@@ -563,7 +563,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
     
       
 // onExcel()
-// permet de créer un fichier 'Excel' contenant les données des fiches dans le Référentiel
+// permet de créer 7 fichiers 'Excel' contenant les données des fiches dans le Référentiel
       
   onExcel():void {
 
@@ -2159,7 +2159,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           
    } // onExcel()
 
-   
+
 
 //  Apostrophe
 
