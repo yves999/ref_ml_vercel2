@@ -184,8 +184,6 @@ export class RechercheFicheSyntheseServicesComponent implements OnInit {
       // })
 
   }  // onRecherche()
-
-
   
 // onExcel()
 // permet de créer un fichier 'Excel' contenant les données des fiches 'Synthèse des services'

@@ -23,90 +23,88 @@ export class RechercheFichePersonnaliseeApiService {
     
   }
 
-
     // getAllFamille
 
     getAllFamille(): Observable<any> {
 
       return this.http.get(`${this.baseURL}/backend/rechercheFichePersonnalisee/getAllFamille`)    
 
-    }
+    }  // getAllFamille
 
 
        // getRecherchePartenaire
 
        getRecherchePartenaire(famille:any): Observable<any> {       
 
-                console.log(" famille: " + famille); 
+                // console.log(" famille: " + famille); 
       
               let  params = new HttpParams().set('famille', famille)
                     
           
-              console.log(" params: " + params); 
+              // console.log(" params: " + params); 
 
               return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRecherchePartenaire',{params});
 
-        }
+        }  // getRecherchePartenaire
 
         // getRechercheContactPartenaire
 
        getRechercheContactPartenaire(famille:any,envoiCommunication:any): Observable<any> {       
 
-          console.log(" famille: " + famille); 
-          console.log(" envoiCommunication: " + envoiCommunication); 
-
+          // console.log(" famille: " + famille); 
+          // console.log(" envoiCommunication: " + envoiCommunication); 
 
           let  params = new HttpParams()
           .set('famille', famille)
-          .set('envoiCommunication', envoiCommunication)
+          .set('envoiCommunication', envoiCommunication)        
         
-        
-          console.log(" params: " + params); 
+          // console.log(" params: " + params); 
 
           return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheContactPartenaire',{params});
 
-        }
+        }  // getRechercheContactPartenaire
 
 
          // getRechercheContactDsi
 
        getRechercheContactDsi(famille:any): Observable<any> {       
 
-        console.log(" famille: " + famille); 
+        // console.log(" famille: " + famille); 
 
         let  params = new HttpParams().set('famille', famille)               
 
-        console.log(" params: " + params); 
+        // console.log(" params: " + params); 
 
         return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheContactDsi',{params});
 
-      }
+      }   // getRechercheContactDsi
 
 
-         // getRechercheSuivi
+
+      // getRechercheSuivi
 
          getRechercheSuivi(famille:any): Observable<any> {       
 
-          console.log(" famille: " + famille); 
+          //  console.log(" famille: " + famille); 
   
-          let  params = new HttpParams().set('famille', famille)               
+           let  params = new HttpParams().set('famille', famille)               
   
-          console.log(" params: " + params); 
+          //  console.log(" params: " + params); 
   
-          return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheSuivi',{params});
+           return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheSuivi',{params});
   
         }
 
 
-            // getRechercheContrat
+         // getRechercheContrat
 
             getRechercheContrat(famille:any): Observable<any> {       
 
-              console.log(" famille: " + famille); 
-      
-              let  params = new HttpParams().set('famille', famille)               
-      
-              console.log(" params: " + params); 
+                // console.log(" famille: " + famille); 
+        
+                let  params = new HttpParams().set('famille', famille)               
+        
+                // console.log(" params: " + params); 
       
               return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheContrat',{params});
       
@@ -117,13 +115,13 @@ export class RechercheFichePersonnaliseeApiService {
 
               getRechercheSuiviActions(famille:any): Observable<any> {       
 
-                console.log(" famille: " + famille); 
+                //  console.log(" famille: " + famille); 
         
-                let  params = new HttpParams().set('famille', famille)               
+                  let  params = new HttpParams().set('famille', famille)               
         
-                console.log(" params: " + params); 
+                  // console.log(" params: " + params); 
         
-                return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheSuiviActions',{params});
+                  return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheSuiviActions',{params});
         
               }
 
@@ -163,10 +161,10 @@ export class RechercheFichePersonnaliseeApiService {
                   
                   getRecherche(famille:any,origine:any,responsable:any,etat:any): Observable<any> {       
 
-                      console.log(" famille: " + famille); 
-                      console.log(" origine: " + origine); 
-                      console.log(" responsable: " + responsable); 
-                      console.log(" etat: " + etat); 
+                      // console.log(" famille: " + famille); 
+                      // console.log(" origine: " + origine); 
+                      // console.log(" responsable: " + responsable); 
+                      // console.log(" etat: " + etat); 
                       
 
                       let  params = new HttpParams()
@@ -175,20 +173,20 @@ export class RechercheFichePersonnaliseeApiService {
                         .set('responsable', responsable)
                         .set('etat', etat)
                       
-                        console.log(" params: " + params); 
+                        // console.log(" params: " + params); 
 
                         return this.http.get(this.baseURL + '/backend/rechercheFicheAction/getRechercheSociete',{params});
 
-                    }
+                    }   // getRecherche
 
                      // getRechercheSynthese
 
                      getRechercheSynthese(famille:any,frequence:any,type:any,sens:any): Observable<any> {       
 
-                                  console.log(" famille: " + famille);                
-                                  console.log ("frequence: " + frequence);
-                                  console.log ("type: " + type);
-                                  console.log ("sens: " + sens);
+                                  // console.log(" famille: " + famille);                
+                                  // console.log ("frequence: " + frequence);
+                                  // console.log ("type: " + type);
+                                  // console.log ("sens: " + sens);
                         
                           
                                   let  params = new HttpParams()
@@ -198,11 +196,12 @@ export class RechercheFichePersonnaliseeApiService {
                                                     .set('sens', sens)
 
                           
-                                  console.log(" params: " + params); 
+                                  // console.log(" params: " + params); 
                           
                                   return this.http.get(this.baseURL + '/backend/rechercheFichePersonnalisee/getRechercheSynthese',{params});
                           
-                                }
+                        } // getRechercheSynthese
+
                     
 
             // remplissageHistoriquePage 
@@ -211,29 +210,31 @@ export class RechercheFichePersonnaliseeApiService {
                   
               let  params = new HttpParams().set('page', page);
 
-              console.log(" params: " + params);  
+              // console.log(" params: " + params);  
 
               return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
             } // remplissageHistoriquePage 
 
+             // remplissageJournalLog
 
+              remplissageJournalLog(log: any): Observable<any> {      
+                    
+                  let  params = new HttpParams().set('log', log);
+                  return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
 
-                
+              }   // remplissageJournalLog
 
+              //getNomPrenom
+
+              getNomPrenom(identifiant: any): Observable<any> {
+
+                      return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+              } //getNomPrenom     
 
 }
 
 
 
 
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class RechercheFichePersonnaliseeApiService {
-
-//   constructor() { }
-// }

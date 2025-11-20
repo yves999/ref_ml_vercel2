@@ -12,12 +12,15 @@ import  { saveAs } from 'file-saver'
 })
 
 export class RechercheFichePersonnaliseeComponent implements OnInit {
+     
+      identifiantEdit:  any;
+      nom: string | undefined;
+      prenom : string | undefined;
 
       successmsg: string = "";
       errormsg: string = "";
 
-      rechercheFichePersonnaliseeBackendData:  any[] =[];
-      
+      rechercheFichePersonnaliseeBackendData:  any[] =[];      
     
       rechercheBackendData: any[] =[];  
       rechercheBackendData2: any[] =[];
@@ -114,7 +117,6 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         'sensSelect': new UntypedFormControl('', Validators.required),
         'envoiCommunication3Select': new UntypedFormControl('', Validators.required),
 
-
         'partenaireSelect': new UntypedFormControl('', Validators.required),
         'presentationDuClientSelect': new UntypedFormControl('', Validators.required),
         'interetASuivreLeClientSelect': new UntypedFormControl('', Validators.required),
@@ -182,59 +184,104 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       })
 
       constructor(private service: RechercheFichePersonnaliseeApiService) { }
+      
+      // ngOnInit
+      // permet d'initialiser le programme
 
       ngOnInit(): void {
+
+            this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+            this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });                   
+                        console.log ("Recherche personnalisée des fiches dans le Référentiel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        this.service.remplissageJournalLog("Recherche personnalisée des fiches dans le Référentiel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+
+                            // console.log ('resRemplissageHistoriquePage: ' , res);  
+
+                        })  //remplissageHistoriquePage       
+
+             }) // getNomPrenom  
 
            
            // remplissageHistoriquePage 
   
           this.service.remplissageHistoriquePage("Pilotage Recherche personnalisée des fiches dans le Référentiel").subscribe
           ((res: any) => {
-              console.log ('resRemplissageHistoriquePage: ' + res);                        
+              // console.log ('resRemplissageHistoriquePage: ' + res);                        
           })  //remplissageHistoriquePage  
-
-
            
 
           // getAllFamille
 
           this.service.getAllFamille().subscribe((res: any) => {
             this.rechercheFichePersonnaliseeBackendData = res.data;
-            console.log ('this.rechercheFichePersonnaliseeBackendData: ', this.rechercheFichePersonnaliseeBackendData )
-          })
+            // console.log ('this.rechercheFichePersonnaliseeBackendData: ', this.rechercheFichePersonnaliseeBackendData )
+          }) // getAllFamille
 
           // getAllFrequence
 
           this.service.getAllFrequence().subscribe((res: any) => {
             this.rechercheBackendData8 = res.data;
-            console.log ('this.rechercheBackendData8: ', this.rechercheBackendData8 )
-          })
+            // console.log ('this.rechercheBackendData8: ', this.rechercheBackendData8 )
+          })  // getAllFrequence
 
           //  getAllType
 
           this.service.getAllType().subscribe((res: any) => {
             this.rechercheBackendData9 = res.data;
-            console.log ('this.rechercheBackendData9: ', this.rechercheBackendData9 )
-          })
+            // console.log ('this.rechercheBackendData9: ', this.rechercheBackendData9 )
+          }) //  getAllType
+
 
           // getAllSens
 
           this.service.getAllSens().subscribe((res: any) => {
             this.rechercheBackendData10 = res.data;
-            console.log ('this.rechercheBackendData10: ', this.rechercheBackendData10 )
-          })
+            // console.log ('this.rechercheBackendData10: ', this.rechercheBackendData10 )
+          }) // getAllSens
 
           // getAllEnvoiCommunication
 
           this.service.getAllEnvoiCommunication().subscribe((res: any) => {
             this.rechercheBackendData11 = res.data;
-            console.log ('this.rechercheBackendData11: ', this.rechercheBackendData11 )
-          })
+            // console.log ('this.rechercheBackendData11: ', this.rechercheBackendData11 )
+          }) // getAllEnvoiCommunication
   
-      }
-
+      } // ngOnInit
+      
+  //  onAnnuler()
+  //  permet de mettre à blanc les rubriques du formulaire 
+  // 'Recherche personnalisée des fiches dans le Référentiel'
+   
 
       onAnnuler():void {
+
+                
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                            this.nom = (res.data[0].nom);          
+                            this.prenom = (res.data[0].prenom);                                    
+                            const now = new Date();
+                            const dateFr = now.toLocaleString('fr-FR', {
+                              dateStyle: 'short',
+                              timeStyle: 'short'
+                            });                   
+                            console.log ("Annuler Recherche personnalisée des fiches dans le Référentiel': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                            this.service.remplissageJournalLog("Annuler Recherche personnalisée des fiches dans le Référentiel': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                ((res: any) => {
+                                // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                            })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
+
     
         this.rechercheFichePersonnaliseeForm.reset();   
         this.rechercheFichePersonnaliseeForm.controls['familleSelect'].setValue("");    
@@ -243,11 +290,30 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         this.rechercheFichePersonnaliseeForm.controls['sensSelect'].setValue("");
         this.rechercheFichePersonnaliseeForm.controls['envoiCommunication3Select'].setValue("");
        
-      }
+      }   // onAnnuler()
     
      
+
+  // onRecherche()
+  // Affichage de la recherche personnalisée des fiches dans le Référentiel
     
-      onRecherche():void {     
+      onRecherche():void {                       
+
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                              this.nom = (res.data[0].nom);          
+                              this.prenom = (res.data[0].prenom);                                    
+                              const now = new Date();
+                              const dateFr = now.toLocaleString('fr-FR', {
+                                dateStyle: 'short',
+                                timeStyle: 'short'
+                              });                   
+                              console.log ("Affichage de la recherche personnalisée des fiches dans le Référentiel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                              this.service.remplissageJournalLog("Affichage de la recherche personnalisée des fiches dans le Référentiel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                  ((res: any) => {
+                                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                              })  //remplissageHistoriquePage                
+         })    //  getNomPrenom  
    
         let famille = this.rechercheFichePersonnaliseeForm.controls['familleSelect'].value;
         let frequence = this.rechercheFichePersonnaliseeForm.controls['frequenceSelect'].value;
@@ -374,55 +440,52 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         let nColibriDISI: boolean = this.rechercheFichePersonnaliseeForm.value.nColibriDISISelect;
         this.nColibriDISI2 = nColibriDISI;
        
+               
+        // console.log ('famille: ', famille);     
+      
+        // console.log ('presentationDuClient: ', presentationDuClient);
+        // console.log ('presentationDuClient2: ', this.presentationDuClient2);
+
+        // console.log ('interetASuivreLeClient: ', interetASuivreLeClient); 
+        // console.log ('interetASuivreLeClient2: ', this.interetASuivreLeClient2);    
+      
+        // console.log ('contraintesDuClient: ', contraintesDuClient);
+        // console.log ('contraintesDuClient2: ', this.contraintesDuClient2);          
+
+        // console.log ('contactsPrivilegies: ', contactsPrivilegies);
+        // console.log ('contactsPrivilegies2: ', this.contactsPrivilegies2);          
+      
+        // console.log ('principaleAction: ', principaleAction);
+        // console.log ('principaleAction2: ', this.principaleAction2); 
+
+        // console.log ('principaleAlertes: ', principaleAlertes);     
+        // console.log ('principaleAlertes2: ', this.principaleAlertes2); 
 
 
+        // console.log ('nom: ', nom);
+        // console.log ('nom2: ', this.nom2);
+    
+    
+        // console.log ('prenom: ', prenom); 
+        // console.log ('prenom2: ', this.prenom2); 
+      
+        // console.log ('fonction: ', fonction);
+        // console.log ('fonction2: ', this.fonction2);       
+    
+        // console.log ('direction: ', direction);
+        // console.log ('direction2: ', this.direction2);     
+      
+        // console.log ('email: ', email);
+        // console.log ('email2: ', this.email2); 
+    
+        // console.log ('telephoneMobile: ', telephoneMobile);
+        // console.log ('telephoneMobile2: ', this.telephoneMobile2);      
         
-                
-        console.log ('famille: ', famille);     
-      
-        console.log ('presentationDuClient: ', presentationDuClient);
-        console.log ('presentationDuClient2: ', this.presentationDuClient2);
-
-        console.log ('interetASuivreLeClient: ', interetASuivreLeClient); 
-        console.log ('interetASuivreLeClient2: ', this.interetASuivreLeClient2);    
-      
-        console.log ('contraintesDuClient: ', contraintesDuClient);
-        console.log ('contraintesDuClient2: ', this.contraintesDuClient2);          
-
-        console.log ('contactsPrivilegies: ', contactsPrivilegies);
-        console.log ('contactsPrivilegies2: ', this.contactsPrivilegies2);          
-      
-        console.log ('principaleAction: ', principaleAction);
-        console.log ('principaleAction2: ', this.principaleAction2); 
-
-        console.log ('principaleAlertes: ', principaleAlertes);     
-        console.log ('principaleAlertes2: ', this.principaleAlertes2); 
-
-
-        console.log ('nom: ', nom);
-        console.log ('nom2: ', this.nom2);
+        // console.log ('telephoneFixe: ', telephoneFixe);
+        // console.log ('telephoneFixe2: ', this.telephoneFixe2); 
     
-    
-        console.log ('prenom: ', prenom); 
-        console.log ('prenom2: ', this.prenom2); 
-      
-        console.log ('fonction: ', fonction);
-        console.log ('fonction2: ', this.fonction2);       
-    
-        console.log ('direction: ', direction);
-        console.log ('direction2: ', this.direction2);     
-      
-        console.log ('email: ', email);
-        console.log ('email2: ', this.email2); 
-    
-        console.log ('telephoneMobile: ', telephoneMobile);
-        console.log ('telephoneMobile2: ', this.telephoneMobile2);      
-        
-        console.log ('telephoneFixe: ', telephoneFixe);
-        console.log ('telephoneFixe2: ', this.telephoneFixe2); 
-    
-        console.log ('probleme: ', probleme);    
-        console.log ('probleme2: ', this.probleme2);  
+        // console.log ('probleme: ', probleme);    
+        // console.log ('probleme2: ', this.probleme2);  
         
                 
        
@@ -444,7 +507,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         //         || this.envoiCommunication2 || this.telephoneMobile2 || this.telephoneFixe2 || this.probleme2 ) {   
                 this.service.getRechercheContactPartenaire(famille_T,envoiCommunication3).subscribe((res: any) => {
                   this.rechercheBackendData2 = res.data;
-                  console.log (res.data);
+                  // console.log (res.data);
                 })
         // }      
 
@@ -453,7 +516,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         //      || this.telephoneMobileDsi2 || this.telephoneFixeDsi2 || this.problemeDsi2 ) { 
               this.service.getRechercheContactDsi(famille_T).subscribe((res: any) => {
                 this.rechercheBackendData3 = res.data;
-                console.log (res.data);
+                // console.log (res.data);
               })
         // }       
          
@@ -461,14 +524,14 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         //   || this.commentaires2 ) { 
               this.service.getRechercheSuivi(famille_T).subscribe((res: any) => {
                 this.rechercheBackendData4 = res.data;
-                console.log (res.data);
+                // console.log (res.data);
               })
           // }       
 
         // if  ( this.typeEngagement2 || this.conclu2 || this.echeance2 || this.documentContractuel2 ) { 
              this.service.getRechercheContrat(famille_T).subscribe((res: any) => {
                 this.rechercheBackendData5 = res.data;
-                console.log (res.data);
+                // console.log (res.data);
              })
           // }  
         
@@ -478,7 +541,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
               //  || this.etat2 || this.closLe2 || this.datePriseAction2 || this.echeanceInitiale2 || this.echeanceActualisee2 ) {     
                this.service.getRechercheSuiviActions(famille_T).subscribe((res: any) => {
                   this.rechercheBackendData6 = res.data;
-                  console.log (res.data);
+                  // console.log (res.data);
                 })
           //  }
 
@@ -496,15 +559,30 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                                                 //  console.log (res.data);
                                           })
             // }
-      }
-    
+      }  // onRecherche()  
     
       
-      // onExcel():void {}
-
-
+// onExcel()
+// permet de créer un fichier 'Excel' contenant les données des fiches dans le Référentiel
       
   onExcel():void {
+
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches dans le Référentiel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches dans le Référentiel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+    })    //  getNomPrenom  
+
 
    
     let famille = this.rechercheFichePersonnaliseeForm.controls['familleSelect'].value;
@@ -637,51 +715,51 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
     
             
-    console.log ('famille: ', famille);     
+    // console.log ('famille: ', famille);     
   
-    console.log ('presentationDuClient: ', presentationDuClient);
-    console.log ('presentationDuClient2: ', this.presentationDuClient2);
+    // console.log ('presentationDuClient: ', presentationDuClient);
+    // console.log ('presentationDuClient2: ', this.presentationDuClient2);
 
-    console.log ('interetASuivreLeClient: ', interetASuivreLeClient); 
-    console.log ('interetASuivreLeClient2: ', this.interetASuivreLeClient2);    
+    // console.log ('interetASuivreLeClient: ', interetASuivreLeClient); 
+    // console.log ('interetASuivreLeClient2: ', this.interetASuivreLeClient2);    
   
-    console.log ('contraintesDuClient: ', contraintesDuClient);
-    console.log ('contraintesDuClient2: ', this.contraintesDuClient2);          
+    // console.log ('contraintesDuClient: ', contraintesDuClient);
+    // console.log ('contraintesDuClient2: ', this.contraintesDuClient2);          
 
-    console.log ('contactsPrivilegies: ', contactsPrivilegies);
-    console.log ('contactsPrivilegies2: ', this.contactsPrivilegies2);          
+    // console.log ('contactsPrivilegies: ', contactsPrivilegies);
+    // console.log ('contactsPrivilegies2: ', this.contactsPrivilegies2);          
   
-    console.log ('principaleAction: ', principaleAction);
-    console.log ('principaleAction2: ', this.principaleAction2); 
+    // console.log ('principaleAction: ', principaleAction);
+    // console.log ('principaleAction2: ', this.principaleAction2); 
 
-    console.log ('principaleAlertes: ', principaleAlertes);     
-    console.log ('principaleAlertes2: ', this.principaleAlertes2); 
-
-
-    console.log ('nom: ', nom);
-    console.log ('nom2: ', this.nom2);
+    // console.log ('principaleAlertes: ', principaleAlertes);     
+    // console.log ('principaleAlertes2: ', this.principaleAlertes2); 
 
 
-    console.log ('prenom: ', prenom); 
-    console.log ('prenom2: ', this.prenom2); 
+    // console.log ('nom: ', nom);
+    // console.log ('nom2: ', this.nom2);
+
+
+    // console.log ('prenom: ', prenom); 
+    // console.log ('prenom2: ', this.prenom2); 
   
-    console.log ('fonction: ', fonction);
-    console.log ('fonction2: ', this.fonction2);       
+    // console.log ('fonction: ', fonction);
+    // console.log ('fonction2: ', this.fonction2);       
 
-    console.log ('direction: ', direction);
-    console.log ('direction2: ', this.direction2);     
+    // console.log ('direction: ', direction);
+    // console.log ('direction2: ', this.direction2);     
   
-    console.log ('email: ', email);
-    console.log ('email2: ', this.email2); 
+    // console.log ('email: ', email);
+    // console.log ('email2: ', this.email2); 
 
-    console.log ('telephoneMobile: ', telephoneMobile);
-    console.log ('telephoneMobile2: ', this.telephoneMobile2);      
+    // console.log ('telephoneMobile: ', telephoneMobile);
+    // console.log ('telephoneMobile2: ', this.telephoneMobile2);      
     
-    console.log ('telephoneFixe: ', telephoneFixe);
-    console.log ('telephoneFixe2: ', this.telephoneFixe2); 
+    // console.log ('telephoneFixe: ', telephoneFixe);
+    // console.log ('telephoneFixe2: ', this.telephoneFixe2); 
 
-    console.log ('probleme: ', probleme);    
-    console.log ('probleme2: ', this.probleme2);  
+    // console.log ('probleme: ', probleme);    
+    // console.log ('probleme2: ', this.probleme2);  
     
             
    
@@ -694,7 +772,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
     //   || this.envoiCommunication2 || this.telephoneMobile2 || this.telephoneFixe2 || this.probleme2 ) { 
                    this.service.getRecherchePartenaire(famille_T).subscribe((res: any) => {
                           this.rechercheBackendData = res.data;
-                          console.log (res.data);
+                          // console.log (res.data);
                       
                         
                             // Création du workbook Excel
@@ -709,8 +787,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
                             let excelFileName: string = "FichierPartenaire";
 
-                            console.log ('a: ');  
-                            
+                            // console.log ('a: ');                            
                             
 
                             usagers.getColumn("A").width = 60;
@@ -743,7 +820,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                                                   
                           
                             
-                            console.log ('a2: ');   
+                            // console.log ('a2: ');   
 
                           
                           
@@ -774,7 +851,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
                                   
 
-                            console.log ('a3: ');          
+                            // console.log ('a3: ');          
                               
                           
                             usagers.getCell('A6').font = {bold:true};
@@ -789,7 +866,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                             principaleAlertes?(usagers.getCell('H6').font = {bold:true}):"";
 
                           
-                            console.log ('a4: ');
+                            // console.log ('a4: ');
 
                       
                             usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -805,13 +882,13 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
                         
                             
-                            console.log ('a5: ');
+                            // console.log ('a5: ');
 
                               
                                   
                             let ligne = 7;
 
-                              console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+                              // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
 
                       
                               // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
@@ -819,7 +896,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                               this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                                               
 
-                                    console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                                    // console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
                         
                                     usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                                     usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -838,13 +915,8 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                                     const valeur8 = principaleAlertes?rechercheBackendData.alertes:"";
                                     usagers.getCell(ligne,8).value = valeur8;
 
-                                  
-
-
-
-                                    console.log ('a6: ');             
-                                  
-                                    
+                                    // console.log ('a6: ');             
+                                                                     
                                                     
                                     usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                                     usagers.getCell(ligne,2).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -857,11 +929,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                                     contactsPrivilegies?(usagers.getCell(ligne,6).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
                                     principaleAction?(usagers.getCell(ligne,7).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
                                     principaleAlertes?(usagers.getCell(ligne,8).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
+                          
 
-                                          
-                                    
-
-                                    console.log ('a7: ');        
+                                    // console.log ('a7: ');        
                               
                                     ligne ++;
                         
@@ -883,7 +953,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                     //         || principaleAction || principaleAlertes) {       
                           this.service.getRechercheContactPartenaire(famille_T,envoiCommunication3).subscribe((res: any) => {
                             this.rechercheBackendData2 = res.data;
-                            console.log (res.data);
+                            // console.log (res.data);
                         
                           
                               // Création du workbook Excel
@@ -896,17 +966,10 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                               const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
                               const EXCEL_EXTENSION = '.xlsx';
                       
-                              let excelFileName: string = "FichierContactPartenaire";
-
-                            
-                      
-                                  
+                              let excelFileName: string = "FichierContactPartenaire";                                  
                       
                               usagers.getColumn("A").width = 60;
                               usagers.getColumn("B").width = 60;
-                              
-                      
-                      
                       
                               const largeur3 = nom?100:0;
                               usagers.getColumn("C").width = largeur3;
@@ -970,7 +1033,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                       
                                     
                       
-                              console.log ('a3: ');          
+                              // console.log ('a3: ');          
                                 
                             
                               usagers.getCell('A6').font = {bold:true};
@@ -987,7 +1050,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                               telephoneFixe?(usagers.getCell('J6').font = {bold:true}):"";
                               probleme?(usagers.getCell('K6').font = {bold:true}):"";
                             
-                              console.log ('a4: ');
+                              // console.log ('a4: ');
                       
                         
                               usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -1006,20 +1069,20 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                       
                           
                               
-                              console.log ('a5: ');
+                              // console.log ('a5: ');
                       
                                 
                                     
                               let ligne = 7;
                       
-                                console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData2);
+                                // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData2);
                       
                                       
                       
                                 this.rechercheBackendData2.forEach(function (rechercheBackendData2) {      
                                                 
                       
-                                      console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData2);
+                                      // console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData2);
                           
                                       usagers.getCell(ligne,1).value = rechercheBackendData2.famille;
                                       usagers.getCell(ligne,2).value = rechercheBackendData2.societe;
@@ -1046,9 +1109,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                       
                                     
                       
-                      
-                      
-                                      console.log ('a6: ');             
+                                      // console.log ('a6: ');             
                                     
                                       
                                                       
@@ -1092,7 +1153,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
        this.service.getRechercheContactDsi(famille_T).subscribe((res: any) => {
         this.rechercheBackendData3 = res.data;
-        console.log (res.data);
+        // console.log (res.data);
      
       
           // Création du workbook Excel
@@ -1108,7 +1169,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           let excelFileName: string = "FichierContactDsi";
 
          
-          console.log ('a: ');  
+          // console.log ('a: ');  
           
            
   
@@ -1148,7 +1209,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                                  
          
           
-          console.log ('a2: ');   
+          // console.log ('a2: ');   
   
          
          
@@ -1186,7 +1247,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
                 
   
-          console.log ('a3: ');          
+          // console.log ('a3: ');          
             
         
           usagers.getCell('A6').font = {bold:true};
@@ -1203,7 +1264,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
            telephoneFixeDsi?(usagers.getCell('J6').font = {bold:true}):"";
            problemeDsi?(usagers.getCell('K6').font = {bold:true}):"";
          
-          console.log ('a4: ');
+          // console.log ('a4: ');
   
     
           usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -1222,20 +1283,20 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
       
           
-          console.log ('a5: ');
+          // console.log ('a5: ');
   
              
                 
            let ligne = 7;
   
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData3);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData3);
   
                    
   
              this.rechercheBackendData3.forEach(function (rechercheBackendData3) {      
                             
   
-                   console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData3);
+                  //  console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData3);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData3.famille;
                   usagers.getCell(ligne,2).value = rechercheBackendData3.societe;
@@ -1264,7 +1325,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
   
   
-                  console.log ('a6: ');             
+                  // console.log ('a6: ');             
                 
                    
                                   
@@ -1286,7 +1347,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                         
                    
   
-                  console.log ('a7: ');        
+                  // console.log ('a7: ');        
             
                   ligne ++;
       
@@ -1312,7 +1373,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
        this.service.getRechercheSuivi(famille_T).subscribe((res: any) => {
         this.rechercheBackendData4 = res.data;
-        console.log (res.data);
+        // console.log (res.data);
      
       
           // Création du workbook Excel
@@ -1363,7 +1424,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                                  
          
           
-          console.log ('a2: ');   
+          // console.log ('a2: ');   
   
          
          
@@ -1396,7 +1457,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
                 
   
-          console.log ('a3: ');          
+          // console.log ('a3: ');          
             
         
           usagers.getCell('A6').font = {bold:true};
@@ -1411,7 +1472,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
            nColibri?(usagers.getCell('H6').font = {bold:true}):"";
           
          
-          console.log ('a4: ');
+          // console.log ('a4: ');
   
     
           usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -1426,20 +1487,20 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           nColibri?(usagers.getCell('H6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
        
           
-          console.log ('a5: ');
+          // console.log ('a5: ');
   
              
                 
            let ligne = 7;
   
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData4);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData4);
   
                    
   
              this.rechercheBackendData4.forEach(function (rechercheBackendData4) {      
                             
   
-                   console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData4);
+                  //  console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData4);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData4.famille;
                   usagers.getCell(ligne,2).value = rechercheBackendData4.societe;
@@ -1462,7 +1523,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
   
   
-                  console.log ('a6: ');             
+                  // console.log ('a6: ');             
                 
                    
                                   
@@ -1481,7 +1542,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                         
                    
   
-                  console.log ('a7: ');        
+                  // console.log ('a7: ');        
             
                   ligne ++;
       
@@ -1501,7 +1562,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
        this.service.getRechercheContrat(famille_T).subscribe((res: any) => {
         this.rechercheBackendData5 = res.data;
-        console.log (res.data);
+        // console.log (res.data);
      
       
           // Création du workbook Excel
@@ -1518,7 +1579,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
 
          
   
-          console.log ('a: ');  
+          // console.log ('a: ');  
           
            
   
@@ -1547,7 +1608,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                                  
          
           
-          console.log ('a2: ');   
+          // console.log ('a2: ');   
   
          
          
@@ -1574,9 +1635,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
               usagers.getCell('F6').value = nom12;
             
   
-                
-  
-          console.log ('a3: ');          
+          // console.log ('a3: ');          
             
         
           usagers.getCell('A6').font = {bold:true};
@@ -1589,7 +1648,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
            documentContractuel?(usagers.getCell('F6').font = {bold:true}):"";
            
          
-          console.log ('a4: ');
+          // console.log ('a4: ');
   
     
           usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -1602,20 +1661,20 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           documentContractuel?(usagers.getCell('F6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}}):"";
          
           
-          console.log ('a5: ');
+          // console.log ('a5: ');
   
              
                 
            let ligne = 7;
   
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData5);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData5);
   
                    
   
              this.rechercheBackendData5.forEach(function (rechercheBackendData5) {      
                             
   
-                   console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData5);
+                  //  console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData5);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData5.famille;
                   usagers.getCell(ligne,2).value = rechercheBackendData5.societe;
@@ -1628,15 +1687,11 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                   const valeur5 = echeance?rechercheBackendData5.echeance:"";
                   usagers.getCell(ligne,5).value = valeur5;
                   const valeur6 = documentContractuel?rechercheBackendData5.documentContractuel:"";
-                  usagers.getCell(ligne,6).value = valeur6;
-                  
-                 
-              
-                 
+                  usagers.getCell(ligne,6).value = valeur6;                
   
   
   
-                  console.log ('a6: ');             
+                  // console.log ('a6: ');             
                 
                    
                                   
@@ -1652,7 +1707,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                      
                    
   
-                  console.log ('a7: ');        
+                  // console.log ('a7: ');        
             
                   ligne ++;
       
@@ -1672,7 +1727,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       
        this.service.getRechercheSuiviActions(famille_T).subscribe((res: any) => {
         this.rechercheBackendData6 = res.data;
-        console.log (res.data);
+        // console.log (res.data);
      
       
           // Création du workbook Excel
@@ -1688,7 +1743,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           let excelFileName: string = "FichierSuiviActions";
 
          
-          console.log ('a: ');  
+          // console.log ('a: ');  
           
            
   
@@ -1720,7 +1775,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getColumn("L").width = largeur12;
   
           
-          console.log ('a2: ');   
+          // console.log ('a2: ');   
   
          
          
@@ -1760,7 +1815,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
              
                 
   
-          console.log ('a3: ');          
+          // console.log ('a3: ');          
             
         
           usagers.getCell('A6').font = {bold:true};
@@ -1778,7 +1833,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
            echeanceInitiale?(usagers.getCell('K6').font = {bold:true}):"";
            echeanceActualisee?(usagers.getCell('L6').font = {bold:true}):"";
          
-          console.log ('a4: ');
+          // console.log ('a4: ');
   
     
           usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -1799,20 +1854,20 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       
       
           
-          console.log ('a5: ');
+          // console.log ('a5: ');
   
              
                 
            let ligne = 7;
   
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData6);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData6);
   
                    
   
              this.rechercheBackendData6.forEach(function (rechercheBackendData6) {      
                             
   
-                   console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData6);
+                  //  console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData6);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData6.famille;
                   usagers.getCell(ligne,2).value = rechercheBackendData6.societe;
@@ -1843,7 +1898,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
   
   
-                  console.log ('a6: ');             
+                  // console.log ('a6: ');             
                 
                    
                                   
@@ -1865,7 +1920,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                     
                    
   
-                  console.log ('a7: ');        
+                  // console.log ('a7: ');        
             
                   ligne ++;
       
@@ -1886,7 +1941,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
        
        this.service.getRechercheSynthese(famille_T,frequence,type,sens).subscribe((res: any) => {
         this.rechercheBackendData7 = res.data;
-        console.log (res.data);
+        // console.log (res.data);
        
      
       
@@ -1902,7 +1957,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           let excelFileName: string = "FichierSynthese";
 
          
-          console.log ('a: ');  
+          // console.log ('a: ');  
           
            
   
@@ -1934,7 +1989,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getColumn("M").width = largeur13;
   
           
-          console.log ('a2: ');   
+          // console.log ('a2: ');   
   
          
          
@@ -1975,7 +2030,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
               usagers.getCell('M6').value = nom19;   
                 
   
-          console.log ('a3: ');          
+          // console.log ('a3: ');          
             
         
           usagers.getCell('A6').font = {bold:true};
@@ -1994,7 +2049,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
            communicationDISI?(usagers.getCell('L6').font = {bold:true}):"";
            nColibriDISI?(usagers.getCell('M6').font = {bold:true}):"";
          
-          console.log ('a4: ');
+          // console.log ('a4: ');
   
     
           usagers.getCell('A6').border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -2015,20 +2070,20 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
       
       
           
-          console.log ('a5: ');
+          // console.log ('a5: ');
   
              
                 
            let ligne = 7;
   
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData6);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData6);
   
                    
   
              this.rechercheBackendData7.forEach(function (rechercheBackendData7) {      
                             
   
-                   console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData7);
+                  //  console.log ('rechercheBackendDataEXCELContactPartenaire: ', rechercheBackendData7);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData7.famille;
                   usagers.getCell(ligne,2).value = rechercheBackendData7.societe;
@@ -2061,7 +2116,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
   
   
   
-                  console.log ('a6: ');             
+                  // console.log ('a6: ');             
                 
                    
                                   
@@ -2084,7 +2139,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                    
                    
   
-                  console.log ('a7: ');        
+                  // console.log ('a7: ');        
             
                   ligne ++;
       
@@ -2100,21 +2155,12 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           });
   
        })
-
-
-
-      
-
-
-
-
-
       
           
-   }
+   } // onExcel()
 
 
-
+//  Apostrophe
 
       Apostrophe(Chaine_T: any) {
                 
@@ -2136,11 +2182,11 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
         }             
       
         this.Chaine_T = this.T2.trim()
-        console.log (' J: ', this.Chaine_T);
+        // console.log (' J: ', this.Chaine_T);
     
-      } 
+      } //  Apostrophe
 
- }
+ } // export class RechercheFichePersonnaliseeComponent
 
 
 
