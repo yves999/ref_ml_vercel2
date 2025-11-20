@@ -575,9 +575,9 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches dans le Référentiel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Création de 7 fichiers 'Excel' contenant les données de la Recherche personnalisée des fiches dans le Référentiel: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches dans le Référentiel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Création de 7 fichiers 'Excel' contenant les données de la Recherche personnalisée des fiches dans le Référentiel: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
