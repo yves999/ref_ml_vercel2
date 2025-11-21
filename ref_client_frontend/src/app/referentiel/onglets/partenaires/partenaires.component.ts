@@ -1417,8 +1417,7 @@ onExcel() {
                     saveAs(blob, excelFileName + EXCEL_EXTENSION);               
              });
 
-        })
-  
+        })  
 
     } // onExcel()
 
