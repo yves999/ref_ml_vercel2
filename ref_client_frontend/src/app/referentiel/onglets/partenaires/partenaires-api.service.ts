@@ -32,27 +32,23 @@ export class PartenairesApiService {
 
   }
 
-
-
   
   // getRecherchIndicateursIdPj
 
  getRecherchIndicateursIdPj(indicateursNomPj:any,idIndicateurs:any): Observable<any> {       
 
-  console.log(" indicateursNomPj: " + indicateursNomPj); 
-  console.log("idIndicateurs: " + idIndicateurs); 
-
+      // console.log(" indicateursNomPj: " + indicateursNomPj); 
+      // console.log("idIndicateurs: " + idIndicateurs); 
 
   let  params = new HttpParams()
   .set('indicateursNomPj', indicateursNomPj)
   .set('idIndicateurs', idIndicateurs)
 
-
-  console.log(" params: " + params); 
+  // console.log(" params: " + params); 
 
   return this.http.get(this.baseURL + '/backend/partenaires/getRecherchIndicateursIdPj',{params});   
-}
 
+} // getRecherchIndicateursIdPj
 
 // this.service.createIndicateursPj(file, this.selectedSocieteId).subscribe
 
@@ -67,22 +63,22 @@ export class PartenairesApiService {
 
         return this.http.post(`${this.baseURL}/backend/partenaires/createIndicateursPj/${data}`,formData);
 
-    } 
+    } // createIndicateursPj
 
 
  // allFieldsIndicateursPj
 
 allFieldsIndicateursPj(indCible: any): Observable<any> {
 
-  console.log(" indCible_allFieldsIndicateursPj: " + indCible);
+  // console.log(" indCible_allFieldsIndicateursPj: " + indCible);
 
   let  params = new HttpParams().set('indCible', indCible);
 
-  console.log(" params_allFieldsIndicateursPj: " + params);                                               
+  // console.log(" params_allFieldsIndicateursPj: " + params);                                               
 
   return this.http.get(`${this.baseURL}/backend/partenaires/allFieldsIndicateursPj`,{params});
 
-}
+}   // allFieldsIndicateursPj
 
   // getPartenaireInfomation
 
@@ -97,7 +93,7 @@ allFieldsIndicateursPj(indCible: any): Observable<any> {
           return throwError(() => error);
         })
       )
-  }
+  } // getPartenaireInfomation
 
 
   // updatePartenaireInfomation
@@ -106,12 +102,13 @@ allFieldsIndicateursPj(indCible: any): Observable<any> {
     partenaireInformation: PartenaireInfomation,
     societeId : number): Observable<Object> {
 
-      console.log( 'societeId: ',societeId)      
+      // console.log( 'societeId: ',societeId)      
 
     return this.http.put(
       `${this.baseURL}/backend/partenaires/fieldsOfPartenaire/${societeId}`, partenaireInformation
     )
-  }
+
+  } // updatePartenaireInfomation
 
   // updatePartenaireInfomation2
 
@@ -119,24 +116,22 @@ allFieldsIndicateursPj(indCible: any): Observable<any> {
    
     societeId : number): Observable<Object> {
 
-      console.log( 'societeId_ deletePartenaireInfomation2Api: ',societeId)  ;    
-
+      // console.log( 'societeId_ deletePartenaireInfomation2Api: ',societeId)  ;
 
     return this.http.delete(
       `${this.baseURL}/backend/partenaires/fieldsOfPartenaire2/${societeId}`
     )
-  }
+  } // updatePartenaireInfomation2
 
-
-
- //getFamille
+ // getFamille
 
  getFamille(idcible: any): Observable<any> {
 
-      console.log( 'idcible: ',idcible)      
+      // console.log( 'idcible: ',idcible)  
+
       return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
-}
+}  // getFamille2
 
 getFamille2(idcible: any): Observable<any> {
 
@@ -145,77 +140,69 @@ getFamille2(idcible: any): Observable<any> {
     // return this.http.get(`${this.baseURL}/backend/partenaires/getInformationPartenaire/${indCible}`);
   return this.http.get(`${this.baseURL}/backend/partenaires/getFamille2/${idcible}`);
 
-}
+}  // getFamille2
 
+// getInformationPartenaire
 
 getInformationPartenaire(idcible: any): Observable<any> {
 
-    console.log( 'idcible: ',idcible)      
+    // console.log( 'idcible: ',idcible)      
     
     return this.http.get(`${this.baseURL}/backend/partenaires/getInformationPartenaire/${idcible}`);
 
-}
+} // getInformationPartenaire
 
- //getSociete
+ // getSociete
 
  getSociete(idcible: any): Observable<any> {
 
-  console.log( 'idcible: ',idcible)      
+  // console.log( 'idcible: ',idcible)      
+
   return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
-}
-
-
-
+}  // getSociete
   
-    //getStatut
+  // getStatut
 
     getStatut(identifiant: any): Observable<any> {
 
-      console.log( 'identifiantgetStatut: ',identifiant)
+      // console.log( 'identifiantgetStatut: ',identifiant)
       
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
-    }
 
-
+    }  // getStatut
     
-   //getContratPartenaire
+   // getContratPartenaire
 
     getContratPartenaire(identifiantCible: any): Observable<any> {
           
-         console.log ('identifiantCiblegetContratPartenaire: ', identifiantCible );
+        //  console.log ('identifiantCiblegetContratPartenaire: ', identifiantCible );
 
          return this.http.get(`${this.baseURL}/backend/partenaires/getContratPartenaire/${identifiantCible}`);
 
-    }
-
-
-  
+    } // getContratPartenaire
 
      // getEmailContactsDsiDg
 
      getEmailContactsDsiDg(identifiantCible: any): Observable<any> {
           
-          console.log ('identifiantCiblegetEmailContactsDsiDg: ', identifiantCible );
+          // console.log ('identifiantCiblegetEmailContactsDsiDg: ', identifiantCible );
 
           return this.http.get(`${this.baseURL}/backend/partenaires/getEmailContactsDsiDg/${identifiantCible}`);
 
-      }
-
-
-    
+      }  // getEmailContactsDsiDg
 
     // sendMail
 
     sendMail(expediteurCible: any,destinataireCible: any,sujetCible: any,messageCible: any): Observable<any> {
               
-      console.log ('expediteurCibleSendMail: ', expediteurCible );
+      // console.log ('expediteurCibleSendMail: ', expediteurCible );
 
-      console.log ('destinataireCibleSendMail: ', destinataireCible );
+      // console.log ('destinataireCibleSendMail: ', destinataireCible );
 
-      console.log ('sujetCibleSendMail: ', sujetCible);
+      // console.log ('sujetCibleSendMail: ', sujetCible);
 
-      console.log ('messageCibleSendMail: ', messageCible );
+      // console.log ('messageCibleSendMail: ', messageCible );
 
       // const email = {to: expediteurCible, subject: sujetCible, htmlbody: messageCible};
 
@@ -225,7 +212,7 @@ getInformationPartenaire(idcible: any): Observable<any> {
 
       return this.http.put( this.baseURL + '/backend/identifiants/mail/', email);
 
-    }
+    } // sendMail
 
    
       // uploadDataFile()
@@ -235,7 +222,7 @@ getInformationPartenaire(idcible: any): Observable<any> {
         let formData = new FormData();
         formData.append('file', fichier, fichier.name);
 
-          console.log (' fichier_uploadDataFile: ', fichier);
+          // console.log (' fichier_uploadDataFile: ', fichier);
 
         // console.log (' fichier.name: ', fichier.name);
 
@@ -243,81 +230,75 @@ getInformationPartenaire(idcible: any): Observable<any> {
 
         return this.http.post(`${this.baseURL}/backend/partenaires/upload/Data`, formData);
 
-    } // uploadDataFile()
-
-    
-
+    } // uploadDataFile()   
 
       // getAllEmail()
 
       getAllEmail(): Observable<any> {
         return this.http.get(`${this.baseURL}/backend/partenaires/getAllEmail`)
-      }
-
-
+      }     // getAllEmail()
 
   // getIdentifiant
 
   getIdentifiant(societe: any): Observable<any> {
       
-    console.log ('societe: ', societe );
+    // console.log ('societe: ', societe );
   
     return this.http.get(`${this.baseURL}/backend/partenaires/getIdentifiant/${societe}`);
 
- }
+ }   // getIdentifiant
 
    // getRechercheNbPiecesJointes
 
-
    getRechercheNbPiecesJointes(id: number): Observable<any> {  
 
-    console.log ("id: ", id);
+    // console.log ("id: ", id);
   
     return this.http.get(`${this.baseURL}/backend/partenaires/getRechercheNbPiecesJointes/${id}`);
     
-  }
-
+  }  // getRechercheNbPiecesJointes
 
 // deletePieceJointe
 
 deletePieceJointe( fichier: any): Observable<any> {
 
-  console.log ('fichier: ', fichier );
+    //  console.log ('fichier: ', fichier );
 
-  return this.http.delete(`${this.baseURL}/backend/partenaires/deletePieceJointe/${fichier}`);
+     return this.http.delete(`${this.baseURL}/backend/partenaires/deletePieceJointe/${fichier}`);
 
-}
+} // deletePieceJointe
+
 
 
     // getRecherche
 
     getRecherche(societeId: number): Observable<any> {
 
-      console.log( 'societeId: ',societeId)      
+      // console.log( 'societeId: ',societeId)      
 
       return this.http.get(`${this.baseURL}/backend/partenaires/getRecherche/${societeId}`);
 
-    }
+    } // getRecherche
 
-
-
-    //getDateActu
+    // getDateActu
 
       getDateActu(idcible: any): Observable<any> {
 
-        console.log( 'idcible: ',idcible)      
+        // console.log( 'idcible: ',idcible)   
+
         return this.http.get(`${this.baseURL}/backend/partenaires/getDateActu/${idcible}`);
 
-    }
+    } // getDateActu
 
-    //getMessageActu
+    // getMessageActu
 
     getMessageActu(idcible: any): Observable<any> {
 
-      console.log( 'idcible: ',idcible)      
+      // console.log( 'idcible: ',idcible) 
+
       return this.http.get(`${this.baseURL}/backend/partenaires/getMessageActu/${idcible}`);
 
-    }
+    }  // getMessageActu
     
         
      // remplissageHistoriquePage 
@@ -326,13 +307,27 @@ deletePieceJointe( fichier: any): Observable<any> {
             
         let  params = new HttpParams().set('page', page);
 
-        console.log(" params: " + params);  
+        // console.log(" params: " + params);  
 
         return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
       } // remplissageHistoriquePage 
 
+      // remplissageJournalLog
 
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
 
+      }   // remplissageJournalLog
 
-}
+      // getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } // getNomPrenom
+
+} // export class PartenairesApiService

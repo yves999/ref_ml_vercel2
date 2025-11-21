@@ -18,15 +18,18 @@ import { environment } from 'src/environments/environment';
 })
 
 
-export class PartenairesComponent implements OnInit {
+export class PartenairesComponent implements OnInit {    
 
-    
+   
+//  identifiantEdit:  any;
+ nom: string | undefined;
+ prenom : string | undefined;
+
 
   Chaine_T: string = "";
   Chaine_T2: string = " ";
 
   fileLabel       = 'fileSelect';
-
 
   contrat: string = ""; 
   partenaire: string = ""; 
@@ -137,15 +140,10 @@ export class PartenairesComponent implements OnInit {
   rechercheBackendData: any[] =[];
 
 
-  constructor(
-
-   
-
+  constructor(  
     private service: PartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
   ) {
-
-       
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
       )
@@ -155,13 +153,9 @@ export class PartenairesComponent implements OnInit {
 
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$; 
       this.z2 = this.selectedSocieteName$;
-       
-
-     
-
+    
       // famille: string
-      // societe: string
-   
+      // societe: string  
 
       this.partenaireInformation = {         
         societe: '',
@@ -175,15 +169,13 @@ export class PartenairesComponent implements OnInit {
         typeMimePieceJointe: ''
         
       };
-
-
             
           let idInd = 0;
 
           this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
             this.indicateursPjBackendData = res.data;
-            console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-            console.log('res.data: ',  res.data);
+            // console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+            // console.log('res.data: ',  res.data);
           })
 
 
@@ -209,21 +201,40 @@ export class PartenairesComponent implements OnInit {
     
     }
 
-  ngOnInit(): void {
+      
+// ngOnInit()
+// permet d'initialiser le programme
 
+  ngOnInit(): void {    
 
+   this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Page principale de l'onglet 'Partenaire': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Page principale de l'onglet 'Partenaire': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
     
   // remplissageHistoriquePage 
   
      this.service.remplissageHistoriquePage("Onglet Partenaire").subscribe
            ((res: any) => {
-               console.log ('resRemplissageHistoriquePage: ' + res);                        
+              //  console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
  
    
 
     this.dateActu = new Date();
-
     
     // location.reload();
 
@@ -231,17 +242,17 @@ export class PartenairesComponent implements OnInit {
    
     // this.router.navigate(['/referentiel/onglets/partenaires']).then(() => { window.location.reload(); });
  
-    console.log("window.location.href: " +   window.location.href);
+    // console.log("window.location.href: " +   window.location.href);
 
     // this.getDataFromURL();
 
-    console.log ('ngOnInit_Partenaire');
+    // console.log ('ngOnInit_Partenaire');
 
     // this.router.navigate(['/referentiel/onglets/partenaires']);
 
     // this.router.navigate(['/referentiel']);
 
-    console.log("window.location.href: " +   window.location.href);
+    // console.log("window.location.href: " ,  window.location.href);
 
     const bouton_a = window.document.getElementById("a");
 
@@ -271,18 +282,18 @@ export class PartenairesComponent implements OnInit {
 
 
 
-    console.log ('this.selectedSocieteId_allFieldsIndicateursPj: ', this.selectedSocieteId);
+    // console.log ('this.selectedSocieteId_allFieldsIndicateursPj: ', this.selectedSocieteId);
 
     this.service.allFieldsIndicateursPj(this.selectedSocieteId).subscribe((res:  any) => {
       this.indicateursPjBackendData = res.data;
       this.indicateursPjBackendData4 = res.data;
-      console.log ('this.selectedSocieteId_allFieldsIndicateursPj_2: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackend: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
-      console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
+      // console.log ('this.selectedSocieteId_allFieldsIndicateursPj_2: ', this.selectedSocieteId); 
+      // console.log('this.indicateursPjBackend: ',   this.indicateursPjBackendData);
+      // console.log('res.data: ',  res.data);
+      // console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
      
 
-    })    
+    })    // ngOnInit()
 
 
     // let idInd = 0;
@@ -311,15 +322,15 @@ export class PartenairesComponent implements OnInit {
 
       localStorage.setItem('familleEdit',  res.data[0].famille); 
       // this.familleEdit = localStorage.getItem('familleEdit');
-      console.log ('familleEdit: ', this.familleEdit);
+      // console.log ('familleEdit: ', this.familleEdit);
 
       this.indicateursBackendData = res.data;
 
       this.familleEdit2 = res.data[0].famille;
   
-      console.log ('res.data[0].famille: ', (res.data[0].famille));
+      // console.log ('res.data[0].famille: ', (res.data[0].famille));
   
-      console.log ('societeBackendData[0].famille: ', (this.indicateursBackendData[0].famille));
+      // console.log ('societeBackendData[0].famille: ', (this.indicateursBackendData[0].famille));
 
     })
 
@@ -328,16 +339,16 @@ export class PartenairesComponent implements OnInit {
 
       localStorage.setItem('societeEdit',  res.data[0].societe); 
       // this.societeEdit = localStorage.getItem('societeEdit');
-      console.log ('societeEdit: ', this.societeEdit);
+      // console.log ('societeEdit: ', this.societeEdit);
 
 
       this.indicateursBackendData = res.data;
 
       this.societeEdit2 = res.data[0].societe;
   
-      console.log ('res.data[0].societe: ', (res.data[0].societe));
+      // console.log ('res.data[0].societe: ', (res.data[0].societe));
   
-      console.log ('societeBackendData[0].societe: ', (this.indicateursBackendData[0].societe));
+      // console.log ('societeBackendData[0].societe: ', (this.indicateursBackendData[0].societe));
   
       
     })
@@ -350,7 +361,7 @@ export class PartenairesComponent implements OnInit {
 
       this.dateActuEdit = res.data[0].dateActu;
   
-      console.log ('res.data[0].dateActu: ', (res.data[0].dateActu)); 
+      // console.log ('res.data[0].dateActu: ', (res.data[0].dateActu)); 
      
 
  })
@@ -366,7 +377,7 @@ export class PartenairesComponent implements OnInit {
   console.log ('res.data[0].messageActu: ', (res.data[0].messageActu)); 
  
 
-})
+}) //  getMessageActu
 
 
 
@@ -375,45 +386,28 @@ export class PartenairesComponent implements OnInit {
     this.societeEdit = localStorage.getItem('societeEdit');
 
 
-    console.log ('identifiantEdit: ', this.identifiantEdit);
-    console.log ('familleEdit: ', this.familleEdit);
-    console.log ('societeEdit: ', this.societeEdit);
-
-
-   
-
+    // console.log ('identifiantEdit: ', this.identifiantEdit);
+    // console.log ('familleEdit: ', this.familleEdit);
+    // console.log ('societeEdit: ', this.societeEdit);
   
-
-  
-   
-
-    
 
     this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;
 
-      console.log ('res.data[0].statut: ', (res.data[0].statut));
-      
+      // console.log ('res.data[0].statut: ', (res.data[0].statut));      
 
-      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+      // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
         
       // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
 
     })
 
-
-    
     
     let partenaireInformation$ =  this.referentielInternalService.selectedSocieteId$.pipe(
       switchMap((selectedSocieteId: number) =>
             this.service.getPartenaireInfomation(selectedSocieteId)              
       )    
     );
-
-
-
-
-
      
 
     partenaireInformation$.subscribe((partenaireInformation: PartenaireInfomation) => {
@@ -431,7 +425,7 @@ export class PartenairesComponent implements OnInit {
 
       let z = this.Chaine_T ;
 
-      console.log ('z: ' + z);
+      // console.log ('z: ' + z);
 
 
 
@@ -440,63 +434,44 @@ export class PartenairesComponent implements OnInit {
 
       this.service.getIdentifiant(z).subscribe((res: any) => {  
 
-        console.log ('getIdentifiant2' );
+        // console.log ('getIdentifiant2' );
 
         this.indicateursPjBackendData = res.data;
 
-        console.log ('getIdentifiant22' );
+        // console.log ('getIdentifiant22' );
 
         console.log ('res.data: ', res.data );
 
-        console.log ('this.indicateursBackendData: ', this.indicateursBackendData );
+        // console.log ('this.indicateursBackendData: ', this.indicateursBackendData );
 
         // console.log ('res.data[0].id: ', res.data[0].id);
 
         this.identifiant = res.data[0].id;
 
-        console.log ('this.identifiant: ', this.identifiant);
+        // console.log ('this.identifiant: ', this.identifiant);
 
 
         this.service.allFieldsIndicateursPj(this.identifiant).subscribe((res:  any) => {
           this.indicateursPjBackendData = res.data;
           this.indicateursPjBackendData4 = res.data;
-          console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-          console.log('this.indicateursPjBackendData8823: ',   this.indicateursPjBackendData);
-          console.log('res.data: ',  res.data);
-          console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
+          // console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+          // console.log('this.indicateursPjBackendData8823: ',   this.indicateursPjBackendData);
+          // console.log('res.data: ',  res.data);
+          // console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
         })  //allFieldsIndicateursPj  
      
 
         this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
           this.editNbPiecesJointes = res.data[0].compteur;
-          console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+          // console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
          }) // getRechercheNbPiecesJointes
-
-
-
 
 
       }) // this.service.getIdentifiant
 
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-     console.log ('getIdentifiant3' );
+    //  console.log ('getIdentifiant3' );
    
-      console.log ('z2:' + this.partenaireInformation.societe )
+      // console.log ('z2:' + this.partenaireInformation.societe )
       
       this.partenaireForm.controls['presentationDuClient'].setValue(
         this.partenaireInformation.presentationDuClient
@@ -523,20 +498,14 @@ export class PartenairesComponent implements OnInit {
         this.partenaireInformation.typeMimePieceJointe
       );
 
-      let idInd = 0; 
-
-
-  
-
-
-      
+      let idInd = 0;       
 
       this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
 
 
         this.indicateursPjBackendData = res.data;
-        console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-        console.log('res.data: ',  res.data);
+        // console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+        // console.log('res.data: ',  res.data);
         this.onAnnuler(); 
         this.indicateursIdPj =  null;
 
@@ -555,7 +524,7 @@ export class PartenairesComponent implements OnInit {
 
      this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
          this.editNbPiecesJointes = res.data[0].compteur;
-         console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+        //  console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
         // location.reload();
 
 
@@ -625,17 +594,17 @@ export class PartenairesComponent implements OnInit {
 
     // location.reload();
 
-    console.log("window.location.href: " +   window.location.href);
+    // console.log("window.location.href: " ,   window.location.href);
 
-    console.log ('ngOnInit_Partenaire2');
+    // console.log ('ngOnInit_Partenaire2');
 
     const bouton_a = window.document.getElementById("a");
 
-    console.log ('bouton_a: ', bouton_a);
+    // console.log ('bouton_a: ', bouton_a);
 
     const bouton_b = window.document.getElementById("b");
 
-    console.log ('bouton_b: ', bouton_b);
+    // console.log ('bouton_b: ', bouton_b);
 
     // Vérifiez si le bouton existe
     if (bouton_a) {
@@ -655,22 +624,37 @@ export class PartenairesComponent implements OnInit {
 
   }
 
-
-
   onValider() {
     location.reload();
   } 
-
-
 
   onClickSavePartenaire() {
     alert( " Bouton 'Enregistrer la fiche' Inactif ");
   }  
 
+//  onClickSavePartenaire2()
+// Enregistrer la fiche
 
   onClickSavePartenaire2() {
     
-     console.log('presentationDuClient: ', this.partenaireForm.controls['presentationDuClient'].value) 
+    //  console.log('presentationDuClient: ', this.partenaireForm.controls['presentationDuClient'].value) 
+
+     this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Enregistrer la fiche 'Onglet Partenaire': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Enregistrer la fiche 'Onglet Partenaire': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+      })    //  getNomPrenom  
+
 
      this.T_presentationDuClient = this.partenaireForm.controls['presentationDuClient'].value;
     
@@ -679,7 +663,7 @@ export class PartenairesComponent implements OnInit {
      this.Apostrophe(this.partenaireForm.controls['presentationDuClient'].value);
      this.partenaireForm.controls['presentationDuClient'].setValue(this.Chaine_T);
 
-     console.log('presentationDuClient2: ', this.partenaireForm.controls['presentationDuClient'].value) 
+    //  console.log('presentationDuClient2: ', this.partenaireForm.controls['presentationDuClient'].value) 
 
      this.T_presentationContratService = this.partenaireForm.controls['presentationContratService'].value;
 
@@ -756,50 +740,47 @@ export class PartenairesComponent implements OnInit {
 
         // this.partenaireForm.controls['selectedType'].setValue(this.T_selectedType);
 
-        console.log ('onClickSavePartenaire2');
+        // console.log ('onClickSavePartenaire2');
 
-        console.log('this.fileToLoad2:', this.fileToLoad2  );
+        // console.log('this.fileToLoad2:', this.fileToLoad2  );
 
         if (this.fileToLoad2 ) {                                          
            
-                      console.log ('onClickSavePartenaire22 ');
+                      // console.log ('onClickSavePartenaire22 ');
                                                      
                       for (let i = 0; i < this.fileToLoad2.length; i++) 
                       {
                             const file = this.fileToLoad2[i];
 
-                            console.log('i:', i);
-                            console.log('Nom du fichier:', file.name);
-                            console.log('Taille du fichier:', file.size, 'octets');
-                            console.log('Type MIME du fichier:', file.type);
+                            // console.log('i:', i);
+                            // console.log('Nom du fichier:', file.name);
+                            // console.log('Taille du fichier:', file.size, 'octets');
+                            // console.log('Type MIME du fichier:', file.type);
                             
-                            console.log ('onClickSavePartenaire23');
+                            // console.log ('onClickSavePartenaire23');
 
                             this.service.createIndicateursPj(file, this.selectedSocieteId).subscribe
                               ((res: any) => {
 
-                                  console.log ('createIndicateursPj');
+                                  // console.log ('createIndicateursPj');
                                   this.onAnnuler();
                               })
                       }   
 
                      
-         }            
-
-
-       
+         }     
 
     
         alert ("La fiche 'Partenaire/Contrat' est modifiée.")
 
         const bouton = document.getElementById('onAfficherSelect');
 
-        console.log ('bouton: ' + bouton);
+        // console.log ('bouton: ' + bouton);
 
           // Vérifiez si le bouton existe
           if (bouton) {
             // Créez un événement de clic
-            console.log ('bouton2: ' + bouton);
+            // console.log ('bouton2: ' + bouton);
 
             const clicEvent = new MouseEvent('click', {
                 bubbles: true,
@@ -816,10 +797,10 @@ export class PartenairesComponent implements OnInit {
           this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
             this.indicateursPjBackendData = res.data;
             this.indicateursPjBackendData4 = res.data;
-            console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-            console.log('this.indicateursPjBackendData8824: ',   this.indicateursPjBackendData);
-            console.log('res.data: ',  res.data);
-            console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
+            // console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+            // console.log('this.indicateursPjBackendData8824: ',   this.indicateursPjBackendData);
+            // console.log('res.data: ',  res.data);
+            // console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
           })   
 
           
@@ -827,7 +808,7 @@ export class PartenairesComponent implements OnInit {
 
            this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
                         this.editNbPiecesJointes = res.data[0].compteur;
-                        console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+                        // console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
             })
 
             
@@ -838,24 +819,39 @@ export class PartenairesComponent implements OnInit {
     })
   }
 
-  
+  // onNotification()
+  // Notification
 
   onNotification() {
 
 
-    console.log ("this.selectedSocieteId: ", this.selectedSocieteId)
+    // console.log ("this.selectedSocieteId: ", this.selectedSocieteId)
+
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Notification 'Onglet Partenaire': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Notification 'Onglet Partenaire': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+    })    //  getNomPrenom  
 
     this.service.getContratPartenaire(this.selectedSocieteId).subscribe((res: any) => { 
-
-
       
        this.contrat = res.data[0].societe;
        this.partenaire = res.data[0].famille;
        this.alertes = res.data[0].alertes;
 
-       console.log ('this.contrat: ', this.contrat);     
-       console.log ('this.partenaire: ', this.partenaire); 
-       console.log ('this.alertes: ', this.alertes); 
+      //  console.log ('this.contrat: ', this.contrat);     
+      //  console.log ('this.partenaire: ', this.partenaire); 
+      //  console.log ('this.alertes: ', this.alertes); 
        
        if ( this.alertes === "" ||  this.alertes === " " ) {
             
@@ -869,14 +865,9 @@ export class PartenairesComponent implements OnInit {
        //  getAllEmail()
 
            this.service.getAllEmail().subscribe((res: any) => {
-               this.emailBackendData = res.data;
+               this.emailBackendData = res.data;               
 
-                
-
-                console.log ('this.emailBackendData: ', this.emailBackendData )    
-                
-                   
-                
+                // console.log ('this.emailBackendData: ', this.emailBackendData )    
               
                 this.message = "Bonjour," + "<BR><BR><BR>"
                       + "Contrat de service " + "<B>" + this.partenaire + "</B>" + "<B>" + "/"  + "</B>" + "<B>" + this.contrat + "</B>"
@@ -906,15 +897,15 @@ export class PartenairesComponent implements OnInit {
 
                   for (const item of this.emailBackendData) {
 
-                                console.log ('item.email: ',item.email )  
-                                console.log ('item.rEmail: ',item.rEmail )  
+                                // console.log ('item.email: ',item.email )  
+                                // console.log ('item.rEmail: ',item.rEmail )  
 
                               // if ( item.rEmail === 2) {
                               //   this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
                               // }  
                               
                               
-                              console.log (' parseInt(item.rEmail,10): ', parseInt(item.rEmail,10) )  
+                              // console.log (' parseInt(item.rEmail,10): ', parseInt(item.rEmail,10) )  
 
                              if ( parseInt(item.rEmail,10) === 2) {
                                this.service.sendMail(this.expediteur,item.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})   
@@ -928,7 +919,7 @@ export class PartenairesComponent implements OnInit {
 
                     this.emailBackendData2 = res.data;
 
-                    console.log ('this.emailBackendData2: ', this.emailBackendData2 )                     
+                    // console.log ('this.emailBackendData2: ', this.emailBackendData2 )                     
                     
                  
                   //  this.message = "Bonjour,"+ "<BR><BR><BR>"
@@ -975,8 +966,8 @@ export class PartenairesComponent implements OnInit {
 
                   for (const item2 of this.emailBackendData2) {
 
-                                    console.log ('item2.email: ',item2.email ) 
-                                    console.log ('item2.abonnement: ',item2.abonnement ) 
+                                    // console.log ('item2.email: ',item2.email ) 
+                                    // console.log ('item2.abonnement: ',item2.abonnement ) 
 
                              if ( item2.abonnement === "OUI") {
                                        this.service.sendMail(this.expediteur,item2.email,this.sujet,this.message + this.message2).subscribe((res: any) => {})          
@@ -1024,9 +1015,9 @@ export class PartenairesComponent implements OnInit {
     if (this.fileToLoad2) {
       for (let i = 0; i < this.fileToLoad2.length; i++) {
         const file = this.fileToLoad2[i];
-        console.log('Nom du fichier:', file.name);
-        console.log('Taille du fichier:', file.size, 'octets');
-        console.log('Type MIME du fichier:', file.type);
+        // console.log('Nom du fichier:', file.name);
+        // console.log('Taille du fichier:', file.size, 'octets');
+        // console.log('Type MIME du fichier:', file.type);
        
       }
     }
@@ -1106,7 +1097,7 @@ effacer() {
       if (confirm("Confirmez-vous l'effacement ?")) {
           this.service.deletePartenaireInfomation2(this.selectedSocieteId).subscribe(() => { 
 
-                    console.log ('this.selectedSocieteIdEffacer: ', this.selectedSocieteId );
+                    // console.log ('this.selectedSocieteIdEffacer: ', this.selectedSocieteId );
 
 
                   this.onAnnuler();                
@@ -1115,8 +1106,8 @@ effacer() {
 
                   this.service.allFieldsIndicateursPj(idInd).subscribe((res:  any) => {
                     this.indicateursPjBackendData = res.data;
-                    console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-                    console.log('res.data: ',  res.data);
+                    // console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+                    // console.log('res.data: ',  res.data);
                   })
 
                 this.indicateursIdPj =  null;
@@ -1124,10 +1115,10 @@ effacer() {
                 this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
                   this.indicateursPjBackendData = res.data;
                   this.indicateursPjBackendData4 = res.data;
-                  console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
-                  console.log('this.indicateursPjBackendData8828: ',   this.indicateursPjBackendData);
-                  console.log('res.data: ',  res.data);
-                  console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
+                  // console.log ('this.selectedSocieteId_onAfficher882: ', this.selectedSocieteId); 
+                  // console.log('this.indicateursPjBackendData8828: ',   this.indicateursPjBackendData);
+                  // console.log('res.data: ',  res.data);
+                  // console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);
                 })   
 
                 alert( "Toutes les pièces jointes ont été effacées."); 
@@ -1136,7 +1127,7 @@ effacer() {
 
                   this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
                     this.editNbPiecesJointes = res.data[0].compteur;
-                    console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+                    // console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
                   })
 
           }) 
@@ -1157,13 +1148,13 @@ effacer() {
 
 onAfficher() {  
                               
-  console.log ('this.selectedSocieteId: ', this.selectedSocieteId); 
+  // console.log ('this.selectedSocieteId: ', this.selectedSocieteId); 
 
   this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {
       this.indicateursPjBackendData = res.data;
-      console.log ('this.selectedSocieteId_onAfficher: ', this.selectedSocieteId); 
-      console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
-      console.log('res.data: ',  res.data);
+      // console.log ('this.selectedSocieteId_onAfficher: ', this.selectedSocieteId); 
+      // console.log('this.indicateursPjBackendData: ',   this.indicateursPjBackendData);
+      // console.log('res.data: ',  res.data);
     })    
 
     // alert( "Utilisez la liste déroulante pour afficher les pièces jointes. ");
@@ -1173,7 +1164,7 @@ onAfficher() {
 getSelectedIndicateursPj(event:any){
 
   this.partenaireForm.controls['selectedIndicateursPj'].setValue(event.target.value);
-   console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
+  //  console.log ('this.selectedSocieteId: ', this.selectedSocieteId);
 
  //  this.indicateursNomPj =  this.partenaireForm.controls['selectedPartenairePj'].value; 
 
@@ -1185,14 +1176,14 @@ getSelectedIndicateursPj(event:any){
    this.indicateursNomPj  = this.Chaine_T;
 
  
-   console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
+  //  console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
 
-   console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
+  //  console.log (' this.indicateursNomPj : ',  this.indicateursNomPj);
 
   this.service.getRecherchIndicateursIdPj( this.indicateursNomPj,  this.selectedSocieteId).subscribe((res: any) => {
                this.indicateursPjBackendData2 = res.data;
 
-                console.log ('this.IndicateursPjBackendData2: ', this.indicateursPjBackendData2);
+                // console.log ('this.IndicateursPjBackendData2: ', this.indicateursPjBackendData2);
                
                 this.indicateursIdPj =  res.data[0].id;
                
@@ -1201,18 +1192,32 @@ getSelectedIndicateursPj(event:any){
  
  }
 
+//  onDelete()
+// Effacer la pièce jointe
  
  onDelete() {
 
-  
- 
+  this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Effacer la pièce jointe 'Onglet Partenaire': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Effacer la pièce jointe 'Onglet Partenaire': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+  })    //  getNomPrenom  
+
   this.Apostrophe(this.partenaireForm.controls['selectedIndicateursPj'].value);
   // this.T = this.Chaine_T ;
   // console.log ('T: ', this.T);
 
-  console.log ('Chaine_T882: ', this.Chaine_T);
-
-
+  // console.log ('Chaine_T882: ', this.Chaine_T);
 
   if ((this.partenaireForm.controls['selectedIndicateursPj'].value === null) 
         || (this.partenaireForm.controls['selectedIndicateursPj'].value ===  '')) 
@@ -1223,29 +1228,25 @@ getSelectedIndicateursPj(event:any){
   }
 
 
-  
-
   if (confirm("Confirmez-vous la suppression ?")) {
             this.service.deletePieceJointe(this.Chaine_T).subscribe((res: any) => {  
                       alert ( " La pièce jointe " + this.partenaireForm.controls['selectedIndicateursPj'].value + " est supprimée");
                        this.partenaireForm.controls['selectedIndicateursPj'].setValue("");
                        this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {      
                           this.indicateursPjBackendData4 = res.data;
-                          console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);                  
+                          // console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);                  
                        })                                            
             });  
             this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {      
               this.indicateursPjBackendData4 = res.data;
-               console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);         
+              //  console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);         
             })     
             location.reload();     
   }  
 
   this.service.allFieldsIndicateursPj( this.selectedSocieteId).subscribe((res:  any) => {      
     this.indicateursPjBackendData4 = res.data;
-     console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);    
-     
-
+    //  console.log('this.indicateursPjBackendData4: ',  this.indicateursPjBackendData4);   
  })  
 
 
@@ -1263,24 +1264,20 @@ getSelectedIndicateursPj(event:any){
         // Déclenchez l'événement de clic sur le bouton
         bouton.dispatchEvent(clicEvent);
     } else {
-        console.error('Le bouton spécifié est introuvable.');
-    }
-
-
+              console.error('Le bouton spécifié est introuvable.');
+           }
   
    //  getRechercheNbPiecesJointes
 
    this.service.getRechercheNbPiecesJointes(this.selectedSocieteId).subscribe((res: any) => {
         // location.reload()
         this.editNbPiecesJointes = res.data[0].compteur;
-        console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
+        // console.log ('editNbPiiecesJointes: ', res.data[0].compteur);
         // location.reload()   
        
-    })
+    }) //  getRechercheNbPiecesJointes
 
-
-
-}
+} //  onDelete()
 
 
 
@@ -1294,19 +1291,37 @@ getSelectedIndicateursPj(event:any){
     this.partenaireForm.controls['selectedIndicateursPj'].setValue("");      
 }
 
-
-
-
+// onExcel() 
+// permet de créer un fichier 'Excel' contenant la description complète de l'onglet 'Partenaire' du contrat sélectionné'
 
 onExcel() {
         
-  console.log ("onExcel()");
+  
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Partenaire' du contrat sélectionné': ",
+                  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-  console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Partenaire' du contrat sélectionné': "
+                 +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+               })  //remplissageHistoriquePage                
+    })    //  getNomPrenom
+
+  // console.log ("onExcel()");
+
+  // console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
       
   this.service.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
     this.rechercheBackendData = res.data;
-    console.log ('res.data: ', res.data);            
+    // console.log ('res.data: ', res.data);            
       
    
 
@@ -1363,14 +1378,14 @@ onExcel() {
 
            let ligne = 2;
 
-            console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+            // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
 
      
             // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
   
              this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                             
-                   console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                  //  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
       
                   usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                   usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -1408,11 +1423,11 @@ onExcel() {
     } // onExcel()
 
 
-
+//  Apostrophe
 
   Apostrophe(Chaine_T: any) {
 
-    console.log (' Chaine_T: ', Chaine_T);
+    // console.log (' Chaine_T: ', Chaine_T);
 
     this.Chaine_T2 = " ";
     this.I = 0;
@@ -1435,8 +1450,9 @@ onExcel() {
     // console.log (' Chaine_T: ', this.Chaine_T);
 
    
-  }
+  } //  Apostrophe
     
+  //  VerifNul
 
   VerifNul(Chaine_U: any) {
 
@@ -1455,19 +1471,13 @@ onExcel() {
 
     }
 
-
+//  VerifNul
 
     // console.log (' this.Chaine_U: ', this.Chaine_U);
 
-  }
+  }  //  VerifNul  
 
-
-
-
-
-  
-
-}
+} // export class PartenairesComponent
 
 
 

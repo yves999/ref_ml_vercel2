@@ -26,9 +26,7 @@ interface IndicateurBackendData {
   typeMimePieceJointe: any;
   pieceJointe: any;
 
-
 }
-
 
 
 @Component({
@@ -39,11 +37,12 @@ interface IndicateurBackendData {
 
 export class AccederRefContratComponent implements OnInit {
 
+  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
 
   indicateurBackendData: IndicateurBackendData[] =[];
-
   indicateurBackendData2: any[] =[];
-
   familleBackendData: FamilleBackendData[] =[];
 
   t_z : string = "";
@@ -62,7 +61,6 @@ export class AccederRefContratComponent implements OnInit {
 
   editPositionArbo: any ;
   id :any;
-
 
   indicateurForm = new UntypedFormGroup({
     'indicateurSelect': new UntypedFormControl('', Validators.required),
@@ -83,30 +81,48 @@ export class AccederRefContratComponent implements OnInit {
     
   });
 
-
   res: any;
 
-
   constructor(private service: AccederRefContratApiService,private router: Router ) {}
-
+       
+// ngOnInit()
+// permet d'initialiser le programme
 
   ngOnInit(): void {
+    
+   this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Accés direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog("Accés direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+     })    //  getNomPrenom  
     
     this.service.remplissageHistoriquePage("Accés direct au contrat de service").subscribe
     ((res: any) => {
-        console.log ('resRemplissageHistoriquePage: ' + res);                        
+        // console.log ('resRemplissageHistoriquePage: ' + res);                        
     })  //remplissageHistoriquePage  
 
 
     
     this.service.getAllDataIndicateurFamille().subscribe((res: any) => {
       this.familleBackendData = res.data;
-
-       console.log ('this.familleBackendData: ', this.familleBackendData )
+      //  console.log ('this.familleBackendData: ', this.familleBackendData )
     })
 
-  }
+  } // ngOnInit()
+
+// getSelectedFamille
 
   getSelectedFamille(event:any):void{
 
@@ -123,17 +139,19 @@ export class AccederRefContratComponent implements OnInit {
    
      this.Apostrophe(familleCible_2)
 
-     console.log ('familleCible_2: ', this.Chaine_T)
+    //  console.log ('familleCible_2: ', this.Chaine_T)
 
       this.service.getSociete(this.Chaine_T).subscribe((res: any) => {
         this.indicateurBackendData = res.data;
 
-        console.log ('this.indicateurBackendData: ', this.indicateurBackendData)
+        // console.log ('this.indicateurBackendData: ', this.indicateurBackendData)
 
       })
 
       this.indicateurForm.controls['familleSelect'].setValue(familleCible);
-  }
+  } // getSelectedFamille
+
+  //  getSelectedIndicateur
 
   getSelectedIndicateur(event:any) {
   
@@ -144,11 +162,11 @@ export class AccederRefContratComponent implements OnInit {
     this.Apostrophe(this.indicateurForm.controls['selectedIndicateur'].value);
    // this.indicateurForm.controls['selectedIndicateur'].setValue(this.Chaine_T);
 
-    console.log (' Chaine_T_ getSelectedIndicateur: ', this.Chaine_T);
+    // console.log (' Chaine_T_ getSelectedIndicateur: ', this.Chaine_T);
 
    let indicateurCible = this.Chaine_T;
 
-    console.log (' Chaine_T_ getSelectedIndicateur: ', this.Chaine_T);
+    // console.log (' Chaine_T_ getSelectedIndicateur: ', this.Chaine_T);
 
     this.service.getId(indicateurCible).subscribe((res: any) => {
       // this.indicateurBackendData = res.data;
@@ -156,8 +174,10 @@ export class AccederRefContratComponent implements OnInit {
       this.indicateurForm.controls['selectedId'].setValue(res.data[0].id);
       this.id = res.data[0].id;
     })  
- }
+ }   //  getSelectedIndicateur
 
+
+  // Apostrophe
   // Place dans une chaine de caractères deux guillemets à la place d'une
 
     Apostrophe(Chaine_T: any) {   
@@ -184,9 +204,31 @@ export class AccederRefContratComponent implements OnInit {
 
     //   console.log (' J: ',  this.J);
 
-  }
+  } // Apostrophe
+
+  
+  //  onAnnuler()
+  //  permet de mettre à blanc les rubriques du formulaire 
+  // 'Recherche personnalisée des fiches 'Partenaire' 
   
   onAnnuler():void {
+    
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });                   
+                        console.log ("Annuler Accés direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        this.service.remplissageJournalLog("Annuler Accés direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                        })  //remplissageHistoriquePage                
+     })    //  getNomPrenom  
+
     this.indicateurForm.reset();
     this.indicateurForm.controls['familleSelect'].setValue("");
     this.indicateurForm.controls['indicateurSelect'].setValue("");
@@ -197,13 +239,32 @@ export class AccederRefContratComponent implements OnInit {
     this.service.getAllDataIndicateurFamille().subscribe((res: any) => {
       this.indicateurBackendData = res.data;
     });
-  }
+
+  }  //  onAnnuler()
 
  
   
  // onRecherche() {}
+ // permet d'accéder au contrat désiré dans l'arborescence
 
  onRecherche() {
+
+  this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log (" Recherche Accés direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    this.service.remplissageJournalLog(" Recherche Accés direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                    })  //remplissageHistoriquePage                
+    })    //  getNomPrenom  
+
 
   let indicateurCible_2 = this.indicateurForm.controls['selectedFiche'].value;
 
@@ -211,16 +272,16 @@ export class AccederRefContratComponent implements OnInit {
 
   let indicateurCible = this.Chaine_T;
 
-  console.log ('indicateurCible:  ', indicateurCible );
+  // console.log ('indicateurCible:  ', indicateurCible );
 
   this.service.compteurSociete(indicateurCible).subscribe((res: any) => {
       this.indicateurBackendData = res.data;
 
-      console.log ('indicateurCible2: ', indicateurCible);
+      // console.log ('indicateurCible2: ', indicateurCible);
 
       if (res.data[0].Compteur === 1 ) {
 
-             console.log ('indicateurCible2: ', indicateurCible);
+            //  console.log ('indicateurCible2: ', indicateurCible);
 
             this.service.getFamille(indicateurCible).subscribe((res: any) => {
               this.indicateurBackendData = res.data;
@@ -244,58 +305,61 @@ export class AccederRefContratComponent implements OnInit {
       }
     });
 
-  }  // onRecherche
+  }  // onRecherche()
 
-  onRef() {
+      //  onRef()
+      // permet d'accéder au contrat désiré dans l'arborescence
 
-    // localStorage.setItem('familleEdit', this.indicateurForm.controls['selectedFamille'].value);  
+      onRef() {
 
-    // localStorage.setItem('societeEdit', this.indicateurForm.controls['selectedIndicateur'].value); 
+                
+          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                            this.nom = (res.data[0].nom);          
+                            this.prenom = (res.data[0].prenom);                                    
+                            const now = new Date();
+                            const dateFr = now.toLocaleString('fr-FR', {
+                              dateStyle: 'short',
+                              timeStyle: 'short'
+                            });                   
+                            console.log ("Accéder au Référentiel à l'aide du contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-    // this.router.navigate(['/referentiel']);
-
-    if ((this.indicateurForm.controls['selectedFamille'].value ===  null) || (this.indicateurForm.controls['selectedFamille'].value ===  '') ) {
-      alert( " Partenaire  manquant");
-      return;
-    }
-
-    if ((this.indicateurForm.controls['selectedIndicateur'].value ===  null) || (this.indicateurForm.controls['selectedIndicateur'].value ===  '') ) {
-      alert( " Intitulé du contrat de service manquant");
-      return;
-    }
-
-    localStorage.setItem('positionArbo', this.id);  
+                            this.service.remplissageJournalLog("Accéder au Référentiel à l'aide du contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                ((res: any) => {
+                                // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                            })  //remplissageHistoriquePage                
+            })    //  getNomPrenom  
 
 
-   this.editPositionArbo = localStorage.getItem('positionArbo'); 
+        // localStorage.setItem('familleEdit', this.indicateurForm.controls['selectedFamille'].value);  
 
-   this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
+        // localStorage.setItem('societeEdit', this.indicateurForm.controls['selectedIndicateur'].value); 
 
- }
+        // this.router.navigate(['/referentiel']);
+
+        if ((this.indicateurForm.controls['selectedFamille'].value ===  null) || (this.indicateurForm.controls['selectedFamille'].value ===  '') ) {
+          alert( " Partenaire  manquant");
+          return;
+        }
+
+        if ((this.indicateurForm.controls['selectedIndicateur'].value ===  null) || (this.indicateurForm.controls['selectedIndicateur'].value ===  '') ) {
+          alert( " Intitulé du contrat de service manquant");
+          return;
+        }
+
+        localStorage.setItem('positionArbo', this.id);  
+
+
+      this.editPositionArbo = localStorage.getItem('positionArbo'); 
+
+      this.router.navigate(['/referentiel']).then(() => { window.location.reload(); });
+
+    }  //  onRef()
 
  
-}
+} // export class AccederRefContratComponent
 
 
 
 
 
 
-
-
-// import { Component, OnInit } from '@angular/core';
-
-// @Component({
-//   selector: 'app-acceder-ref-contrat',
-//   templateUrl: './acceder-ref-contrat.component.html',
-//   styleUrls: ['./acceder-ref-contrat.component.scss']
-// })
-
-// export class AccederRefContratComponent implements OnInit {
-
-//   constructor() { }
-
-//   ngOnInit(): void {
-//   }
-
-// }

@@ -29,7 +29,7 @@ export class AccederRefContratApiService {
 
   getAllDataIndicateurFamille(): Observable<any> {
     return this.http.get(`${this.baseURL}/backend/accederRefContrat/indicateurFamille`)
-  }
+  } // getAllDataIndicateurFamille
 
 
     // get Societe
@@ -38,12 +38,12 @@ export class AccederRefContratApiService {
      
       let  params = new HttpParams().set('familleCible', familleCible);
 
-      console.log(" params: " + params); 
+      // console.log(" params: " + params); 
                                                    
 
       return this.http.get(`${this.baseURL}/backend/accederRefContrat/indicateurSociete/`,{params});
 
-   }
+   } // get Societe
 
    //  compteur Societe
 
@@ -51,12 +51,12 @@ export class AccederRefContratApiService {
      
     let  params = new HttpParams().set('indicateurCible', indicateurCible);
 
-    console.log(" params: " + params); 
+    // console.log(" params: " + params); 
                                                  
 
     return this.http.get(`${this.baseURL}/backend/accederRefContrat/indicateurCompteur`,{params});
 
-   }
+   } //  compteur Societe
 
    
     // get Famille
@@ -65,25 +65,27 @@ export class AccederRefContratApiService {
 
       let  params = new HttpParams().set('societeCible', societeCible);
 
-      console.log(" params: " + params);                                                     
+      // console.log(" params: " + params);                                                     
 
       return this.http.get(`${this.baseURL}/backend/accederRefContrat/indicateurFamille2`,{params});
 
-    }
+    } // get Famille
+
 
 
    // getId
 
    getId(indicateurCible: any): Observable<any> {      
 
-    let  params = new HttpParams().set('indicateurCible', indicateurCible);
+        let  params = new HttpParams().set('indicateurCible', indicateurCible);
 
-    console.log(" params: " + params); 
-                                                  
+        // console.log(" params: " + params); 
+                                                      
 
-    return this.http.get(`${this.baseURL}/backend/accederRefContrat/indicateurId`,{params});
+        return this.http.get(`${this.baseURL}/backend/accederRefContrat/indicateurId`,{params});
 
-  }
+  } // getId
+
 
 
 
@@ -91,13 +93,32 @@ export class AccederRefContratApiService {
 
   remplissageHistoriquePage(page: any): Observable<any> {      
         
-    let  params = new HttpParams().set('page', page);
+      let  params = new HttpParams().set('page', page);
 
-    console.log(" params: " + params);  
+      // console.log(" params: " + params);  
 
-    return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
+      return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
   } // remplissageHistoriquePage 
+
+   // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+    // getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } // getNomPrenom
+
+
 
 
 }
