@@ -23,12 +23,6 @@ interface FlatArborescenceNode {
 }
 
 
-
-
-
-
-
-
 @Component({
   selector: 'app-arborescence',
   templateUrl: './arborescence.component.html',
@@ -93,8 +87,8 @@ export class ArborescenceComponent implements OnInit {
     this.familleEdit = localStorage.getItem('familleEdit');
     this.societeEdit = localStorage.getItem('societeEdit');
 
-    console.log ('familleEdit: ', this.familleEdit);
-    console.log ('societeEdit: ', this.societeEdit);
+    // console.log ('familleEdit: ', this.familleEdit);
+    // console.log ('societeEdit: ', this.societeEdit);
    
 
 
@@ -108,7 +102,7 @@ export class ArborescenceComponent implements OnInit {
       )
     });
 
-    console.log('inside init');
+    // console.log('inside init');
     this.apiService.getArborescenceData().subscribe(
       (arborescenceData: Famille[]) =>
         this.dataSource.data = arborescenceData

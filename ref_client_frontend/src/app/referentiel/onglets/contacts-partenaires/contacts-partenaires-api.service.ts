@@ -99,7 +99,7 @@ export class ContactsPartenairesApiService {
 
     getStatut(identifiant: any): Observable<any> {
 
-      console.log( 'identifiantgetStatut: ',identifiant)
+      // console.log( 'identifiantgetStatut: ',identifiant)
       
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
@@ -117,7 +117,7 @@ export class ContactsPartenairesApiService {
 //getFamille
 
 getFamille(idcible: any): Observable<any> {
-  console.log( 'idcible: ',idcible)      
+  // console.log( 'idcible: ',idcible)      
   return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
 }
@@ -127,7 +127,7 @@ getFamille(idcible: any): Observable<any> {
 
    getSociete(idcible: any): Observable<any> {
 
-    console.log( 'idcible: ',idcible)      
+    // console.log( 'idcible: ',idcible)      
     return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
   }
@@ -163,7 +163,7 @@ getFamille(idcible: any): Observable<any> {
           
       let  params = new HttpParams().set('page', page);
 
-      console.log(" params: " + params);  
+      // console.log(" params: " + params);  
 
       return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 

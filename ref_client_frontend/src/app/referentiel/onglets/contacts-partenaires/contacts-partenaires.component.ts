@@ -121,14 +121,14 @@ T_probleme: string = "";
 
       this.contactsPartenairesApiService.remplissageHistoriquePage("Onglet Contacts partenaires").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage        
 
-       console.log ('ngOnInit-contacts-partenaires.component');
+      //  console.log ('ngOnInit-contacts-partenaires.component');
 
 
       this.identifiantEdit = localStorage.getItem('identifiantEdit');
-      console.log ('identifiantEdit: ', this.identifiantEdit);
+      // console.log ('identifiantEdit: ', this.identifiantEdit);
 
       this.contactsPartenairesApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
           this.statutBackendData = res.data;

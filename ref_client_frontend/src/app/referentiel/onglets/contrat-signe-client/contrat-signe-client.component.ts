@@ -100,7 +100,7 @@ export class ContratSigneClientComponent implements OnInit {
 
 
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
-    console.log ('identifiantEdit: ', this.identifiantEdit);
+    // console.log ('identifiantEdit: ', this.identifiantEdit);
 
     this.contratSigneClientApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;
