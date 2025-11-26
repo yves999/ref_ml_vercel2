@@ -110,26 +110,24 @@ T_probleme: string = "";
 
   ngOnInit(): void {
 
-   // remplissageHistoriquePage 
-
-    
+   // remplissageHistoriquePage     
   
     this.contactsDsiDgApiService.remplissageHistoriquePage("Onglet Contacts DSI/DG").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
 
 
 
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
-    console.log ('identifiantEdit: ', this.identifiantEdit);
+    // console.log ('identifiantEdit: ', this.identifiantEdit);
 
     this.contactsDsiDgApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;
 
-      console.log ('res.data[0].statut: ', (res.data[0].statut));
+      // console.log ('res.data[0].statut: ', (res.data[0].statut));
 
-      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+      // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
     })
 

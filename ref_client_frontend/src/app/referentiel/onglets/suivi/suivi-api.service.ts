@@ -24,8 +24,6 @@ export class SuiviApiService {
 
   }
 
-
-
   getSuiviInfomation(societeId: number): Observable<SuiviInfomation[]> {
        return this.http.get<ApiResponse<SuiviInfomation[]>>(
         `${this.baseURL}/backend/suivi/allFieldsOfSuivi/${societeId}`
@@ -66,7 +64,7 @@ export class SuiviApiService {
     updateSuivi(suiviId: number, updatedSuivi: SuiviInfomation): Observable<Object> {
 
 
-      console.log(`suiviId: `, suiviId);
+      // console.log(`suiviId: `, suiviId);
 
 
       return this.http.put(
@@ -85,7 +83,7 @@ export class SuiviApiService {
 
  getFamille(idcible: any): Observable<any> {
 
-  console.log( 'idcible: ',idcible)      
+  // console.log( 'idcible: ',idcible)      
   return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
 }
@@ -97,7 +95,7 @@ export class SuiviApiService {
 
     getStatut(identifiant: any): Observable<any> {
 
-      console.log( 'identifiantgetStatut: ',identifiant)
+      // console.log( 'identifiantgetStatut: ',identifiant)
       
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
@@ -106,7 +104,8 @@ export class SuiviApiService {
 
     getSociete(idcible: any): Observable<any> {
 
-      console.log( 'idcible: ',idcible)      
+      // console.log( 'idcible: ',idcible)      
+
       return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
     }
@@ -128,7 +127,7 @@ export class SuiviApiService {
 
     updatePartenaireInfomation( societeId : number, updatedSuivi: SuiviInfomation): Observable<any> {
                 
-      console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+      // console.log ("societeId_updatePartenaireInfomation : "  + societeId);
 
       return this.http.put(
           `${this.baseURL}/backend/suivi/updatePartenaireInfomation/${societeId}`, updatedSuivi)
@@ -143,7 +142,7 @@ export class SuiviApiService {
                
            let  params = new HttpParams().set('page', page);
    
-           console.log(" params: " + params);  
+          //  console.log(" params: " + params);  
    
            return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
    

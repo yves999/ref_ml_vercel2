@@ -126,7 +126,7 @@ T_verificationEfficacite: string = "";
 
 
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
-    console.log ('identifiantEdit: ', this.identifiantEdit);
+    // console.log ('identifiantEdit: ', this.identifiantEdit);
 
     this.suiviActionsApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;

@@ -38,14 +38,14 @@ export class ReferentielComponent implements OnInit {
      
     this.service.remplissageHistoriquePage("Accéder au Référentiel").subscribe
     ((res: any) => {
-        console.log ('resRemplissageHistoriquePage: ' + res);                        
+        // console.log ('resRemplissageHistoriquePage: ' + res);                        
     })  //remplissageHistoriquePage  
 
 
     // this.editPositionArbo = parseInt(localStorage.getItem('positionArbo')!,10); 
     
 
-     console.log ('editPositionArb_referentiel: ', parseInt(localStorage.getItem('positionArbo')!,10));
+    //  console.log ('editPositionArb_referentiel: ', parseInt(localStorage.getItem('positionArbo')!,10));
      
     // this.router.navigate(['/referentiel']);
 
@@ -68,7 +68,7 @@ export class ReferentielComponent implements OnInit {
 
     // this.editPositionArbo = localStorage.getItem('positionArbo'); 
 
-    console.log ('editPositionArb2: ', this.editPositionArbo);
+    // console.log ('editPositionArb2: ', this.editPositionArbo);
 
   }
 

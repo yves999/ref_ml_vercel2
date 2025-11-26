@@ -16,10 +16,13 @@ import  { saveAs } from 'file-saver'
 })
 export class ContactsPartenairesComponent implements OnInit {
 
-  familleEdit:  any;
-  societeEdit:  any;
-
   
+//  identifiantEdit:  any;
+ nom: string | undefined;
+ prenom : string | undefined;
+
+ familleEdit:  any;
+ societeEdit:  any;  
 
 T_nom: string = "";
 T_prenom: string = "";
@@ -41,13 +44,10 @@ T_probleme: string = "";
   I: number = 0;
   J: number = 0;
 
-
   identifiantEdit:  any;
 
   statutBackendData: any[] =[];
-
   rechercheBackendData: any[] =[];
-
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
@@ -112,28 +112,59 @@ T_probleme: string = "";
     //  })  //remplissageHistoriquePage  
 
 
-  }
+  } // constructor
+
+
+// ngOnInit()
+// permet d'initialiser le programme
 
   ngOnInit(): void {
+
+
+      this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          //  getNomPrenom  
+
+          this.contactsPartenairesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Page principale de l'onglet 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    
+                    // remplissageJournalLog
+
+                    this.contactsPartenairesApiService.remplissageJournalLog("Page principale de l'onglet 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('remplissageJournalLog: ' , res); 
+                                               
+                    })  // remplissageJournalLog                      
+                    
+            })  //  getNomPrenom  
+
+
 
 
       // remplissageHistoriquePage 
 
       this.contactsPartenairesApiService.remplissageHistoriquePage("Onglet Contacts partenaires").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage        
 
-       console.log ('ngOnInit-contacts-partenaires.component');
+      //  console.log ('ngOnInit-contacts-partenaires.component');
 
 
       this.identifiantEdit = localStorage.getItem('identifiantEdit');
-      console.log ('identifiantEdit: ', this.identifiantEdit);
+      // console.log ('identifiantEdit: ', this.identifiantEdit);
 
       this.contactsPartenairesApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
           this.statutBackendData = res.data;
 
-          console.log ('res.data[0].statut: ', (res.data[0].statut));
+          // console.log ('res.data[0].statut: ', (res.data[0].statut));
 
           // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
         
@@ -148,9 +179,9 @@ T_probleme: string = "";
     
         this.familleEdit = res.data[0].famille;
     
-        console.log ('res.data[0].famille: ', (res.data[0].famille));
+        // console.log ('res.data[0].famille: ', (res.data[0].famille));
     
-        console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+        // console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
     
       })
 
@@ -159,9 +190,9 @@ T_probleme: string = "";
     
         this.societeEdit = res.data[0].societe;
     
-        console.log ('res.data[0].societe: ', (res.data[0].societe));
+        // console.log ('res.data[0].societe: ', (res.data[0].societe));
     
-        console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+        // console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
     
       })
 
@@ -174,7 +205,7 @@ T_probleme: string = "";
             contacts.map((contact: ContactPartenaire): ContactPartenaireOfTable => {
               let contactTable = {} as ContactPartenaireOfTable;
               contactTable = { ...contact, isInDatabase: true }
-              console.log(`contactTable888: `, contactTable);
+              // console.log(`contactTable888: `, contactTable);
               
               return contactTable;
             })
@@ -187,10 +218,6 @@ T_probleme: string = "";
       this.contactsData = contactsData;
     });
 
-    
-    
-
-
   
   }  // ngOnInit
 
@@ -198,23 +225,51 @@ T_probleme: string = "";
     alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
   }  
 
+  // onClickDeleteContact2
+  // permet de supprimer l'enregistrement de l'onglet 'Contacts partenaires'
+
   onClickDeleteContact2(clickedContact: ContactPartenaireOfTable): void {
+
+
+     //  getNomPrenom    
+
+    this.contactsPartenairesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Suppression de l'enregistrement de l'onglet 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.contactsPartenairesApiService.remplissageJournalLog("Suppression de l'enregistrement de l'onglet 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom            
+
     if (confirm("Confirmez-vous la suppression ?")) {
       // Remove the contact from the UI
 
-      console.log(`clickedContact_delete: ` , clickedContact);
+      // console.log(`clickedContact_delete: ` , clickedContact);
 
 
       this.contactsData = this.contactsData.filter((contact: ContactPartenaireOfTable) =>
         contact.id !== clickedContact.id
       );
 
-      console.log(`this.contactsData_delete: `, this.contactsData);
+      // console.log(`this.contactsData_delete: `, this.contactsData);
 
       // If the contact has previously been stored in database, then call the API
       if (clickedContact.isInDatabase) {
 
-        console.log(`clickedContact888.id_delete: `, clickedContact.id);
+        // console.log(`clickedContact888.id_delete: `, clickedContact.id);
 
         this.contactsPartenairesApiService.deleteContact(clickedContact.id).subscribe();
       }
@@ -222,30 +277,55 @@ T_probleme: string = "";
       let updatedContact = this.buildContactWithForm();
 
       
-      console.log(`updatedContact_delete: `, updatedContact);
+      // console.log(`updatedContact_delete: `, updatedContact);
 
 
 
       this.contactsPartenairesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
-          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+          // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
         });
         
         // location.reload();
-
     }
-  }
+
+  } // onClickDeleteContact2
 
   onClickEditContact() {
     alert( " Bouton 'Editer l'enregistrement' Inactif ");
   }  
 
-
-
+  //  onClickEditContact2
+  // permet d'éditer l'enregistrement de l'onglet 'Contacts partenaires'
   
   onClickEditContact2(clickedContact: ContactPartenaireOfTable): void {
+
+   //  getNomPrenom    
+
+    this.contactsPartenairesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Edition de l'enregistrement de l'onglet 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.contactsPartenairesApiService.remplissageJournalLog("Edition de l'enregistrement de l'onglet 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom    
+
     this.selectedContactId = clickedContact.id;
-    this.bondValuesOfContactToForm(clickedContact);    
-  }
+    this.bondValuesOfContactToForm(clickedContact); 
+
+  } //  onClickEditContact2
 
 
   bondValuesOfContactToForm(contact: ContactPartenaireOfTable): void {
@@ -261,7 +341,7 @@ T_probleme: string = "";
       newContact[attribute] = this.editingContractForm.get(attribute)?.value;
     })
 
-    console.log(`newContact_delete: `, newContact);
+    // console.log(`newContact_delete: `, newContact);
 
     return newContact
   }
@@ -461,7 +541,36 @@ T_probleme: string = "";
 
   }
 
+  // onClickSaveChanges
+  // permet de mettre à jour les données de l'enregistrement
+  //  de l'onglet 'Contacts partenaires'
+
+
   onClickSaveChanges(clickedContact: ContactPartenaireOfTable): void {
+
+     //  getNomPrenom    
+
+     this.contactsPartenairesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Mise à jour les données de l'enregistrement de l'onglet 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.contactsPartenairesApiService.remplissageJournalLog("Mise à jour les données de l'enregistrement de l'onglet 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
     if (clickedContact.isInDatabase) {
       this.saveUpdatedContact(clickedContact);
     } else {
@@ -471,15 +580,45 @@ T_probleme: string = "";
       let updatedContact = this.buildContactWithForm();
 
       this.contactsPartenairesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
-        console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
       });
       
       // location.reload();
-  }
+
+  } // onClickSaveChanges
+
+// onClickCancelChanges
+  // permet d'annuler la mise à jour des données de l'enregistrement
+  //  de l'onglet 'Contacts partenaires'
 
   onClickCancelChanges(): void {
+
+     //  getNomPrenom    
+
+    this.contactsPartenairesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.contactsPartenairesApiService.remplissageJournalLog("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom  
+
     this.selectedContactId = Infinity;
-  }
+
+  }// onClickCancelChanges
 
   getMaxContactId(): number {
     if (!this.contactsData.length) {
@@ -499,8 +638,34 @@ T_probleme: string = "";
     alert( " Bouton 'Créer un enregistrement' Inactif ");
   }
 
+  // addNewEmptyRowToTable2()
+  // permet de créer un enregistrement concernant l'onglet 'Contacts partenaires'
 
   addNewEmptyRowToTable2(): void {
+
+     //  getNomPrenom    
+
+        this.contactsPartenairesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Création d'un enregistrement, concernant l'onglet 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.contactsPartenairesApiService.remplissageJournalLog("Création d'un enregistrement, concernant l'onglet 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
     let newEmptyContact: ContactPartenaireOfTable = {
       "nom": "",
       "prenom": "",
@@ -522,7 +687,7 @@ T_probleme: string = "";
     let updatedContact = this.buildContactWithForm();
 
     this.contactsPartenairesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
-       console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      //  console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
      });
      
      // location.reload();
@@ -540,7 +705,7 @@ T_probleme: string = "";
 
   Apostrophe(Chaine_T: any) {
 
-    console.log (' Chaine_T: ', Chaine_T);
+    // console.log (' Chaine_T: ', Chaine_T);
 
     this.Chaine_T2 = " ";
     this.I = 0;
@@ -631,16 +796,47 @@ T_probleme: string = "";
   
   }
 
+  
+// onExcel() 
+// permet de créer un fichier 'Excel' contenant la description complète 
+// de l'onglet 'Partenaire' du contrat sélectionné'
+
 
   onExcel() {
-    
-        console.log ("onExcel()");
 
-        console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+
+         //  getNomPrenom
+
+          this.contactsPartenairesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                      this.nom = (res.data[0].nom);          
+                      this.prenom = (res.data[0].prenom);                                    
+                      const now = new Date();
+                      const dateFr = now.toLocaleString('fr-FR', {
+                        dateStyle: 'short',
+                        timeStyle: 'short'
+                      });                   
+                      console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contacts partenaires' du contrat sélectionné': ",
+                          this.nom + ' ' + this.prenom + ' ' +   dateFr );   
+                      
+                        // remplissageJournalLog   
+
+                      this.contactsPartenairesApiService.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contacts partenaires' du contrat sélectionné': "
+                        +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                          ((res: any) => {
+                          // console.log ('remplissageJournalLog: ' , res);    
+                            
+                      })  // remplissageJournalLog 
+
+            })    //  getNomPrenom
+
+    
+        // console.log ("onExcel()");
+
+        // console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
             
         this.contactsPartenairesApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
           this.rechercheBackendData = res.data;
-          console.log ('res.data: ', res.data);            
+          // console.log ('res.data: ', res.data);            
             
         // Création du workbook Excel
 
@@ -752,7 +948,7 @@ T_probleme: string = "";
             });
 
         })
-  }  
-  
 
-} 
+  } // onExcel()    
+
+} // export class ContactsPartenairesComponent

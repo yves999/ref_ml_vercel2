@@ -28,7 +28,7 @@ export class ContratSigneClientApiService {
 
   getContratSigneClientInfomation(societeId: number): Observable<ContratSigneClientInfomation[]> {
 
-      console.log ("societeId: ", societeId)
+      // console.log ("societeId: ", societeId)
 
        return this.http.get<ApiResponse<ContratSigneClientInfomation[]>>(
         `${this.baseURL}/backend/contratSigneClient/allFieldsOfContratSigneClient/${societeId}`
@@ -88,7 +88,7 @@ export class ContratSigneClientApiService {
 
     getStatut(identifiant: any): Observable<any> {
 
-      console.log( 'identifiantgetStatut: ',identifiant)
+      // console.log( 'identifiantgetStatut: ',identifiant)
       
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
     }
@@ -98,7 +98,7 @@ export class ContratSigneClientApiService {
 
       getSociete(idcible: any): Observable<any> {
 
-        console.log( 'idcible: ',idcible)      
+        // console.log( 'idcible: ',idcible)      
         return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
       }
@@ -107,7 +107,7 @@ export class ContratSigneClientApiService {
 
       getFamille(idcible: any): Observable<any> {
 
-        console.log( 'idcible: ',idcible)      
+        // console.log( 'idcible: ',idcible)      
         return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
       }
@@ -158,7 +158,7 @@ export class ContratSigneClientApiService {
                   
               let  params = new HttpParams().set('page', page);
       
-              console.log(" params: " + params);  
+              // console.log(" params: " + params);  
       
               return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
       

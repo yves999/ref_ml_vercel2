@@ -25,7 +25,7 @@ export class OngletsComponent implements OnInit {
 
           this.editPositionOng = localStorage.getItem('positionOng'); 
 
-          console.log ('editPositionOng_onglets2: ', this.editPositionOng);
+        //   console.log ('editPositionOng_onglets2: ', this.editPositionOng);
 
 
 

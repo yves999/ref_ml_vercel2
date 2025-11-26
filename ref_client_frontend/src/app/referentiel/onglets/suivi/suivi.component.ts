@@ -110,12 +110,9 @@ export class SuiviComponent implements OnInit {
       ((res: any) => {
           console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
-
-
-
         
       this.identifiantEdit = localStorage.getItem('identifiantEdit');
-      console.log ('identifiantEdit: ', this.identifiantEdit);
+      // console.log ('identifiantEdit: ', this.identifiantEdit);
 
       this.suiviApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
         this.statutBackendData = res.data;

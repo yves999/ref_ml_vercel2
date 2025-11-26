@@ -23,7 +23,7 @@ export class ReferentielApiService {
   }
 
   getArborescenceData(): Observable<Famille[]> {
-    console.log('get arborescence data');
+    // console.log('get arborescence data');
 
     return this.http.get<ApiResponse<Famille[]>>(
       `${this.baseURL}/backend/societes/societesParFamille`,
@@ -56,7 +56,7 @@ export class ReferentielApiService {
           
       let  params = new HttpParams().set('page', page);
 
-      console.log(" params: " + params);  
+      // console.log(" params: " + params);  
 
       return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 

@@ -22,6 +22,8 @@ export class ContactsPartenairesApiService {
 
   }
 
+  // getContactsOfSociete
+
   getContactsOfSociete(societeId: number): Observable<ContactPartenaire[]> {
     return this.http.get<ApiResponse<ContactPartenaire[]>>(
       `${this.baseURL}/backend/contactsPartenaires/contactsOfSociete/${societeId}`
@@ -33,10 +35,10 @@ export class ContactsPartenairesApiService {
           return throwError(() => error);
         })
       )
-  }
+  } // getContactsOfSociete
 
 
-
+  //  getContactsOfSocieteAsc
 
   getContactsOfSocieteAsc(societeId: number): Observable<ContactPartenaire[]> {
     return this.http.get<ApiResponse<ContactPartenaire[]>>(
@@ -49,9 +51,9 @@ export class ContactsPartenairesApiService {
           return throwError(() => error);
         })
       )   
-  }
+  }  //  getContactsOfSocieteAsc
 
-
+  // getContactsOfSocieteDesc
 
   getContactsOfSocieteDesc(societeId: number): Observable<ContactPartenaire[]> {
     return this.http.get<ApiResponse<ContactPartenaire[]>>(
@@ -64,21 +66,25 @@ export class ContactsPartenairesApiService {
           return throwError(() => error);
         })
       )   
-  }
+  } // getContactsOfSocieteDesc
 
-
+  // deleteContact
 
   deleteContact(contactId: number): Observable<Object>  {
     return this.http.delete(
       `${this.baseURL}/backend/contactsPartenaires/${contactId}`
     )
-  }
+  }  // deleteContact
+
+  // updateContact
 
   updateContact(contactId: number, updatedContact: ContactPartenaire): Observable<Object> {
     return this.http.put(
       `${this.baseURL}/backend/contactsPartenaires/${contactId}`, updatedContact
     )
-  }
+  } // updateContact
+
+  // createContact
 
   createContact(newContact: ContactPartenaire): Observable<number> {
 
@@ -92,18 +98,17 @@ export class ContactsPartenairesApiService {
           return throwError(() => error);
         })
       )
-  }
+  } // createContact
 
 
     //getStatut
 
     getStatut(identifiant: any): Observable<any> {
 
-      console.log( 'identifiantgetStatut: ',identifiant)
+      // console.log( 'identifiantgetStatut: ',identifiant)
       
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
-    }
-
+    }   //getStatut
 
     // getAllDataCommunicationDISI
     
@@ -111,27 +116,25 @@ export class ContactsPartenairesApiService {
 
      return this.http.get(`${this.baseURL}/backend/contactsPartenaires/allFieldsCommunicationDISI`)
 
-  }
+  }  // getAllDataCommunicationDISI
 
 
-//getFamille
+// getFamille
 
 getFamille(idcible: any): Observable<any> {
-  console.log( 'idcible: ',idcible)      
+  // console.log( 'idcible: ',idcible)      
   return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
-}
+} // getFamille
 
-
-   //getSociete
+   // getSociete
 
    getSociete(idcible: any): Observable<any> {
 
-    console.log( 'idcible: ',idcible)      
+    // console.log( 'idcible: ',idcible)      
     return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
-  }
-
+  }  // getSociete
    
     // getRecherche
 
@@ -141,19 +144,18 @@ getFamille(idcible: any): Observable<any> {
 
       return this.http.get(`${this.baseURL}/backend/contactsPartenaires/getRecherche/${societeId}`);
 
-    }
+    } // getRecherche
 
 
     // updatePartenaireInfomation
 
     updatePartenaireInfomation( societeId : number, updatedContact: ContactPartenaire): Observable<any> {
-
             
-      console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+      // console.log ("societeId_updatePartenaireInfomation : "  + societeId);
 
       return this.http.put(
         `${this.baseURL}/backend/contactsPartenaires/updatePartenaireInfomation/${societeId}`, updatedContact)
-    }
+    } // updatePartenaireInfomation
 
 
     
@@ -163,16 +165,30 @@ getFamille(idcible: any): Observable<any> {
           
       let  params = new HttpParams().set('page', page);
 
-      console.log(" params: " + params);  
+      // console.log(" params: " + params);  
 
       return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
     } // remplissageHistoriquePage 
 
-     
+     // remplissageJournalLog
 
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      // getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } // getNomPrenom  
     
-}
+} // export class ContactsPartenairesApiService
 
 
 
