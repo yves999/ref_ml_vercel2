@@ -948,9 +948,8 @@ T_probleme: string = "";
             });
 
         })
+        
 
-  } // onExcel()    
-
-  
+  } // onExcel()      
 
 } // export class ContactsPartenairesComponent
