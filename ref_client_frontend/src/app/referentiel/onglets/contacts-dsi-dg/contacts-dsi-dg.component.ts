@@ -769,6 +769,8 @@ T_probleme: string = "";
 
     })    //  getNomPrenom
 
+    
+
         
         // console.log ("onExcel()");
 
@@ -777,7 +779,7 @@ T_probleme: string = "";
         this.contactsDsiDgApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
           this.rechercheBackendData = res.data;
           // console.log ('res.data: ', res.data);   
-                   
+
             
         // Création du workbook Excel
 
