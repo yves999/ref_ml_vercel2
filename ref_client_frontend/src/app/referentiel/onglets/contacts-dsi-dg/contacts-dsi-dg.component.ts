@@ -15,8 +15,14 @@ import  { saveAs } from 'file-saver'
 })
 export class ContactsDsiDgComponent implements OnInit {
 
-  familleEdit:  any;
 
+  //  identifiantEdit:  any;
+ nom: string | undefined;
+ prenom : string | undefined;
+
+
+
+  familleEdit:  any;
   societeEdit:  any;
 
   Chaine_T: string = "";
@@ -43,16 +49,8 @@ T_probleme: string = "";
   I: number = 0;
   J: number = 0;
 
-  activitiesBackendData: any[] =[];  
-
-  
+  activitiesBackendData: any[] =[];    
   activitiesBackendData2: any[] =[];  
-
-
-
-
-
-  
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
@@ -106,9 +104,37 @@ T_probleme: string = "";
       probleme: "",
     })
 
-  }
+  } // constructor  
+    
+// ngOnInit()
+// permet d'initialiser le programme
 
   ngOnInit(): void {
+    
+         this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          //  getNomPrenom  
+
+          this.contactsDsiDgApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Page principale de l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    
+                    // remplissageJournalLog
+
+                    this.contactsDsiDgApiService.remplissageJournalLog("Page principale de l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('remplissageJournalLog: ' , res); 
+                                               
+                    })  // remplissageJournalLog                      
+                    
+            })    //  getNomPrenom  
+
 
    // remplissageHistoriquePage     
   
@@ -156,9 +182,9 @@ T_probleme: string = "";
   
       this.familleEdit = res.data[0].famille;
   
-      console.log ('res.data[0].famille: ', (res.data[0].famille));
+      // console.log ('res.data[0].famille: ', (res.data[0].famille));
   
-      console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+      // console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
   
     })
   
@@ -169,9 +195,9 @@ T_probleme: string = "";
   
       this.societeEdit = res.data[0].societe;
   
-      console.log ('res.data[0].societe: ', (res.data[0].societe));
+      // console.log ('res.data[0].societe: ', (res.data[0].societe));
   
-      console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+      // console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
   
     })
   
@@ -179,16 +205,39 @@ T_probleme: string = "";
     this.contactsDsiDgApiService.getAbonnement().subscribe((res: any) => {
       this.activitiesBackendData2 = res.data;
     })
-
-
-
   }
+
+
 
   onClickDeleteContact() {
     alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
   } 
 
+  // onClickDeleteContact2
+  // permet de supprimer l'enregistrement de l'onglet 'Contacts DSI/DG'
+
   onClickDeleteContact2(clickedContact: ContactDsiDgOfTable): void {
+
+       this.contactsDsiDgApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Suppression de l'enregistrement de l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.contactsDsiDgApiService.remplissageJournalLog("Suppression de l'enregistrement de l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom     
 
     if (confirm("Confirmez-vous la suppression ?")) {
         // Remove the contact from the UI
@@ -204,15 +253,45 @@ T_probleme: string = "";
         let updatedContact = this.buildContactWithForm();
 
         this.contactsDsiDgApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
-          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+          // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
         });
         
-        // location.reload();       
-    } 
+        // location.reload();   
 
-  }  
+    }  // onClickDeleteContact2
+
+  }  // ngOnInit()
+
+  //  onClickSaveChanges
+  // permet de mettre à jour les données de l'enregistrement
+  //  de l'onglet 'Contacts DSI/DG'
 
   onClickSaveChanges(clickedContact: ContactDsiDgOfTable): void {
+
+        //  getNomPrenom  
+
+        this.contactsDsiDgApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Mise à jour les données de l'enregistrement de l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.contactsDsiDgApiService.remplissageJournalLog("Mise à jour les données de l'enregistrement de l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
+
     if (clickedContact.isInDatabase) {
       this.saveUpdatedContact(clickedContact);
     } else {
@@ -222,11 +301,12 @@ T_probleme: string = "";
       let updatedContact = this.buildContactWithForm();
 
       this.contactsDsiDgApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
-          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+          // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
         });
         
         // location.reload();
-  }
+ 
+  }   //  onClickSaveChanges
 
   saveUpdatedContact(clickedContact: ContactDsiDgOfTable): void {
     let updatedContact = this.buildContactWithForm();
@@ -286,10 +366,7 @@ T_probleme: string = "";
     this.VerifNul(updatedContact.probleme);
     updatedContact.probleme  = this.Chaine_U;
     this.Apostrophe( updatedContact.probleme);
-    updatedContact.probleme  = this.Chaine_T;
-
-
-  
+    updatedContact.probleme  = this.Chaine_T; 
 
 
     updatedContact.isInDatabase = true;
@@ -413,21 +490,77 @@ T_probleme: string = "";
       return newContact;
     });
   }
+
+// onClickCancelChanges
+// permet d'annuler la mise à jour des données de l'enregistrement
+//  de l'onglet 'Contacts DSI/DG'
+
   onClickCancelChanges(): void {
-    this.selectedContactId = Infinity;
-  }
+  
+      //  getNomPrenom    
+
+          this.contactsDsiDgApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+                  
+                              this.nom = (res.data[0].nom);          
+                              this.prenom = (res.data[0].prenom);                                    
+                              const now = new Date();
+                              const dateFr = now.toLocaleString('fr-FR', {
+                                dateStyle: 'short',
+                                timeStyle: 'short'
+                              });    
+                              console.log ("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                              // remplissageJournalLog
+
+                              this.contactsDsiDgApiService.remplissageJournalLog("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                  ((res: any) => {
+                                  // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                              })  // remplissageJournalLog
+                              
+          })    //  getNomPrenom  
+
+          this.selectedContactId = Infinity;
+
+  } // onClickCancelChanges
 
 
    onClickEditContact() {
     alert( " Bouton 'Editer l'enregistrement' Inactif ");
    }  
 
-
+  //  onClickEditContact2
+  // permet d'éditer l'enregistrement de l'onglet 'Contacts DSI/DG'
 
   onClickEditContact2(clickedContact: ContactDsiDgOfTable): void {
+
+    //  getNomPrenom    
+
+    this.contactsDsiDgApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Edition de l'enregistrement de l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.contactsDsiDgApiService.remplissageJournalLog("Edition de l'enregistrement de l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom    
+
     this.selectedContactId = clickedContact.id;
     this.bondValuesOfContactToForm(clickedContact);
-  }
+
+  } //  onClickEditContact2
 
 
   bondValuesOfContactToForm(contact: ContactDsiDgOfTable): void {
@@ -441,9 +574,34 @@ T_probleme: string = "";
     alert( " Bouton 'Créer un enregistrement' Inactif ");
   }
 
-
+  // addNewEmptyRowToTable2()
+  // permet de créer un enregistrement concernant l'onglet 'Contacts DSI/DG '
 
   addNewEmptyRowToTable2(): void {
+
+    //  getNomPrenom    
+
+        this.contactsDsiDgApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Création d'un enregistrement, concernant l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.contactsDsiDgApiService.remplissageJournalLog("Création d'un enregistrement, concernant l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
     let newEmptyContact: ContactDsiDgOfTable = {
       "nom": "",
       "prenom": "",
@@ -465,15 +623,12 @@ T_probleme: string = "";
     let updatedContact = this.buildContactWithForm();
 
     this.contactsDsiDgApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContact).subscribe(() => {
-       console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      //  console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
      });
      
      // location.reload();
-   
-   
 
-
-  }
+  }  // addNewEmptyRowToTable2()
 
   getMaxContactId(): number {
     if (!this.contactsData.length) {
@@ -495,7 +650,7 @@ T_probleme: string = "";
 
   Apostrophe(Chaine_T: any) {
 
-    console.log (' Chaine_T: ', Chaine_T);
+    // console.log (' Chaine_T: ', Chaine_T);
 
     this.Chaine_T2 = " ";
     this.I = 0;
@@ -586,15 +741,42 @@ T_probleme: string = "";
 
 
 
-      onExcel() {
-        
-        console.log ("onExcel()");
+// onExcel() 
+// permet de créer un fichier 'Excel' contenant la description complète 
+// de l'onglet 'Contacts DSI/DG' du contrat sélectionné'
 
-        console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+      onExcel() {
+
+         this.contactsDsiDgApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contacts DSI/DG' du contrat sélectionné': ",
+                  this.nom + ' ' + this.prenom + ' ' +   dateFr );   
+               
+                // remplissageJournalLog   
+
+               this.contactsDsiDgApiService.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contacts DSI/DG' du contrat sélectionné': "
+                 +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('remplissageJournalLog: ' , res);    
+                    
+               })  // remplissageJournalLog 
+
+    })    //  getNomPrenom
+
+        
+        // console.log ("onExcel()");
+
+        // console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
             
         this.contactsDsiDgApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
           this.rechercheBackendData = res.data;
-          console.log ('res.data: ', res.data);            
+          // console.log ('res.data: ', res.data);            
             
         // Création du workbook Excel
 
@@ -666,14 +848,14 @@ T_probleme: string = "";
       
                 //  res.data
               
-                console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
+                // console.log ('this.rechercheBackendData: ', this.rechercheBackendData);
       
                 // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
       
                   this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                   
                   
-                  console.log ('rechercheBackendData: ', rechercheBackendData);
+                  // console.log ('rechercheBackendData: ', rechercheBackendData);
       
                     usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                     usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -685,8 +867,7 @@ T_probleme: string = "";
                     usagers.getCell(ligne,8).value = rechercheBackendData.abonnement;
                     usagers.getCell(ligne,9).value = rechercheBackendData.telephoneMobile;
                     usagers.getCell(ligne,10).value = rechercheBackendData.telephoneFixe;
-                    usagers.getCell(ligne,11).value = rechercheBackendData.probleme;             
-      
+                    usagers.getCell(ligne,11).value = rechercheBackendData.probleme;          
       
                     
                     usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
@@ -715,7 +896,7 @@ T_probleme: string = "";
     }  
 
 
-}
+} // export class ContactsDsiDgComponent
 
 
 
