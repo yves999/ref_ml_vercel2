@@ -16,13 +16,16 @@ import  { saveAs } from 'file-saver'
 })
 export class SuiviComponent implements OnInit {
 
+  
+//  identifiantEdit:  any;
+ nom: string | undefined;
+ prenom : string | undefined;
+
   familleEdit:  any;
   societeEdit:  any;
 
-
   Chaine_T: string = "";
   Chaine_T2: string = " ";
-
   Chaine_U: string = "";
 
   T_participants: string = "";
@@ -32,13 +35,9 @@ export class SuiviComponent implements OnInit {
   I: number = 0;
   J: number = 0;
 
-
   identifiantEdit:  any;
   statutBackendData: any[] =[];
-
   rechercheBackendData: any[] =[];
-
-
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string> | undefined;
@@ -51,9 +50,7 @@ export class SuiviComponent implements OnInit {
   editingSuiviForm: UntypedFormGroup ;
   suiviService: any;
   activitiesBackendData: any;
-
   activitiesBackendData2: any;
-
 
   // contactFormAttributes: string[];
   // displayedColumns: string[];
@@ -61,18 +58,15 @@ export class SuiviComponent implements OnInit {
   // editingContractForm: FormGroup;
   // contactsPartenairesService: any
 
-
-
   constructor(private suiviApiService: SuiviApiService,
     private referentielInternalService: ReferentielInternalService,
-    private formBuilder: UntypedFormBuilder,) {
+    private formBuilder: UntypedFormBuilder) {
 
       this.referentielInternalService.selectedSocieteId$.subscribe(
         (selectedSocieteId: number) => this.selectedSocieteId = selectedSocieteId
       )
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$;
       this.selectedFamilleName$ = this.referentielInternalService.selectedFamilleName$;
-
 
       this.suiviFormAttributes = [
         "date",
@@ -101,14 +95,42 @@ export class SuiviComponent implements OnInit {
 
   }
 
+      
+// ngOnInit()
+// permet d'initialiser le programme
+
   ngOnInit(): void {
+
+         this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          //  getNomPrenom  
+
+          this.suiviApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Page principale de l'onglet 'Suivi de la relation partenariale': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    
+                    // remplissageJournalLog
+
+                    this.suiviApiService.remplissageJournalLog("Page principale de l'onglet 'Suivi de la relation partenariale': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('remplissageJournalLog: ' , res); 
+                                               
+                    })  // remplissageJournalLog                      
+                    
+            })    //  getNomPrenom  
 
 
       // remplissageHistoriquePage       
   
       this.suiviApiService.remplissageHistoriquePage("Onglet Suivi de la relation partenariale").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
         
       this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -117,9 +139,9 @@ export class SuiviComponent implements OnInit {
       this.suiviApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
         this.statutBackendData = res.data;
 
-        console.log ('res.data[0].statut: ', (res.data[0].statut));
+        // console.log ('res.data[0].statut: ', (res.data[0].statut));
 
-        console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+        // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
       })
   
@@ -129,9 +151,9 @@ export class SuiviComponent implements OnInit {
 
     this.familleEdit = res.data[0].famille;
 
-    console.log ('res.data[0].famille: ', (res.data[0].famille));
+    // console.log ('res.data[0].famille: ', (res.data[0].famille));
 
-    console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+    // console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
 
   })
 
@@ -140,9 +162,9 @@ export class SuiviComponent implements OnInit {
 
     this.societeEdit = res.data[0].societe;
 
-    console.log ('res.data[0].societe: ', (res.data[0].societe));
+    // console.log ('res.data[0].societe: ', (res.data[0].societe));
 
-    console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+    // console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
 
   })
 
@@ -166,14 +188,13 @@ export class SuiviComponent implements OnInit {
           tap((v)=>{console.log(v)})
         )
       )
-    )
-
-  
+    )  
 
       suiviData$.subscribe((suiviData: SuiviOfTable[]) => {
         this.suiviData = suiviData;      
 
-        console.log ("suiviData$: ", suiviData$)
+        // console.log ("suiviData$: ", suiviData$)
+
       });
 
       this.suiviApiService.getAllDataNatureDeLaRencontre().subscribe((res: any) => {
@@ -181,22 +202,47 @@ export class SuiviComponent implements OnInit {
             //  console.log('this.activitiesBackendData: ',   this.activitiesBackendData);
       })
    
-  }
+  } // ngOnInit()
 
   
   getSelectedActivity(event:any){
     this.editingSuiviForm.controls['nature'].setValue(event.target.value);
   }
-
-
-
   
  addNewEmptyRowToTable(): void {
   alert( " Bouton 'Créer un enregistrement' Inactif ");
  }
 
 
+  // addNewEmptyRowToTable2()
+  // permet de créer un enregistrement concernant l'onglet 'Suivi de la relation partenariale'
+
   addNewEmptyRowToTable2(): void {
+    
+     //  getNomPrenom    
+
+        this.suiviApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+
+                        console.log ("Création d'un enregistrement, concernant l'onglet 'Suivi de la relation partenariale': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.suiviApiService.remplissageJournalLog("Création d'un enregistrement, concernant l'onglet 'Suivi de la relation partenariale': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        }) // getNomPrenom  
+
     
     let newEmptySuivi: SuiviOfTable = {
       "date": "",
@@ -219,7 +265,7 @@ export class SuiviComponent implements OnInit {
     let updatedSuivi = this.buildSuiviWithForm();
 
     this.suiviApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuivi).subscribe(() => {
-      console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
     });
     
   // location.reload();
@@ -251,14 +297,40 @@ export class SuiviComponent implements OnInit {
 
   onClickEditSuivi() {
     alert( " Bouton 'Editer l'enregistrement' Inactif ");
-  }  
-
-
+  }   
+  
+  //  onClickEditContact2
+  // permet d'éditer l'enregistrement de l'onglet 'Suivi de la relation partenariale'
 
   onClickEditSuivi2(clickedSuivi: SuiviOfTable): void {
+
+        //  getNomPrenom    
+
+        this.suiviApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+                
+                this.nom = (res.data[0].nom);          
+                this.prenom = (res.data[0].prenom);                                    
+                const now = new Date();
+                const dateFr = now.toLocaleString('fr-FR', {
+                              dateStyle: 'short',
+                              timeStyle: 'short'
+                  });    
+                  console.log ("Edition de l'enregistrement de l'onglet 'Suivi de la relation partenariale': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                  // remplissageJournalLog
+
+                  this.suiviApiService.remplissageJournalLog("Edition de l'enregistrement de l'onglet 'Suivi de la relation partenariale': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                ((res: any) => {
+                                // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                  })  // remplissageJournalLog
+                            
+        })    //  getNomPrenom    
+
     this.selectedSuiviId = clickedSuivi.id;
-    this.bondValuesOfSuiviToForm(clickedSuivi);  
-  }
+    this.bondValuesOfSuiviToForm(clickedSuivi); 
+
+  } //  onClickEditContact2
 
 
   
@@ -266,40 +338,65 @@ export class SuiviComponent implements OnInit {
     alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
   } 
 
+  // onClickDeleteSuivi2
+  // permet de supprimer l'enregistrement de l'onglet ' Suivi de la relation partenariale'
+
 
   onClickDeleteSuivi2(clickedSuivi: SuiviOfTable): void {
+              
+          //  getNomPrenom    
+
+          this.suiviApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+                      
+                      this.nom = (res.data[0].nom);          
+                      this.prenom = (res.data[0].prenom);                                    
+                      const now = new Date();
+                      const dateFr = now.toLocaleString('fr-FR', {
+                                    dateStyle: 'short',
+                                    timeStyle: 'short'
+                        });    
+                        console.log ("Suppression de l'enregistrement de l'onglet ' Suivi de la relation partenariale': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.suiviApiService.remplissageJournalLog("Suppression de l'enregistrement de l'onglet ' Suivi de la relation partenariale': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                      ((res: any) => {
+                                      // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                                  
+           })    //  getNomPrenom  
+
      
-    if (confirm("Confirmez-vous la suppression ?")) {
+        if (confirm("Confirmez-vous la suppression ?")) {
 
-      console.log(`clickedSuivi: `, clickedSuivi);
+          // console.log(`clickedSuivi: `, clickedSuivi);
 
-      console.log(`clickedSuivi.id: `, clickedSuivi.id);
+          // console.log(`clickedSuivi.id: `, clickedSuivi.id);
 
-      // Remove the suivi from the UI
-      this.suiviData = this.suiviData.filter((suivi: SuiviOfTable) =>
-        suivi.id !== clickedSuivi.id
-      );
+          // Remove the suivi from the UI
+          this.suiviData = this.suiviData.filter((suivi: SuiviOfTable) =>
+            suivi.id !== clickedSuivi.id
+          );
 
-      // If the suivi has previously been stored in database, then call the API
-      if (clickedSuivi.isInDatabase) {
+          // If the suivi has previously been stored in database, then call the API
+          if (clickedSuivi.isInDatabase) {
 
-        // console.log(`clickedSuivi.id: `, clickedSuivi.id);
-        this.suiviApiService.deleteSuivi(clickedSuivi.id).subscribe();
-      }
+            // console.log(`clickedSuivi.id: `, clickedSuivi.id);
+            this.suiviApiService.deleteSuivi(clickedSuivi.id).subscribe();
+          }
 
-      
-        let updatedSuivi = this.buildSuiviWithForm();
+          
+            let updatedSuivi = this.buildSuiviWithForm();
 
-        this.suiviApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuivi).subscribe(() => {
-          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
-        });
-        
-      // location.reload();
+            this.suiviApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuivi).subscribe(() => {
+              // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+            });
+            
+          // location.reload();
+        }
 
-
-
-    }
-  }
+  }   // onClickDeleteSuivi2
 
 
   saveUpdatedSuivi(clickedSuivi: SuiviOfTable): void {
@@ -330,7 +427,7 @@ export class SuiviComponent implements OnInit {
 
     updatedSuivi.isInDatabase = true;
 
-    console.log(`clickedSuivi.id: `, clickedSuivi.id);
+    // console.log(`clickedSuivi.id: `, clickedSuivi.id);
 
     this.suiviApiService.updateSuivi(clickedSuivi.id, updatedSuivi).subscribe(() => {
 
@@ -345,26 +442,80 @@ export class SuiviComponent implements OnInit {
     });
   }
 
+  
+ // onClickSaveChanges
+ // permet de mettre à jour les données de l'enregistrement
+ // de l'onglet 'Suivi de la relation partenariale'
+
   onClickSaveChanges(clickedSuivi: SuiviOfTable): void {
+
+      //  getNomPrenom    
+
+        this.suiviApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Mise à jour les données de l'enregistrement de l'onglet 'Suivi de la relation partenariale': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.suiviApiService.remplissageJournalLog("Mise à jour les données de l'enregistrement de l'onglet 'Suivi de la relation partenariale': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
     if (clickedSuivi.isInDatabase) {
       this.saveUpdatedSuivi(clickedSuivi);
     } else {
       this.saveNewSuivi(clickedSuivi);
-    }
-
+    } 
 
     let updatedSuivi = this.buildSuiviWithForm();
 
     this.suiviApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuivi).subscribe(() => {
-      console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
     });
     
      // location.reload();
 
-
-  }
+  } // onClickSaveChanges
 
   onClickCancelChanges(): void {
+
+    
+ //  getNomPrenom    
+
+    this.suiviApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Contacts partenaires': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.suiviApiService.remplissageJournalLog("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Contacts partenaires': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom  
+
+
+
     this.selectedSuiviId = Infinity;
   }
 
@@ -427,23 +578,51 @@ export class SuiviComponent implements OnInit {
       this.updateInterfaceSuiviWith(clickedSuivi.id, newSuivi);
       this.selectedSuiviId = Infinity;
 
-      console.log (' clickedSuivi.id: ', clickedSuivi.id);
+      // console.log (' clickedSuivi.id: ', clickedSuivi.id);
 
 
     });
   }
 
 
+// onExcel() 
+// permet de créer un fichier 'Excel' contenant la description complète 
+// de l'onglet 'Suivi de la relation partenariale' du contrat sélectionné'
   
   onExcel() {
-        
-    console.log ("onExcel()");
 
-    console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+      //  getNomPrenom
+
+      this.suiviApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                  this.nom = (res.data[0].nom);          
+                  this.prenom = (res.data[0].prenom);                                    
+                  const now = new Date();
+                  const dateFr = now.toLocaleString('fr-FR', {
+                    dateStyle: 'short',
+                    timeStyle: 'short'
+                  });                   
+                  console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Suivi de la relation partenariale' du contrat sélectionné': ",
+                      this.nom + ' ' + this.prenom + ' ' +   dateFr );   
+                  
+                    // remplissageJournalLog   
+
+                  this.suiviApiService.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Suivi de la relation partenariale' du contrat sélectionné': "
+                    +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                      ((res: any) => {
+                      // console.log ('remplissageJournalLog: ' , res);    
+                        
+                  })  // remplissageJournalLog 
+
+        })    //  getNomPrenom
+
+        
+    // console.log ("onExcel()");
+
+    // console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
         
     this.suiviApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);            
+      // console.log ('res.data: ', res.data);            
         
      // Création du workbook Excel
 
@@ -500,14 +679,14 @@ export class SuiviComponent implements OnInit {
 
             let ligne = 2;
 
-             console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+            //  console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
 
       
              // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
    
               this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                              
-                    console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                    // console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
        
                    usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                    usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -542,56 +721,50 @@ export class SuiviComponent implements OnInit {
 }  // onExcel()
 
 
+        Apostrophe(Chaine_T: any) {
+
+          // console.log (' Chaine_T: ', Chaine_T);
+
+          this.Chaine_T2 = " ";
+          this.I = 0;
+          this.J = 0;
+
+          this.J = Chaine_T.length;
 
 
 
+          while (this.I < (this.J + 1)) {
+              if (Chaine_T.substr(this.I, 1) ===  "'") {
+                    this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+              }
+              else {
+                    this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+              }
+              this.I++
+          }
+
+          this.Chaine_T = this.Chaine_T2.trim()
+
+          // console.log (' Chaine_T: ', Chaine_T);
+
+          // console.log (' J: ', this.Chaine_T);
+        }
 
 
+      VerifNul(Chaine_U: any) {
 
-  Apostrophe(Chaine_T: any) {
+        if (Chaine_U === null) {
 
-    console.log (' Chaine_T: ', Chaine_T);
+          this.Chaine_U = " ";
 
-    this.Chaine_T2 = " ";
-    this.I = 0;
-    this.J = 0;
-
-    this.J = Chaine_T.length;
-
-
-
-    while (this.I < (this.J + 1)) {
-        if (Chaine_T.substr(this.I, 1) ===  "'") {
-              this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
         }
         else {
-              this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+
+          this.Chaine_U = Chaine_U;
+
         }
-        this.I++
-    }
-
-    this.Chaine_T = this.Chaine_T2.trim()
-
-    // console.log (' Chaine_T: ', Chaine_T);
-
-    // console.log (' J: ', this.Chaine_T);
-  }
-
-
-  VerifNul(Chaine_U: any) {
-
-    if (Chaine_U === null) {
-
-      this.Chaine_U = " ";
 
     }
-    else {
-
-      this.Chaine_U = Chaine_U;
-
-    }
-
- }
 
 
 }
