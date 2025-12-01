@@ -224,6 +224,7 @@ export class ContratSigneClientComponent implements OnInit {
                         })  // remplissageJournalLog
                         
     })    //  getNomPrenom  
+    
 
   let newEmptyContratSigneClient: ContratSigneClientOfTable = {
     "typeEngagement": "",
