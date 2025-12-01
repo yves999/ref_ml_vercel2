@@ -24,7 +24,7 @@ export class ContratSigneClientApiService {
 
   }
 
-
+  // getContratSigneClientInfomation
 
   getContratSigneClientInfomation(societeId: number): Observable<ContratSigneClientInfomation[]> {
 
@@ -40,35 +40,35 @@ export class ContratSigneClientApiService {
             return throwError(() => error);
           })
         )
-  }
+  }  // getContratSigneClientInfomation
 
- 
+  // deleteContratSigneClient
+
   deleteContratSigneClient(contratSigneClientId: number): Observable<Object>  {
 
-    console.log ("contratSigneClientId: ", contratSigneClientId)
+    // console.log ("contratSigneClientId: ", contratSigneClientId)
 
     return this.http.delete(
       `${this.baseURL}/backend/contratSigneClient/${contratSigneClientId}`
     )
-  }
 
+  } // deleteContratSigneClient  
 
-  
-
+//  updateContratSigneClient
 
   updateContratSigneClient(contratSigneClientId: number, updatedContratSigneClient: ContratSigneClientInfomation): Observable<Object> {
 
-      console.log("T2642: ");
-      console.log("T2643: ");
-      console.log("T2644: ",contratSigneClientId);
+      // console.log("T2642: ");
+      // console.log("T2643: ");
+      // console.log("T2644: ",contratSigneClientId);
     
        return this.http.put(
       `${this.baseURL}/backend/contratSigneClient/${contratSigneClientId}`, updatedContratSigneClient
     )
 
-  }
+  } //  updateContratSigneClient
 
-
+  //  createContratSigneClient
 
   createContratSigneClient(newContratSigneClient: ContratSigneClientInfomation): Observable<number> {
 
@@ -82,48 +82,49 @@ export class ContratSigneClientApiService {
           return throwError(() => error);
         })
       )
-  }
 
-    //getStatut
+  }  // createContratSigneClient
+
+    // getStatut
 
     getStatut(identifiant: any): Observable<any> {
 
       // console.log( 'identifiantgetStatut: ',identifiant)
       
       return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
-    }
 
+    } // getStatut
 
-    //getSociete
+    // getSociete
 
       getSociete(idcible: any): Observable<any> {
 
         // console.log( 'idcible: ',idcible)      
         return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
-      }
+      } // getSociete
 
-      //getFamille
+      // getFamille
 
       getFamille(idcible: any): Observable<any> {
 
         // console.log( 'idcible: ',idcible)      
         return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
-      }
+      } // getFamille
 
         
        // getRecherche
 
         getRecherche(societeId: number): Observable<any> {
 
-          console.log( 'societeId: ',societeId)      
+          //  console.log( 'societeId: ',societeId)      
 
           // return this.http.get(`${this.baseURL}/backend/contratSigneClient/getRecherche/${societeId}`);
 
           return this.http.get(`${this.baseURL}/backend/contratSigneClient/getRecherche/${societeId}`)
 
-        }
+        }  // getRecherche
 
 
         // getRecherche
@@ -143,14 +144,11 @@ export class ContratSigneClientApiService {
       updatePartenaireInfomation( societeId : number, updatedContratSigneClient: ContratSigneClientInfomation): Observable<any> {
 
               
-              console.log ("societeId_updatePartenaireInfomation : "  + societeId);
+              // console.log ("societeId_updatePartenaireInfomation : "  + societeId);
 
               return this.http.put(
               `${this.baseURL}/backend/contratSigneClient/updatePartenaireInfomation/${societeId}`, updatedContratSigneClient)
-      }
-
-
-      
+      }  // updatePartenaireInfomation   
               
            // remplissageHistoriquePage 
       
@@ -162,25 +160,26 @@ export class ContratSigneClientApiService {
       
               return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
       
-            } // remplissageHistoriquePage 
-      
+            } // remplissageHistoriquePage
+            
+            
+      // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      // getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } // getNomPrenom     
 
 
-}
+} // export class ContratSigneClientApiService
 
-
-
-
-
-
-
-
-// import { Injectable } from '@angular/core';
-
-// @Injectable({
-//   providedIn: 'root'
-// })
-// export class ContratSigneClientApiService {
-
-//   constructor() { }
-// }

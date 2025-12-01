@@ -19,9 +19,13 @@ import  { saveAs } from 'file-saver'
 export class ContratSigneClientComponent implements OnInit {
   [x: string]: any;
 
+
+  //  identifiantEdit:  any;
+ nom: string | undefined;
+ prenom : string | undefined;
+
   familleEdit:  any;
   societeEdit:  any;
-
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
@@ -35,7 +39,6 @@ export class ContratSigneClientComponent implements OnInit {
   contratsigneclientService: any;
   contratSigneClient: any;
 
-
   T_typeEngagement: string = "";
 
   Chaine_T: string = "";
@@ -47,9 +50,7 @@ export class ContratSigneClientComponent implements OnInit {
 
   identifiantEdit:  any;
   statutBackendData: any[] =[];
-
   societeBackendData: any[] =[];
-
   rechercheBackendData: any[] =[];
 
 
@@ -83,20 +84,48 @@ export class ContratSigneClientComponent implements OnInit {
         documentContractuel: "",
         documentContractuel_2: "",
       })
-  }
 
+  } // constructor
 
+    
+// ngOnInit()
+// permet d'initialiser le programme
 
   ngOnInit(): void {
 
 
+        this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          //  getNomPrenom  
+
+          this.contratSigneClientApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Page principale de l'onglet 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    
+                    // remplissageJournalLog
+
+                    this.contratSigneClientApiService.remplissageJournalLog("Page principale de l'onglet 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('remplissageJournalLog: ' , res); 
+                                               
+                    })  // remplissageJournalLog                      
+                    
+            })    //  getNomPrenom  
+
+
+
      // remplissageHistoriquePage    
-  
+
      this.contratSigneClientApiService.remplissageHistoriquePage("Onglet Contrats signés avec le client").subscribe
      ((res: any) => {
-         console.log ('resRemplissageHistoriquePage: ' + res);                        
-     })  //remplissageHistoriquePage  
-
+        //  console.log ('resRemplissageHistoriquePage: ' , res);                        
+     })  // remplissageHistoriquePage  
 
 
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -105,9 +134,9 @@ export class ContratSigneClientComponent implements OnInit {
     this.contratSigneClientApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;
 
-      console.log ('res.data[0].statut: ', (res.data[0].statut));
+      // console.log ('res.data[0].statut: ', (res.data[0].statut));
 
-      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+      // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
     })
 
@@ -117,9 +146,9 @@ export class ContratSigneClientComponent implements OnInit {
   
       this.familleEdit = res.data[0].famille;
   
-      console.log ('res.data[0].famille: ', (res.data[0].famille));
+      // console.log ('res.data[0].famille: ', (res.data[0].famille));
   
-      console.log ('societeBackendData[0].famille: ', (this.societeBackendData[0].famille));
+      // console.log ('societeBackendData[0].famille: ', (this.societeBackendData[0].famille));
   
     })
     
@@ -128,9 +157,9 @@ export class ContratSigneClientComponent implements OnInit {
 
     this.societeEdit = res.data[0].societe;
 
-    console.log ('res.data[0].societe: ', (res.data[0].societe));
+    // console.log ('res.data[0].societe: ', (res.data[0].societe));
 
-    console.log ('societeBackendData[0].societe: ', (this.societeBackendData[0].societe));
+    // console.log ('societeBackendData[0].societe: ', (this.societeBackendData[0].societe));
 
   })
 
@@ -144,7 +173,7 @@ export class ContratSigneClientComponent implements OnInit {
               let contratSigneClientTable = {} as ContratSigneClientOfTable;
               contratSigneClientTable = { ...contratSigneClient, isInDatabase: true }
                
-               console.log ("contratSigneClientTable: ", contratSigneClientTable)
+              //  console.log ("contratSigneClientTable: ", contratSigneClientTable)
 
               return contratSigneClientTable;
              })
@@ -156,7 +185,8 @@ export class ContratSigneClientComponent implements OnInit {
     contratSigneClientData$.subscribe((contratSigneClientData: ContratSigneClientOfTable[]) => {
       this.contratSigneClientData = contratSigneClientData;      
 
-       console.log ("contratSigneClientData$: ", contratSigneClientData$)
+      //  console.log ("contratSigneClientData$: ", contratSigneClientData$)
+
     });
 
  }
@@ -166,8 +196,34 @@ export class ContratSigneClientComponent implements OnInit {
 }
 
 
- addNewEmptyRowToTable2(): void {
- 
+  // addNewEmptyRowToTable2()
+  // permet de créer un enregistrement concernant l'onglet 'Contrats signés'
+
+
+ addNewEmptyRowToTable2(): void { 
+
+   //  getNomPrenom    
+
+   this.contratSigneClientApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Création d'un enregistrement, concernant l'onglet 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.contratSigneClientApiService.remplissageJournalLog("Création d'un enregistrement, concernant l'onglet 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom  
 
   let newEmptyContratSigneClient: ContratSigneClientOfTable = {
     "typeEngagement": "",
@@ -197,7 +253,7 @@ export class ContratSigneClientComponent implements OnInit {
   let updatedContratSigneClient = this.buildContratSigneClientWithForm();
 
   this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
-    console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+    // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
   });
   
   // location.reload();
@@ -239,9 +295,7 @@ export class ContratSigneClientComponent implements OnInit {
         this.editingContratSigneClientForm.controls[attribute]
         .setValue(contratSigneClient[attribute]);
 
-         console.log("attribute2: ",this.editingContratSigneClientForm.controls[attribute].value)
-
-
+        //  console.log("attribute2: ",this.editingContratSigneClientForm.controls[attribute].value)
 
         // if (this.editingContratSigneClientForm.controls[attribute].value === this.editingContratSigneClientForm.controls['typeEngagement'].value) {
 
@@ -267,41 +321,89 @@ export class ContratSigneClientComponent implements OnInit {
       alert( " Bouton 'Editer l'enregistrement' Inactif ");
     }  
   
-   
+  
+  // onClickEditContratSigneClient2
+  // permet d'éditer l'enregistrement de l'onglet 'Contrats signés' 
+
   onClickEditContratSigneClient2(clickedContratSigneClient: ContratSigneClientOfTable): void {
+
+     //  getNomPrenom    
+
+    this.contratSigneClientApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Edition de l'enregistrement de l'onglet 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.contratSigneClientApiService.remplissageJournalLog("Edition de l'enregistrement de l'onglet 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })  //  getNomPrenom  
+
     this.selectedContratSigneClientId = clickedContratSigneClient.id;
 
-    console.log("this.selectedContratSigneClientId: ", this.selectedContratSigneClientId);
+    // console.log("this.selectedContratSigneClientId: ", this.selectedContratSigneClientId);
     this.bondValuesOfContratSigneClientToForm(clickedContratSigneClient);  
 
-    
-
-
-  }
-
+  }  // onClickEditContratSigneClient2
   
  onClickDeleteContratSigneClient() {
   alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
 } 
 
-  onClickDeleteContratSigneClient2(clickedContratSigneClient: ContratSigneClientOfTable): void {
-  
-   
+ //  onClickDeleteContratSigneClient2
+  // permet de supprimer l'enregistrement de l'onglet 'Contrats signés'
+
+  onClickDeleteContratSigneClient2(clickedContratSigneClient: ContratSigneClientOfTable): void {  
+    
+    
+     //  getNomPrenom    
+
+    this.contratSigneClientApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Suppression de l'enregistrement de l'onglet 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.contratSigneClientApiService.remplissageJournalLog("Suppression de l'enregistrement de l'onglet 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom       
 
     if (confirm("Confirmez-vous la suppression ?")) {
 
-
-      console.log("clickedContratSigneClient: ", clickedContratSigneClient);
+      // console.log("clickedContratSigneClient: ", clickedContratSigneClient);
       // Remove the contratSigneClient from the UI
+
       this.contratSigneClientData = this.contratSigneClientData.filter((contratSigneClient: ContratSigneClientOfTable) =>
         contratSigneClient.id !== clickedContratSigneClient.id
       );
 
-
       // If the contratSigneClient has previously been stored in database, then call the API
+
       if (clickedContratSigneClient.isInDatabase) {
 
-        console.log(`clickedContratSigneClient.id: `, clickedContratSigneClient.id);
+        // console.log(`clickedContratSigneClient.id: `, clickedContratSigneClient.id);
 
         this.contratSigneClientApiService.deleteContratSigneClient(clickedContratSigneClient.id).subscribe();
       }
@@ -309,13 +411,14 @@ export class ContratSigneClientComponent implements OnInit {
       let updatedContratSigneClient = this.buildContratSigneClientWithForm();
 
       this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
-        console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
       });
       
        // location.reload();
 
     }
-  }
+
+  } // onClickDeleteContratSigneClient2
 
 
   saveUpdatedContratSigneClient(clickedContratSigneClient: ContratSigneClientOfTable): void {
@@ -329,19 +432,19 @@ export class ContratSigneClientComponent implements OnInit {
     this.Apostrophe(updatedContratSigneClient.typeEngagement);
     updatedContratSigneClient.typeEngagement  = this.Chaine_T;
 
-    console.log("this.Chaine_T24: ",this.Chaine_T)
+    // console.log("this.Chaine_T24: ",this.Chaine_T)
 
-    console.log("this.Chaine_T26: ",this.Chaine_T)
+    // console.log("this.Chaine_T26: ",this.Chaine_T)
 
    
-    console.log("clickedContratSigneClient.id: ",clickedContratSigneClient.id)
+    // console.log("clickedContratSigneClient.id: ",clickedContratSigneClient.id)
 
 
-    console.log("this.Chaine_T262: ",this.Chaine_T)
+    // console.log("this.Chaine_T262: ",this.Chaine_T)
     
     updatedContratSigneClient.isInDatabase = true;
 
-    console.log("this.Chaine_T264: ",this.Chaine_T)
+    // console.log("this.Chaine_T264: ",this.Chaine_T)
 
 
     this.contratSigneClientApiService.updateContratSigneClient(clickedContratSigneClient.id, updatedContratSigneClient).subscribe(() => {
@@ -358,9 +461,9 @@ export class ContratSigneClientComponent implements OnInit {
 
     });
 
-    console.log("this.Chaine_T266: ",this.Chaine_T)
+    // console.log("this.Chaine_T266: ",this.Chaine_T)
 
-    console.log("this.Chaine_T268: ",this.Chaine_T)
+    // console.log("this.Chaine_T268: ",this.Chaine_T)
     
   //   updatedContact.isInDatabase = true;
   //   this.contactsPartenairesApiService.updateContact(clickedContact.id, updatedContact).subscribe(() => {
@@ -459,7 +562,7 @@ export class ContratSigneClientComponent implements OnInit {
 
     newContratSigneClient[attribute] = this.editingContratSigneClientForm.get(attribute)?.value;
 
-    console.log("attribute24: ",this.editingContratSigneClientForm.controls[attribute].value)
+    // console.log("attribute24: ",this.editingContratSigneClientForm.controls[attribute].value)
 
   })
   return newContratSigneClient
@@ -474,27 +577,49 @@ export class ContratSigneClientComponent implements OnInit {
 //   return newContact
 // }
 
-
-
-
-
-
+ // onClickSaveChanges
+  // permet de mettre à jour les données de l'enregistrement
+  //  de l'onglet 'Contrats signés'
 
   onClickSaveChanges(clickedContratSigneClient: ContratSigneClientOfTable): void {
+    
+        this.contratSigneClientApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Mise à jour les données de l'enregistrement de l'onglet 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.contratSigneClientApiService.remplissageJournalLog("Mise à jour les données de l'enregistrement de l'onglet 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
+
     if (clickedContratSigneClient.isInDatabase) {
       this.saveUpdatedContratSigneClient(clickedContratSigneClient);
-      console.log("T29: ");
+      // console.log("T29: ");
     } else {
       this.saveNewContratSigneClient(clickedContratSigneClient);
     }
     let updatedContratSigneClient = this.buildContratSigneClientWithForm();
 
     this.contratSigneClientApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedContratSigneClient).subscribe(() => {
-              console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+              // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
             });
             
             // location.reload();
-  }
+
+  } // onClickSaveChanges
 
 
   // onClickSaveChanges(clickedContact: ContactPartenaireOfTable): void {
@@ -505,16 +630,40 @@ export class ContratSigneClientComponent implements OnInit {
   //   }
   // }
 
-
-
+// onClickCancelChanges
+  // permet d'annuler la mise à jour des données de l'enregistrement
+  //  de l'onglet 'Contrats signés'
 
   onClickCancelChanges(): void {
-    this.selectedContratSigneClientId = Infinity;
-  }
+
+       //  getNomPrenom    
+
+    this.contratSigneClientApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Contrats signés': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.contratSigneClientApiService.remplissageJournalLog("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Contrats signés': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom  
 
 
 
+       this.selectedContratSigneClientId = Infinity;
 
+  } // onClickCancelChanges
   
   saveNewContratSigneClient(clickedContratSigneClient: ContratSigneClientOfTable): void {
     let newContratSigneClient = this.buildContratSigneClientWithForm();
@@ -530,10 +679,7 @@ export class ContratSigneClientComponent implements OnInit {
     this.Apostrophe(newContratSigneClient.typeEngagement);
     newContratSigneClient.typeEngagement  = this.Chaine_T;
 
-
-    console.log("typeEngagement: ",this.Chaine_T)
-
-
+    // console.log("typeEngagement: ",this.Chaine_T)
 
     newContratSigneClient.isInDatabase = true;
     this.contratSigneClientApiService.createContratSigneClient(newContratSigneClient).subscribe((createdSuiviId: number) => {
@@ -549,15 +695,46 @@ export class ContratSigneClientComponent implements OnInit {
   }
 
 
-  onExcel() {
-    
-    console.log ("onExcel()");
+  
+// onExcel() 
+// permet de créer un fichier 'Excel' contenant la description complète 
+// de l'onglet 'Contrats signés'
 
-    console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+
+  onExcel() {
+
+    //  getNomPrenom
+
+    this.contratSigneClientApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                this.nom = (res.data[0].nom);          
+                this.prenom = (res.data[0].prenom);                                    
+                const now = new Date();
+                const dateFr = now.toLocaleString('fr-FR', {
+                  dateStyle: 'short',
+                  timeStyle: 'short'
+                });                   
+                console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contrats signés' du contrat sélectionné': ",
+                    this.nom + ' ' + this.prenom + ' ' +   dateFr );   
+                
+                  // remplissageJournalLog   
+
+                this.contratSigneClientApiService.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contrats signés' du contrat sélectionné': "
+                  +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                    ((res: any) => {
+                    // console.log ('remplissageJournalLog: ' , res);    
+                      
+                })  // remplissageJournalLog 
+
+      }) //  getNomPrenom
+
+    
+    // console.log ("onExcel()");
+
+    // console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
         
     this.contratSigneClientApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
       this.rechercheBackendData = res.data;
-      console.log ('res.data: ', res.data);            
+      // console.log ('res.data: ', res.data);            
         
      // Création du workbook Excel
 
@@ -604,14 +781,14 @@ export class ContratSigneClientComponent implements OnInit {
 
          let ligne = 2;
 
-          console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+          // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
 
    
           // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
 
            this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                           
-                 console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                //  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
     
                 usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                 usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -648,7 +825,7 @@ export class ContratSigneClientComponent implements OnInit {
 
   Apostrophe(Chaine_T: any) {
 
-    console.log (' Chaine_T: ', Chaine_T);
+    // console.log (' Chaine_T: ', Chaine_T);
 
     this.Chaine_T2 = " ";
     this.I = 0;
