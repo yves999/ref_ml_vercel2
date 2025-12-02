@@ -17,6 +17,10 @@ import  { saveAs } from 'file-saver'
 })
 export class SuiviActionsComponent implements OnInit {
 
+  //  identifiantEdit:  any;
+  nom: string | undefined;
+  prenom : string | undefined;
+
   familleEdit:  any;
   societeEdit:  any;
 
@@ -30,11 +34,7 @@ export class SuiviActionsComponent implements OnInit {
 
   identifiantEdit:  any;
   statutBackendData: any[] =[];
-
   rechercheBackendData: any[] =[];
-
-
-
   
 T_origine: string = "";
 T_descriptionPhenomene: string = "";
@@ -44,8 +44,6 @@ T_avancement: string = "";
 T_suiviAction: string = "";
 T_porteSur: string = "";
 T_verificationEfficacite: string = "";
-
-
 
   selectedSocieteId: number = Infinity;
   selectedSocieteName$: Observable<string>;
@@ -59,7 +57,6 @@ T_verificationEfficacite: string = "";
   suiviactionsService: any;
   suiviActions: any;
   activitiesBackendData: any;
-
   activitiesBackendData2: any;
 
   constructor(private suiviActionsApiService: SuiviActionsApiService,
@@ -95,7 +92,6 @@ T_verificationEfficacite: string = "";
 
       // this.contratSigneClientData = [];
 
-
       this.editingSuiviActionsForm = this.formBuilder.group({
         origine: "",
         descriptionPhenomene: "",
@@ -113,15 +109,43 @@ T_verificationEfficacite: string = "";
       })
   }
 
+      
+  // ngOnInit()
+  // permet d'initialiser le programme
 
   ngOnInit(): void {
+
+      
+         this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          //  getNomPrenom  
+
+          this.suiviActionsApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Page principale de l'onglet 'Suivi des actions': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    
+                    // remplissageJournalLog
+
+                    this.suiviActionsApiService.remplissageJournalLog("Page principale de l'onglet 'Suivi des actions': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('remplissageJournalLog: ' , res); 
+                                               
+                    })  // remplissageJournalLog                      
+                    
+            })    //  getNomPrenom  
 
 
       // remplissageHistoriquePage       
   
       this.suiviActionsApiService.remplissageHistoriquePage("Onglet Suivi des actions").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' , res);                        
       })  //remplissageHistoriquePage  
 
 
@@ -131,9 +155,9 @@ T_verificationEfficacite: string = "";
     this.suiviActionsApiService.getStatut(this.identifiantEdit).subscribe((res: any) => {
       this.statutBackendData = res.data;
 
-      console.log ('res.data[0].statut: ', (res.data[0].statut));
+      // console.log ('res.data[0].statut: ', (res.data[0].statut));
 
-      console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+      // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
 
     })
 
@@ -142,9 +166,9 @@ T_verificationEfficacite: string = "";
   
       this.familleEdit = res.data[0].famille;
   
-      console.log ('res.data[0].famille: ', (res.data[0].famille));
+      // console.log ('res.data[0].famille: ', (res.data[0].famille));
   
-      console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
+      // console.log ('societeBackendData[0].famille: ', (this.activitiesBackendData[0].famille));
   
     })
 
@@ -153,9 +177,9 @@ T_verificationEfficacite: string = "";
   
       this.societeEdit = res.data[0].societe;
   
-      console.log ('res.data[0].societe: ', (res.data[0].societe));
+      // console.log ('res.data[0].societe: ', (res.data[0].societe));
   
-      console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
+      // console.log ('societeBackendData[0].societe: ', (this.activitiesBackendData[0].societe));
   
     })
   
@@ -168,7 +192,7 @@ T_verificationEfficacite: string = "";
               let suiviActionsTable = {} as SuiviActionsOfTable;
               suiviActionsTable = { ...suiviActions, isInDatabase: true }
                
-               console.log ("suiviActions: ", suiviActionsTable)
+              //  console.log ("suiviActions: ", suiviActionsTable)
 
               return suiviActionsTable;
              })
@@ -180,7 +204,7 @@ T_verificationEfficacite: string = "";
     suiviActionsData$.subscribe((suiviActionsData: SuiviActionsOfTable[]) => {
       this.suiviActionsData = suiviActionsData;      
 
-       console.log ("suiviActionsData$: ", suiviActionsData$)
+      //  console.log ("suiviActionsData$: ", suiviActionsData$)
     });
 
     this.suiviActionsApiService.getAllDataEtat().subscribe((res: any) => {
@@ -199,7 +223,35 @@ T_verificationEfficacite: string = "";
     alert( " Bouton 'Créer un enregistrement' Inactif ");
   }
 
+  
+  // addNewEmptyRowToTable2()
+  // permet de créer un enregistrement concernant l'onglet 'Suivi des actions'
+
+
     addNewEmptyRowToTable2(): void {
+
+        //  getNomPrenom  
+
+        this.suiviActionsApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Création d'un enregistrement, concernant l'onglet 'Suivi des actions': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.suiviActionsApiService.remplissageJournalLog("Création d'un enregistrement, concernant l'onglet 'Suivi des actions': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
 
        // origine: "",
       // descriptionPhenomene: "",
@@ -265,15 +317,12 @@ T_verificationEfficacite: string = "";
     let updatedSuiviActions = this.buildSuiviActionsWithForm();
 
     this.suiviActionsApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuiviActions).subscribe(() => {
-      console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
     });
     
   // location.reload();
 
-
-
-    
-    }  
+    }   // addNewEmptyRowToTable2()
 
     
 
@@ -308,12 +357,37 @@ T_verificationEfficacite: string = "";
     } 
   
    
+    // onClickDeleteContact2
+    // permet de supprimer l'enregistrement de l'onglet 'Suivi des actions'
 
     onClickDeleteSuiviActions2(clickedSuiviActions: SuiviActionsOfTable): void {
+
+       //  getNomPrenom    
+
+    this.suiviActionsApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Suppression de l'enregistrement de l'onglet 'Suivi des actions': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.suiviActionsApiService.remplissageJournalLog("Suppression de l'enregistrement de l'onglet 'Suivi des actions': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom        
   
       if (confirm("Confirmez-vous la suppression ?")) {  
   
-        console.log("clickedSuiviActions: ", clickedSuiviActions);
+        // console.log("clickedSuiviActions: ", clickedSuiviActions);
         // Remove the suiviActions from the UI
         this.suiviActionsData = this.suiviActionsData.filter((suiviActions: SuiviActionsOfTable) =>
           suiviActions.id !== clickedSuiviActions.id
@@ -323,7 +397,7 @@ T_verificationEfficacite: string = "";
         // If the suiviActions has previously been stored in database, then call the API
         if (clickedSuiviActions.isInDatabase) {
   
-          console.log(`clickedSuiviActions.id: `, clickedSuiviActions.id);
+          // console.log(`clickedSuiviActions.id: `, clickedSuiviActions.id);
   
           this.suiviActionsApiService.deleteSuiviActions(clickedSuiviActions.id).subscribe();
         }
@@ -331,38 +405,112 @@ T_verificationEfficacite: string = "";
         let updatedSuiviActions = this.buildSuiviActionsWithForm();
 
         this.suiviActionsApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuiviActions).subscribe(() => {
-          console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+          // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
         });
         
       // location.reload();
-
-
-
-
       }
-    }
+    } // onClickDeleteContact2
 
+    // onClickCancelChanges
+    // permet d'annuler la mise à jour des données de l'enregistrement
+    //  de l'onglet 'Suivi des actions'
 
     onClickCancelChanges(): void {
+
+          //  getNomPrenom    
+
+              this.suiviActionsApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+                      
+                                  this.nom = (res.data[0].nom);          
+                                  this.prenom = (res.data[0].prenom);                                    
+                                  const now = new Date();
+                                  const dateFr = now.toLocaleString('fr-FR', {
+                                    dateStyle: 'short',
+                                    timeStyle: 'short'
+                                  });    
+                                  console.log ("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Suivi des actions': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                                  // remplissageJournalLog
+
+                                  this.suiviActionsApiService.remplissageJournalLog("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Suivi des actions': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                      ((res: any) => {
+                                      // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                                  })  // remplissageJournalLog
+                                  
+              })    //  getNomPrenom  
+
       this.selectedSuiviActionsId = Infinity;
-    }
+    }  // onClickCancelChanges
     
     onClickEditSuiviActions() {
       alert( " Bouton 'Editer l'enregistrement' Inactif ");
     }
   
+
+
+  // onClickEditContratSigneClient2
+  // permet d'éditer l'enregistrement de l'onglet 'Suivi des actions'
+
     onClickEditSuiviActions2(clickedSuiviActions: SuiviActionsOfTable): void {
+
+       //  getNomPrenom    
+
+          this.suiviActionsApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+                  
+                  this.nom = (res.data[0].nom);          
+                  this.prenom = (res.data[0].prenom);                                    
+                  const now = new Date();
+                  const dateFr = now.toLocaleString('fr-FR', {
+                                dateStyle: 'short',
+                                timeStyle: 'short'
+                    });    
+                    console.log ("Edition de l'enregistrement de l'onglet 'Suivi des actions': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                    // remplissageJournalLog
+
+                    this.suiviActionsApiService.remplissageJournalLog("Edition de l'enregistrement de l'onglet 'Suivi des actions': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                                  ((res: any) => {
+                                  // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                    })  // remplissageJournalLog
+                              
+          })  //  getNomPrenom  
+
       this.selectedSuiviActionsId = clickedSuiviActions.id;
-      this.bondValuesOfSuiviActionsToForm(clickedSuiviActions);  
-
-    
-
-
-    }
-
-
+      this.bondValuesOfSuiviActionsToForm(clickedSuiviActions);    
+    }  // onClickEditContratSigneClient2
+      
+    // onClickSaveChanges
+    // permet de mettre à jour les données de l'enregistrement
+    //  de l'onglet 'Suivi des actions'
   
     onClickSaveChanges(clickedSuiviActions: SuiviActionsOfTable): void {
+
+       //  getNomPrenom    
+
+        this.suiviActionsApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Mise à jour les données de l'enregistrement de l'onglet 'Suivi des actions': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.suiviActionsApiService.remplissageJournalLog("Mise à jour les données de l'enregistrement de l'onglet 'Suivi des actions': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
       if (clickedSuiviActions.isInDatabase) {
         this.saveUpdatedSuiviActions(clickedSuiviActions);
       } else {
@@ -372,14 +520,12 @@ T_verificationEfficacite: string = "";
       let updatedSuiviActions = this.buildSuiviActionsWithForm();
 
       this.suiviActionsApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSuiviActions).subscribe(() => {
-        console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+        // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
       });
       
        // location.reload();
-  
 
-
-    }
+    } // onClickSaveChanges
 
 
     saveUpdatedSuiviActions(clickedSuiviActions: SuiviActionsOfTable): void {
@@ -454,17 +600,9 @@ T_verificationEfficacite: string = "";
         updatedSuiviActions.porteSur = this.T_porteSur;
         updatedSuiviActions.verificationEfficacite = this.T_verificationEfficacite;
 
-
-
-
         this.updateInterfaceSuiviActionsWith(clickedSuiviActions.id, updatedSuiviActions);
         this.selectedSuiviActionsId = Infinity;
       });
-
-
-
-
-
 
     }
   
@@ -572,17 +710,45 @@ T_verificationEfficacite: string = "";
     }
   
 
-
+ 
+// onExcel() 
+// permet de créer un fichier 'Excel' contenant la description complète 
+// de l'onglet 'Suivi des actions'
   
     onExcel() {
+              
+        //  getNomPrenom
+
+            this.suiviActionsApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                      this.nom = (res.data[0].nom);          
+                      this.prenom = (res.data[0].prenom);                                    
+                      const now = new Date();
+                      const dateFr = now.toLocaleString('fr-FR', {
+                        dateStyle: 'short',
+                        timeStyle: 'short'
+                      });                   
+                      console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Suivi des actions' du contrat sélectionné': ",
+                          this.nom + ' ' + this.prenom + ' ' +   dateFr );   
+                      
+                        // remplissageJournalLog   
+
+                      this.suiviActionsApiService.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Suivi des actions' du contrat sélectionné': "
+                        +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                          ((res: any) => {
+                          // console.log ('remplissageJournalLog: ' , res);    
+                            
+                      })  // remplissageJournalLog 
+
+            })    //  getNomPrenom
+
         
-      console.log ("onExcel()");
+      // console.log ("onExcel()");
   
-      console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
+      // console.log ("this.selectedSocieteId :" + this.selectedSocieteId);
           
       this.suiviActionsApiService.getRecherche(this.selectedSocieteId).subscribe((res: any) => {
         this.rechercheBackendData = res.data;
-        console.log ('res.data: ', res.data);            
+        // console.log ('res.data: ', res.data);            
           
         // Création du workbook Excel
       
@@ -654,14 +820,14 @@ T_verificationEfficacite: string = "";
       
                    let ligne = 2;
       
-                    console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
+                    // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
       
              
                     // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
           
                      this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                                     
-                           console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
+                          //  console.log ('rechercheBackendDataEXCEL3: ', rechercheBackendData);
               
                           usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                           usagers.getCell(ligne,2).value = rechercheBackendData.societe;
@@ -714,7 +880,7 @@ T_verificationEfficacite: string = "";
 
     Apostrophe(Chaine_T: any) {
 
-      console.log (' Chaine_T: ', Chaine_T);
+      // console.log (' Chaine_T: ', Chaine_T);
   
       this.Chaine_T2 = " ";
       this.I = 0;

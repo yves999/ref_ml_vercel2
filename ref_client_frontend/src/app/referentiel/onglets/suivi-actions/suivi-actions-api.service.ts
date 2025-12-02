@@ -24,8 +24,7 @@ export class SuiviActionsApiService {
   }
 
 
-
-
+//  getSuiviActionsInfomation
 
   getSuiviActionsInfomation(societeId: number): Observable<SuiviActionsInfomation[]> {
 
@@ -41,19 +40,23 @@ export class SuiviActionsApiService {
             return throwError(() => error);
           })
         )
-  }
+  } // getSuiviActionsInfomation
 
+
+  //  deleteSuiviActions
 
   deleteSuiviActions(suiviActionsId: number): Observable<Object>  {
 
-    console.log ("suiviActionsId: ", suiviActionsId)
+    // console.log ("suiviActionsId: ", suiviActionsId)
 
     return this.http.delete(
       `${this.baseURL}/backend/suiviActions/${suiviActionsId}`
     )
-  }
+  } //  deleteSuiviActions
 
   
+// createSuiviActions
+
   createSuiviActions(newSuiviActions: SuiviActionsInfomation): Observable<number> {
 
     return this.http.post<ApiResponse<CreatedSuiviActionsOutput>>(
@@ -66,59 +69,63 @@ export class SuiviActionsApiService {
           return throwError(() => error);
         })
       )
-  }
+
+  } // createSuiviActions
+
+  // updateSuiviActions
 
   updateSuiviActions(suiviActionsId: number, updatedSuiviActions: SuiviActionsInfomation): Observable<Object> {
     return this.http.put(
       `${this.baseURL}/backend/suiviActions/${suiviActionsId}`, updatedSuiviActions
     )
-  }
+  }  // updateSuiviActions
+
+
+  // getAllDataEtat
 
   getAllDataEtat(): Observable<any> {
 
     return this.http.get(`${this.baseURL}/backend/suiviActions/allFieldsEtat`)
 
-  }
+  }    // getAllDataEtat
 
-  //getStatut
+  // getStatut
 
   getStatut(identifiant: any): Observable<any> {
 
     // console.log( 'identifiantgetStatut: ',identifiant)
     
     return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
-  }
+  }  // getStatut
 
-  //getFamille
+  // getFamille
 
  getFamille(idcible: any): Observable<any> {
 
   // console.log( 'idcible: ',idcible)      
   return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
- }
+ }  // getStatut
 
-
-
-  //getSociete
+  // getSociete
 
   getSociete(idcible: any): Observable<any> {
 
     // console.log( 'idcible: ',idcible)      
     return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
-  }
+  }  // getSociete
 
      
     // getRecherche
 
     getRecherche(societeId: number): Observable<any> {
 
-      console.log( 'societeId: ',societeId)      
+      // console.log( 'societeId: ',societeId)      
 
       return this.http.get(`${this.baseURL}/backend/suiviActions/getRecherche/${societeId}`);
 
-    }
+    }  // getRecherche
 
 
     // updatePartenaireInfomation
@@ -129,9 +136,7 @@ export class SuiviActionsApiService {
 
       return this.http.put(
           `${this.baseURL}/backend/suiviActions/updatePartenaireInfomation/${societeId}`, updatedSuiviActions)
-      }
-
-
+      }   // updatePartenaireInfomation
      
              
           // remplissageHistoriquePage 
@@ -144,12 +149,26 @@ export class SuiviActionsApiService {
      
              return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
      
-           } // remplissageHistoriquePage 
-     
+           } // remplissageHistoriquePage    
 
+      // remplissageJournalLog
 
+                remplissageJournalLog(log: any): Observable<any> {      
+                      
+                    let  params = new HttpParams().set('log', log);
+                    return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
 
-}
+                }   // remplissageJournalLog
+
+      // getNomPrenom
+ 
+              getNomPrenom(identifiant: any): Observable<any> {
+
+                      return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+              } // getNomPrenom
+
+}  // export class SuiviActionsApiService
 
 
 
