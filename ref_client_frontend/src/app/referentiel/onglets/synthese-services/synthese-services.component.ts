@@ -16,7 +16,11 @@ import  { saveAs } from 'file-saver';
   styleUrls: ['./synthese-services.component.scss']
 })
 
-export class SyntheseServicesComponent implements OnInit {
+export class SyntheseServicesComponent implements OnInit {  
+
+//  identifiantEdit:  any;
+ nom: string | undefined;
+ prenom : string | undefined;
 
   Chaine_T: string = "";
   Chaine_T2: string = " ";
@@ -130,16 +134,47 @@ export class SyntheseServicesComponent implements OnInit {
         nColibri_2: ""
       })
 
-  }
-
+  }  
+    
+// ngOnInit()
+// permet d'initialiser le programme
 
   ngOnInit(): void {
+
+
+    
+
+         this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          //  getNomPrenom  
+
+          this.syntheseServicesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+                    this.nom = (res.data[0].nom);          
+                    this.prenom = (res.data[0].prenom);                                    
+                    const now = new Date();
+                    const dateFr = now.toLocaleString('fr-FR', {
+                      dateStyle: 'short',
+                      timeStyle: 'short'
+                    });                   
+                    console.log ("Page principale de l'onglet 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    
+                    // remplissageJournalLog
+
+                    this.syntheseServicesApiService.remplissageJournalLog("Page principale de l'onglet 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        ((res: any) => {
+                        // console.log ('remplissageJournalLog: ' , res); 
+                                               
+                    })  // remplissageJournalLog                      
+                    
+            })    //  getNomPrenom  
+
+
     
       // remplissageHistoriquePage      
   
       this.syntheseServicesApiService.remplissageHistoriquePage("Onglet Synthèse des services").subscribe
       ((res: any) => {
-          console.log ('resRemplissageHistoriquePage: ' + res);                        
+          // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
 
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
@@ -227,8 +262,7 @@ export class SyntheseServicesComponent implements OnInit {
             // console.log('this.activitiesBackendData_5: ',   this.activitiesBackendData_5);
         })
 
-
-  }
+  }  // ngOnInit()
 
 
   getSelectedActivity(event:any){
@@ -256,8 +290,37 @@ export class SyntheseServicesComponent implements OnInit {
    }
 
 
+   // addNewEmptyRowToTable2()
+  // permet de créer un enregistrement concernant l'onglet 'Synthèse des services'
 
   addNewEmptyRowToTable2(): void {
+
+
+    
+     //  getNomPrenom    
+
+        this.syntheseServicesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Création d'un enregistrement, concernant l'onglet 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.syntheseServicesApiService.remplissageJournalLog("Création d'un enregistrement, concernant l'onglet 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
+
  
 
     // let newEmptySyntheseServices: SyntheseServicesOfTable = {
@@ -306,13 +369,13 @@ export class SyntheseServicesComponent implements OnInit {
     let updatedSyntheseServices = this.buildSyntheseServicesWithForm();
 
     this.syntheseServicesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSyntheseServices).subscribe(() => {
-      console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+      // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
     });
     
   // location.reload();
 
   
-  }  
+  }  // addNewEmptyRowToTable2()
 
 
   // bondValuesOfSyntheseServiceToForm(newEmptySyntheseService: any) {
@@ -368,13 +431,38 @@ export class SyntheseServicesComponent implements OnInit {
     alert( " Bouton 'Supprimer l'enregistrement' Inactif ");
   } 
 
+  // onClickDeleteContact2
+  // permet de supprimer l'enregistrement de l'onglet 'Synthèse des services'
 
   onClickDeleteSyntheseServices2(clickedSyntheseServices: SyntheseServicesOfTable): void {
+
+     //  getNomPrenom    
+
+    this.syntheseServicesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Suppression de l'enregistrement de l'onglet 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.syntheseServicesApiService.remplissageJournalLog("Suppression de l'enregistrement de l'onglet 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom     
 
    
     if (confirm("Confirmez-vous la suppression ?")) {
 
-      // console.log("clickedSyntheseServices: ", clickedSyntheseServices);
+            // console.log("clickedSyntheseServices: ", clickedSyntheseServices);
 
       // Remove the syntheseServices from the UI
       this.syntheseServicesData = this.syntheseServicesData.filter((syntheseServices: SyntheseServicesOfTable) =>
@@ -396,31 +484,118 @@ export class SyntheseServicesComponent implements OnInit {
         });
         
          // location.reload();
-    
-
-
 
       }
     }
-  }
 
+  } // onClickDeleteContact2
+
+  
+// onClickCancelChanges
+// permet d'annuler la mise à jour des données de l'enregistrement
+//  de l'onglet 'Synthèse des services'
 
   onClickCancelChanges(): void {
+
+      this.syntheseServicesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.syntheseServicesApiService.remplissageJournalLog("Annulation de la mise à jour les données de l'enregistrement de l'onglet 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+    })    //  getNomPrenom  
+
     this.selectedSyntheseServicesId = Infinity;
-  }
+
+  } // onClickCancelChanges
+
+
 
   onClickEditSyntheseService() {
     alert( " Bouton 'Editer l'enregistrement' Inactif ");
   } 
 
+  // onClickEditContratSigneClient2
+  // permet d'éditer l'enregistrement de l'onglet 'Synthèse des services'
+
+
   onClickEditSyntheseService2(clickedSyntheseService: SyntheseServicesOfTable): void {
+
+     //  getNomPrenom    
+
+    this.syntheseServicesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+             this.nom = (res.data[0].nom);          
+             this.prenom = (res.data[0].prenom);                                    
+             const now = new Date();
+             const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+              });    
+              console.log ("Edition de l'enregistrement de l'onglet 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+              // remplissageJournalLog
+
+              this.syntheseServicesApiService.remplissageJournalLog("Edition de l'enregistrement de l'onglet 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+               })  // remplissageJournalLog
+                        
+    })  //  getNomPrenom
+
     this.selectedSyntheseServicesId = clickedSyntheseService.id;
     this.bondValuesOfSyntheseServiceToForm(clickedSyntheseService);  
-  }
 
 
+  } // onClickEditContratSigneClient2
+
+
+
+ // onClickSaveChanges
+ // permet de mettre à jour les données de l'enregistrement
+ //  de l'onglet 'Synthèse des services'
+
+
+
+ 
   onClickSaveChanges(clickedSyntheseService: SyntheseServicesOfTable): void {
-   
+      
+    //  getNomPrenom    
+
+          this.syntheseServicesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+              
+                          this.nom = (res.data[0].nom);          
+                          this.prenom = (res.data[0].prenom);                                    
+                          const now = new Date();
+                          const dateFr = now.toLocaleString('fr-FR', {
+                            dateStyle: 'short',
+                            timeStyle: 'short'
+                          });    
+                          console.log ("Mise à jour les données de l'enregistrement de l'onglet 'Synthèse des services': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                          // remplissageJournalLog
+
+                          this.syntheseServicesApiService.remplissageJournalLog("Mise à jour les données de l'enregistrement de l'onglet 'Synthèse des services': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                              ((res: any) => {
+                              // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                          })  // remplissageJournalLog
+                          
+          })    //  getNomPrenom     
    
     // if (clickedSyntheseService.isInDatabase) {     
     //   this.saveUpdatedSyntheseServices(clickedSyntheseService);
@@ -451,14 +626,12 @@ export class SyntheseServicesComponent implements OnInit {
           let updatedSyntheseServices = this.buildSyntheseServicesWithForm();
 
           this.syntheseServicesApiService.updatePartenaireInfomation(this.selectedSocieteId,updatedSyntheseServices).subscribe(() => {
-            console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
+            // console.log ("this.selectedSocieteId_updatePartenaireInfomation : "  + this.selectedSocieteId);
           });
           
-        // location.reload();
-      
+        // location.reload();    
 
-
-  }
+  }  // onClickSaveChanges
 
 
   saveUpdatedSyntheseServices(clickedSyntheseServices: SyntheseServicesOfTable): void {
@@ -606,6 +779,34 @@ export class SyntheseServicesComponent implements OnInit {
 
 
   onExcel() {
+
+
+    
+ //  getNomPrenom
+
+   this.syntheseServicesApiService.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Synthèse des services' du contrat sélectionné': ",
+                  this.nom + ' ' + this.prenom + ' ' +   dateFr );   
+               
+                // remplissageJournalLog   
+
+               this.syntheseServicesApiService.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Synthèse des services' du contrat sélectionné': "
+                 +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('remplissageJournalLog: ' , res);    
+                    
+               })  // remplissageJournalLog 
+
+    })    //  getNomPrenom
+
+
         
     // console.log ("onExcel()");
 
@@ -768,7 +969,7 @@ export class SyntheseServicesComponent implements OnInit {
 
         Apostrophe(Chaine_T: any) {
 
-          console.log (' Chaine_T: ', Chaine_T);
+          // console.log (' Chaine_T: ', Chaine_T);
         
           this.Chaine_T2 = " ";
           this.I = 0;
@@ -817,7 +1018,7 @@ export class SyntheseServicesComponent implements OnInit {
           }
 
 
-     }
+     } // export class SyntheseServicesComponent
 
 
 
@@ -829,33 +1030,3 @@ export class SyntheseServicesComponent implements OnInit {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import { Component, OnInit } from '@angular/core';
-
-// @Component({
-//   selector: 'app-synthese-services',
-//   templateUrl: './synthese-services.component.html',
-//   styleUrls: ['./synthese-services.component.scss']
-// })
-// export class SyntheseServicesComponent implements OnInit {
-
-//   constructor() { }
-
-//   ngOnInit(): void {
-//   }
-
-// }

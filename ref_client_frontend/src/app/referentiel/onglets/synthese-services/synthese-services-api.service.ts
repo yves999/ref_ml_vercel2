@@ -69,7 +69,7 @@ export class SyntheseServicesApiService {
   // }
 
 
-
+// createSyntheseServices
   
   createSyntheseServices(newSyntheseServices: SyntheseServicesInfomation): Observable<number> {
 
@@ -83,8 +83,11 @@ export class SyntheseServicesApiService {
           return throwError(() => error);
         })
       )
-  }
+  } 
+// createSyntheseServices
 
+
+// updateSyntheseServices
 
   updateSyntheseServices(syntheseServicesId: number, updatedSyntheseServices: SyntheseServicesInfomation): Observable<Object> {
 
@@ -93,15 +96,17 @@ export class SyntheseServicesApiService {
     return this.http.put(
       `${this.baseURL}/backend/syntheseServices/${syntheseServicesId}`, updatedSyntheseServices
     )
-  }
+  } // updateSyntheseServices
 
 
+  // getAllDataFrequence
 
   getAllDataFrequence(): Observable<any> {
 
     return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsFrequence`)
 
-  }
+  } 
+  // getAllDataFrequence
 
 
   getAllDataSensEchanges(): Observable<any> {
@@ -110,35 +115,43 @@ export class SyntheseServicesApiService {
 
   }
 
+  // getAllDataCircuitIncident
+
   getAllDataCircuitIncident(): Observable<any> {
 
     return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsCircuitIncident`)
 
-  }
+  } // getAllDataCircuitIncident
+
+  // getAllDataCommunicationDISI
 
   getAllDataCommunicationDISI(): Observable<any> {
 
     return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsCommunicationDISI`)
 
-  }
+  } // getAllDataCommunicationDISI
+
+  // getAllDataTypeEchange
 
   getAllDataTypeEchange(): Observable<any> {
 
     return this.http.get(`${this.baseURL}/backend/syntheseServices/allFieldsTypeEchange`)
 
-  }
+  }  // getAllDataTypeEchange
 
-  //getStatut
+
+  // getStatut
 
   getStatut(identifiant: any): Observable<any> {
 
     // console.log( 'identifiantgetStatut: ',identifiant)
     
     return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
-  }
+
+  } // getStatut
 
 
-//getFamille
+// getFamille
 
 getFamille(idcible: any): Observable<any> {
 
@@ -146,9 +159,9 @@ getFamille(idcible: any): Observable<any> {
 
   return this.http.get(`${this.baseURL}/backend/partenaires/getFamille/${idcible}`);
 
-}
+} // getFamille
 
-  //getSociete
+  // getSociete
 
   getSociete(idcible: any): Observable<any> {
 
@@ -156,7 +169,7 @@ getFamille(idcible: any): Observable<any> {
 
     return this.http.get(`${this.baseURL}/backend/partenaires/getSociete/${idcible}`);
 
-  }
+  }   // getSociete
  
     // getRecherche
 
@@ -165,8 +178,8 @@ getFamille(idcible: any): Observable<any> {
       // console.log( 'societeId: ',societeId)      
 
       return this.http.get(`${this.baseURL}/backend/syntheseServices/getRecherche/${societeId}`);
-
-    }
+ 
+    }  // getRecherche
 
 
 
@@ -179,11 +192,8 @@ getFamille(idcible: any): Observable<any> {
 
       return this.http.put(
           `${this.baseURL}/backend/syntheseServices/updatePartenaireInfomation/${societeId}`, updatedSyntheseServices)
-       }
 
-
-
-   
+       } // updatePartenaireInfomation   
            
         // remplissageHistoriquePage 
    
@@ -197,7 +207,25 @@ getFamille(idcible: any): Observable<any> {
    
          } // remplissageHistoriquePage 
 
-}
+
+      // remplissageJournalLog
+
+       remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      // getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } // getNomPrenom
+
+}  // export class SyntheseServicesApiService
 
 
   
