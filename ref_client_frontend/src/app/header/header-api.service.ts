@@ -25,18 +25,36 @@ export class HeadderApiService {
 
       
   // remplissageHistoriquePage 
-
-
+  
     remplissageHistoriquePage(page: any): Observable<any> {      
         
         let  params = new HttpParams().set('page', page);
 
-        console.log(" params_OngletsApiService: " + params); 
+        // console.log(" params_OngletsApiService: " + params); 
                                                     
 
         return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
-    }
+    } // remplissageHistoriquePage 
+
+    // remplissageJournalLog
+
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }   // remplissageJournalLog
+
+      // getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
+      } // getNomPrenom
 
 
- }
+
+
+ } // export class HeadderApiService

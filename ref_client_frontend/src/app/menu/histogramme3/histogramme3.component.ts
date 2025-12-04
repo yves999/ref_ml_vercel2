@@ -31,10 +31,10 @@ export class Histogramme3Component implements OnInit {
 
              this.service.getPage().subscribe((res: any) => {
 
-                     console.log ('res.data : ', res.data );
+                    //  console.log ('res.data : ', res.data );
+
                      const noms = res.data.map((row: any) => row.page);
                      const totaux = res.data.map((row: any) => row.total);
-
                      this.barChartLabels = noms;
                      this.barChartDatasets = [
                         { data: totaux, label: 'Nombre de connexions par page' }

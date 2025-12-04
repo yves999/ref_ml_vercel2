@@ -25,23 +25,30 @@ export class HeaderComponent implements OnInit {
 // id: any|string;
 
 
+ identifiantEdit:  any;
+ nom: string | undefined;
+ prenom : string | undefined;
+
+
+
   editRechercheSelected: any ;
   
 
 
 constructor(private service: HeadderApiService ,private router: Router ) { }
 
-  ngOnInit(): void {
+  // ngOnInit()
+  // permet d'initialiser le programme
 
-    
-
+  ngOnInit(): void {    
 
     // let parametres = new HttpParams();
       // parametres = parametres.append('monPremierParametre', maPremiereValeur);
       // parametres = parametres.append('monDeuxièmeParametre', maDeuxièmeValeur);
 
       // location.reload();
-  }
+      
+  }  // ngOnInit()
 
 
   onRecherche() {
@@ -49,6 +56,35 @@ constructor(private service: HeadderApiService ,private router: Router ) { }
   // onRecherche(id: any): void {
 
     // localStorage.setItem('curID', id);   
+
+    
+ this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+//  getNomPrenom    
+
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {      
+            
+                        this.nom = (res.data[0].nom);          
+                        this.prenom = (res.data[0].prenom);                                    
+                        const now = new Date();
+                        const dateFr = now.toLocaleString('fr-FR', {
+                          dateStyle: 'short',
+                          timeStyle: 'short'
+                        });    
+                        console.log ("Recherche du mot-clé Référentiel PARTENAIRES: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+                        // remplissageJournalLog
+
+                        this.service.remplissageJournalLog("Recherche du mot-clé Référentiel PARTENAIRES: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                            ((res: any) => {
+                            // console.log ('resRemplissageHistoriquePage: ' , res); 
+
+                        })  // remplissageJournalLog
+                        
+        })    //  getNomPrenom  
+
+
+
 
     
 
@@ -64,9 +100,9 @@ constructor(private service: HeadderApiService ,private router: Router ) { }
     
         // remplissageHistoriquePage 
 
-        this.service.remplissageHistoriquePage("Recherche du mot-clé dans les pages des onglets").subscribe
+        this.service.remplissageHistoriquePage("Recherche du mot-clé Référentiel PARTENAIRES").subscribe
         ((res: any) => {
-            console.log ('resRemplissageHistoriquePage: ' + res);                        
+            // console.log ('resRemplissageHistoriquePage: ' , res);                        
         })  //remplissageHistoriquePage    
 
 

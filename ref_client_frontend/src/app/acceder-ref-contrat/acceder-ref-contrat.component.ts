@@ -100,15 +100,15 @@ export class AccederRefContratComponent implements OnInit {
                       dateStyle: 'short',
                       timeStyle: 'short'
                     });                   
-                    console.log ("Accés direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    console.log ("Accès direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-                    this.service.remplissageJournalLog("Accés direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                    this.service.remplissageJournalLog("Accès direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                         ((res: any) => {
                         // console.log ('resRemplissageHistoriquePage: ' , res);                        
                     })  //remplissageHistoriquePage                
      })    //  getNomPrenom  
     
-    this.service.remplissageHistoriquePage("Accés direct au contrat de service").subscribe
+    this.service.remplissageHistoriquePage("Accès direct au contrat de service").subscribe
     ((res: any) => {
         // console.log ('resRemplissageHistoriquePage: ' + res);                        
     })  //remplissageHistoriquePage  
@@ -221,9 +221,9 @@ export class AccederRefContratComponent implements OnInit {
                           dateStyle: 'short',
                           timeStyle: 'short'
                         });                   
-                        console.log ("Annuler Accés direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                        console.log ("Annuler Accès direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-                        this.service.remplissageJournalLog("Annuler Accés direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        this.service.remplissageJournalLog("Annuler Accès direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                             ((res: any) => {
                             // console.log ('resRemplissageHistoriquePage: ' , res);                        
                         })  //remplissageHistoriquePage                
@@ -257,9 +257,9 @@ export class AccederRefContratComponent implements OnInit {
                       dateStyle: 'short',
                       timeStyle: 'short'
                     });                   
-                    console.log (" Recherche Accés direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    console.log (" Recherche Accès direct au contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-                    this.service.remplissageJournalLog(" Recherche Accés direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                    this.service.remplissageJournalLog(" Recherche Accès direct au contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                         ((res: any) => {
                         // console.log ('resRemplissageHistoriquePage: ' , res);                        
                     })  //remplissageHistoriquePage                

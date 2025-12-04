@@ -104,7 +104,8 @@ export class Commentaire2Component implements OnInit {
 
    onGo(id:any) {
 
-             
+        // getNomPrenom        
+    
         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
               this.prenom = (res.data[0].prenom);                                    
@@ -113,13 +114,15 @@ export class Commentaire2Component implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Action du bouton 'Go': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Action du bouton 'Go' Liste des commentaires: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );  
+               
+               //remplissageHistoriquePage  
 
-               this.service.remplissageJournalLog("Action du bouton 'Go': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Action du bouton 'Go' Liste des commentaires: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
-         })     
+         })    // getNomPrenom    
         
 
 
