@@ -140,11 +140,8 @@ export class Commentaire2Component implements OnInit {
   // permet de supprimer la fiche de commentaire en question
 
    onDel(id:any): void {
-
-
   
-    if (confirm("Confirmez-vous la suppression ?")) {     
-      
+    if (confirm("Confirmez-vous la suppression ?")) {           
       
          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
@@ -156,7 +153,7 @@ export class Commentaire2Component implements OnInit {
               });                   
                console.log ("Suppression d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                                  
 
-               this.service.remplissageJournalLog("Suppression d'un commentaire: : " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Suppression d'un commentaire: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                

@@ -86,9 +86,9 @@ router.put('/mail/', (req, res) => {
 
   //  var nodemailer = require('nodemailer');
   
-  // postio.beta.pole-emploi.fr
+  // postio.beta.francetravail.fr
   //  const mailHst = 'vipsmtphub2.sip91.pole-emploi.intra';
-   const mailHst = 'postio.beta.pole-emploi.fr';
+   const mailHst = 'postio.beta.francetravail.fr';
    const mailPort = '25';
 
     

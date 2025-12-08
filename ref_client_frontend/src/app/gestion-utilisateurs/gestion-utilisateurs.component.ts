@@ -84,7 +84,7 @@ export class GestionUtilisateursComponent implements OnInit {
   idUtilisateur: number = 0;
 
 
-  expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+  expediteur: string = "noreply-ph@beta.francetravail.fr";
   destinataire: string = " ";   
 
   // sujet: string = "Vos coordonnées personnelles d'identification du site 'Ref_Client'";
@@ -609,7 +609,7 @@ export class GestionUtilisateursComponent implements OnInit {
                               + '<BR><BR>' 
                               // partenaires-habilitations.beta.francetravail.fr
                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
-                              // + '<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>'
+                              // + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                               // +   '<BR><BR>'  
                               + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                               +   '<BR><BR>'  
@@ -645,7 +645,7 @@ export class GestionUtilisateursComponent implements OnInit {
           
 
                               // this.message2 = 
-                              // '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient):'+
+                              // '(<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient):'+
                               // "<BR><BR><BR>"
 
 

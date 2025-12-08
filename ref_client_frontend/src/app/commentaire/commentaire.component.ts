@@ -47,7 +47,7 @@ export class CommentaireComponent implements OnInit {
         commentairePjBackendData: any[] =[];
 
                
-        expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+        expediteur: string = "noreply-ph@beta.francetravail.fr";
         destinataire: string = " ";   
         sujet: string = "Accusé de réception de votre message";
         message: string | undefined ;
@@ -370,13 +370,13 @@ export class CommentaireComponent implements OnInit {
 
                this.service.getRechercheNbFichesComNonTraitee().subscribe((res: any) => {
                           this.rechercheBackendData2 = res.data[0].compteur;
-                          console.log ('res.data.compteur: ', res.data[0].compteur);
+                          // console.log ('res.data.compteur: ', res.data[0].compteur);
                     
                     
                             localStorage.setItem('nbFichesCommNonTraitee', res.data[0].compteur);  
                     
                             this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
-                            console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
+                            // console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);
 
                }) // getRechercheNbFichesComNonTraitee
 

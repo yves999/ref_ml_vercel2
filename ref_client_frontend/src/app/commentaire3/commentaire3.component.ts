@@ -79,7 +79,7 @@ export class Commentaire3Component implements OnInit {
         dateEmission: string = ""; 
         dateReponse: string = "";   
         
-        expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+        expediteur: string = "noreply-ph@beta.francetravail.fr";
         destinataire: string = " ";   
 
         // sujet: string = "Accusé de réception de votre message";
@@ -220,9 +220,9 @@ export class Commentaire3Component implements OnInit {
                     dateStyle: 'short',
                     timeStyle: 'short'
                   });                   
-                  console.log ("Annuler Fiche d'un commentaire",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                  console.log ("Annuler Fiche d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-                  this.service.remplissageJournalLog("Validation de la fiche d'un commentaire"+  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  this.service.remplissageJournalLog("Annuler Fiche d'un commentaire: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                       ((res: any) => {
                       // console.log ('resRemplissageHistoriquePage: ' , res);                        
                   })  //remplissageHistoriquePage                
@@ -247,9 +247,9 @@ export class Commentaire3Component implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Validation de la fiche d'un commentaire",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Validation de la fiche d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Validation de la fiche d'un commentaire"+  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Validation de la fiche d'un commentaire: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                

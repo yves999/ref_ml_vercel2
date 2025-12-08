@@ -904,13 +904,13 @@ T_probleme: string = "";
 
                 //  res.data
               
-                console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
+                // console.log ('this.rechercheBackendDataEXCEL: ', this.rechercheBackendData);
 
                 // this.rechercheBackendData.forEach(function (rechercheBackendData) {          
 
                   this.rechercheBackendData.forEach(function (rechercheBackendData) {      
                                     
-                        console.log ('this.rechercheBackendDataEXCEL2: ', rechercheBackendData);
+                        // console.log ('this.rechercheBackendDataEXCEL2: ', rechercheBackendData);
 
                         usagers.getCell(ligne,1).value = rechercheBackendData.famille;
                         usagers.getCell(ligne,2).value = rechercheBackendData.societe;

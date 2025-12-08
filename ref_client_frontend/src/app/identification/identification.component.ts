@@ -20,9 +20,9 @@ import { IdentificationApiService } from './identification-api.service';
   //  mailPort: string = '25';
 
 
-  //  noreply-ph@beta.pole-emploi.fr
-  //  expediteur: string = "Ref_Client@pole-emploi.fr";
-   expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+  //  noreply-ph@beta.francetravail.fr
+  //  expediteur: string = "Ref_Client@francetravail.fr";
+   expediteur: string = "noreply-ph@beta.francetravail.fr";
    destinataire: string = " ";   
    sujet: string = "Votre mot de passe oublié";
    message: string | undefined ;

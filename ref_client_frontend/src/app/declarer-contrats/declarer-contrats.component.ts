@@ -610,6 +610,8 @@ export class DeclarerContratsComponent implements OnInit {
   // permet de supprimer un contrat
 
   onDelete() {
+
+  //  getNomPrenom
     
     this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
@@ -624,8 +626,9 @@ export class DeclarerContratsComponent implements OnInit {
                this.service.remplissageJournalLog("Suppression d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
-      })  
+               })  // remplissageJournalLog    
+                           
+      })  //  getNomPrenom
 
     let indicateurToDelete: string = this.indicateurForm.value.selectedIndicateur;
     let indicateurCible_2 = this.indicateurForm.controls['selectedIndicateur'].value;
@@ -787,6 +790,17 @@ export class DeclarerContratsComponent implements OnInit {
     }
 
     
+    if (this.indicateurForm.controls['selectedFamille'].value.includes("/")) {
+      alert("Présence du slash interdit dans la rubrique 'Partenaire' ");
+      return;
+    }
+
+    if (this.indicateurForm.controls['selectedIndicateur'].value.includes("/")) {
+      alert("Présence du slash interdit dans la rubrique 'Intitulé du contrat de service ' ");
+      return;
+    }
+
+    
     this.Apostrophe(this.indicateurForm.controls['selectedFamille'].value);
     this.indicateurForm.controls['selectedFamille'].setValue(this.Chaine_T);
 
@@ -860,6 +874,8 @@ export class DeclarerContratsComponent implements OnInit {
 
   onCreate() {
 
+      // getNomPrenom
+
        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
               this.prenom = (res.data[0].prenom);                      
@@ -871,11 +887,14 @@ export class DeclarerContratsComponent implements OnInit {
 
                console.log ("Création d'une fiche 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
+              //  remplissageJournalLog
+
                this.service.remplissageJournalLog("Création d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
-          })  
+               })  // remplissageJournalLog   
+                           
+          })   // getNomPrenom
 
 
 

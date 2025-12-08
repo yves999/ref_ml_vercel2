@@ -313,6 +313,8 @@ export class AccederRefContratComponent implements OnInit {
       onRef() {
 
                 
+           //  getNomPrenom  
+
           this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
                             this.nom = (res.data[0].nom);          
                             this.prenom = (res.data[0].prenom);                                    
@@ -323,10 +325,14 @@ export class AccederRefContratComponent implements OnInit {
                             });                   
                             console.log ("Accéder au Référentiel à l'aide du contrat de service: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
+                            // remplissageJournalLog
+
                             this.service.remplissageJournalLog("Accéder au Référentiel à l'aide du contrat de service: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                                 ((res: any) => {
                                 // console.log ('resRemplissageHistoriquePage: ' , res);                        
-                            })  //remplissageHistoriquePage                
+                            })  // remplissageJournalLog 
+                            
+                            
             })    //  getNomPrenom  
 
 

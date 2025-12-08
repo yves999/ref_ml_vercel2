@@ -63,7 +63,7 @@ INSERT INTO utilisateurs
         'Yves',
         'loy',
         'loy',
-        'yves.lohier@pole-emploi.fr',
+        'yves.lohier@francetravail.fr',
         '2',
         '1'
     );
@@ -89,7 +89,7 @@ INSERT INTO utilisateurs
         'Sandrine',
         'sfe',
         'sfe',
-        'sandrine.fevrier-sayde@pole-emploi.fr',
+        'sandrine.fevrier-sayde@francetravail.fr',
         '2',
         '1'
     );
@@ -114,7 +114,7 @@ INSERT INTO utilisateurs
         'Pascal',
         'dpa',
         'dpa',
-        'pascal.durand@pole-emploi.fr',
+        'pascal.durand@francetravail.fr',
         '2',
         '1'
     );
@@ -137,7 +137,7 @@ INSERT INTO utilisateurs
         'Rachid',
         'ram',
         'ram',
-        'rachid.mir@pole-emploi.fr',
+        'rachid.mir@francetravail.fr',
         '2',
         '1'
     );

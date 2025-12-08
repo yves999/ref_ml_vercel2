@@ -44,7 +44,7 @@ export class PartenairesComponent implements OnInit {
   d= true;
 
  
-  expediteur: string = "noreply-ph@beta.pole-emploi.fr";
+  expediteur: string = "noreply-ph@beta.francetravail.fr";
 
   // destinataire: string = " ";   
 
@@ -892,7 +892,7 @@ export class PartenairesComponent implements OnInit {
            
        }
 
-        // this.destinataire = "yves.lohier@pole-emploi.fr"   
+        // this.destinataire = "yves.lohier@francetravail.fr"   
 
        //  getAllEmail()
 
@@ -907,9 +907,9 @@ export class PartenairesComponent implements OnInit {
                       + " "  + "<B>" + this.alertes + "</B>"
                       + "<BR><BR>"
                       +  "<I>" + "Nous vous invitons à vous rendre sur le référentiel Partenaires " + "</I>" 
-                      // +  "<I>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
+                      // +  "<I>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
 
-                      +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>) ' + "</I>" 
+                      +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>) ' + "</I>" 
                   
 
                       +  "<I>" + "pour le consulter."  + "</I>" 
@@ -917,10 +917,10 @@ export class PartenairesComponent implements OnInit {
                       // +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>"
                       // +  "<I>" + "Si votre identifiant ne vous a pas été communiqué ou si vous l'avez oublié " + "</I>"
                       // +  "<I>" + "pour accéder au référentiel, nous vous remercions de nous contacter à " + "</I>" + "<I style = 'color: #0000FF'>"
-                      // +  "ddrcrct.00622@pole-emploi.fr," + "</I>" 
+                      // +  "ddrcrct.00622@francetravail.fr," + "</I>" 
                       // +  "<I>" + " nous vous en préciserons les accès." + "</I>" 
                       // // + "<BR>"
-                      // // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
+                      // // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@francetravail.fr"
                       // +  "<BR><BR><BR>"
      
                                   
@@ -960,14 +960,14 @@ export class PartenairesComponent implements OnInit {
                   //           + " "  +  this.alertes
                   //           + "<BR>"
                   //           + "Nous vous invitons à vous connecter sur le site " 
-                  //           + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient) '
+                  //           + '(<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>  avec identifiant : partenaireshabilitations et mot de passe : refclient) '
                   //           + "pour le consulter."
                   //           + "<BR>"
                   //           + "Si l’identifiant et/ou le mot de passe ne vous ont pas été communiqués, "  
-                  //           + "pour consulter cette application, nous vous remercions de nous contacter à ddrcrct.00622@pole-emploi.fr,"
+                  //           + "pour consulter cette application, nous vous remercions de nous contacter à ddrcrct.00622@francetravail.fr,"
                   //           + " nous vous en préciserons les accès."
                   //           + "<BR>"
-                  //           + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
+                  //           + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@francetravail.fr"
                   //           + "<BR><BR><BR>"
 
                  this.message = "Bonjour," + "<BR><BR><BR>"
@@ -977,9 +977,9 @@ export class PartenairesComponent implements OnInit {
                       + "<BR><BR>"
                       +  "<I>" + "Nous vous invitons à vous rendre sur le référentiel Partenaires " + "</I>" 
 
-                     // +  "<I>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
+                     // +  "<I>" + '(<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A> avec identifiant : partenaireshabilitations et mot de passe : refclient) ' + "</I>" 
 
-                     +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.pole-emploi.fr/">https:\/\/partenaires-habilitations.beta.pole-emploi.fr<\/A>) ' + "</I>" 
+                     +  "<I >" + '(<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>) ' + "</I>" 
                   
 
                       +  "<I>" + "pour le consulter."  + "</I>" 
@@ -987,10 +987,10 @@ export class PartenairesComponent implements OnInit {
                       // +  "<I>" + "Si votre identifiant et/ou votre mot de passe ne vous ont pas été communiqués ou si vous les avez oubliés " + "</I>" 
                       // +  "<I>" + "Si votre identifiant ne vous a pas été communiqué ou si vous l'avez oublié " + "</I>"
                       // +  "<I>" + "pour accéder au référentiel, nous vous remercions de nous contacter à " + "</I>" + "<I style = 'color: #0000FF'>"
-                      // +  "ddrcrct.00622@pole-emploi.fr," + "</I>" 
+                      // +  "ddrcrct.00622@francetravail.fr," + "</I>" 
                       // +  "<I>" + " nous vous en préciserons les accès." + "</I>" 
                       // // + "<BR>"
-                      // // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@pole-emploi.fr"
+                      // // + "Enfin, vous ne souhaitez plus recevoir de notification, merci de nous l’indiquer via l’adresse ddrcrct.00622@francetravail.fr"
                       // +  "<BR><BR><BR>"
 
                                       
