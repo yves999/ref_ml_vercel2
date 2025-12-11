@@ -120,8 +120,10 @@ export class Commentaire2Component implements OnInit {
 
                this.service.remplissageJournalLog("Action du bouton 'Go' Liste des commentaires: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
-                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
+                  // console.log ('resRemplissageHistoriquePage: ' , res);    
+
+               })  //remplissageHistoriquePage      
+
          })    // getNomPrenom    
         
 
@@ -140,6 +142,8 @@ export class Commentaire2Component implements OnInit {
   // permet de supprimer la fiche de commentaire en question
 
    onDel(id:any): void {
+
+    //  getNomPrenom
   
     if (confirm("Confirmez-vous la suppression ?")) {           
       
@@ -151,12 +155,16 @@ export class Commentaire2Component implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Suppression d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                                  
+               console.log ("Suppression d'un commentaire: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );   
+               
+               // remplissageJournalLog  
 
                this.service.remplissageJournalLog("Suppression d'un commentaire: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
-                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
+                  // console.log ('remplissageJournalLog: ' , res);  
+
+               })  // remplissageJournalLog              
+               
          })  //  getNomPrenom
   
 
