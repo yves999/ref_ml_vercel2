@@ -751,6 +751,8 @@ export class GestionUtilisateursComponent implements OnInit {
         let identifiant = this.utilisateursForm.controls['selectedIdentifiant'].value;
         let motPasse = this.utilisateursForm.controls['selectedMotPasse'].value;
 
+        let email = this.utilisateursForm.controls['selectedEmail'].value;   
+
         this.Apostrophe(nom);
         nom = this.Chaine_T;
 
@@ -892,6 +894,29 @@ export class GestionUtilisateursComponent implements OnInit {
                                       this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                       // this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est modifié"
                                       this.onAnnuler();
+
+                                      this.message = "Bonjour " + prenom_O + " " + nom_O + "," 
+
+                                              +  '<BR><BR><BR>'
+                                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
+                                              +  '<BR><BR>'
+                                              + "L’accès à l'application se déroule de la manière suivante : "
+                                              +  '<BR><BR>'
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " -	Cliquer sur le lien ci-dessous : "
+                                              + '<BR><BR>' 
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+
+                                              + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
+                                              +   '<BR><BR>'  
+
+                                              + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
+                                              + '<BR><BR><BR>'
+                                              + "Cordialement,  "
+                                              + "<BR>" 
+                                              + "L’équipe Relation Partenaire    " 
+                                              + "<BR>" 
+                                              + "<BR>" 
+
                                   });
                               }
                               else {  
@@ -903,6 +928,31 @@ export class GestionUtilisateursComponent implements OnInit {
                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                     // this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est modifié"
                                     this.onAnnuler();
+
+                                      this.message = "Bonjour " + prenom_O + " " + nom_O + "," 
+
+                                              +  '<BR><BR><BR>'
+                                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
+                                              +  '<BR><BR>'
+                                              + "L’accès à l'application se déroule de la manière suivante : "
+                                              +  '<BR><BR>'
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " -	Cliquer sur le lien ci-dessous : "
+                                              + '<BR><BR>' 
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+
+                                              + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
+                                              +   '<BR><BR>'  
+
+                                              + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
+                                              + '<BR><BR><BR>'
+                                              + "Cordialement,  "
+                                              + "<BR>" 
+                                              + "L’équipe Relation Partenaire    " 
+                                              + "<BR>" 
+                                              + "<BR>" 
+
+
+
                                   });
 
                               }
@@ -923,7 +973,38 @@ export class GestionUtilisateursComponent implements OnInit {
                                       this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                       // this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est modifié"
                                       this.onAnnuler();
-                                  });
+
+                                      
+
+                                      this.message = "Bonjour " + prenom_O + " " + nom_O + "," 
+
+                                              +  '<BR><BR><BR>'
+                                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
+                                              +  '<BR><BR>'
+                                              + "L’accès à l'application se déroule de la manière suivante : "
+                                              +  '<BR><BR>'
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " -	Cliquer sur le lien ci-dessous : "
+                                              + '<BR><BR>' 
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+
+                                              + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
+                                              +   '<BR><BR>'  
+
+                                              + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
+                                              + '<BR><BR><BR>'
+                                              + "Cordialement,  "
+                                              + "<BR>" 
+                                              + "L’équipe Relation Partenaire    " 
+                                              + "<BR>" 
+                                              + "<BR>" 
+
+
+                                              this.service.sendMail(this.expediteur,email,this.sujet,this.message ).subscribe((res: any) => {})
+                                    
+                                              alert ("L'usager " + nom_O + " " + prenom_O + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
+                                                  "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
+
+                                  }); // updateDataIdUtilisateur
                               }
                               else {  
                                   this.errormsg = " L'utilisateur " + nom_O + " " + prenom_O + " " +  " ne peut pas être enregistré car son identifiant existe déjà !";
@@ -960,10 +1041,42 @@ export class GestionUtilisateursComponent implements OnInit {
                                  
                                   // this.service.updateDataUtilisateur(this.utilisateursForm.value,oldNom2,oldPrenom2).subscribe((res: ResultAllPrenom) 
                                   this.service.updateDataIdUtilisateur(this.utilisateursForm.value,this.idUtilisateur).subscribe((res: ResultAllPrenom) => {
-                                    this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
+                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                     // this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est modifié"
-                                    this.onAnnuler();
-                                  });
+                                     this.onAnnuler();
+
+                                     this.message = "Bonjour " + prenom_O + " " + nom_O + "," 
+
+                                              +  '<BR><BR><BR>'
+                                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
+                                              +  '<BR><BR>'
+                                              + "L’accès à l'application se déroule de la manière suivante : "
+                                              +  '<BR><BR>'
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " -	Cliquer sur le lien ci-dessous : "
+                                              + '<BR><BR>' 
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+
+                                              + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
+                                              +   '<BR><BR>'  
+
+                                              + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
+                                              + '<BR><BR><BR>'
+                                              + "Cordialement,  "
+                                              + "<BR>" 
+                                              + "L’équipe Relation Partenaire    " 
+                                              + "<BR>" 
+                                              + "<BR>" 
+
+
+                                              this.service.sendMail(this.expediteur,email,this.sujet,this.message ).subscribe((res: any) => {})
+                                    
+                                              alert ("L'usager " + nom_O + " " + prenom_O + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
+                                                  "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
+
+                                  }); // updateDataIdUtilisateur
+
+                                  //  this.onAnnuler();
+
                               }
                               else {  
 
@@ -974,7 +1087,36 @@ export class GestionUtilisateursComponent implements OnInit {
                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                     // this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est modifié"
                                     this.onAnnuler();
-                                  });
+
+                                    this.message = "Bonjour " + prenom_O + " " + nom_O + "," 
+
+                                              +  '<BR><BR><BR>'
+                                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
+                                              +  '<BR><BR>'
+                                              + "L’accès à l'application se déroule de la manière suivante : "
+                                              +  '<BR><BR>'
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " -	Cliquer sur le lien ci-dessous : "
+                                              + '<BR><BR>' 
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+
+                                              + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
+                                              +   '<BR><BR>'  
+
+                                              + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
+                                              + '<BR><BR><BR>'
+                                              + "Cordialement,  "
+                                              + "<BR>" 
+                                              + "L’équipe Relation Partenaire    " 
+                                              + "<BR>" 
+                                              + "<BR>" 
+
+
+                                              this.service.sendMail(this.expediteur,email,this.sujet,this.message ).subscribe((res: any) => {})
+                                    
+                                              alert ("L'usager " + nom_O + " " + prenom_O + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
+                                                  "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
+
+                                  });  // updateDataIdUtilisateur
                               }
                           });    
                     }
@@ -985,7 +1127,7 @@ export class GestionUtilisateursComponent implements OnInit {
                 });
         }
         else {        
-                  console.log ('AAZ' );          
+                  // console.log ('AAZ' );          
                   this.service.compteurIdentifiantModif(nom,prenom,identifiant,motPasse).subscribe((res: ResultAllPrenom) => {
 
                             this.prenomBackendData = res.data;
@@ -997,7 +1139,35 @@ export class GestionUtilisateursComponent implements OnInit {
                                     this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                     // this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est modifié"
                                     this.onAnnuler();
-                                  });
+
+                                    this.message = "Bonjour " + prenom_O + " " + nom_O + "," 
+                                              +  '<BR><BR><BR>'
+                                              + "Nous sommes ravis de vous informer que vous avez accès au Référentiel Partenaires."
+                                              +  '<BR><BR>'
+                                              + "L’accès à l'application se déroule de la manière suivante : "
+                                              +  '<BR><BR>'
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;' + " -	Cliquer sur le lien ci-dessous : "
+                                              + '<BR><BR>' 
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+
+                                              + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
+                                              +   '<BR><BR>'  
+
+                                              + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
+                                              + '<BR><BR><BR>'
+                                              + "Cordialement,  "
+                                              + "<BR>" 
+                                              + "L’équipe Relation Partenaire    " 
+                                              + "<BR>" 
+                                              + "<BR>" 
+
+
+                                              this.service.sendMail(this.expediteur,email,this.sujet,this.message ).subscribe((res: any) => {})
+                                    
+                                              alert ("L'usager " + nom_O + " " + prenom_O + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
+                                                  "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
+                                    
+                                  }); // updateDataIdUtilisateur
                               }
                               else {  
                                 this.errormsg = " L'utilisateur " + nom_O + " " + prenom_O + " " +  " ne peut pas être enregistré car son identifiant existe déjà !";
