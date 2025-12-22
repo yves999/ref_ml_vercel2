@@ -917,7 +917,12 @@ export class GestionUtilisateursComponent implements OnInit {
                                               + "<BR>" 
                                               + "<BR>" 
 
-                                  });
+                                              this.service.sendMail(this.expediteur,email,this.sujet,this.message ).subscribe((res: any) => {})
+                                    
+                                              alert ("L'usager " + nom_O + " " + prenom_O + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
+                                                  "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
+
+                                  }); // updateDataIdUtilisateur
                               }
                               else {  
                                   // this.errormsg = " L'utilisateur " + nom_O + " " + prenom_O + " " +  " ne peut pas être enregistré car son identifiant existe déjà !";
@@ -951,9 +956,14 @@ export class GestionUtilisateursComponent implements OnInit {
                                               + "<BR>" 
                                               + "<BR>" 
 
+                                              this.service.sendMail(this.expediteur,email,this.sujet,this.message ).subscribe((res: any) => {})
+                                    
+                                              alert ("L'usager " + nom_O + " " + prenom_O + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
+                                                  "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
 
 
-                                  });
+
+                                  }) // updateDataIdUtilisateur
 
                               }
                             });    
@@ -972,9 +982,7 @@ export class GestionUtilisateursComponent implements OnInit {
                                   this.service.updateDataIdUtilisateur(this.utilisateursForm.value,this.idUtilisateur).subscribe((res: ResultAllPrenom) => {  
                                       this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est enregistré"
                                       // this.successmsg = this.successmsg = "L'utilisateur " + nom_O + " " + prenom_O + " " + " est modifié"
-                                      this.onAnnuler();
-
-                                      
+                                      this.onAnnuler();                                      
 
                                       this.message = "Bonjour " + prenom_O + " " + nom_O + "," 
 
@@ -1073,7 +1081,7 @@ export class GestionUtilisateursComponent implements OnInit {
                                               alert ("L'usager " + nom_O + " " + prenom_O + " va recevoir dans quelques instants, un mail dans lequel seront mentionnés "+
                                                   "ses coordonnées personnelles d'identification du site 'Ref_Client' " )
 
-                                  }); // updateDataIdUtilisateur
+                                  }) // updateDataIdUtilisateur
 
                                   //  this.onAnnuler();
 
