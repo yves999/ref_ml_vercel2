@@ -84,10 +84,6 @@ export class ReferentielInternalService {
       )
     );
 
-
-    
-
-
     
 
     this.selectedFamilleName$ = this.selectedSocieteInfo$.pipe(
