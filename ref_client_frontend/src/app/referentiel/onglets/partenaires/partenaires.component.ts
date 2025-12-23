@@ -841,7 +841,8 @@ export class PartenairesComponent implements OnInit {
             // this.router.navigate(['/referentiel/onglets/partenaires']).then(() => { window.location.reload(); });
 
     })
-  }
+
+  } //updatePartenaireInfomation
 
   // onNotification()
   // Notification

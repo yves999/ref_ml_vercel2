@@ -64,7 +64,7 @@
                     <b style = "color:black "  >&nbsp; &nbsp; Le dernier changement a eu lieu dans l'onglet </b> 
                         <b style = "color:black "  >'Contrats signés'</b>    -->
                    <b style = "color:black "  >{{dateActuEdit | date:'dd/MM/yyyy'}}</b>&nbsp; &nbsp;
-                   <b style = "color:black "  >{{messageActuEdit}}</b>
+                   <b style = "color:black "  >{{messageActuEdit}} </b>
 
 
                 </h4>   
@@ -280,8 +280,78 @@
                                    [value]="nomIndicateursPj.nomPieceJointe">{{nomIndicateursPj.nomPieceJointe}}</option> 
                              </select> 
                             &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-                            <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
-                           target="_blank" >Visualiser la pièce jointe</a>
+
+<!--  
+                             <p *ngIf="editNbPiecesJointes === 0"><u style="color:'0000FF'" >Visualiser la pièce jointe</u>
+                            </p>  -->
+
+                            <!-- <span *ngIf="editNbPiecesJointes === 0">
+                              <a
+                                    style="color:#0000FF; cursor:pointer; text-decoration:underline"
+                                    (click)="$event.preventDefault()"
+                              >
+                                    Visualiser la pièce jointe
+                              </a>
+                            </span> -->
+
+                             <!-- <span *ngIf="editNbPiecesJointes !== 0 && href='//backend/partenaires/getInformationPartenaire'">
+                                <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                                                    target="_blank" >Visualiser la pièce jointe</a>
+                            </span>  -->
+
+
+
+                             <!-- <span *ngIf="editNbPiecesJointes !== 0 && indicateursIdPj != null && indicateursIdPj !== ''">
+                                <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                                                    target="_blank" >Visualiser la pièce jointe</a>
+                            </span>   -->
+
+
+                            
+                            <!-- <span *ngIf="indicateursIdPj != null && indicateursIdPj !== ''">
+                                <a
+                                    style="color:#0000FF; cursor:pointer; text-decoration:underline"
+                                    (click)="$event.preventDefault()"
+                                >
+                                    Visualiser la pièce jointe
+                                </a>
+                            </span> -->
+
+
+                          <span *ngIf="editNbPiecesJointes !== 0 && indicateursIdPj != null && indicateursIdPj !== ''">
+                            <a
+                                [style.color]="'#0000FF'"
+                                [href]="'//' + host + '/backend/partenaires/getInformationPartenaire/' + indicateursIdPj"
+                                target="_blank"
+                            >
+                                Visualiser la pièce jointe
+                            </a>
+                          </span>
+
+
+                        <span *ngIf="editNbPiecesJointes === 0 && indicateursIdPj != null && indicateursIdPj !== ''">
+                            <a
+                                style="color:#0000FF; cursor:pointer; text-decoration:underline"
+                                (click)="$event.preventDefault()"
+                            >
+                                Visualiser la pièce jointe
+                            </a>
+                        </span>
+
+
+
+
+
+
+                            <!-- <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                           target="_blank" >Visualiser la pièce jointe</a> -->
+
+                           <!-- <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                            target="_blank" >Visualiser la pièce jointe</a> -->
+
+
+
+
                            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
                            <strong>                
                             nb de pièces jointes: {{editNbPiecesJointes}}  
@@ -302,10 +372,42 @@
                                         <option *ngFor="let nomIndicateursPj of indicateursPjBackendData4"
                                            [value]="nomIndicateursPj.nomPieceJointe">{{nomIndicateursPj.nomPieceJointe}}</option> 
                                      </select> 
+
+                                     
                                      &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-                                      <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
-                                        target="_blank" >Visualiser la pièce jointe</a>
-                                     &nbsp; &nbsp; &nbsp; &nbsp;                                    
+
+
+                                      <!-- <a style="color:'0000FF'" href="//{{host}}/backend/partenaires/getInformationPartenaire/{{indicateursIdPj}}" 
+                                        target="_blank" >Visualiser la pièce jointe</a> -->
+
+                                    <span *ngIf="editNbPiecesJointes !== 0 && indicateursIdPj != null && indicateursIdPj !== ''">
+                                        <a
+                                            [style.color]="'#0000FF'"
+                                            [href]="'//' + host + '/backend/partenaires/getInformationPartenaire/' + indicateursIdPj"
+                                            target="_blank"
+                                        >
+                                            Visualiser la pièce jointe
+                                        </a>
+                                    </span>
+
+
+                                    <span *ngIf="editNbPiecesJointes === 0 && indicateursIdPj != null && indicateursIdPj !== ''">
+                                        <a
+                                            style="color:#0000FF; cursor:pointer; text-decoration:underline"
+                                            (click)="$event.preventDefault()"
+                                        >
+                                            Visualiser la pièce jointe
+                                        </a>
+                                    </span>
+
+                                     &nbsp; &nbsp; &nbsp; &nbsp;    
+                                     
+                                     
+
+
+
+
+
                                      <!-- <button class="bouton2" (click)="effacer()" target="_self" >Effacer les pièces jointes</button>                                    -->
                                   
                                      <button class="bouton2" (click)="onDelete()" target="_self" >Effacer la pièce jointe</button>   

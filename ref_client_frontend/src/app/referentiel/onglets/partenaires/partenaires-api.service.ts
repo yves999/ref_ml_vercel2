@@ -110,7 +110,7 @@ allFieldsIndicateursPj(indCible: any): Observable<any> {
 
   } // updatePartenaireInfomation
 
-  // updatePartenaireInfomation2
+  // deletePartenaireInfomation2
 
   deletePartenaireInfomation2(
    
@@ -121,7 +121,7 @@ allFieldsIndicateursPj(indCible: any): Observable<any> {
     return this.http.delete(
       `${this.baseURL}/backend/partenaires/fieldsOfPartenaire2/${societeId}`
     )
-  } // updatePartenaireInfomation2
+  } // deletePartenaireInfomation2
 
  // getFamille
 
