@@ -1582,8 +1582,6 @@ export class GestionUtilisateursComponent implements OnInit {
       } //  onMailAbonnement      
 
 
-
-
 // Apostrophe
 // Place dans une chaine de caractères, deux guillemets à la place d'une
 
