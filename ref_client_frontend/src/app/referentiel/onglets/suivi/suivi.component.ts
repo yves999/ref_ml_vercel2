@@ -299,6 +299,7 @@ export class SuiviComponent implements OnInit {
 
   onClickEditSuivi() {
     alert( " Bouton 'Editer l'enregistrement' Inactif ");
+    alert( " Bouton 'Editer l'enregistrement' Inactif ");
   }   
 
 
