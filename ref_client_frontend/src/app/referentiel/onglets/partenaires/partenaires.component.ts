@@ -180,6 +180,7 @@ export class PartenairesComponent implements OnInit {
       };
 
       
+
             
           let idInd = 0;
 
