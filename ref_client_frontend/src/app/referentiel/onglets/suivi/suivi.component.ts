@@ -305,6 +305,7 @@ export class SuiviComponent implements OnInit {
 
   
   
+  
   //  onClickEditContact2
   // permet d'éditer l'enregistrement de l'onglet 'Suivi de la relation partenariale'
 
