@@ -178,6 +178,8 @@ export class PartenairesComponent implements OnInit {
         typeMimePieceJointe: ''
         
       };
+
+      
             
           let idInd = 0;
 
@@ -187,8 +189,7 @@ export class PartenairesComponent implements OnInit {
             // console.log('res.data: ',  res.data);
           })
 
-
-          
+       
 
           
           // const bouton = document.getElementById('onValiderSelect');
