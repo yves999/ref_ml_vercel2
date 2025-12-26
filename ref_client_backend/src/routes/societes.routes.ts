@@ -78,7 +78,7 @@ router.get('/societesParId', (_: Request, response: Response) => {
   console.info('[get]: societesParId');
 
   let query = `
-    SELECT id AS societeId, societe, famille
+    SELECT id AS societeId, societe, famille,messageActu
     FROM Indicateurs
     ORDER BY id;
   `;
@@ -93,10 +93,21 @@ router.get('/societesParId', (_: Request, response: Response) => {
 
     let transformedResult: SocietesParId = {};
     result.forEach((familleSociete: FamilleSociete) => {
+      // transformedResult[familleSociete.societeId] = {
+      //   famille: familleSociete.famille,
+      //   name: familleSociete.societe
+      // }
+
+          
       transformedResult[familleSociete.societeId] = {
-        famille: familleSociete.famille,
-        name: familleSociete.societe
+              famille: familleSociete.famille,
+              name: familleSociete.societe,
+              messageActuEdit: familleSociete.messageActu
       }
+
+
+
+
     });
 
     response.send({

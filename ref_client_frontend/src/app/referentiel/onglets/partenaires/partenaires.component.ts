@@ -81,6 +81,7 @@ export class PartenairesComponent implements OnInit {
   selectedSocieteId: number = Infinity;
   selectedSocieteName$!: Observable<string>;
   selectedFamilleName$!: Observable<string>;
+  selectedMessageActuEdit$!: Observable<string>;
 
   partenaireForm = new UntypedFormGroup({    
     
@@ -101,6 +102,7 @@ export class PartenairesComponent implements OnInit {
 
   a2: any;
   z2: any;
+  d2: any;
 
   dateActuEdit:  any;
 
@@ -140,6 +142,7 @@ export class PartenairesComponent implements OnInit {
   rechercheBackendData: any[] =[];
 
 
+
   constructor(  
     private service: PartenairesApiService,
     private referentielInternalService: ReferentielInternalService,
@@ -153,6 +156,11 @@ export class PartenairesComponent implements OnInit {
 
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$; 
       this.z2 = this.selectedSocieteName$;
+
+      
+      this.selectedMessageActuEdit$ = this.referentielInternalService.selectedMessageActuEdit$; 
+      this.d2 = this.selectedMessageActuEdit$;
+
     
       // famille: string
       // societe: string  

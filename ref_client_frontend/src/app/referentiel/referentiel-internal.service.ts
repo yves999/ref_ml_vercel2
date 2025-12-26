@@ -55,6 +55,9 @@ export class ReferentielInternalService {
   selectedSocieteInfo$: Observable<SocieteInfos>;
   selectedSocieteName$: Observable<string>;
   selectedFamilleName$: Observable<string>;
+  selectedMessageActuEdit$: Observable<string> ;
+
+
 
   // console.log ('editPositionArb2: ', this.editPositionArbo);
 
@@ -92,6 +95,16 @@ export class ReferentielInternalService {
           selectedSocieteInfo['famille']
       )
     );
+
+
+    this.selectedMessageActuEdit$ = this.selectedSocieteInfo$.pipe(
+      map(
+        (selectedSocieteInfo: SocieteInfos): string =>
+          selectedSocieteInfo['messageActuEdit']
+      )
+    );
+
+
 
     // location.reload()
 

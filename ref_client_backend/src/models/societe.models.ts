@@ -11,6 +11,8 @@ export interface Famille {
 }
 
 export interface FamilleSociete {
+  messageActu: string;
+  messageActuEdit: string;
   societeId: number,
   famille: string,
   societe: string
@@ -24,8 +26,10 @@ interface Societe {
 // For Societe mapping
 
 export interface SocieteInfos {
-  famille: string,
-  name: string
+  famille:         string,
+  name:            string,
+  messageActuEdit: string
+
 }
 
 export interface SocietesParId {
