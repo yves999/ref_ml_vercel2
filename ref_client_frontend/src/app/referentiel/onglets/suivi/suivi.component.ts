@@ -168,7 +168,7 @@ export class SuiviComponent implements OnInit {
 
   })
 
-  
+
 
 
 
@@ -214,6 +214,7 @@ export class SuiviComponent implements OnInit {
   alert( " Bouton 'Créer un enregistrement' Inactif ");
  }
 
+ 
 
   // addNewEmptyRowToTable2()
   // permet de créer un enregistrement concernant l'onglet 'Suivi de la relation partenariale'
