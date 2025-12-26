@@ -188,9 +188,6 @@ export class PartenairesComponent implements OnInit {
           })
 
           
-
-
-
           // const bouton = document.getElementById('onValiderSelect');
 
           // // Vérifiez si le bouton existe
