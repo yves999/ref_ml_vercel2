@@ -107,6 +107,7 @@ export class PartenairesComponent implements OnInit {
   dateActuEdit:  any;
 
   messageActuEdit:  any;
+  
 
 
   familleEdit:  any;
