@@ -303,10 +303,7 @@ export class SuiviComponent implements OnInit {
   }   
 
 
-  
-
-
-  
+    
   
   
   //  onClickEditContact2
