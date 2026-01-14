@@ -115,6 +115,8 @@ export class ReferentielInternalService {
   }
  
   
+
+  
   
 
   changeSelectedSocieteId(newSelectedSocieteId: number): void {
