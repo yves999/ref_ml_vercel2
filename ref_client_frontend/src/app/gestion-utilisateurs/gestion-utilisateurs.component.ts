@@ -468,13 +468,17 @@ export class GestionUtilisateursComponent implements OnInit {
               const dateFr = now.toLocaleString('fr-FR', {
                 dateStyle: 'short',
                 timeStyle: 'short'
-              });                   
+              });    
+
                console.log ("Création d'un usager: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
                this.service.remplissageJournalLog("Création d'un usager: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
-                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
+
+                  // console.log ('resRemplissageHistoriquePage: ' , res);     
+
+               })  //remplissageHistoriquePage 
+
          })    //  getNomPrenom  
 
         
@@ -1546,6 +1550,77 @@ export class GestionUtilisateursComponent implements OnInit {
 // permet d'envoyer un mail d'abonnement à l'usager concerné
 
   onMailAbonnement() {
+
+
+        if ((this.utilisateursForm.controls['selectedNom'].value ===  null) || (this.utilisateursForm.controls['selectedNom'].value ===  '') ) {
+                 alert( " Nom manquant");
+                 return;
+        }
+          
+        if ((this.utilisateursForm.controls['selectedPrenom'].value ===  null) || (this.utilisateursForm.controls['selectedPrenom'].value ===  '') ) {
+                 alert( " Prénom manquant");
+                 return;
+         }
+                
+         if ((this.utilisateursForm.controls['selectedIdentifiant'].value ===  null) || (this.utilisateursForm.controls['selectedIdentifiant'].value ===  '') ) {
+                 alert( " Identifiant manquant");
+                 return;
+          }
+          
+              //  if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+              //    alert( " Mot de passe manquant");
+              //    return;
+              //  }
+          
+          if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
+                 alert( " Email manquant");
+                 return;
+           }
+            
+           let emailCible = this.utilisateursForm.controls['selectedEmail'].value;     
+       
+           if (!(emailCible.includes("@"))) {
+                      alert("Adresse 'email' incorrecte ! ");
+                      return;
+           }
+
+
+              //  console.log (' selectedUtilisateur22: ', this.utilisateursForm.controls['selectedUtilisateur'].value);
+
+           if ((this.utilisateursForm.controls['selectedUtilisateur'].value != 1) && (this.utilisateursForm.controls['selectedUtilisateur'].value != 2))  {
+                      alert( " La valeur de la catégorie d'utilisateur n'est ni 1 ni 2.");
+                      return;
+           }
+
+           if ((this.utilisateursForm.controls['selectedAbonnement'].value != 1) && (this.utilisateursForm.controls['selectedAbonnement'].value != 2))  {
+                alert( " La valeur de la notification n'est ni 1 ni 2.");
+                return;
+           }
+
+
+
+
+
+        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                                    
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });    
+
+               console.log ("Mail d'abonnement ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Mail d'abonnement: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                    
+                  // console.log ('resRemplissageHistoriquePage: ' , res);     
+
+               })  //remplissageHistoriquePage 
+
+         })    //  getNomPrenom  
+
 
         let nom_O = this.utilisateursForm.controls['selectedNom'].value;
         let prenom_O = this.utilisateursForm.controls['selectedPrenom'].value;
