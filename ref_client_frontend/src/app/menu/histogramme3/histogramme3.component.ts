@@ -22,6 +22,9 @@ export class Histogramme3Component implements OnInit {
     }
   };
 
+
+  
+
   constructor(private service: Exporthistogramme3ApiService) { }
 
   ngOnInit(): void {     
