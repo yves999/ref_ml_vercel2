@@ -10,6 +10,8 @@ import { ChartConfiguration } from 'chart.js';
   templateUrl: './histogramme3.component.html',
   styleUrls: ['./histogramme3.component.scss']
 })
+
+
 export class Histogramme3Component implements OnInit {
 
 
@@ -43,7 +45,6 @@ export class Histogramme3Component implements OnInit {
               });
 
       }    
-
   }
 
 
