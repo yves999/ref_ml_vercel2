@@ -47,10 +47,12 @@
                   <td width= '200' >
                     <div  align = "right">
                       <h2>                          
-                          <a routerLink="/gerer-activites" type="submit" (click)="onExcel()">
+                          <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                               routerLink="/gerer-activites" type="submit" (click)="onExcel()">
                             <img  id="image14" align = "right" src="assets/image14.jpg" > 
                           </a>  
-                          <a routerLink="/gerer-activites" style = "color: black" type="submit" (click)="onExcel()">                      
+                          <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                               routerLink="/gerer-activites" style = "color: black" type="submit" (click)="onExcel()">                      
                             <small>
                               Téléchargement 
                             </small>   
@@ -113,23 +115,28 @@
 
     <div class=text-center> 
 
-      <button type="submit" class="bouton" (click)="onDelete()" >Suppression d'une activité</button>  
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+              type="submit" class="bouton" (click)="onDelete()" >Suppression d'une activité</button>  
         
       &nbsp;
 
-      <button type="submit" class="bouton" (click)="onUpdate()">Modification d'une activité</button> 
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+               type="submit" class="bouton" (click)="onUpdate()">Modification d'une activité</button> 
 
       &nbsp;
 
-      <button type="submit" class="bouton" (click)="onCreate()" >Création d'une activité</button>  
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+              type="submit" class="bouton" (click)="onCreate()" >Création d'une activité</button>  
         
       &nbsp;
 
-      <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button> 
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+          type="submit" class="bouton" (click)="onAnnuler()">Annuler</button> 
 
       &nbsp;
 
-      <button routerLink="/menu" class="bouton" >Retour au menu</button>              
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+              routerLink="/menu" class="bouton" >Retour au menu</button>              
            
     </div>
 

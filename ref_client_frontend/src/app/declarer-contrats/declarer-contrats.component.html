@@ -42,10 +42,10 @@
                  <div  align = "right">
                    <h2>
                        
-                       <a routerLink="/declarer-contrats" type="submit" (click)="onExcel()">
+                       <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2" routerLink="/declarer-contrats" type="submit" (click)="onExcel()">
                          <img  id="image14" align = "right" src="assets/image14.jpg" > 
                        </a>  
-                       <a routerLink="/declarer-contrats" style = "color: black" type="submit" (click)="onExcel()">                      
+                       <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2" routerLink="/declarer-contrats" style = "color: black" type="submit" (click)="onExcel()">                      
                          <small >
                            Téléchargement 
                          </small>   
@@ -113,7 +113,8 @@
     
         <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche 'Partenaire/Contrat'" >    
     
-        <button type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>        
+        <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+             type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>        
     
      </div>   
 
@@ -265,31 +266,38 @@
 
     <div class=text-center>
 
-      <button type="submit" class="bouton" (click)="onDuplicate()">Duplication </button>
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+        type="submit" class="bouton" (click)="onDuplicate()">Duplication </button>
 
       &nbsp;
 
-      <button type="submit" class="bouton" (click)="onRestore()" >Rétablissement </button>
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+        type="submit" class="bouton" (click)="onRestore()" >Rétablissement </button>
 
       &nbsp;
 
-      <button type="submit" class="bouton" (click)="onDelete()">Suppression </button>
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+        type="submit" class="bouton" (click)="onDelete()">Suppression </button>
 
       &nbsp;
 
-      <button type="submit" class="bouton" (click)="onUpdate()" >Modification </button>
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+         type="submit" class="bouton" (click)="onUpdate()" >Modification </button>
 
       &nbsp;
 
-      <button type="submit" class="bouton" (click)="onCreate()" >Création </button>
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+            type="submit" class="bouton" (click)="onCreate()" >Création </button>
 
       &nbsp;
 
-      <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+         type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
 
       &nbsp;
 
-      <button routerLink="/menu" class="bouton" >Retour</button>
+      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+          routerLink="/menu" class="bouton" >Retour</button>
 
     </div>
 

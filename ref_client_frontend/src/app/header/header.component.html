@@ -38,8 +38,14 @@
                     
                         &nbsp;
 
+
+                          
+                        <!-- <button  type="submit" class="bouton" (click)="onRecherche()" >OK</button>   -->
+
+                   
                         
-                        <button type="submit" class="bouton" (click)="onRecherche()" >OK</button>  
+                        <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2" type="submit" class="bouton" (click)="onRecherche()" >OK</button>  
+
 
 
                     </div>

@@ -23,6 +23,8 @@ interface resultCommentaire{
 
 export class CommentaireComponent implements OnInit {
 
+        statutBackendData: any[] =[];
+
         commentaireBackendData: CommentaireBackendData[] =[];
         host = environment.backendConfiguration.HOST;
 
@@ -106,6 +108,24 @@ export class CommentaireComponent implements OnInit {
           // console.log ('fileLabel: ', this.fileLabel);      
 
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+
+          this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+                this.statutBackendData = res.data;
+
+                // console.log ('res.data[0].statut: ', (res.data[0].statut));      
+
+                // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+                        
+                // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
+
+           })
+
+
+
+
+
+
           // console.log ('identifiantEdit: ', this.identifiantEdit);
           this.commentaireForm.controls['selectedIdentifiant'].setValue(this.identifiantEdit);
 

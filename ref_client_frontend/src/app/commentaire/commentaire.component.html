@@ -171,19 +171,23 @@
             
                 <!-- <button  type="submit" class="bouton" (click)="onAfficher()"  >Afficher les pièces jointes</button> -->            
 
-                <button hidden type="submit" class="bouton" (click)="onAfficher()" id="onAfficherSelect" >Afficher les pièces jointes</button>
+                <button hidden *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                           type="submit" class="bouton" (click)="onAfficher()" id="onAfficherSelect" >Afficher les pièces jointes</button>
             
                 &nbsp;
 
-                <button type="submit" class="bouton" (click)="onValider()" >Valider</button>
+                <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                         type="submit" class="bouton" (click)="onValider()" >Valider</button>
             
                 &nbsp;
             
-                <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+                <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                          type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
             
                 &nbsp;
             
-                <button routerLink="/menu" class="bouton" >Retour</button>
+                <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                          routerLink="/menu" class="bouton" >Retour</button>
 
                 <!-- <button routerLink="/referentiel" class="bouton" >Retour</button> -->
     

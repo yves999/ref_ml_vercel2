@@ -21,11 +21,11 @@
                                                         <!-- <b>{{ societeEdit  }}</b> -->
 
 
-                                                        <a routerLink="/referentiel" type="submit" (click)="onExcel()">
+                                                        <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2" routerLink="/referentiel" type="submit" (click)="onExcel()">
                                                           <img  id="image14" align = "right" src="assets/image14.jpg" > 
                                                         </a>  
                                                         <div  align = "right">
-                                                          <a routerLink="/referentiel" style = "color: blue" type="submit" (click)="onExcel()">
+                                                          <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2" routerLink="/referentiel" style = "color: blue" type="submit" (click)="onExcel()">
                                                             <small >
                                                               Téléchargement 
                                                             </small>   

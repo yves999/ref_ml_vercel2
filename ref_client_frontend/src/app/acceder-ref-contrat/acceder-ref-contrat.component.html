@@ -110,7 +110,8 @@
          <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche 'Partenaire/Contrat'" >
      
      
-          <button type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>        
+          <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                      type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>        
      
       </div>    
    
@@ -170,23 +171,21 @@
  
       <div class=text-center>
 
-
-          <button type="submit" class="bouton3" (click)="onRef()" >Accéder au Référentiel à l'aide du contrat de service</button>
+          <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+              type="submit" class="bouton3" (click)="onRef()" >Accéder au Référentiel à l'aide du contrat de service</button>
     
           &nbsp;
     
-          <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+          <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+               type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
     
           &nbsp;
     
-          <button routerLink="/menu" class="bouton" >Retour</button>
+          <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                 routerLink="/menu" class="bouton" >Retour</button>
   
-     </div>
+      </div>
   
-
-
-
-
 
  </form>
 

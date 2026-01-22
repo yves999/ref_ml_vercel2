@@ -37,6 +37,8 @@ interface IndicateurBackendData {
 
 export class AccederRefContratComponent implements OnInit {
 
+  statutBackendData: any[] =[];
+
   identifiantEdit:  any;
   nom: string | undefined;
   prenom : string | undefined;
@@ -91,6 +93,19 @@ export class AccederRefContratComponent implements OnInit {
   ngOnInit(): void {
     
    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+   this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+            this.statutBackendData = res.data;
+
+            // console.log ('res.data[0].statut: ', (res.data[0].statut));      
+
+            // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+                    
+            // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
+
+     })
+
+
 
    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
                     this.nom = (res.data[0].nom);          

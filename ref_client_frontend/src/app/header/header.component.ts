@@ -30,6 +30,9 @@ export class HeaderComponent implements OnInit {
  prenom : string | undefined;
 
 
+ statutBackendData: any[] =[];
+
+
 
   editRechercheSelected: any ;
   
@@ -42,11 +45,24 @@ constructor(private service: HeadderApiService ,private router: Router ) { }
 
   ngOnInit(): void {    
 
+    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
     // let parametres = new HttpParams();
       // parametres = parametres.append('monPremierParametre', maPremiereValeur);
       // parametres = parametres.append('monDeuxièmeParametre', maDeuxièmeValeur);
 
       // location.reload();
+
+      this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+      this.statutBackendData = res.data;
+
+      console.log ('res.data[0].statut: ', (res.data[0].statut));      
+
+      // console.log ('statutBackendData[0].statut: ', (this.statutBackendData[0].statut));
+        
+      // this.utilisateursForm.controls['selectedMotPasse'].setValue(res.data[0].motDePasse);
+
+    })
       
   }  // ngOnInit()
 

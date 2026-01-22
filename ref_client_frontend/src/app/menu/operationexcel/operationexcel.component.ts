@@ -143,6 +143,7 @@ export class OperationexcelComponent implements OnInit {
      };
 
     reader.readAsArrayBuffer(file);
+    
 
   }
 
