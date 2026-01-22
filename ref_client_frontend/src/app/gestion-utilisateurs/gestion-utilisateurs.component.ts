@@ -1719,6 +1719,8 @@ export class GestionUtilisateursComponent implements OnInit {
 
   } //  Apostrophe
 
+  
+
 
   // VerifNul
   // Vérifie si une chaine de caractères est vide
