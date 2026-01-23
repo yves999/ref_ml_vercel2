@@ -23,4 +23,6 @@ export class HistogrammeComponent implements OnInit {
   ngOnInit(): void {
   }
 
+
+  
 }
