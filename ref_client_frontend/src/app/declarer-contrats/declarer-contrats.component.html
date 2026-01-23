@@ -27,11 +27,27 @@
 
     <BR>
 
+
+    <!-- <div class=text-center>
+
+       <h1 >Gestion du contenu des fiches 'Partenaire/Contrat '</h1>
+      
+
+       <hr   width="500px"   >
+   </div>
+
+
+    <BR>
+    <BR> -->
+      
+
+
       <div class=text-center> 
         <table align = "center" border = 0 width= '1480'>
              <tr>
                 <td width= '200' >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                     </td>
+
                 <td width= '80' align = "right" > <img  id="image3" src="assets/image3.png" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td  width='100' align = "left"> <h1>&nbsp;&nbsp;&nbsp;&nbsp;Gestion du contenu des fiches 'Partenaire/Contrat'</h1>
@@ -42,10 +58,10 @@
                  <div  align = "right">
                    <h2>
                        
-                       <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2" routerLink="/declarer-contrats" type="submit" (click)="onExcel()">
+                       <a *ngIf=" statutBackendData[0].statut === 2" routerLink="/declarer-contrats" type="submit" (click)="onExcel()">
                          <img  id="image14" align = "right" src="assets/image14.jpg" > 
                        </a>  
-                       <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2" routerLink="/declarer-contrats" style = "color: black" type="submit" (click)="onExcel()">                      
+                       <a *ngIf=" statutBackendData[0].statut === 2" routerLink="/declarer-contrats" style = "color: black" type="submit" (click)="onExcel()">                      
                          <small >
                            Téléchargement 
                          </small>   
@@ -113,7 +129,7 @@
     
         <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche 'Partenaire/Contrat'" >    
     
-        <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+        <button *ngIf="statutBackendData[0].statut === 2"
              type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>        
     
      </div>   
@@ -266,37 +282,37 @@
 
     <div class=text-center>
 
-      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+      <button *ngIf="statutBackendData[0].statut === 2"
         type="submit" class="bouton" (click)="onDuplicate()">Duplication </button>
 
       &nbsp;
 
-      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+      <button *ngIf="statutBackendData[0].statut === 2"
         type="submit" class="bouton" (click)="onRestore()" >Rétablissement </button>
 
       &nbsp;
 
-      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+      <button *ngIf="statutBackendData[0].statut === 2"
         type="submit" class="bouton" (click)="onDelete()">Suppression </button>
 
       &nbsp;
 
-      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+      <button *ngIf="statutBackendData[0].statut === 2"
          type="submit" class="bouton" (click)="onUpdate()" >Modification </button>
 
       &nbsp;
 
-      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+      <button *ngIf="statutBackendData[0].statut === 2"
             type="submit" class="bouton" (click)="onCreate()" >Création </button>
 
       &nbsp;
 
-      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+      <button *ngIf=" statutBackendData[0].statut === 2"
          type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
 
       &nbsp;
 
-      <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+      <button *ngIf=" statutBackendData[0].statut === 2"
           routerLink="/menu" class="bouton" >Retour</button>
 
     </div>
