@@ -27,6 +27,17 @@ export class Exporthistogramme2ApiService {
           return this.http.get(`${this.baseURL}/backend/histogramme2/getUtilisateur`)
       }
 
+      // getStatut
+
+      getStatut(identifiant: any): Observable<any> {
+
+        // console.log( 'identifiantgetStatut: ',identifiant)
+        
+        return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
+
+      }  // getStatut
+
+
 }
 
 

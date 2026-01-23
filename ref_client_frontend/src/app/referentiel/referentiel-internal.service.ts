@@ -52,10 +52,15 @@ export class ReferentielInternalService {
 
   selectedSocieteId$ = this.selectedSocieteIdSource.asObservable();
 
-  selectedSocieteInfo$: Observable<SocieteInfos>;
-  selectedSocieteName$: Observable<string>;
-  selectedFamilleName$: Observable<string>;
-  selectedMessageActuEdit$: Observable<string> ;
+
+  selectedSocieteInfo$:     Observable<SocieteInfos>;
+  selectedSocieteName$:     Observable<string>;
+  selectedFamilleName$:     Observable<string>;
+  selectedDateActuEdit$:    Observable<string>;
+  selectedMessageActuEdit$: Observable<string>;
+
+  
+
 
 
 
@@ -97,12 +102,28 @@ export class ReferentielInternalService {
     );
 
 
+
+     this.selectedMessageActuEdit$ = this.selectedSocieteInfo$.pipe(
+        map(
+         (selectedSocieteInfo: SocieteInfos): string =>
+            selectedSocieteInfo['messageActuEdit']
+        )
+     );
+
     this.selectedMessageActuEdit$ = this.selectedSocieteInfo$.pipe(
       map(
         (selectedSocieteInfo: SocieteInfos): string =>
           selectedSocieteInfo['messageActuEdit']
       )
     );
+
+    this.selectedDateActuEdit$ = this.selectedSocieteInfo$.pipe(
+      map(
+        (selectedSocieteInfo: SocieteInfos): string =>
+          selectedSocieteInfo['dateActuEdit']
+      )
+    );
+
 
 
 

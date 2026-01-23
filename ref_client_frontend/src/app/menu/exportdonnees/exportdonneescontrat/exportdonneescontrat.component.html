@@ -34,13 +34,15 @@
 
          
 
-         <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+         <button  *ngIf="statutBackendData[0].statut === 2"
+                type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
    
           &nbsp;
      
            <!-- <button routerLink="/menu" class="bouton" >Retour</button> -->
 
-           <button routerLink="/exportdonnees" class="bouton" >Retour</button>
+           <button *ngIf="statutBackendData[0].statut === 2"
+               routerLink="/exportdonnees" class="bouton" >Retour</button>
    
       </div>
 

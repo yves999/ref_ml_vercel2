@@ -14,6 +14,11 @@ import { ChartConfiguration } from 'chart.js';
 
 export class Histogramme3Component implements OnInit {
 
+   
+  statutBackendData: any[] =[];
+
+  identifiantEdit:  any;
+
 
   barChartLabels: string[] = [];
   barChartDatasets: any[] = [];
@@ -30,7 +35,16 @@ export class Histogramme3Component implements OnInit {
   constructor(private service: Exporthistogramme3ApiService) { }
 
   ngOnInit(): void {     
-                 
+
+    
+  this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+  
+          this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+            this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+                    this.statutBackendData = res.data;
+            })                 
 
              this.service.getPage().subscribe((res: any) => {
 

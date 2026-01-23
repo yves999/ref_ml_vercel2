@@ -24,11 +24,11 @@
                       <DIV  align = "right">
                         <h2>
                             
-                            <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                            <a *ngIf="statutBackendData[0].statut === 2"
                                  routerLink="/commentaire2" type="submit" (click)="onExcel()">
                               <IMG  id="image14" align = "right" src="assets/image14.jpg" > 
                             </a>  
-                            <a *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2" 
+                            <a *ngIf="statutBackendData[0].statut === 2" 
                                   routerLink="/commentaire2" style = "color: black" type="submit" (click)="onExcel()">                      
                               <small >
                                 Téléchargement 
@@ -75,8 +75,24 @@
             </h2>
           </DIV>     
   
+
+
+
+     
+
+        <br>
+        <br>
+        <br>
+        <br> -->
+        
+
+
           <br>
-          <br> -->
+
+          <br> 
+
+          <br><a href="
+          "></a>
 
       <form [formGroup]="commentaire2Form"> 
 
@@ -98,28 +114,28 @@
                                 
                                 <TD hidden>{{us.id}}</TD>
                                 <!-- <TD >{{us.id}}</TD> -->
-                                <TD *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                <TD *ngIf=" statutBackendData[0].statut === 2"
                                     (click)="onGo(us.id)"><u>{{us.prenomIdentifiant}}</u></TD>
-                                <TD *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                <TD *ngIf="statutBackendData[0].statut === 2"
                                     (click)="onGo(us.id)">&nbsp;{{us.nomIdentifiant}}</TD>
-                                <TD *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                <TD *ngIf=" statutBackendData[0].statut === 2"
                                     (click)="onGo(us.id)">{{us.dateIdentifiant | date: "dd/MM/yyyy"}}</TD>
-                                <TD *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                <TD *ngIf=" statutBackendData[0].statut === 2"
                                     (click)="onGo(us.id)">{{us.famille}}</TD>
-                                <TD *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                <TD *ngIf=" statutBackendData[0].statut === 2"
                                      (click)="onGo(us.id)">{{us.societe}}</TD>
-                                <TD *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                <TD *ngIf=" statutBackendData[0].statut === 2"
                                      (click)="onGo(us.id)"><u>{{us.prenomIdentifiant2}}</u></TD>
-                                <TD *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                <TD *ngIf=" statutBackendData[0].statut === 2"
                                        (click)="onGo(us.id)">&nbsp;{{us.nomIdentifiant2}}</TD>
-                                <TD *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                <TD *ngIf=" statutBackendData[0].statut === 2"
                                       (click)="onGo(us.id)">{{us.dateIdentifiant2 | date: "dd/MM/yyyy"}}</TD>
                                 <TD>    
-                                   <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                   <button *ngIf="statutBackendData[0].statut === 2"
                                       class="bouton2" (click)="onGo(us.id)"> Go </button> 
                                 </TD>
                                 <TD>    
-                                  <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                                  <button *ngIf="statutBackendData[0].statut === 2"
                                        class="bouton3" (click)="onDel(us.id)"> Del </button> 
                                </TD>                                   
                      </TR>                                                                         

@@ -26,7 +26,7 @@
             <br>
 
             <p align = "center" >
-                <button class="link-button" routerLink="/exportdonneesindicateur" >
+                <button *ngIf="statutBackendData[0].statut === 2" class="link-button" routerLink="/exportdonneesindicateur" >
                   <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exportation des données de la Table 'Partenaires' en fichier 'Excel'&nbsp;
                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h2>
@@ -38,7 +38,7 @@
            
 
             <p align = "center" >
-                <button class="link-button" routerLink="/exportdonneescontactspartenaires">
+                <button *ngIf="statutBackendData[0].statut === 2" class="link-button" routerLink="/exportdonneescontactspartenaires">
                   <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exportation des données de la Table 'contactsPartenaires' en fichier 'Excel'&nbsp;
                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h2>
@@ -48,7 +48,7 @@
             <br>
 
             <p align = "center" >
-                <button class="link-button" routerLink="/exportdonneescontactsdsidg" >
+                <button *ngIf="statutBackendData[0].statut === 2" class="link-button" routerLink="/exportdonneescontactsdsidg" >
                   <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exportation des données de la Table 'contactsDsiDg' en fichier 'Excel'&nbsp;
                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h2>
@@ -58,7 +58,7 @@
             <br>
 
             <p align = "center" >
-                <button class="link-button" routerLink="/exportdonneessuivi" >
+                <button *ngIf="statutBackendData[0].statut === 2" class="link-button" routerLink="/exportdonneessuivi" >
                   <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exportation des données de la Table 'Suivi de la relation partenariale' en fichier 'Excel'&nbsp;
                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h2>
@@ -68,7 +68,7 @@
             <br>
 
             <p align = "center" >
-                <button class="link-button" routerLink="/exportdonneescontrat" >
+                <button *ngIf="statutBackendData[0].statut === 2" class="link-button" routerLink="/exportdonneescontrat" >
                   <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exportation des données de la Table 'contratSigneClient' en fichier 'Excel'&nbsp;
                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h2>
@@ -78,7 +78,7 @@
             <br>
 
             <p align = "center" >
-                <button class="link-button" routerLink="/exportdonneessuiviactions">
+                <button *ngIf="statutBackendData[0].statut === 2" class="link-button" routerLink="/exportdonneessuiviactions">
                   <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exportation des données de la Table 'suiviActions' en fichier 'Excel'&nbsp;
                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h2>
@@ -88,7 +88,7 @@
             <br>
             
             <p align = "center" >
-                <button class="link-button" routerLink="/exportdonneessyntheseservices">
+                <button *ngIf="statutBackendData[0].statut === 2" class="link-button" routerLink="/exportdonneessyntheseservices">
                   <h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exportation des données de la Table 'syntheseServices' en fichier 'Excel'&nbsp;
                       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h2>
@@ -104,7 +104,7 @@
                           
             &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;                
       
-          <button routerLink="/menu" class="bouton" >Retour au menu</button>         
+          <button *ngIf="statutBackendData[0].statut === 2" routerLink="/menu" class="bouton" >Retour au menu</button>         
         
 
    </div>

@@ -42,6 +42,18 @@ export class JournalLogApiService {
                       return this.http.get(this.baseURL + '/backend/journal-log/getEffacer');
 
     }     
+
+    
+   // getStatut
+
+      getStatut(identifiant: any): Observable<any> {
+
+        // console.log( 'identifiantgetStatut: ',identifiant)
+        
+        return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
+
+      }  // getStatut
+
     
   }
     

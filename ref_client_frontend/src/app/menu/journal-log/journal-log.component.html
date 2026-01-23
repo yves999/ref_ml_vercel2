@@ -47,17 +47,20 @@
                         
                         &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;
 
-                        <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+                        <button *ngIf="statutBackendData[0].statut === 2"
+                               type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
                     
                         &nbsp;    
 
-                        <button type="submit" class="bouton" (click)="Effacer()" >Effacer</button>
+                        <button *ngIf="statutBackendData[0].statut === 2"
+                                type="submit" class="bouton" (click)="Effacer()" >Effacer</button>
                     
                         &nbsp;    
 
                        
                     
-                        <button routerLink="/menu" class="bouton" >Retour</button>
+                        <button *ngIf="statutBackendData[0].statut === 2"
+                              routerLink="/menu" class="bouton" >Retour</button>
             
                 </div>
 
@@ -65,7 +68,8 @@
                 <br>     
 
 
-                <TABLE BORDER=1 align="center">  
+                <TABLE *ngIf="statutBackendData[0].statut === 2"
+                        BORDER=1 align="center">  
         
                     <TR>                 
                     

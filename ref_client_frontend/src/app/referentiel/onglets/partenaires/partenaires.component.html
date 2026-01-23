@@ -63,9 +63,14 @@
                     <!-- <b style = "color:black "  >{{dateActu | date:'dd/MM/yyyy'}}</b>  
                     <b style = "color:black "  >&nbsp; &nbsp; Le dernier changement a eu lieu dans l'onglet </b> 
                         <b style = "color:black "  >'Contrats signés'</b>    -->
-                   <b style = "color:black "  >{{dateActuEdit | date:'dd/MM/yyyy'}}</b>&nbsp; &nbsp;
+                   <!-- <b style = "color:black "  >{{dateActuEdit | date:'dd/MM/yyyy'}}</b>&nbsp; &nbsp; -->
+
+                     <b style = "color:black "  >{{selectedDateActuEdit$ | async | date:'dd/MM/yyyy'}} </b>
+
+
                    <!-- <b style = "color:black "  >{{messageActuEdit}} </b> -->
-                   <b style = "color:black "  >{{selectedMessageActuEdit$ | async}} </b>
+
+                   <b style = "color:black "  >{{selectedMessageActuEdit$ | async }} </b>
 
 
 

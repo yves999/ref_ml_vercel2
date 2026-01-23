@@ -1,6 +1,18 @@
 
 <div style="display: block; width: 600px;">
-  <canvas
+  
+  <!-- <canvas   
+    baseChart
+    [data]="{
+      labels: barChartLabels,
+      datasets: barChartDatasets
+    }"
+    [options]="barChartOptions"
+    [type]="'bar'">
+  </canvas> -->
+
+
+ <canvas *ngIf="statutBackendData[0].statut === 2"
     baseChart
     [data]="{
       labels: barChartLabels,
@@ -9,6 +21,10 @@
     [options]="barChartOptions"
     [type]="'bar'">
   </canvas>
+
+
+
+
 </div>
 <BR>
 <BR>
@@ -16,7 +32,7 @@
                
             &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;                
       
-          <button routerLink="/menu" class="bouton" >Retour au menu</button>     
+          <button *ngIf="statutBackendData[0].statut === 2" routerLink="/menu" class="bouton" >Retour au menu</button>     
 
 
 

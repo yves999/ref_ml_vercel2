@@ -89,6 +89,17 @@ export class RechercheFichePartenaireApiService {
                       return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
 
               } //getNomPrenom
+
+              // getStatut
+
+              getStatut(identifiant: any): Observable<any> {
+
+                // console.log( 'identifiantgetStatut: ',identifiant)
+                
+                return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
+
+              }  // getStatut
+
                   
 
     

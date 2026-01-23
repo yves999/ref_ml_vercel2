@@ -12,14 +12,25 @@ import  { saveAs } from 'file-saver'
 export class JournalLogComponent implements OnInit {
 
 
-rechercheBackendData: any[] =[];  
+  statutBackendData: any[] =[];
 
-rechercheBackendData2: any[] =[];
+  identifiantEdit:  any;
+
+  rechercheBackendData: any[] =[];  
+
+  rechercheBackendData2: any[] =[];
 
 
   constructor(private service: JournalLogApiService) { }
 
   ngOnInit(): void {
+
+
+    this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+    this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+            this.statutBackendData = res.data;
+     })
       
     this.service.getAffichage().subscribe((res: any) => {
       this.rechercheBackendData = res.data;

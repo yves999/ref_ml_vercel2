@@ -21,6 +21,8 @@ export class Commentaire2Component implements OnInit {
  
    rechercheBackendData: any;
    rechercheBackendData2: any;
+  
+
    rechercheBackendData3: any[] =[];
 
    commentaire2Form = new UntypedFormGroup({
@@ -37,6 +39,8 @@ export class Commentaire2Component implements OnInit {
 
    });
 
+
+   
   
       id :any;
 
@@ -211,6 +215,7 @@ export class Commentaire2Component implements OnInit {
 // onExcel()
 // permet de créer un fichier 'Excel' contenant la Liste des commentaires présents dans le site 'Ref_client'
 
+   
   onExcel() {
         
     // console.log ("onExcel()");  
@@ -318,6 +323,16 @@ export class Commentaire2Component implements OnInit {
   } // onExcel()      
       
 }  //export
+
+
+
+
+
+
+
+
+
+ 
 
 
 

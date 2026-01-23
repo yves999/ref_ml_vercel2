@@ -81,7 +81,9 @@ export class PartenairesComponent implements OnInit {
   selectedSocieteId: number = Infinity;
   selectedSocieteName$!: Observable<string>;
   selectedFamilleName$!: Observable<string>;
-  selectedMessageActuEdit$!: Observable<string>;
+  selectedDateActuEdit$: Observable<string>;
+  selectedMessageActuEdit$: Observable<string>;
+
 
   partenaireForm = new UntypedFormGroup({    
     
@@ -103,6 +105,7 @@ export class PartenairesComponent implements OnInit {
   a2: any;
   z2: any;
   d2: any;
+  e2: any;
 
   dateActuEdit:  any;
 
@@ -157,11 +160,12 @@ export class PartenairesComponent implements OnInit {
 
       this.selectedSocieteName$ = this.referentielInternalService.selectedSocieteName$; 
       this.z2 = this.selectedSocieteName$;
-
       
       this.selectedMessageActuEdit$ = this.referentielInternalService.selectedMessageActuEdit$; 
       this.d2 = this.selectedMessageActuEdit$;
 
+      this.selectedDateActuEdit$ = this.referentielInternalService.selectedDateActuEdit$;
+      this.e2 = this.selectedDateActuEdit$; 
     
       // famille: string
       // societe: string  
@@ -192,6 +196,7 @@ export class PartenairesComponent implements OnInit {
 
        
 
+          
           
           // const bouton = document.getElementById('onValiderSelect');
 

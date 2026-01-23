@@ -31,6 +31,9 @@ import  { saveAs } from 'file-saver'
 
 
 export class ExportdonneescontactsdsidgComponent implements OnInit {
+
+
+  statutBackendData: any[] =[];
     
   identifiantEdit:  any;
   nom: string | undefined;
@@ -63,6 +66,10 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
 ngOnInit(): void { 
   
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+          this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+              this.statutBackendData = res.data;
+          })
 
           this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
                     this.nom = (res.data[0].nom);          

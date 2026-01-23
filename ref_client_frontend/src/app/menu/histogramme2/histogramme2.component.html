@@ -9,7 +9,7 @@
 
 
 <div style="width: 1200px; margin: auto; text-align: center;">
-  <canvas
+  <canvas *ngIf="statutBackendData[0].statut === 2"
     baseChart
     [data]="{
       labels: barChartLabels,
@@ -29,7 +29,8 @@
                
             &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;                
       
-          <button routerLink="/menu" class="bouton" >Retour au menu</button>     
+          <button *ngIf="statutBackendData[0].statut === 2"
+                    routerLink="/menu" class="bouton" >Retour au menu</button>     
 
 
 

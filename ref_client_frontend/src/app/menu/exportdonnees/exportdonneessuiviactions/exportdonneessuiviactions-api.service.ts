@@ -65,5 +65,18 @@ export class ExportdonneessuiviactionsApiService {
 
       } //getNomPrenom
 
+
+      
+     // getStatut
+
+      getStatut(identifiant: any): Observable<any> {
+
+          // console.log( 'identifiantgetStatut: ',identifiant)
+          
+          return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
+
+        }  // getStatut
+
+
 } // export class ExportdonneessuiviactionsApiService
 

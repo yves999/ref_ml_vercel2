@@ -293,19 +293,23 @@
 
        <div class=text-center> 
 
-               <button type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
+               <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                     type="submit" class="bouton" (click)="onExcel()" >Fichier 'Excel'</button>
            
                &nbsp;    
 
-               <button type="submit" class="bouton" (click)="onRecherche()" >Rechercher</button>
+               <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                     type="submit" class="bouton" (click)="onRecherche()" >Rechercher</button>
            
                &nbsp;
            
-               <button type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
+               <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                    type="submit" class="bouton" (click)="onAnnuler()">Annuler</button>
            
                &nbsp;
            
-               <button routerLink="/menu" class="bouton" >Retour</button>
+               <button *ngIf="statutBackendData[0].statut === 1 || statutBackendData[0].statut === 2"
+                     routerLink="/menu" class="bouton" >Retour</button>
    
        </div>
 

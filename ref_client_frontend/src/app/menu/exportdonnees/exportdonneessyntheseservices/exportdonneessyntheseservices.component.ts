@@ -18,6 +18,8 @@ import  { saveAs } from 'file-saver'
 // export class ExportdonneessyntheseservicesComponent implements OnInit {
 
   export class ExportdonneessyntheseservicesComponent implements OnInit {
+
+  statutBackendData: any[] =[];
     
   identifiantEdit:  any;
   nom: string | undefined;
@@ -34,7 +36,12 @@ import  { saveAs } from 'file-saver'
 
        this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
-          this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+       this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
+            this.statutBackendData = res.data;
+       })
+
+
+       this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
                     this.nom = (res.data[0].nom);          
                     this.prenom = (res.data[0].prenom);                                    
                     const now = new Date();
