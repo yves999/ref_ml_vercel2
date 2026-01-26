@@ -26,7 +26,7 @@ router.get('/:indCible', (request: Request, response: Response) => {
         contactspartenaires.prenom  LIKE '%${indCible}%' OR 
         contactspartenaires.email LIKE '%${indCible}%') 
     UNION
-    SELECT  DISTINCT indicateurs.id, indicateurs.famille, indicateurs.societe, 'Contacts DSI/DG' AS Onglet
+    SELECT  DISTINCT indicateurs.id, indicateurs.famille, indicateurs.societe, 'Contacts DGA-Tech/DG' AS Onglet
       FROM indicateurs,contactsdsidg WHERE 
         indicateurs.id = contactsdsidg.indicateurId AND
         (contactsdsidg.nom LIKE '%${indCible}%'  OR

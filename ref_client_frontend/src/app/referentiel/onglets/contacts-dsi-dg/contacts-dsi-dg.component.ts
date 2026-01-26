@@ -123,11 +123,11 @@ T_probleme: string = "";
                       dateStyle: 'short',
                       timeStyle: 'short'
                     });                   
-                    console.log ("Page principale de l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    console.log ("Page principale de l'onglet 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
                     
                     // remplissageJournalLog
 
-                    this.contactsDsiDgApiService.remplissageJournalLog("Page principale de l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                    this.contactsDsiDgApiService.remplissageJournalLog("Page principale de l'onglet 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                         ((res: any) => {
                         // console.log ('remplissageJournalLog: ' , res); 
                                                
@@ -138,7 +138,7 @@ T_probleme: string = "";
 
    // remplissageHistoriquePage     
   
-    this.contactsDsiDgApiService.remplissageHistoriquePage("Onglet Contacts DSI/DG").subscribe
+    this.contactsDsiDgApiService.remplissageHistoriquePage("Onglet Contacts DGA-Tech/DG").subscribe
       ((res: any) => {
           // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
@@ -214,7 +214,7 @@ T_probleme: string = "";
   } 
 
   // onClickDeleteContact2
-  // permet de supprimer l'enregistrement de l'onglet 'Contacts DSI/DG'
+  // permet de supprimer l'enregistrement de l'onglet 'Contacts DGA-Tech/DG'
 
   onClickDeleteContact2(clickedContact: ContactDsiDgOfTable): void {
 
@@ -227,11 +227,11 @@ T_probleme: string = "";
                           dateStyle: 'short',
                           timeStyle: 'short'
               });    
-              console.log ("Suppression de l'enregistrement de l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+              console.log ("Suppression de l'enregistrement de l'onglet 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
               // remplissageJournalLog
 
-              this.contactsDsiDgApiService.remplissageJournalLog("Suppression de l'enregistrement de l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+              this.contactsDsiDgApiService.remplissageJournalLog("Suppression de l'enregistrement de l'onglet 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                             ((res: any) => {
                             // console.log ('resRemplissageHistoriquePage: ' , res); 
 
@@ -264,7 +264,7 @@ T_probleme: string = "";
 
   //  onClickSaveChanges
   // permet de mettre à jour les données de l'enregistrement
-  //  de l'onglet 'Contacts DSI/DG'
+  //  de l'onglet 'Contacts DGA-Tech/DG'
 
   onClickSaveChanges(clickedContact: ContactDsiDgOfTable): void {
 
@@ -279,11 +279,11 @@ T_probleme: string = "";
                           dateStyle: 'short',
                           timeStyle: 'short'
                         });    
-                        console.log ("Mise à jour les données de l'enregistrement de l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                        console.log ("Mise à jour les données de l'enregistrement de l'onglet 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
                         // remplissageJournalLog
 
-                        this.contactsDsiDgApiService.remplissageJournalLog("Mise à jour les données de l'enregistrement de l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        this.contactsDsiDgApiService.remplissageJournalLog("Mise à jour les données de l'enregistrement de l'onglet 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                             ((res: any) => {
                             // console.log ('resRemplissageHistoriquePage: ' , res); 
 
@@ -493,7 +493,7 @@ T_probleme: string = "";
 
 // onClickCancelChanges
 // permet d'annuler la mise à jour des données de l'enregistrement
-//  de l'onglet 'Contacts DSI/DG'
+//  de l'onglet 'Contacts DGA-Tech/DG'
 
   onClickCancelChanges(): void {
   
@@ -530,7 +530,7 @@ T_probleme: string = "";
    }  
 
   //  onClickEditContact2
-  // permet d'éditer l'enregistrement de l'onglet 'Contacts DSI/DG'
+  // permet d'éditer l'enregistrement de l'onglet 'Contacts DGA-Tech/DG'
 
   onClickEditContact2(clickedContact: ContactDsiDgOfTable): void {
 
@@ -545,11 +545,11 @@ T_probleme: string = "";
                           dateStyle: 'short',
                           timeStyle: 'short'
               });    
-              console.log ("Edition de l'enregistrement de l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+              console.log ("Edition de l'enregistrement de l'onglet 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
               // remplissageJournalLog
 
-              this.contactsDsiDgApiService.remplissageJournalLog("Edition de l'enregistrement de l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+              this.contactsDsiDgApiService.remplissageJournalLog("Edition de l'enregistrement de l'onglet 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                             ((res: any) => {
                             // console.log ('resRemplissageHistoriquePage: ' , res); 
 
@@ -575,7 +575,7 @@ T_probleme: string = "";
   }
 
   // addNewEmptyRowToTable2()
-  // permet de créer un enregistrement concernant l'onglet 'Contacts DSI/DG '
+  // permet de créer un enregistrement concernant l'onglet 'Contacts DGA-Tech/DG '
 
   addNewEmptyRowToTable2(): void {
 
@@ -590,11 +590,11 @@ T_probleme: string = "";
                           dateStyle: 'short',
                           timeStyle: 'short'
                         });    
-                        console.log ("Création d'un enregistrement, concernant l'onglet 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                        console.log ("Création d'un enregistrement, concernant l'onglet 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
                         // remplissageJournalLog
 
-                        this.contactsDsiDgApiService.remplissageJournalLog("Création d'un enregistrement, concernant l'onglet 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                        this.contactsDsiDgApiService.remplissageJournalLog("Création d'un enregistrement, concernant l'onglet 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                             ((res: any) => {
                             // console.log ('resRemplissageHistoriquePage: ' , res); 
 
@@ -743,7 +743,7 @@ T_probleme: string = "";
 
 // onExcel() 
 // permet de créer un fichier 'Excel' contenant la description complète 
-// de l'onglet 'Contacts DSI/DG' du contrat sélectionné'
+// de l'onglet 'Contacts DGA-Tech/DG' du contrat sélectionné'
 
       onExcel() {
 
@@ -755,12 +755,12 @@ T_probleme: string = "";
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contacts DSI/DG' du contrat sélectionné': ",
+               console.log ("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contacts DGA-Tech/DG' du contrat sélectionné': ",
                   this.nom + ' ' + this.prenom + ' ' +   dateFr );   
                
                 // remplissageJournalLog   
 
-               this.contactsDsiDgApiService.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contacts DSI/DG' du contrat sélectionné': "
+               this.contactsDsiDgApiService.remplissageJournalLog("Création d'un fichier 'Excel' contenant la description complète de l'onglet 'Contacts DGA-Tech/DG' du contrat sélectionné': "
                  +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('remplissageJournalLog: ' , res);    

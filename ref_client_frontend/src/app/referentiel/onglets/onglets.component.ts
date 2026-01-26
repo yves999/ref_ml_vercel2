@@ -98,14 +98,14 @@ export class OngletsComponent implements OnInit {
 
                 break; 
               } 
-            case "Contacts DSI/DG": { 
+            case "Contacts DGA-Tech/DG": { 
 
                 
-                console.log ("resRemplissageHistoriquePage_Onglet Contacts DSI/DG"); 
+                console.log ("resRemplissageHistoriquePage_Onglet Contacts DGA-Tech/DG"); 
 
                 // remplissageHistoriquePage 
 
-                this.service.remplissageHistoriquePage("Onglet Contacts DSI/DG").subscribe
+                this.service.remplissageHistoriquePage("Onglet Contacts DGA-Tech/DG").subscribe
                 ((res2: any) => {
                     console.log ('resRemplissageHistoriquePage: ' + res2);                        
                 })  //remplissageHistoriquePage    
@@ -119,7 +119,7 @@ export class OngletsComponent implements OnInit {
 
                 if  (this.edit = 2) {
 
-                    this.service.remplissageHistoriquePage("Onglet Contacts DSI/DG").subscribe
+                    this.service.remplissageHistoriquePage("Onglet Contacts DGA-Tech/DG").subscribe
                     ((res: any) => {
                         console.log ('resRemplissageHistoriquePage: ' + res);                        
                     })  

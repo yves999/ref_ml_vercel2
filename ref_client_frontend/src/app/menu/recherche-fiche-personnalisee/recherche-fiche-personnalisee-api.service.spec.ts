@@ -239,7 +239,7 @@ describe('RechercheFichePersonnaliseeApiService', () => {
       //       const nom16 = probleme?"Commentaire":"";
       //       usagers.getCell('P1').value = nom16;
     
-      //       // Liste des rubriques d'un 'Contact DSI/DG '
+      //       // Liste des rubriques d'un 'Contact DGA-Tech/DG '
     
       //       const nom17 = nom?"Nom":"";
       //       usagers.getCell('Q1').value = nom17;

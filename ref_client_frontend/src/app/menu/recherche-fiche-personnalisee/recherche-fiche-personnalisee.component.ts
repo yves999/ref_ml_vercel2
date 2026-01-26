@@ -1224,7 +1224,7 @@ export class RechercheFichePersonnaliseeComponent implements OnInit {
           usagers.getCell('D1').value = "Recherche personnalisée des fiches dans le Référentiel";
           usagers.getCell('D1').font = {bold:true};
   
-          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contact DSI/DG'";
+          usagers.getCell('A4').value = "Résultats avec la Liste des rubriques d'un 'Contact DGA-Tech/DG'";
           usagers.getCell('A4').font = {bold:true};
   
           usagers.getCell('A6').value = "Nom du partenaire";

@@ -295,7 +295,7 @@ router.get('/getRecherche/:societeId', (request: Request, response: Response) =>
         UPDATE indicateurs
         SET
           dateActu = CURDATE(),
-          messageActu = 'La dernière mise à jour a eu lieu dans l"onglet "Contacts DSI/DG"'
+          messageActu = 'La dernière mise à jour a eu lieu dans l"onglet "Contacts DGA-Tech/DG"'
         WHERE
         id = ${request.params['societeId']};`
 

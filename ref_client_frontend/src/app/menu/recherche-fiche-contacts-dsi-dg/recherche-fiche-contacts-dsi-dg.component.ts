@@ -72,15 +72,15 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
                       dateStyle: 'short',
                       timeStyle: 'short'
                     });                   
-                    console.log ("Recherche personnalisée des fiches 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                    console.log ("Recherche personnalisée des fiches 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-                    this.service.remplissageJournalLog("Recherche personnalisée des fiches 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                    this.service.remplissageJournalLog("Recherche personnalisée des fiches 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                         ((res: any) => {
                         // console.log ('resRemplissageHistoriquePage: ' , res);                        
                     })  //remplissageHistoriquePage                
        })    //  getNomPrenom  
       
-      this.service.remplissageHistoriquePage("Pilotage Contacts DSI/DG").subscribe
+      this.service.remplissageHistoriquePage("Pilotage Contacts DGA-Tech/DG").subscribe
       ((res: any) => {
           // console.log ('resRemplissageHistoriquePage: ' + res);                        
       })  //remplissageHistoriquePage  
@@ -124,7 +124,7 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
   
   //  onAnnuler()
   //  permet de mettre à blanc les rubriques du formulaire 
-  // 'Recherche personnalisée des fiches 'Contacts DSI/DG'  
+  // 'Recherche personnalisée des fiches 'Contacts DGA-Tech/DG'  
 
   onAnnuler():void {
               
@@ -136,9 +136,9 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
                                 dateStyle: 'short',
                                 timeStyle: 'short'
                               });                   
-                              console.log ("Annuler Recherche personnalisée des fiches 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                              console.log ("Annuler Recherche personnalisée des fiches 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-                              this.service.remplissageJournalLog("Annuler Recherche personnalisée des fiches 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                              this.service.remplissageJournalLog("Annuler Recherche personnalisée des fiches 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                                   ((res: any) => {
                                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                               })  //remplissageHistoriquePage                
@@ -154,7 +154,7 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
   }   //  onAnnuler()
 
   // onRecherche()
-  // Affichage de la recherche personnalisée des fiches 'Contacts DSI/DG'
+  // Affichage de la recherche personnalisée des fiches 'Contacts DGA-Tech/DG'
 
   onRecherche():void {    
 
@@ -166,9 +166,9 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
                             dateStyle: 'short',
                             timeStyle: 'short'
                           });                   
-                          console.log ("Affichage de la recherche personnalisée des fiches 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+                          console.log ("Affichage de la recherche personnalisée des fiches 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-                          this.service.remplissageJournalLog("Affichage de la recherche personnalisée des fiches 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                          this.service.remplissageJournalLog("Affichage de la recherche personnalisée des fiches 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                               ((res: any) => {
                               // console.log ('resRemplissageHistoriquePage: ' , res);                        
                           })  //remplissageHistoriquePage                
@@ -213,7 +213,7 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
   }   // onRecherche()  
 
 // onExcel()
-// permet de créer un fichier 'Excel' contenant les données des fiches 'Contacts DSI/DG'
+// permet de créer un fichier 'Excel' contenant les données des fiches 'Contacts DGA-Tech/DG'
 
   onExcel():void {
     
@@ -225,9 +225,9 @@ export class RechercheFicheContactsDsiDgComponent implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Contacts DSI/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Contacts DGA-Tech/DG': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Contacts DSI/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Création d'un fichier 'Excel' contenant les données de la Recherche personnalisée des fiches 'Contacts DGA-Tech/DG': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                

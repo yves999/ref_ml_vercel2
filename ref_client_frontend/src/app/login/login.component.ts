@@ -196,7 +196,7 @@ export class LoginComponent implements OnInit {
   }
 
   // onValider()
-  // permet d'accéder au menu si le login de la DSI est correct
+  // permet d'accéder au menu si le login de la DGA-Tech est correct
 
     onValider() {
                
