@@ -95,7 +95,12 @@ export class LoginApiService {
  
       getNomPrenom(identifiant: any): Observable<any> {
 
-              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+              let  params = new HttpParams().set('identifiant', identifiant);
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom`,{params});
+
+              // return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+
       }  //getNomPrenom
 
 

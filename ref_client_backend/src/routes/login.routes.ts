@@ -131,39 +131,6 @@ router.get('/getNomUtilisateur', (req: Request , res: Response) => {
 }); //getNomUtilisateur
 
 
-//getPrenomUtilisateur
-
-router.get('/getPrenomUtilisateur', (req: Request , res: Response) => {
-
-  console.info(`[get]: getPrenomUtilisateur `);
-
-  let identifiant =  req.query.identifiant;
-
-  console.log( 'identifiant: ',identifiant)
-
-  let qr = `select prenom from utilisateurs where identifiant = '${identifiant}' `
-  
-  console.log( 'qr: ',qr)
-
-      database.query(qr, (err, result) => {
-        
-          if (err) {
-              console.log(err, 'dberr');
-          }
-                    
-          console.log( 'data: ',result)
-
-          // if (result.length > 0) {
-        
-              res.send({
-                  messages: 'compteur',
-                  data:  result            
-              });
-          // }         
-
-      });
-
-}); //getPrenomUtilisateur
 
 
 
