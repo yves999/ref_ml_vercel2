@@ -248,6 +248,8 @@ export class LoginComponent implements OnInit {
                        
                        // getPrenomUtilisateur
 
+                       console.log ('this.utilisateurForm.controls[identifiant].value ' , this.utilisateurForm.controls['identifiant'].value)
+
                         this.service.getPrenomUtilisateur(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => {
                           this.prenomUtilisateurBackendData = res.data;
 
@@ -263,14 +265,16 @@ export class LoginComponent implements OnInit {
                           this.utilisateurForm.controls['prenomUtilisateur'].setValue(this.prenomUtilisateur_2);
 
 
-                              // remplissageHistorique 
-                          
-                              this.service.remplissageHistorique(this.utilisateurForm.value).subscribe
-                              ((res: any) => {
-                                  // console.log ('resRemplissageHistorique: ' + res);                        
-                              })  //remplissageHistorique  
-
                         })  //getPrenomUtilisateur
+
+                        // remplissageHistorique 
+                          
+                        this.service.remplissageHistorique(this.utilisateurForm.value).subscribe
+                              ((res: any) => {
+                                    // console.log ('resRemplissageHistorique: ' , res);                        
+                         })  //remplissageHistorique  
+
+
 
                       }) // getNomUtilisateur
                

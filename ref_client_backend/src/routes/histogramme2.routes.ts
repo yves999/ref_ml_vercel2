@@ -8,7 +8,7 @@ let router: Router = express.Router({ mergeParams: true });
 
 
 
-//getUtilisateur
+// getUtilisateur
 
 router.get('/getUtilisateur', (req, res) => {
   
@@ -26,13 +26,14 @@ router.get('/getUtilisateur', (req, res) => {
   
         res.send(
             {
-                message: 'get Statut',
+                message: 'getUtilisateur',
                 data: result
             }
         )
   
     });
-  });
+
+  }); // getUtilisateur
 
 
 

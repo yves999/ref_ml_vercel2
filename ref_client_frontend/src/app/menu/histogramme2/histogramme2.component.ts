@@ -34,6 +34,8 @@ export class Histogramme2Component implements OnInit {
                       
             this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
+            console.log ('this.identifiantEdit: ' + this.identifiantEdit);
+
               this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
                       this.statutBackendData = res.data;
               })

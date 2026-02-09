@@ -22,14 +22,15 @@ export class MenuApiService {
         this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
       }
 
-//getStatut
+// getStatut
 
       getStatut(identifiant: any): Observable<any> {
 
         // console.log( 'identifiantgetStatut: ',identifiant)
 
         return this.http.get(`${this.baseURL}/backend/menu/statut/${identifiant}`)
-      }
+        
+      } // getStatut
 
 
  //getNomPrenom

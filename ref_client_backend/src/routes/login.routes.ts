@@ -46,16 +46,16 @@ router.post('/remplissageHistorique',(request, res) => {
   console.info(`[post]: remplissageHistorique `);
 
   let ident = request.body['identifiant'];
-  // console.log ('ident: ' + ident)
+  console.log ('ident: ' + ident)
 
 
   let nomUtilisateur = request.body['nomUtilisateur'];
-  // console.log ('nomUtilisateur: ' + nomUtilisateur);
+  console.log ('nomUtilisateur: ' + nomUtilisateur);
 
   let prenomUtilisateur = request.body['prenomUtilisateur'];
-  // console.log ('prenomUtilisateur: ' + prenomUtilisateur);
+  console.log ('prenomUtilisateur: ' + prenomUtilisateur);
 
-  // console.log ('request.body:' + request.body)
+  console.log ('request.body:' + request.body)
 
   
   let query = `
@@ -76,7 +76,7 @@ router.post('/remplissageHistorique',(request, res) => {
            CURTIME()
         );
    `
-  //  console.log( 'query: ',query);
+    console.log( 'query: ',query);
 
     database.query(query, (err, result) => {
 
@@ -92,7 +92,7 @@ router.post('/remplissageHistorique',(request, res) => {
       });
     });
  
- });
+ }); // remplissageHistorique 
 
 
  

@@ -91,7 +91,7 @@ export class LoginApiService {
 
     }  // getPrenomUtilisateur
     
-      //getNomPrenom
+      // getNomPrenom
  
       getNomPrenom(identifiant: any): Observable<any> {
 
