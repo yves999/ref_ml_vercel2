@@ -221,9 +221,9 @@ export class LoginComponent implements OnInit {
 
                                 this.service.remplissageJournalLog("Login du site Ref_client: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                                     ((res: any) => {
-                                    // console.log ('resRemplissageHistoriquePage: ' , res);                        
+                                    console.log ('resRemplissageHistoriquePage: ' , res);                        
                                 })  //remplissageHistoriquePage                
-                      })  
+                      })  // getNomPrenom
 
 
                     // console.log ('identifiantEdit2: ', this.identifiantEdit);
