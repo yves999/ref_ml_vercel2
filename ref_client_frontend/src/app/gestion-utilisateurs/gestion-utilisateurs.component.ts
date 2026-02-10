@@ -528,7 +528,7 @@ export class GestionUtilisateursComponent implements OnInit {
                  return;
           }
 
-          if ((this.utilisateursForm.controls['selectedAncienMotPasse'].value.length < 12 )) {
+          if ((this.utilisateursForm.controls['selectedMotPasse'].value.length < 12 )) {
                 
                   alert( "Le mot de passe doit posséder au moins 12 caractères. ");
                   return;
@@ -811,7 +811,7 @@ export class GestionUtilisateursComponent implements OnInit {
           return;
         }
 
-        if ((this.utilisateursForm.controls['selectedAncienMotPasse'].value.length < 12 )) {
+        if ((this.utilisateursForm.controls['selectedMotPasse'].value.length < 12 )) {
                 
                   alert( "Le mot de passe doit posséder au moins 12 caractères. ");
                   return;
@@ -1725,7 +1725,7 @@ export class GestionUtilisateursComponent implements OnInit {
                                               +   '<BR><BR>'  
                                               + "<BR>"  
                                               + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
-                                              + "         -	Mot de passe : " + this.utilisateursForm.controls['selectedAncienMotPasse'].value 
+                                              + "         -	Mot de passe : " + this.utilisateursForm.controls['selectedMotPasse'].value 
                                               + '<BR><BR><BR>'
                                               + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
                                               + '<BR>'
