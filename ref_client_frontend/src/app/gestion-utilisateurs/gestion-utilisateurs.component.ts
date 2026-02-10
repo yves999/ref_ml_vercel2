@@ -523,10 +523,17 @@ export class GestionUtilisateursComponent implements OnInit {
                  return;
           }
           
-              //  if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
-              //    alert( " Mot de passe manquant");
-              //    return;
-              //  }
+         if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+                 alert( " Mot de passe manquant");
+                 return;
+          }
+
+          if ((this.utilisateursForm.controls['selectedAncienMotPasse'].value.length < 12 )) {
+                
+                  alert( "Le mot de passe doit posséder au moins 12 caractères. ");
+                  return;
+
+          } 
           
           if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
                  alert( " Email manquant");
@@ -645,16 +652,16 @@ export class GestionUtilisateursComponent implements OnInit {
                               // +   '<BR><BR>'  
                               // + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'                              
                               // + "         -	Identifiant : " + identifiant 
-                              // + "<BR>"  
-                              // + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
-                              // + "         -	Mot de passe : " + motPasse 
-                              // + '<BR><BR><BR>'
-                              // + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
-                              // + '<BR>'
-                              // + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
-                              // + '<BR><BR>'
-                              // + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
-                              // + '<BR>'
+                              + "<BR>"  
+                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                              + "         -	Mot de passe : " + motPasse 
+                              + '<BR><BR><BR>'
+                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                              + '<BR>'
+                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                              + '<BR><BR>'
+                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                              + '<BR>'
                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                               + '<BR><BR><BR>'
                               + "Cordialement,  "
@@ -799,10 +806,18 @@ export class GestionUtilisateursComponent implements OnInit {
           return;
         }
    
-        // if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
-        //   alert( " Mot de passe manquant");
-        //   return;
-        // }
+        if ((this.utilisateursForm.controls['selectedMotPasse'].value ===  null) || (this.utilisateursForm.controls['selectedMotPasse'].value ===  '') ) {
+          alert( " Mot de passe manquant");
+          return;
+        }
+
+        if ((this.utilisateursForm.controls['selectedAncienMotPasse'].value.length < 12 )) {
+                
+                  alert( "Le mot de passe doit posséder au moins 12 caractères. ");
+                  return;
+
+         } 
+
    
         if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
           alert( " Email manquant");
@@ -928,7 +943,15 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                               + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                                               +   '<BR><BR>'  
-
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                                              + "         -	Mot de passe : " + motPasse 
+                                              + '<BR><BR><BR>'
+                                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                                              + '<BR>'
+                                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                                              + '<BR><BR>'
+                                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                                              + '<BR>'
                                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                                               + '<BR><BR><BR>'
                                               + "Cordialement,  "
@@ -967,7 +990,16 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                               + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                                               +   '<BR><BR>'  
-
+                                              + "<BR>"  
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                                              + "         -	Mot de passe : " + motPasse 
+                                              + '<BR><BR><BR>'
+                                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                                              + '<BR>'
+                                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                                              + '<BR><BR>'
+                                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                                              + '<BR>'                                              
                                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                                               + '<BR><BR><BR>'
                                               + "Cordialement,  "
@@ -1017,7 +1049,16 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                               + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                                               +   '<BR><BR>'  
-
+                                              + "<BR>"  
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                                              + "         -	Mot de passe : " + motPasse 
+                                              + '<BR><BR><BR>'
+                                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                                              + '<BR>'
+                                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                                              + '<BR><BR>'
+                                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                                              + '<BR>'
                                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                                               + '<BR><BR><BR>'
                                               + "Cordialement,  "
@@ -1086,7 +1127,16 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                               + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                                               +   '<BR><BR>'  
-
+                                              + "<BR>"  
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                                              + "         -	Mot de passe : " + motPasse 
+                                              + '<BR><BR><BR>'
+                                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                                              + '<BR>'
+                                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                                              + '<BR><BR>'
+                                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                                              + '<BR>'
                                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                                               + '<BR><BR><BR>'
                                               + "Cordialement,  "
@@ -1129,7 +1179,16 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                               + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                                               +   '<BR><BR>'  
-
+                                              + "<BR>"  
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                                              + "         -	Mot de passe : " + motPasse 
+                                              + '<BR><BR><BR>'
+                                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                                              + '<BR>'
+                                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                                              + '<BR><BR>'
+                                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                                              + '<BR>'
                                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                                               + '<BR><BR><BR>'
                                               + "Cordialement,  "
@@ -1180,7 +1239,16 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                               + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                                               +   '<BR><BR>'  
-
+                                              + "<BR>"  
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                                              + "         -	Mot de passe : " + motPasse 
+                                              + '<BR><BR><BR>'
+                                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                                              + '<BR>'
+                                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                                              + '<BR><BR>'
+                                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                                              + '<BR>'
                                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                                               + '<BR><BR><BR>'
                                               + "Cordialement,  "
@@ -1655,7 +1723,16 @@ export class GestionUtilisateursComponent implements OnInit {
 
                                               + '<A HREF="https:\/\/partenaires-habilitations.beta.francetravail.fr/">https:\/\/partenaires-habilitations.beta.francetravail.fr<\/A>'
                                               +   '<BR><BR>'  
-
+                                              + "<BR>"  
+                                              + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' 
+                                              + "         -	Mot de passe : " + this.utilisateursForm.controls['selectedAncienMotPasse'].value 
+                                              + '<BR><BR><BR>'
+                                              + "Une fois connecté, vous avez la possibilité de modifier votre mot de passe."
+                                              + '<BR>'
+                                              + "Vous pouvez le faire sur la Page 'Menu' en sélectionnant 'Modification de votre mot de passe'"
+                                              + '<BR><BR>'
+                                              + "Nous sommes à votre disposition pour tout complément d'informations ou si vous rencontrez des difficultés lors de l'accès à l'application."
+                                              + '<BR>'
                                               + "N'hésitez pas à nous faire part de vos remarques pour nous aider à l'améliorer."
                                               + '<BR><BR><BR>'
                                               + "Cordialement,  "

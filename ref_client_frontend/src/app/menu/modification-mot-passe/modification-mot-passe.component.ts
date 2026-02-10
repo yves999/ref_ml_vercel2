@@ -49,7 +49,7 @@ export class ModificationMotPasseComponent implements OnInit {
     
       this.service.getRechercheMotDePasse(this.identifiantEdit).subscribe((res: any) => {
         this.rechercheBackendData = res.data;
-        console.log ("res.data[0].motDePasse: " +  res.data[0].motDePasse);
+        console.log ("res.data[0].motDePasse: " ,  res.data[0].motDePasse);
      
       
           let ancienMotPasse = this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value;
@@ -57,6 +57,54 @@ export class ModificationMotPasseComponent implements OnInit {
           let nouveauMotPasse = this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value;
 
           let confirmationMotPasse = this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value;
+
+          
+          if ((this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value ===  null) || 
+              (this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value ===  '') ) {
+                          alert( " Ancien mot de passe manquant");
+                          return;
+                  }
+
+          if ((this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value.length < 12 )) {
+                
+                  alert( "L'ancien mot de passe doit posséder au moins 12 caractères. ");
+                  return;
+
+          }       
+
+          if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value ===  null) || 
+              (this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value ===  '') ) {
+
+                          alert( "Nouveau mot de passe manquant");
+                          return;
+
+          }
+
+        
+
+          if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value.length < 12 )) {
+                
+                  alert( "Le nouveau mot de passe doit posséder au moins 12 caractères. ");
+                  return;
+
+          }    
+
+           if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  null) || 
+              (this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  '') ) {
+
+                          alert( "Confirmation du mot de passe manquante");
+                          return;
+
+          }
+
+          if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value.length < 12 )) {
+                
+                  alert( "La confirmation du mot de passe doit posséder au moins 12 caractères. ");
+                  return;
+
+          }    
+
+
 
 
           if (res.data[0].motDePasse === ancienMotPasse ) {
@@ -80,6 +128,10 @@ export class ModificationMotPasseComponent implements OnInit {
 
                    alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est correct !");
 
+                    this.onAnnuler();
+
+                    return;  
+
                 }
              
                 else {
@@ -87,6 +139,8 @@ export class ModificationMotPasseComponent implements OnInit {
 
                        alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est erroné !");
 
+                       this.onAnnuler();
+                       
                        return;           
                 }
              
@@ -100,8 +154,12 @@ export class ModificationMotPasseComponent implements OnInit {
 
               alert( " L'ancien mot de passe " + ancienMotPasse + "  est erroné !");
 
+               this.onAnnuler();
+
               return;           
           }
+
+         
 
       })    
     
