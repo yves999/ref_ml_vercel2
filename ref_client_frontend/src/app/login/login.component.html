@@ -55,18 +55,24 @@
       
 
         <!-- <div class=text-center>   -->
-        <div >      
+        <div class=text-center>      
              &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;
             <!-- <img align = "center" id="image4" src="assets/image4.png">&nbsp; -->
 
             <!-- <label ><B>&nbsp; &nbsp; &nbsp; &nbsp; Login </B></label>           
              &nbsp; -->
 
-             <label hidden><B>&nbsp; &nbsp; &nbsp; &nbsp; Login </B></label>           
+            <!-- <label hidden><B>&nbsp; &nbsp; &nbsp; &nbsp; Login </B></label>           
+             &nbsp; -->
+
+            <label ><B>&nbsp; &nbsp; &nbsp; &nbsp; Identifiant DSI </B></label>           
              &nbsp;
            
              <!-- <input type="text" class="form-control" formControlName="identifiant" 
-                placeholder="Entrez votre identifiant" > -->
+                placeholder="Entrez votre identifiant" READONLY> -->
+
+              <input type="text" class="form-control" formControlName="identifiant" 
+                placeholder="Entrez votre identifiant" >   
 
              <input type="text" class="form-control" formControlName="identifiant" 
                 placeholder="Entrez votre identifiant" hidden>           
@@ -87,13 +93,13 @@
       
       <div>     
        
-        <!-- <button type="submit" class="bouton" id="onValiderSelect" (click)="onValider()"  >
+        <button type="submit" class="bouton" id="onValiderSelect" (click)="onValider()"  >
           Connexion
-        </button>  -->
+        </button> 
 
-        <button type="submit" class="bouton" id="onValiderSelect" (click)="onValider()" hidden >
+        <!-- <button type="submit" class="bouton" id="onValiderSelect" (click)="onValider()" hidden >
           Connexion
-        </button>
+        </button> -->
 
       </div>
 
