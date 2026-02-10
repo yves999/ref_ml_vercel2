@@ -27,8 +27,33 @@ export class LoginApiService {
 
   }
 
-  // checkUtilisateurExistance
+  // checkUtilisateurExistance (ancienne version)
 
+  // checkUtilisateurExistance(data:any): Observable<Boolean> {
+
+  //   // Initialize Params Object
+  //   let params = new HttpParams();
+
+  //   // Begin assigning parameters
+  //   params = params.append('identifiant', data.identifiant);
+    
+
+  //   return this.http.get<ApiResponse<Boolean>>(
+  //     `${ this.baseURL}/backend/login/utilisateurExists`,
+  //     { params: params }
+  //   )
+  //   .pipe(
+  //     map(response => response.data),
+  //     catchError((error) => {
+  //       console.error(error);
+  //       return throwError(() => error);
+  //     })
+  //   )
+
+  // } // checkUtilisateurExistance
+
+
+  
   checkUtilisateurExistance(data:any): Observable<Boolean> {
 
     // Initialize Params Object
@@ -36,10 +61,10 @@ export class LoginApiService {
 
     // Begin assigning parameters
     params = params.append('identifiant', data.identifiant);
-    
+    params = params.append('motDePasse', data.motDePasse);
 
     return this.http.get<ApiResponse<Boolean>>(
-      `${ this.baseURL}/backend/login/utilisateurExists`,
+      `${ this.baseURL}/backend/identifiants/utilisateurExists`,
       { params: params }
     )
     .pipe(
@@ -49,8 +74,8 @@ export class LoginApiService {
         return throwError(() => error);
       })
     )
+  }
 
-  } // checkUtilisateurExistance
 
    
    // remplissageHistorique 
