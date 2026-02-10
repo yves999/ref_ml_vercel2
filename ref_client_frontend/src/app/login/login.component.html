@@ -68,14 +68,14 @@
             <label ><B>&nbsp; &nbsp; &nbsp; &nbsp; Identifiant DSI </B></label>           
              &nbsp;
            
-             <!-- <input type="text" class="form-control" formControlName="identifiant" 
-                placeholder="Entrez votre identifiant" READONLY> -->
+             <input type="text" class="form-control" formControlName="identifiant" 
+                placeholder="Entrez votre identifiant DSI" READONLY>
 
-              <input type="text" class="form-control" formControlName="identifiant" 
-                placeholder="Entrez votre identifiant" >   
+              <!-- <input type="text" class="form-control" formControlName="identifiant" 
+                placeholder="Entrez votre identifiant DSI" >    -->
 
              <input type="text" class="form-control" formControlName="identifiant" 
-                placeholder="Entrez votre identifiant" hidden>           
+                placeholder="Entrez votre identifiant DSI" hidden>           
                         
              <input type="text" class="form-control" formControlName="nomUtilisateur" 
                 placeholder="Entrez votre nom" hidden  > 
@@ -92,10 +92,14 @@
      
       
       <div>     
-       
-        <button type="submit" class="bouton" id="onValiderSelect" (click)="onValider()"  >
+
+         <button type="submit" class="bouton"  (click)="onValider()"  >
           Connexion
         </button> 
+       
+        <!-- <button type="submit" class="bouton" id="onValiderSelect" (click)="onValider()"  >
+          Connexion
+        </button>  -->
 
         <!-- <button type="submit" class="bouton" id="onValiderSelect" (click)="onValider()" hidden >
           Connexion
