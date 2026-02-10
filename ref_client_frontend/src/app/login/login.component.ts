@@ -204,6 +204,8 @@ export class LoginComponent implements OnInit {
              this.service.checkUtilisateurExistance(this.utilisateurForm.value)
                   .subscribe((utilisateurExists: Boolean) => {
 
+                   console.log('utilisateurExists : ', utilisateurExists);  
+
                   if (utilisateurExists) {
 
                     localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value);   
