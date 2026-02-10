@@ -15,6 +15,12 @@ import { HttpClient, HttpHeaders,HttpResponse  } from '@angular/common/http';
 
 export class LoginComponent implements OnInit {
 
+   expediteur: string = "noreply-ph@beta.francetravail.fr";
+   destinataire: string = " ";   
+   sujet: string = "Votre mot de passe oublié";
+   message: string | undefined ;
+   message2: string | undefined ;
+
   utilisateurForm = new UntypedFormGroup({
     'identifiant': new UntypedFormControl('', Validators.required),
     'motDePasse': new UntypedFormControl('', Validators.required),
@@ -284,9 +290,16 @@ export class LoginComponent implements OnInit {
                       this.router.navigate(['/menu']);
 
                   } else {
+
+                    // this.errorMessage = `
+                    //   Vous n'êtes pas habilité pour vous connecter avec l'application 'Ref_Client'
+                    // `;
+
                     this.errorMessage = `
-                      Vous n'êtes pas habilité pour vous connecter avec l'application 'Ref_Client'
+                      Le mot de passe que vous avez saisi est erroné.
+                      Veuillez le ressaisir.
                     `;
+                    
                   }
 
              });
@@ -336,6 +349,52 @@ export class LoginComponent implements OnInit {
 
     // }
 
+      // onMotPasseOublie
+
+    onMotPasseOublie() {
+
+            // localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value); 
+
+            this.service.getMotPasse(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => { 
+                                
+                console.log ('res.data[0].nom: ', res.data[0].nom);     
+                console.log ('res.data[0].prenom: ', res.data[0].prenom); 
+                console.log ('res.data[0].identifiant: ', res.data[0].identifiant); 
+                console.log ('res.data[0].motDePasse: ', res.data[0].motDePasse); 
+                console.log ('res.data[0].email: ', res.data[0].email);    
+                
+                
+
+                this.destinataire = res.data[0].email;
+
+                console.log ('this.destinataire: ', this.destinataire);
+
+                // this.message = "Bonjour,"+ "\n" + "\n" + "\n"
+                // + "Comme promis, voici votre mot de passe oublié :"+"\n" + "\n" + "\n"
+                //         "                         - Mot de passe : "+  res.data[0].motDePasse+ "\n" + "\n" + 
+                //         "Cordialement, "+ "\n" +
+                //         "L’équipe Relation Partenaire" 
+
+                this.message = "Bonjour,"+ "<BR><BR><BR>"
+                + "Comme promis, voici votre mot de passe oublié :"+"<BR><BR><BR>"
+                       
+                this.message2 =  "- Mot de passe : "+ res.data[0].motDePasse+ "<BR><BR>"  + 
+                                "Cordialement, "+ "<BR>" +
+                                "L’équipe Relation Partenaire" 
+
+
+                 console.log ('this.message: ', this.message);
+
+              
+
+                 this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
+
+                alert ("L'usager " + res.data[0].prenom + " " + res.data[0].nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
+                        "son mot de passe oublié.")
+            })
+
+    } // onMotPasseOublie
+    
     
 
 } 

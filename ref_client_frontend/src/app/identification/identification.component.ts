@@ -89,6 +89,8 @@ import { IdentificationApiService } from './identification-api.service';
       }
     }
 
+    // onMotPasseOublie
+
     onMotPasseOublie() {
 
             this.service.getMotPasse(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => { 
@@ -129,7 +131,7 @@ import { IdentificationApiService } from './identification-api.service';
                         "son mot de passe oublié.")
             })
 
-    }
+    } // onMotPasseOublie
 
 
        

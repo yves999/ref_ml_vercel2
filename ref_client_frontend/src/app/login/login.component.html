@@ -71,15 +71,15 @@
              <!-- <input type="text" class="form-control" formControlName="identifiant" 
                 placeholder="Entrez votre identifiant DSI" READONLY> -->
 
-             <input type="text" class="form-control" formControlName="identifiant" 
-                placeholder="Entrez votre identifiant DSI" hidden>
+             <!-- <input type="text" class="form-control" formControlName="identifiant" 
+                placeholder="Entrez votre identifiant DSI" hidden> -->
 
              <!-- <input type="text" class="form-control" formControlName="identifiant" 
-                placeholder="Entrez votre identifiant DSI" >  -->
+                placeholder="Saisir votre identifiant DSI" >  -->
 
-             <BR>
+             <!-- <BR>
 
-             <BR> 
+             <BR>  -->
 
              <label ><B>&nbsp; &nbsp; &nbsp; &nbsp; Mot de passe&nbsp;</B></label>           
              &nbsp; &nbsp; &nbsp;           
@@ -99,12 +99,24 @@
         </div>
 
         
-
+<!-- 
         <br>
-        <br>      
+        <br>       -->
      
       
       <div>     
+
+
+        
+
+         <span style = 'color: #0000FF' class="lien" (click)="onMotPasseOublie()">Mot de passe oublié </span> 
+
+         <br> 
+         <br> 
+         <br> 
+         
+
+
 
          <button type="submit" class="bouton"  (click)="onValider()"  >
           Connexion

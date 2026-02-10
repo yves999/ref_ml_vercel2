@@ -68,7 +68,7 @@ export class IdentificationApiService {
 
       return this.http.get(`${this.baseURL}/backend/identifiants/utilisateurMotPasse/${identifiantCible}`);
 
-    }
+    } // getMotPasse
 
  
    
