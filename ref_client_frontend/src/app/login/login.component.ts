@@ -17,6 +17,7 @@ export class LoginComponent implements OnInit {
 
   utilisateurForm = new UntypedFormGroup({
     'identifiant': new UntypedFormControl('', Validators.required),
+    'motDePasse': new UntypedFormControl('', Validators.required),
     'nomUtilisateur': new UntypedFormControl('', Validators.required),
     'prenomUtilisateur': new UntypedFormControl('', Validators.required)     
   });
