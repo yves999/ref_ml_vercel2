@@ -97,7 +97,7 @@ export class ModificationMotPasseComponent implements OnInit {
 
           }
 
-          if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value.length < 12 )) {
+          if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value.length < 12 )) {
                 
                   alert( "La confirmation du mot de passe doit posséder au moins 12 caractères. ");
                   return;
