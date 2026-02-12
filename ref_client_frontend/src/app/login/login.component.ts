@@ -210,7 +210,9 @@ export class LoginComponent implements OnInit {
              this.service.checkUtilisateurExistance(this.utilisateurForm.value)
                   .subscribe((utilisateurExists: Boolean) => {
 
-                   console.log('utilisateurExists : ', utilisateurExists);  
+                   console.log('utilisateurExists : ', utilisateurExists); 
+                   
+                  
 
                   if (utilisateurExists) {
 
@@ -389,8 +391,11 @@ export class LoginComponent implements OnInit {
 
                  this.service.sendMail(this.expediteur,this.destinataire,this.sujet,this.message + this.message2).subscribe((res: any) => {})
 
-                alert ("L'usager " + res.data[0].prenom + " " + res.data[0].nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
-                        "son mot de passe oublié.")
+                // alert ("L'usager " + res.data[0].prenom + " " + res.data[0].nom + " va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
+                //         "son mot de passe oublié.")
+
+                 alert ("L'usager concerné va recevoir dans quelques instants, un mail dans lequel sera mentionné "+
+                        "son mot de passe oublié.")       
             })
 
     } // onMotPasseOublie

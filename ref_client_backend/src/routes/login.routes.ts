@@ -8,35 +8,35 @@ let router: Router = express.Router({ mergeParams: true });
 
 // checkUtilisateurExistance
 
-router.get('/utilisateurExists', (request: Request, response: Response) => {
+// router.get('/utilisateurExists', (request: Request, response: Response) => {
 
-  // TODO: Add type
-  let identifiant = request.query['identifiant'];
-  let motDePasse = request.query['motDePasse'];
+//   // TODO: Add type
+//   let identifiant = request.query['identifiant'];
+//   let motDePasse = request.query['motDePasse'];
 
-  console.info(`[get]: identifiant ${identifiant}`);
+//   console.info(`[get]: identifiant ${identifiant}`);
 
-  let query = `
-    SELECT COUNT(*) AS utilisateursCount
-    FROM
-      Utilisateurs WHERE Utilisateurs.identifiant = '${identifiant}' `;
+//   let query = `
+//     SELECT COUNT(*) AS utilisateursCount
+//     FROM
+//       Utilisateurs WHERE Utilisateurs.identifiant = '${identifiant}' `;
 
-  // console.log( 'query: ',query )
+//   // console.log( 'query: ',query )
 
-  database.query(query, (error: QueryError, result: RowDataPacket) => {
-    if (error) {
-      console.error(`[database]: on getting identifiant  ${identifiant} error: ${error}`);
-    }
+//   database.query(query, (error: QueryError, result: RowDataPacket) => {
+//     if (error) {
+//       console.error(`[database]: on getting identifiant  ${identifiant} error: ${error}`);
+//     }
 
-    let utilisateurExists = result[0]['utilisateursCount'] === 1;
+//     let utilisateurExists = result[0]['utilisateursCount'] === 1;
 
-    response.send({
-      message: `contact-partenaire ${result} created`,
-      data: utilisateurExists
-    })
-  });
+//     response.send({
+//       message: `contact-partenaire ${result} created`,
+//       data: utilisateurExists
+//     })
+//   });
 
-});
+// });
 
 
 // remplissageHistorique 
