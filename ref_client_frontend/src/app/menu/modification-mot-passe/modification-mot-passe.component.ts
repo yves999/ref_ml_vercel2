@@ -25,7 +25,8 @@ export class ModificationMotPasseComponent implements OnInit {
   errormsg: string = "";
 
   identifiantEdit:  any;
-
+  nom: string | undefined;
+  prenom : string | undefined;
  
 
   modificationMotPasseForm = new UntypedFormGroup({
@@ -42,9 +43,58 @@ export class ModificationMotPasseComponent implements OnInit {
     this.identifiantEdit = localStorage.getItem('identifiantEdit');
     console.log ('identifiantEdit: ', this.identifiantEdit);
 
+
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                      
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Modification du mot de passe: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Modification du mot de passe: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('remplissageJournalLog: ' , res);                        
+               })  // remplissageJournalLog                
+          }) //  getNomPrenom     
+
+          this.service.remplissageHistoriquePage("Modification du mot de passe").subscribe
+              ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+          })  // remplissageHistoriquePage  
+
+
+
+
+
   }
 
   onValider():void {
+
+    
+         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                      
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Valider Modification du mot de passe: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Valider Modification du mot de passe: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('remplissageJournalLog: ' , res);                        
+               })  // remplissageJournalLog                
+          }) //  getNomPrenom     
+
+          this.service.remplissageHistoriquePage("Valider Modification du mot de passe").subscribe
+              ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+          })  // remplissageHistoriquePage  
+
 
     
       this.service.getRechercheMotDePasse(this.identifiantEdit).subscribe((res: any) => {
@@ -172,6 +222,30 @@ export class ModificationMotPasseComponent implements OnInit {
 
 
   onAnnuler():void {
+
+      this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+              this.nom = (res.data[0].nom);          
+              this.prenom = (res.data[0].prenom);                      
+              const now = new Date();
+              const dateFr = now.toLocaleString('fr-FR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+              });                   
+               console.log ("Annuler Modification du mot de passe: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+
+               this.service.remplissageJournalLog("Annuler Modification du mot de passe: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+                  ((res: any) => {
+                  // console.log ('remplissageJournalLog: ' , res);                        
+               })  // remplissageJournalLog                
+          }) //  getNomPrenom     
+
+          this.service.remplissageHistoriquePage("Annuler Modification du mot de passe").subscribe
+              ((res: any) => {
+                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
+          })  // remplissageHistoriquePage  
+
+
+
     
     this.modificationMotPasseForm.reset();   
     this.modificationMotPasseForm.controls['selectedAncienMotPasse'].setValue("");

@@ -100,14 +100,14 @@ ngOnInit() {
 
                this.service.remplissageJournalLog("Description d'une activité: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
-                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
+                  // console.log (' remplissageJournalLog: ' , res);                        
+               })  // remplissageJournalLog                
           }) //  getNomPrenom     
 
           this.service.remplissageHistoriquePage("Gérer le référentiel des activités").subscribe
               ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
-          })  //remplissageHistoriquePage  
+          })  // remplissageHistoriquePage  
 
           this.service.getAllDataNatureDeLaRencontre().subscribe((res:  ResultAllActivities) => {
             this.activitiesBackendData = res.data;    

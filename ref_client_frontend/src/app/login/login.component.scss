@@ -1,3 +1,60 @@
+ .form-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.password-label {
+  font-weight: bold;
+  min-width: 120px;
+}
+ 
+ 
+ 
+ .password-container {
+    position: relative;
+    width: px;
+  }
+
+  .password-container input {
+    width: 100%;
+    padding-right: 60px;
+    padding-left: 10px;
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: point;       
+    font-size: 14px;
+    user-select: none;
+  }
+
+  .show-password {
+    right: 35px;   
+  }
+
+  .clear-password {
+    right: 10px;
+    color: blue;
+  }
+
+  .circle {
+    width: 14px;
+    height: 14px;
+    border: 2px solid black;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+
+
+
+
+
 .identification-container {
     width: 50%;
     margin-inline: auto;

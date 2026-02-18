@@ -71,9 +71,30 @@ export class ModificationMotPasseApiService {
     return this.http.put(`${this.baseURL}/backend/modificationMotPasse/modifMotDePasse/${identifiant}`, data);
 
   }
+// remplissageHistoriquePage 
 
+     remplissageHistoriquePage(page: any): Observable<any> {      
+            
+        let  params = new HttpParams().set('page', page);
+        return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageHistoriquePage`,{params});
 
+      }   
+      
+      // remplissageJournalLog
 
+      remplissageJournalLog(log: any): Observable<any> {      
+            
+          let  params = new HttpParams().set('log', log);
+          return this.http.get(`${this.baseURL}/backend/declarerContrats/remplissageJournalLog`,{params});
+
+      }  
+
+      //getNomPrenom
+ 
+      getNomPrenom(identifiant: any): Observable<any> {
+
+              return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
+      }
 
 }
 

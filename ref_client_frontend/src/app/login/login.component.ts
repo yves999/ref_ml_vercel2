@@ -52,6 +52,9 @@ export class LoginComponent implements OnInit {
   loginInformation: LoginInfomation;
   errorMessage: string;
 
+  password: string = '';
+  showPassword: boolean = false;
+
   constructor(private service: LoginApiService,private router:Router,private http: HttpClient )  {
     
        this.loginInformation = {
@@ -399,8 +402,24 @@ export class LoginComponent implements OnInit {
             })
 
     } // onMotPasseOublie
+
+
+      // togglePassword() {
+      //         const input = document.getElementById("password");
+      //         input.type = input.type === "password" ? "text" : "password";
+      //       }
+
+      //   clearPassword() {
+      //         document.getElementById("password").value = "";
+      //       }
     
-    
+    togglePassword(): void {
+       this.showPassword = !this.showPassword;
+    }
+
+      clearPassword(): void {
+        this.password = '';
+      }
 
 } 
 

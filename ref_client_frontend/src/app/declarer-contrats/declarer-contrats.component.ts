@@ -154,13 +154,13 @@ export class DeclarerContratsComponent implements OnInit {
             
                this.service.remplissageJournalLog("Gestion du contenu des fiches 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
-                  // console.log ('resRemplissageHistoriquePage: ' , res);                        
-               })  //remplissageHistoriquePage                
+                  // console.log ('remplissageJournalLog: ' , res);                        
+               })  // remplissageJournalLog             
           })    
                  
           this.service.remplissageHistoriquePage("Gestion des contrats de service").subscribe
           ((res: any) => {
-              // console.log ('resRemplissageHistoriquePage2: ' , res);                        
+              // console.log ('resRemplissageHistoriquePage: ' , res);                        
           })  //remplissageHistoriquePage  
 
         this.service.getAllDataIndicateurFamille().subscribe((res: ResultAllFamille) => {
