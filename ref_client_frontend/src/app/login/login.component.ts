@@ -369,6 +369,7 @@ export class LoginComponent implements OnInit {
                 console.log ('res.data[0].email: ', res.data[0].email);    
                 
                 
+                
 
                 this.destinataire = res.data[0].email;
 
