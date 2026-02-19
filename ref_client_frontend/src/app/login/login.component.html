@@ -121,13 +121,25 @@
                           <input [type]="showPassword ? 'text' : 'password'"  [(ngModel)]="password"  id="password" formControlName="motDePasse" placeholder="Saisir votre mot de passe">
 
 
+
+                          
+                             <i 
+                                class="fa fa-2x"
+                                [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"
+                                (click)="togglePassword()">
+                              </i>
+
+
+                          
+
+
                         <!-- Petit rond -->
-                          <span
+                          <!-- <span
                             class="icon show-password"
                             (click)="togglePassword()"
                             [class.active]="showPassword">
                             <span class="circle"></span>
-                          </span>
+                          </span> -->
 
                           <!-- Petite croix (visible seulement si texte) -->
                           <span
@@ -136,6 +148,7 @@
                             (click)="clearPassword()">
                             X
                           </span>
+
 
                         </div>
 
