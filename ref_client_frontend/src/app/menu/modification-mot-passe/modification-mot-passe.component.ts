@@ -176,7 +176,9 @@ export class ModificationMotPasseComponent implements OnInit {
                               
                    });
 
-                   alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est correct !");
+                    // alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est correct !");
+
+                    alert( " Le mot de passe en question est valide.");
 
                     this.onAnnuler();
 
