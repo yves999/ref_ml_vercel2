@@ -418,7 +418,7 @@ export class LoginComponent implements OnInit {
        this.showPassword = !this.showPassword;
     }
 
-      clearPassword(): void {
+     clearPassword(): void {
         this.password = '';
       }
 
