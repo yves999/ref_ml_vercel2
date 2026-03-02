@@ -81,8 +81,7 @@ import { NgChartsModule } from 'ng2-charts';
 import { Histogramme2Component } from './menu/histogramme2/histogramme2.component';
 import { Histogramme3Component } from './menu/histogramme3/histogramme3.component';
 import { JournalLogComponent } from './menu/journal-log/journal-log.component';
-
-
+import { ModificationMotPasse4Component } from './menu/modification-mot-passe4/modification-mot-passe4.component';
 
 
 
@@ -141,7 +140,10 @@ import { JournalLogComponent } from './menu/journal-log/journal-log.component';
     HistogrammeComponent,
     Histogramme2Component,  
     Histogramme3Component,
-    JournalLogComponent
+    JournalLogComponent,
+    ModificationMotPasse4Component,
+   
+    
    
    
     

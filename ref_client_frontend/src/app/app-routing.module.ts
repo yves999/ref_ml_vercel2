@@ -23,6 +23,7 @@ import { RechercheFicheActionComponent } from './menu/recherche-fiche-action/rec
 import { RechercheFicheSyntheseServicesComponent } from './menu/recherche-fiche-synthese-services/recherche-fiche-synthese-services.component';
 import { RechercheFichePersonnaliseeComponent } from './menu/recherche-fiche-personnalisee/recherche-fiche-personnalisee.component';
 import { ModificationMotPasseComponent } from './menu/modification-mot-passe/modification-mot-passe.component';
+import { ModificationMotPasse4Component } from './menu/modification-mot-passe4/modification-mot-passe4.component';
 import { ManuelComponent } from './menu/manuel/manuel.component';
 import { CommentaireComponent } from './commentaire/commentaire.component';
 import { Commentaire2Component } from './commentaire2/commentaire2.component';
@@ -75,7 +76,8 @@ const routes: Routes = [
   { path: 'recherche-fiche-suivi', component:  RechercheFicheSuiviComponent },  
   { path: 'recherche-fiche-action', component:  RechercheFicheActionComponent }, 
   { path: 'recherche-fiche-personnalisee', component:  RechercheFichePersonnaliseeComponent }, 
-  { path: 'modification-mot-passe', component:  ModificationMotPasseComponent },
+  { path: 'modification-mot-passe', component:  ModificationMotPasseComponent }, 
+  { path: 'modification-mot-passe4', component:  ModificationMotPasse4Component }, 
   { path: 'manuel', component:  ManuelComponent },
   { path: 'commentaire', component:  CommentaireComponent },
   { path: 'commentaire2', component:  Commentaire2Component },

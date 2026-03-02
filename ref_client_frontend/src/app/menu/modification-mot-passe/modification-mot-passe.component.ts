@@ -122,6 +122,8 @@ export class ModificationMotPasseComponent implements OnInit {
 
           }       
 
+          
+
           if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value ===  null) || 
               (this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value ===  '') ) {
 
@@ -138,6 +140,16 @@ export class ModificationMotPasseComponent implements OnInit {
                   return;
 
           }    
+
+           if ( this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value ===
+                this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value)
+            
+            {
+                
+                  alert( "Le nouveau mot de passe doit être différent de l'ancien mot de passe. ");
+                  return;
+
+            }  
 
            if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  null) || 
               (this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  '') ) {
@@ -172,9 +184,8 @@ export class ModificationMotPasseComponent implements OnInit {
 
                 // modifMotDePasse
 
-                   this.service.modifMotDePasse(this.modificationMotPasseForm.value, this.identifiantEdit).subscribe((res: any) => {  
-                              
-                   });
+                   this.service.modifMotDePasse(this.modificationMotPasseForm.value, this.identifiantEdit).subscribe((res: any) => {});                         
+                 
 
                     // alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est correct !");
 
@@ -189,7 +200,9 @@ export class ModificationMotPasseComponent implements OnInit {
                 else {
                       //  this.errormsg = " Le nouveau mot de passe " + nouveauMotPasse + "  est erroné !"; 
 
-                       alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est erroné !");
+                      //  alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est erroné !");
+
+                       alert( " Le nouveau mot de passe est erroné !");
 
                        this.onAnnuler();
                        
@@ -204,11 +217,13 @@ export class ModificationMotPasseComponent implements OnInit {
 
               // this.errormsg = " L'ancien mot de passe " + ancienMotPasse + "  est erroné !"; 
 
-              alert( " L'ancien mot de passe " + ancienMotPasse + "  est erroné !");
+                // alert( " L'ancien mot de passe " + ancienMotPasse + "  est erroné !");
+
+               alert( " L'ancien mot de passe est erroné !");
 
                this.onAnnuler();
 
-              return;           
+               return;           
           }
 
          
