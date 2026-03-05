@@ -358,7 +358,7 @@ export class LoginComponent implements OnInit {
 
     onMotPasseOublie() {
 
-            // localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value); 
+            localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value); 
 
             this.service.getMotPasse(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => { 
                                 
@@ -366,9 +366,7 @@ export class LoginComponent implements OnInit {
                 console.log ('res.data[0].prenom: ', res.data[0].prenom); 
                 console.log ('res.data[0].identifiant: ', res.data[0].identifiant); 
                 console.log ('res.data[0].motDePasse: ', res.data[0].motDePasse); 
-                console.log ('res.data[0].email: ', res.data[0].email);    
-                
-                
+                console.log ('res.data[0].email: ', res.data[0].email);                  
                 
 
                 this.destinataire = res.data[0].email;
