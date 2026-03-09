@@ -28,12 +28,28 @@ export class ModificationMotPasseComponent implements OnInit {
   nom: string | undefined;
   prenom : string | undefined;
  
+  
+
+  // password: string = '';
+  // showPassword: boolean = false;
+
+  password: string = '';
+  showPassword: boolean = false;
+
+  
+  password2: string = '';
+  showPassword2: boolean = false;
+
+  
+  password3: string = '';
+  showPassword3: boolean = false;
 
   modificationMotPasseForm = new UntypedFormGroup({
     'selectedAncienMotPasse': new UntypedFormControl('', Validators.required),
     'selectedNouveauMotPasse': new UntypedFormControl('', Validators.required),
     'selectedConfirmationMotPasse': new UntypedFormControl('', Validators.required),        
   }); 
+  
  
 
   constructor(private service: ModificationMotPasseApiService) { }
@@ -300,4 +316,36 @@ export class ModificationMotPasseComponent implements OnInit {
 
         }  
 
+
+    togglePassword(): void {
+          this.showPassword = !this.showPassword;
+        }
+
+    clearPassword(): void {
+            this.password = '';
+          }
+
+
+          
+    togglePassword2(): void {
+          this.showPassword2 = !this.showPassword2;
+        }
+
+    clearPassword2(): void {
+            this.password2 = '';
+          }
+
+          
+    togglePassword3(): void {
+          this.showPassword3 = !this.showPassword3;
+        }
+
+    clearPassword3(): void {
+            this.password3 = '';
+          }
+
+
 }
+
+
+

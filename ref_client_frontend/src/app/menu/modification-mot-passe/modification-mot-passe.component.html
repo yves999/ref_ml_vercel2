@@ -58,8 +58,47 @@
                     Ancien mot de passe (*) :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                 <!-- <td ><h2><input type="text" size="40" formControlName="selectedAncienMotPasse" placeholder="Ancien mot de passe (*)" ></h2></td>                -->
-                <td ><h2><input type="password" size="40" formControlName="selectedAncienMotPasse" placeholder="Ancien mot de passe (*)" ></h2></td>               
-             
+                <!-- <td ><h2><input type="password" size="40" formControlName="selectedAncienMotPasse" placeholder="Ancien mot de passe (*)" ></h2></td>                -->
+                        
+                <td><h2>
+
+                  <div class="password-container">
+
+                        <div class="form-row">
+
+                                    
+                                <input [type]="showPassword ? 'text' : 'password'"
+                                    [(ngModel)]="password"  id="password" formControlName="selectedAncienMotPasse"
+                                    placeholder="Ancien mot de passe (*)">
+
+
+                                <i 
+                                                    class="fa fa-2x"
+                                                    [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"
+                                                    (click)="togglePassword()">
+                                </i>
+
+                                            <!-- Petite croix (visible seulement si texte) -->
+                                <span
+                                            class="icon clear-password"
+                                            *ngIf="password"
+                                            (click)="clearPassword()">
+                                            X
+                                </span>                                       
+
+                        </div>
+
+                  </div>  
+
+                </h2></td> 
+
+
+
+
+
+
+
+
             </tr>    
             <tr>
                 <td ><img  id="image2" src="assets/image2.png"></td>
@@ -67,7 +106,42 @@
                     Nouveau mot de passe (*) :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                 <!-- <td ><h2><input type="text" size="40" formControlName="selectedNouveauMotPasse" placeholder="Nouveau mot de passe (*)" ></h2></td>   -->
-                <td ><h2><input type="password" size="40" formControlName="selectedNouveauMotPasse" placeholder="Nouveau mot de passe (*)" ></h2></td>             
+                <!-- <td ><h2><input type="password" size="40" formControlName="selectedNouveauMotPasse" placeholder="Nouveau mot de passe (*)" ></h2></td>              -->
+
+                <td><h2>
+
+                  <div class="password-container">
+
+                        <div class="form-row">
+
+                                    
+                                <input [type]="showPassword2 ? 'text' : 'password'"
+                                    [(ngModel)]="password2"  id="password2" formControlName="selectedNouveauMotPasse"
+                                    placeholder="Nouveau mot de passe (*)">
+
+
+                                <i 
+                                                    class="fa fa-2x"
+                                                    [ngClass]="showPassword2 ? 'fa-eye' : 'fa-eye-slash'"
+                                                    (click)="togglePassword2()">
+                                </i>
+
+                                            <!-- Petite croix (visible seulement si texte) -->
+                                <span
+                                            class="icon clear-password"
+                                            *ngIf="password2"
+                                            (click)="clearPassword2()">
+                                            X
+                                </span>                                       
+
+                        </div>
+
+                  </div>  
+
+                </h2></td> 
+
+
+
             </tr>    
             <tr>
                 <td ></td>
@@ -75,7 +149,41 @@
                     Confirmation du mot de passe (*) :</h2></td>
                 <td >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
                 <!-- <td ><h2><input type="text" size="40" formControlName="selectedConfirmationMotPasse" placeholder="Confirmation du mot de passe (*)" ></h2></td>  -->
-                <td ><h2><input type="password" size="40" formControlName="selectedConfirmationMotPasse" placeholder="Confirmation du mot de passe (*)" ></h2></td>                        
+                <!-- <td ><h2><input type="password" size="40" formControlName="selectedConfirmationMotPasse" placeholder="Confirmation du mot de passe (*)" ></h2></td>                         -->
+
+                <td><h2>
+
+                  <div class="password-container">
+
+                        <div class="form-row">
+
+                                     
+                                <input [type]="showPassword3 ? 'text' : 'password'"
+                                    [(ngModel)]="password3"  id="password3" formControlName="selectedConfirmationMotPasse"
+                                    placeholder="Confirmation du mot de passe (*) (*)">
+
+
+                                <i 
+                                                    class="fa fa-2x"
+                                                    [ngClass]="showPassword3 ? 'fa-eye' : 'fa-eye-slash'"
+                                                    (click)="togglePassword3()">
+                                </i>
+
+
+                                            <!-- Petite croix (visible seulement si texte) -->
+                                <span
+                                            class="icon clear-password"
+                                            *ngIf="password3"
+                                            (click)="clearPassword3()">
+                                            X
+                                </span>                                       
+
+                        </div>
+
+                  </div>  
+
+                </h2></td> 
+
             </tr>    
 
             
