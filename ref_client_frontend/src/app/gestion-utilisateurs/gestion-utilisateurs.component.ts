@@ -115,6 +115,12 @@ export class GestionUtilisateursComponent implements OnInit {
         'selectedAbonnement': new UntypedFormControl('', Validators.required)
    });
 
+   
+
+  password: string = '';
+  showPassword: boolean = false;  
+
+
    constructor(private service: GestionUtilisateursApiService  ) {}
 
     //  ngOnInit
@@ -1819,6 +1825,19 @@ export class GestionUtilisateursComponent implements OnInit {
 
         }
 
-      }
+      } // VerifNul
 
-} // VerifNul
+      
+    togglePassword(): void {
+          this.showPassword = !this.showPassword;
+    } // togglePassword
+
+    clearPassword(): void {
+            this.password = '';
+    } // clearPassword
+
+
+
+} 
+
+

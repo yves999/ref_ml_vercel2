@@ -178,7 +178,39 @@
                 <td width= '600'><img align = "right" id="image4" src="assets/image4.png">&nbsp;</td>
                 <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mot de passe (*)</B></label></td>
                 <!-- <td  width='200'>  <input type="text" size="100"  formControlName="selectedMotPasse"   placeholder="Mot de passe (*)"> </td> -->
-                <td  width='200'>  <input type="password" size="100"  formControlName="selectedMotPasse"   placeholder="Mot de passe (*)"> </td>            
+                <!-- <td  width='200'>  <input type="password" size="100"  formControlName="selectedMotPasse"   placeholder="Mot de passe (*)"> </td>             -->
+
+                <td width='200'><h2>
+
+                      <div class="password-container">
+
+                            <div class="form-row">
+
+                                        
+                                    <input [type]="showPassword ? 'text' : 'password'"
+                                        [(ngModel)]="password"  id="password" formControlName="selectedMotPasse"
+                                        placeholder="Mot de passe (*)">
+
+
+                                    <i 
+                                                        class="fa fa-2x"
+                                                        [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"
+                                                        (click)="togglePassword()">
+                                    </i>
+
+                                                <!-- Petite croix (visible seulement si texte) -->
+                                    <span
+                                                class="icon clear-password"
+                                                *ngIf="password"
+                                                (click)="clearPassword()">
+                                                X
+                                    </span>                                       
+
+                            </div>
+
+                      </div>  
+
+                </h2></td> 
               </tr>
               <tr>
                 <td width= '400' >&nbsp;</td>

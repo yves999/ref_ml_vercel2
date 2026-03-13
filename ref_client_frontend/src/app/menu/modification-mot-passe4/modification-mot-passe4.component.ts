@@ -29,6 +29,27 @@ export class ModificationMotPasse4Component implements OnInit {
   identifiantEdit:  any;
   nom: string | undefined;
   prenom : string | undefined;
+
+  
+  password: string = '';
+  showPassword: boolean = false;
+
+  
+  password2: string = '';
+  showPassword2: boolean = false;
+
+   nomUtilisateurBackendData: any[] =[]; 
+
+   
+  nomUtilisateur: any;
+  nomUtilisateur_2: any;
+
+  
+  password3: string = '';
+  showPassword3: boolean = false;
+
+  Chaine_T: string = "";
+  Chaine_T2: string = " ";
  
 
   modificationMotPasseForm = new UntypedFormGroup({
@@ -37,6 +58,17 @@ export class ModificationMotPasse4Component implements OnInit {
     'selectedConfirmationMotPasse': new UntypedFormControl('', Validators.required),        
   }); 
 
+  
+  utilisateurForm = new UntypedFormGroup({
+    'identifiant': new UntypedFormControl('', Validators.required),
+    'motDePasse': new UntypedFormControl('', Validators.required),
+    'nomUtilisateur': new UntypedFormControl('', Validators.required),
+    'prenomUtilisateur': new UntypedFormControl('', Validators.required)     
+  });
+
+   
+  I: number = 0;
+  J: number = 0;
  
 
   constructor(private service: ModificationMotPasse4ApiService,private router:Router) { }
@@ -55,15 +87,15 @@ export class ModificationMotPasse4Component implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Modification du mot de passe: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Login Modification du mot de passe: ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Modification du mot de passe: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Login Modification du mot de passe: " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('remplissageJournalLog: ' , res);                        
                })  // remplissageJournalLog                
           }) //  getNomPrenom     
 
-          this.service.remplissageHistoriquePage("Modification du mot de passe").subscribe
+          this.service.remplissageHistoriquePage("Login Modification du mot de passe").subscribe
               ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
           })  // remplissageHistoriquePage  
@@ -189,8 +221,37 @@ export class ModificationMotPasse4Component implements OnInit {
 
                     this.service.modifMotDePasse(this.modificationMotPasseForm.value, this.identifiantEdit).subscribe((res: any) => {});                         
                  
+                    this.utilisateurForm.controls['identifiant'].setValue(this.identifiantEdit);
 
                     // alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est correct !");
+                       // getNomUtilisateur
+
+                      this.service.getNomUtilisateur(this.utilisateurForm.controls['identifiant'].value).subscribe((res: any) => {
+                        this.nomUtilisateurBackendData = res.data;
+
+                        console.log ('this.nomUtilisateurBackendData: ', this.nomUtilisateurBackendData)
+                        console.log ('this.nomUtilisateurBackendData[0].nom: ', this.nomUtilisateurBackendData[0].nom)
+
+                        this.nomUtilisateur = this.nomUtilisateurBackendData[0].nom;
+
+                        this.Apostrophe(this.nomUtilisateur);
+
+                        this.nomUtilisateur_2 = this.Chaine_T;                       
+
+                        this.utilisateurForm.controls['nomUtilisateur'].setValue(this.nomUtilisateur_2);   
+                        this.utilisateurForm.controls['motDePasse'].setValue("");   
+                        this.utilisateurForm.controls['prenomUtilisateur'].setValue("");   
+
+                       
+
+                        // remplissageHistorique 
+                          
+                        this.service.remplissageHistorique(this.utilisateurForm.value).subscribe
+                              ((res: any) => {
+                                    console.log ('resRemplissageHistorique: ' , res);                        
+                         })  //remplissageHistorique  
+
+                      }) // getNomUtilisateur
 
                     alert( " Le mot de passe en question est valide.");
 
@@ -207,6 +268,7 @@ export class ModificationMotPasse4Component implements OnInit {
                       //  this.errormsg = " Le nouveau mot de passe " + nouveauMotPasse + "  est erroné !"; 
 
                       //  alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est erroné !");
+
 
                        alert( " Le nouveau mot de passe est erroné !");
 
@@ -305,6 +367,68 @@ export class ModificationMotPasse4Component implements OnInit {
 
 
         }  
+
+
+        
+    togglePassword(): void {
+          this.showPassword = !this.showPassword;
+        }
+
+    clearPassword(): void {
+            this.password = '';
+          }
+
+
+          
+    togglePassword2(): void {
+          this.showPassword2 = !this.showPassword2;
+        }
+
+    clearPassword2(): void {
+            this.password2 = '';
+          }
+
+          
+    togglePassword3(): void {
+          this.showPassword3 = !this.showPassword3;
+        }
+
+    clearPassword3(): void {
+            this.password3 = '';
+          }
+
+
+          //  Apostrophe(Chaine_T: any)
+// Place dans une chaine de caractères deux guillemets à la place d'une
+
+    Apostrophe(Chaine_T: any) {             
+
+        // console.log ('Chaine_T_Apostrophe : ',  Chaine_T);
+
+        this.Chaine_T2 = " ";
+        this.I = 0;
+        this.J = 0;
+
+        this.J = Chaine_T.length;
+
+        while (this.I < (this.J + 1)) {
+            if (Chaine_T.substr(this.I, 1) ===  "'") {
+                  this.Chaine_T2 = this.Chaine_T2 + "'" + "'"
+            }
+            else {
+                  this.Chaine_T2 = this.Chaine_T2 + Chaine_T.substr(this.I, 1)
+            }
+            this.I++
+        }
+
+        this.Chaine_T = this.Chaine_T2.trim();
+
+          //  console.log (' Chaine_T: ', this.Chaine_T);
+          // console.log (' J: ',  this.J);
+
+    } //  Apostrophe(Chaine_T: any)
+
+
 
 }
 

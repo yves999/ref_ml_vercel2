@@ -48,6 +48,7 @@ export class LoginComponent implements OnInit {
    
   I: number = 0;
   J: number = 0;
+  nbEssais: number = 0;
 
   loginInformation: LoginInfomation;
   errorMessage: string;
@@ -300,10 +301,21 @@ export class LoginComponent implements OnInit {
                     //   Vous n'êtes pas habilité pour vous connecter avec l'application 'Ref_Client'
                     // `;
 
+                    
+
                     this.errorMessage = `
                       Le mot de passe que vous avez saisi est erroné.
                       Veuillez le ressaisir.
                     `;
+
+                     this.nbEssais++;
+
+                     if (this.nbEssais === 3 ) {
+
+                         alert ("Après 3 essais incorrects, vous allez être déconnecté. " +
+                                  "En cliquant sur le bouton 'OK', vous serez automatiquement redirigé vers le site de 'Google'." )                          
+                          document.location.href = 'https://www.google.com'
+                     }
                     
                   }
 

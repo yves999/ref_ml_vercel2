@@ -1,5 +1,133 @@
+ .form-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.password-label {
+  font-weight: bold;
+  min-width: 120px;
+}
+ 
+ 
+ 
+ .password-container {
+    position: relative;
+    width: px;
+  }
+
+  .password-container input {
+    width: 100%;
+    padding-right: 60px;
+    padding-left: 10px;
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: point;       
+    font-size: 14px;
+    user-select: none;
+  }
+
+  .show-password {
+    right: 35px;   
+  }
+
+  .clear-password {
+    right: 60px;
+    color: blue;
+    font-size: 1.4em;
+  }
+
+  .circle {
+    width: 14px;
+    height: 14px;
+    border: 2px solid black;
+    border-radius: 50%;
+    display: inline-block;
+  }
 
 
+
+
+
+
+.identification-container {
+    width: 50%;
+    margin-inline: auto;
+    // margin-top: 2%;
+    // padding: 3rem;
+  }
+  
+  .utilisateur-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  
+    & > input {
+      bottom: .1rem solid grey;
+      padding: .3rem;
+    }
+  
+    & > h1,h2 {
+      color: #0000FF;
+    }
+  }
+  
+  .bouton {
+    background-color: #0000FF;
+    border: .1rem solid #0000FF;
+    color: white;
+    padding: .5rem;
+    margin: .5rem;
+    font-size: 14px;
+    height: 2rem;
+    width: 8rem;
+  
+    &:hover {
+      background-color: white;
+      color:  #0000FF;
+      cursor: point;
+      border: .13rem solid #0000FF;
+    }
+  }
+  
+  .lien {
+     text-decoration: underline;
+     cursor: point;  
+  }
+  
+  #pole-emploi-img {
+    height: 4rem;
+    width: auto;
+  }
+  
+  .consultation {
+    color: blue;
+    text-decoration: underline;
+    cursor: point;
+    text-align: left;  
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   #pole-emploi-img {
     height: 4rem;
     width: auto;

@@ -98,6 +98,33 @@ export class ModificationMotPasse4ApiService {
               return this.http.get(`${this.baseURL}/backend/menu/getNomPrenom/${identifiant}`)
       }
 
+
+       // remplissageHistorique 
+
+      remplissageHistorique(data: any): Observable<any> {
+
+          // console.log ('dataRemplissageHistorique: ' + data); 
+
+          return this.http.post(`${this.baseURL}/backend/login/remplissageHistorique`, data);
+          
+
+        } // remplissageHistorique 
+
+
+              
+    // getNomUtilisateur
+
+    getNomUtilisateur(identifiant: any): Observable<any> {      
+        
+          let  params = new HttpParams().set('identifiant', identifiant);
+
+          // console.log(" params: " + params);                                                       
+
+          return this.http.get(`${this.baseURL}/backend/login/getNomUtilisateur/`,{params});
+
+    }  // getNomUtilisateur
+
+
 }
 
 
