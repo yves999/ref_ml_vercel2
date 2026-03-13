@@ -299,9 +299,7 @@ export class LoginComponent implements OnInit {
 
                     // this.errorMessage = `
                     //   Vous n'êtes pas habilité pour vous connecter avec l'application 'Ref_Client'
-                    // `;
-
-                    
+                    // `;                   
 
                     this.errorMessage = `
                       Le mot de passe que vous avez saisi est erroné.
