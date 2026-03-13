@@ -242,6 +242,8 @@ export class ModificationMotPasse4Component implements OnInit {
                         this.utilisateurForm.controls['motDePasse'].setValue("");   
                         this.utilisateurForm.controls['prenomUtilisateur'].setValue("");   
 
+
+                        
                        
 
                         // remplissageHistorique 
