@@ -534,12 +534,26 @@ export class GestionUtilisateursComponent implements OnInit {
                  return;
           }
 
-          if ((this.utilisateursForm.controls['selectedMotPasse'].value.length < 12 )) {
-                
+          if ((this.utilisateursForm.controls['selectedMotPasse'].value.length < 12 )) {                
                   alert( "Le mot de passe doit posséder au moins 12 caractères. ");
                   return;
+          }           
+       
+          if  (!/\d/.test((this.utilisateursForm.controls['selectedMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère numérique. ");
+                  return;
+          }    
 
-          } 
+          if  (!/[A-Z]/.test((this.utilisateursForm.controls['selectedMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins une lettre majuscule. ");
+                  return;
+          }  
+
+          if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.utilisateursForm.controls['selectedMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins spécial. ");
+                  return;
+          }  
+    
           
           if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {
                  alert( " Email manquant");
@@ -817,12 +831,25 @@ export class GestionUtilisateursComponent implements OnInit {
           return;
         }
 
-        if ((this.utilisateursForm.controls['selectedMotPasse'].value.length < 12 )) {
-                
+        if ((this.utilisateursForm.controls['selectedMotPasse'].value.length < 12 )) {                
                   alert( "Le mot de passe doit posséder au moins 12 caractères. ");
                   return;
-
          } 
+
+         if  (!/\d/.test((this.utilisateursForm.controls['selectedMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère numérique. ");
+                  return;
+         }    
+
+         if  (!/[A-Z]/.test((this.utilisateursForm.controls['selectedMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins une lettre majuscule. ");
+                  return;
+         }  
+
+         if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.utilisateursForm.controls['selectedMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins spécial. ");
+                  return;
+         }  
 
    
         if ((this.utilisateursForm.controls['selectedEmail'].value ===  null) || (this.utilisateursForm.controls['selectedEmail'].value ===  '') ) {

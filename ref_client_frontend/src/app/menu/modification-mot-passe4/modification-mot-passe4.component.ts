@@ -169,24 +169,34 @@ export class ModificationMotPasse4Component implements OnInit {
 
         
 
-          if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value.length < 12 )) {
-                
+          if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value.length < 12 )) {                
                   alert( "Le nouveau mot de passe doit posséder au moins 12 caractères. ");
                   return;
-
           }    
 
-           if ( this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value ===
-                this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value)
-            
-            {
-                
+          if  (!/\d/.test((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère numérique. ");
+                  return;
+          }    
+
+          if  (!/[A-Z]/.test((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins une lettre majuscule. ");
+                  return;
+          }  
+
+          if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins spécial. ");
+                  return;
+          }  
+
+          if ( this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value ===
+                this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value)            
+          {                
                   alert( "Le nouveau mot de passe doit être différent de l'ancien mot de passe. ");
                   return;
+          }  
 
-            }  
-
-           if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  null) || 
+          if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  null) || 
               (this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  '') ) {
 
                           alert( "Confirmation du mot de passe manquante");
@@ -194,13 +204,31 @@ export class ModificationMotPasse4Component implements OnInit {
 
           }
 
-          if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value.length < 12 )) {
-                
+          if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value.length < 12 )) {                
                   alert( "La confirmation du mot de passe doit posséder au moins 12 caractères. ");
                   return;
-
           }    
 
+          
+          if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value.length < 12 )) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins 12 caractères. ");
+                  return;
+          }    
+
+          if  (!/\d/.test((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère numérique. ");
+                  return;
+          }    
+
+          if  (!/[A-Z]/.test((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins une lettre majuscule. ");
+                  return;
+          }  
+
+          if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins spécial.");
+                  return;
+          }  
 
 
 
@@ -270,7 +298,6 @@ export class ModificationMotPasse4Component implements OnInit {
                       //  this.errormsg = " Le nouveau mot de passe " + nouveauMotPasse + "  est erroné !"; 
 
                       //  alert( " Le nouveau mot de passe " + nouveauMotPasse + "  est erroné !");
-
 
                        alert( " Le nouveau mot de passe est erroné !");
 

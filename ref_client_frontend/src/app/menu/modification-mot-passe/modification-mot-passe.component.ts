@@ -131,14 +131,18 @@ export class ModificationMotPasseComponent implements OnInit {
                           return;
                   }
 
-          if ((this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value.length < 12 )) {
-                
+          if ((this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value.length < 12 )) {                
                   alert( "L'ancien mot de passe doit posséder au moins 12 caractères. ");
                   return;
-
           }       
 
-          
+        
+                  //  const value = control.value || '';
+
+                // if (value.length < 12) return { minLength: true };
+                //   if (!/[A-Z]/.test(value)) return { uppercase: true };
+                //   if (!/\d/.test(value)) return { number: true };
+                //   if (!/[!@#$%^&*(),.?":{}|<>]/.test(value)) return { special: true };
 
           if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value ===  null) || 
               (this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value ===  '') ) {
@@ -149,53 +153,69 @@ export class ModificationMotPasseComponent implements OnInit {
           }
 
         
+           //   if (!/[A-Z]/.test((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value)) return { uppercase: true };
 
-          if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value.length < 12 )) {
-                
+          if ((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value.length < 12 )) {                
                   alert( "Le nouveau mot de passe doit posséder au moins 12 caractères. ");
                   return;
-
           }    
 
+          if  (!/\d/.test((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère numérique. ");
+                  return;
+          }    
+
+          if  (!/[A-Z]/.test((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins une lettre majuscule. ");
+                  return;
+          }  
+
+          if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins spécial. ");
+                  return;
+          }  
+
+
            if ( this.modificationMotPasseForm.controls['selectedAncienMotPasse'].value ===
-                this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value)
-            
-            {
-                
+                this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value)            
+           {                
                   alert( "Le nouveau mot de passe doit être différent de l'ancien mot de passe. ");
                   return;
-
             }  
 
            if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  null) || 
               (this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value ===  '') ) {
-
                           alert( "Confirmation du mot de passe manquante");
                           return;
+           }
 
-          }
-
-          if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value.length < 12 )) {
-                
+          if ((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value.length < 12 )) {                
                   alert( "La confirmation du mot de passe doit posséder au moins 12 caractères. ");
                   return;
-
           }    
 
+          if  (!/\d/.test((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère numérique. ");
+                  return;
+          }    
 
+          if  (!/[A-Z]/.test((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins une lettre majuscule. ");
+                  return;
+          }  
 
+          if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.modificationMotPasseForm.controls['selectedConfirmationMotPasse'].value))) {                
+                  alert( "Le nouveau mot de passe doit posséder au moins spécial. ");
+                  return;
+          }  
 
           if (res.data[0].motDePasse === ancienMotPasse ) {
 
                 // alert( " L'ancien mot de passe " + ancienMotPasse + "  est correct !");
 
-                if (nouveauMotPasse === confirmationMotPasse ) {
-
-             
-
+                if (nouveauMotPasse === confirmationMotPasse ) {           
                   //  this.service.modifMotDePasse(this.identifiantEdit, nouveauMotPasse).subscribe((res: any) => {  
-                  //   // this.successmsg = res.message;
-                     
+                  //   // this.successmsg = res.message;                     
                   //  });
 
                 // modifMotDePasse
