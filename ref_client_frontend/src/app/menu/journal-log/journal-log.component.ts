@@ -95,6 +95,9 @@ export class JournalLogComponent implements OnInit {
        }  // onExcel
 
 
+
+
+       
        
 
    Effacer() {
