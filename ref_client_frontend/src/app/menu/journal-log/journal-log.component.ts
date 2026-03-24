@@ -80,7 +80,6 @@ export class JournalLogComponent implements OnInit {
                     usagers.getCell(ligne,1).border = {right:{style: 'medium'},left:{style: 'medium'},bottom:{style: 'medium'},top:{style: 'medium'}};
                 
                     ligne ++;
-
         
                 });
 
