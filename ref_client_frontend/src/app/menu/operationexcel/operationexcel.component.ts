@@ -78,6 +78,8 @@ export class OperationexcelComponent implements OnInit {
       console.log(" deleteArrayMerge " ); 
 
       this.service.deleteArrayMerge().subscribe((res: any) => {}); 
+
+      
     
   }
 
