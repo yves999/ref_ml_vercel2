@@ -12,7 +12,9 @@ export class MenuComponent implements OnInit {
 
   num = 1
 
-  identifiantEdit:  any;
+  identifiantEdit:  any | undefined;
+
+  motDePasseEdit: any | undefined;
 
   pdfSrc: string | undefined;
 
@@ -45,7 +47,13 @@ export class MenuComponent implements OnInit {
   ngOnInit(): void {
 
           this.identifiantEdit = localStorage.getItem('identifiantEdit');
-          // console.log ('identifiantEdit: ', this.identifiantEdit);
+          console.log ('identifiantEdit: ', this.identifiantEdit);
+
+  
+
+          this.motDePasseEdit = localStorage.getItem('motDePasseEdit');   
+          console.log ('motDePasseEdit: ', this.motDePasseEdit);
+
 
           this.editNbFichesCommNonTraitee = localStorage.getItem('nbFichesCommNonTraitee'); 
           // console.log (' editNbFichesCommNonTraitee: ',  this.editNbFichesCommNonTraitee);

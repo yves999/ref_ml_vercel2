@@ -11,6 +11,8 @@ import { database } from '../databaseConnection';
 
 let router: Router = express.Router({ mergeParams: true });
 
+// checkUtilisateurExistance
+
 router.get('/utilisateurExists', (request: Request, response: Response) => {
 
   // TODO: Add type
@@ -45,7 +47,7 @@ router.get('/utilisateurExists', (request: Request, response: Response) => {
 
 
 
-//getMotPasse
+// getMotPasse
 
 router.get('/utilisateurMotPasse/:id', (req, res) => {
    

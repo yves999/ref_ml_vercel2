@@ -55,10 +55,8 @@ export class LoginApiService {
   //     })
   //   )
 
-  // } // checkUtilisateurExistance
-
-
-  
+  //  checkUtilisateurExistance
+    
   checkUtilisateurExistance(data:any): Observable<Boolean> {
 
     // Initialize Params Object
@@ -69,7 +67,7 @@ export class LoginApiService {
     params = params.append('motDePasse', data.motDePasse);
 
     return this.http.get<ApiResponse<Boolean>>(
-      `${ this.baseURL}/backend/identifiants/utilisateurExists`,
+      `${this.baseURL}/backend/identifiants/utilisateurExists`,
       { params: params }
     )
     .pipe(

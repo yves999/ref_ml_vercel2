@@ -33,7 +33,8 @@ export class LoginComponent implements OnInit {
 
   prenomUtilisateurBackendData: any[] =[]; 
   
-  identifiantEdit:  any;  
+  identifiantEdit:  any | undefined; 
+  motDePasseEdit: any | undefined;
   nom: string | undefined;
   prenom : string | undefined;
 
@@ -69,6 +70,19 @@ export class LoginComponent implements OnInit {
 // permet d'initialiser le programme
 
   ngOnInit(): void {           
+
+
+              localStorage.setItem('identifiantEdit', "");  
+                    
+              localStorage.setItem('motDePasseEdit', "");              
+              
+              console.log ('identifiantEdit: ', this.identifiantEdit);
+
+              console.log ('motDePasseEdit: ', this.motDePasseEdit);
+
+
+
+
 
               // console.log('getDataFromURL ');
 
@@ -220,9 +234,13 @@ export class LoginComponent implements OnInit {
 
                   if (utilisateurExists) {
 
-                    localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value);   
+                    localStorage.setItem('identifiantEdit', this.utilisateurForm.controls['identifiant'].value);  
+                    
+                    localStorage.setItem('motDePasseEdit', this.utilisateurForm.controls['motDePasse'].value);  
 
                     this.identifiantEdit = localStorage.getItem('identifiantEdit');
+
+                    this.motDePasseEdit = localStorage.getItem('motDePasseEdit');
                       
                     this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
                                 this.nom = (res.data[0].nom);          
