@@ -55,7 +55,7 @@ export class Operationexcel3Component implements OnInit {
   }
 
 
-  
+
 
   importExcel(event: any): void {
     const file = event.target.files[0];
@@ -109,12 +109,11 @@ export class Operationexcel3Component implements OnInit {
 
               // console.log('this.excelData2: ' , this.excelData2);
 
-              console.log("  ep " );  
+              // console.log("  ep " );  
               
-              console.log("  this.excelData2.length: ", this.excelData2.length );           
+              // console.log("  this.excelData2.length: ", this.excelData2.length );           
 
-                  
-                    
+                                      
               for (let i = 1; i < this.excelData2.length; i++) 
               {                            
                   
@@ -129,6 +128,9 @@ export class Operationexcel3Component implements OnInit {
         };
 
         reader.readAsArrayBuffer(file);
+
+
+
         
 
       }
