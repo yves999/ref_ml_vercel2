@@ -84,9 +84,7 @@ export class Operationexcel2Component implements OnInit {
       // Affichage des données dans la console    
 
 
-       console.log('this.excelData2: ' , this.excelData2);    
-
-       
+       console.log('this.excelData2: ' , this.excelData2);           
 
     };
 
@@ -94,6 +92,8 @@ export class Operationexcel2Component implements OnInit {
   }
 
 
+
+  
  
 
   onExcel():void {
