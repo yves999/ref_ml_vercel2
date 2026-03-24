@@ -23,7 +23,6 @@ export class Operationexcel3Component implements OnInit {
 
   arrayMerge: any[] = [];
 
-
   excelData: any[][] = [];
 
   excelData2: any[] [] = [];
@@ -32,8 +31,6 @@ export class Operationexcel3Component implements OnInit {
 
 
   bRes : boolean  | undefined;
-
-
 
 
      constructor(private service: operationexcel3ApiService) { }
@@ -57,6 +54,8 @@ export class Operationexcel3Component implements OnInit {
     
   }
 
+
+  
 
   importExcel(event: any): void {
     const file = event.target.files[0];
