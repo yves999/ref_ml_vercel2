@@ -50,6 +50,7 @@ export class MenuComponent implements OnInit {
           console.log ('identifiantEdit: ', this.identifiantEdit);
 
   
+          this.motDePasseEdit = "";
 
           this.motDePasseEdit = localStorage.getItem('motDePasseEdit');   
           console.log ('motDePasseEdit: ', this.motDePasseEdit);
