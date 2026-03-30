@@ -38,7 +38,10 @@ export class MenuComponent implements OnInit {
 
 
 
-  constructor(private service: MenuApiService,private route: ActivatedRoute, private router: Router) {}
+  constructor(private service: MenuApiService,private route: ActivatedRoute, private router: Router) {
+
+    this.motDePasseEdit = '';
+  }
 
 
 // ngOnInit()
@@ -50,7 +53,7 @@ export class MenuComponent implements OnInit {
           console.log ('identifiantEdit: ', this.identifiantEdit);
 
   
-          this.motDePasseEdit = "";
+          // this.motDePasseEdit = '';
 
           this.motDePasseEdit = localStorage.getItem('motDePasseEdit');   
           console.log ('motDePasseEdit: ', this.motDePasseEdit);
@@ -114,10 +117,21 @@ export class MenuComponent implements OnInit {
           this.editPositionOng = localStorage.getItem('positionOng'); 
       
           //  console.log ('editPositionOng_recherche: ', this.editPositionOng);
+
+            // this.motDePasseEdit = "";
+
+            // this.identifiantEdit = "";
+
+          // localStorage.removeItem('motDePasseEdit');
+          
+          // this.motDePasseEdit = localStorage.getItem('motDePasseEdit');
+
+          //  console.log ('motDePasseEdit2: ', this.motDePasseEdit);
+
    }
    
 
-   onDeclarer() {
+   onDeclarer() {       
         alert( " Bouton 'Gestion des contrats de service' Inactif ");
         // return;
    }
