@@ -60,7 +60,6 @@ export class ExportdonneescontactsdsidgComponent implements OnInit {
   J: number = 0; 
 
   constructor(private service: ExportdonneescontactsdsidgApiService) { }
-
   
 // ngOnInit
 // permet d'initialiser le programme
@@ -158,8 +157,10 @@ ngOnInit(): void {
             usagers.getCell('I1').font = {bold:true};
             usagers.getCell('J1').font = {bold:true};
             usagers.getCell('K1').font = {bold:true};
+
           
             let ligne = 2;
+
 
             // console.log ('this.rechercheBackendDataEXCEL2: ', this.rechercheBackendData);
         
