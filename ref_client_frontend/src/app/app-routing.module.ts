@@ -53,6 +53,7 @@ import { JournalLogComponent} from './menu/journal-log/journal-log.component';
 
 
 const routes: Routes = [
+  // { path: '', component: LoginComponent },
   { path: 'identification', component: LoginComponent },
   // { path: 'identification', component:  IdentificationComponent },
   // { path: 'identification', component:  MenuComponent },

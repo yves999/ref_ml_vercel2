@@ -56,8 +56,7 @@ router.get('/allFieldsNatureDeLaRencontre_2', (req: Request , res: Response) => 
         
               res.send({
                   messages: 'compteur',
-                  data:  result
-          
+                  data:  result          
               });
           // }      
 

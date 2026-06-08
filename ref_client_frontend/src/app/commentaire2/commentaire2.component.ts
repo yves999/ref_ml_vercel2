@@ -37,10 +37,7 @@ export class Commentaire2Component implements OnInit {
      'prenomIdentifiant2': new UntypedFormControl('', Validators.required), 
      'dateIdentifiant2': new UntypedFormControl('', Validators.required),
 
-   });
-
-
-   
+   });  
   
       id :any;
 
@@ -48,8 +45,8 @@ export class Commentaire2Component implements OnInit {
 
       editNbFichesCommNonTraitee :any;
 
-        
       identifiantEdit:  any;
+
       nom: string | undefined;
       prenom : string | undefined;
   

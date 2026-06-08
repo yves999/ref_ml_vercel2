@@ -6,7 +6,7 @@ import { database } from '../databaseConnection';
 let router: Router = express.Router({ mergeParams: true });
 
 
-//getStatut
+// getStatut
 
 router.get('/statut/:identifiantCible', (req, res) => {
   
@@ -32,9 +32,8 @@ router.get('/statut/:identifiantCible', (req, res) => {
             )
 
         });
-
-
-});
+        
+}); // getStatut
 
 
 //getNomPrenom

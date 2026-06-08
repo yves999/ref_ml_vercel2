@@ -54,6 +54,7 @@ export class LoginComponent implements OnInit {
   loginInformation: LoginInfomation;
   errorMessage: string;
 
+  
   password: string = '';
   showPassword: boolean = false;
 

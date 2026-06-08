@@ -39,11 +39,6 @@ export class Commentaire3Component implements OnInit {
         commentaireNomPj : any;
 
 
-        
-         
-
-
-
 
         commentaireForm = new UntypedFormGroup({
 
@@ -100,12 +95,12 @@ export class Commentaire3Component implements OnInit {
       ngOnInit(): void {
 
                                 
-              this.service.remplissageHistoriquePage("Fiche d'un commentaire").subscribe
+           this.service.remplissageHistoriquePage("Fiche d'un commentaire").subscribe
               ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' + res);                        
               })  //remplissageHistoriquePage        
 
-              this.identifiantEdit = localStorage.getItem('identifiantEdit');
+           this.identifiantEdit = localStorage.getItem('identifiantEdit');
 
             this.service.getStatut(this.identifiantEdit).subscribe((res: any) => {
                   this.statutBackendData = res.data;

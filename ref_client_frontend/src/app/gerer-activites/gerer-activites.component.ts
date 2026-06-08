@@ -111,7 +111,9 @@ ngOnInit() {
 
           this.service.getAllDataNatureDeLaRencontre().subscribe((res:  ResultAllActivities) => {
             this.activitiesBackendData = res.data;    
-          }) // //getAllDataNatureDeLaRencontre
+          }) // getAllDataNatureDeLaRencontre
+
+          
 } //ngOnInit
 
 
@@ -152,7 +154,7 @@ onAnnuler() {
           this.activityForm.controls['activitySelect'].setValue("", {onlySelf: true});    
         }); //getAllDataNatureDeLaRencontre
 
-}  //onAnnuler
+}  // onAnnuler
 
 
 // onUpdate
@@ -160,7 +162,7 @@ onAnnuler() {
 
 onUpdate() {    
 
-         this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+    this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
               this.prenom = (res.data[0].prenom);                                    
               const now = new Date();
@@ -174,7 +176,7 @@ onUpdate() {
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
-         })      
+    })      
  
     let oldName: string = this.activityForm.value.activitySelect;
     let newData: any = this.activityForm.value;
@@ -301,7 +303,7 @@ onUpdate() {
 
   onDelete() {
        
-        this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
+   this.service.getNomPrenom(this.identifiantEdit).subscribe((res: any) => {           
               this.nom = (res.data[0].nom);          
               this.prenom = (res.data[0].prenom);                                    
               const now = new Date();
@@ -315,7 +317,7 @@ onUpdate() {
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
-         })  
+    })  
       
 
     let activityToDelete: string = this.activityForm.value.selectedActivity;
@@ -350,7 +352,7 @@ onUpdate() {
             this.service.deleteData(this.Chaine_T).subscribe((res: ResultAllActivities) => {  
                         this.successmsg = " L'activité  " + this.activityForm.controls['selectedActivity'].value + " est supprimée"
                         this.onAnnuler();                        
-              });
+            });
 
               //  this.service.delete2(this.activityForm.value, this.T2).subscribe((res: ResultAllActivities) => {  
               //        this.onAnnuler();      

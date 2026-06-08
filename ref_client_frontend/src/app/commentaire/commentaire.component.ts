@@ -3,7 +3,7 @@ import { UntypedFormControl, UntypedFormGroup, Validators, ReactiveFormsModule  
 
 import { CommentaireApiService } from './commentaire-api.service';
 import {  Router } from '@angular/router';
-import { timeStamp } from 'console';
+// import { timeStamp } from 'console';
 import { environment } from 'src/environments/environment';
 
 interface CommentaireBackendData {
