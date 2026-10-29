@@ -16,6 +16,7 @@ const databaseConnection: Connection = mysql.createConnection({
   connectTimeout:40000
   
 
+  
 })
 
 // Database connection
