@@ -34,7 +34,7 @@
       
 
             <img  id="image8" src="assets/image8.png" >
-               &nbsp;&nbsp;  <b style = "color: #000000"> Partenaire </b>
+               &nbsp;&nbsp;  <b style = "color: #000000"> Mission locale </b>
                                                             <b>{{ selectedFamilleName$ | async  }}</b>
                                                             <!-- <b >{{ familleEdit  }}</b> -->
                                                             -
@@ -80,37 +80,37 @@
            <tr>
                  <td>
                     <div *ngIf="statutBackendData[0].statut === 1">
-                            <h3 >Présentation du partenaire</h3>
+                            <h3 >Présentation de la Marraine ou du Parrain</h3>
                             <textarea 
                                     class="form-control"
                                     formControlName="presentationDuClient"
-                                    placeholder="Présentation du client" rows=8 cols=120  READONLY> 
+                                    placeholder="Présentation de la Marraine ou du Parrain" rows=8 cols=120  READONLY> 
                             </textarea>
                      </div>     
                      <div *ngIf="statutBackendData[0].statut === 2">
-                        <h3 >Présentation du partenaire</h3>
+                        <h3 >Présentation de la Marraine ou du Parrain</h3>
                         <textarea 
                                 class="form-control"
                                 formControlName="presentationDuClient"
-                                placeholder="Présentation du client" rows=8 cols=120  > 
+                                placeholder="Présentation de la Marraine ou du Parrain" rows=8 cols=120  > 
                         </textarea>
                       </div>   
                   </td>
                   <td>
                       <div *ngIf="statutBackendData[0].statut === 1">
-                            <h3>Présentation du contrat de service</h3>
+                            <h3>Présentation de la Mission locale</h3>
                             <textarea
                                     class="form-control"
                                     formControlName="presentationContratService"
-                                    placeholder="Présentation du contrat de service" rows=8 cols=120 READONLY>
+                                    placeholder="Présentation de la Mission locale" rows=8 cols=120 READONLY>
                             </textarea>
                       </div> 
                       <div *ngIf="statutBackendData[0].statut === 2">
-                            <h3>Présentation du contrat de service</h3>
+                            <h3>Présentation de la Mission locale</h3>
                             <textarea
                                     class="form-control"
                                     formControlName="presentationContratService"
-                                    placeholder="Présentation du contrat de service" rows=8 cols=120 >
+                                    placeholder="Présentation de la Mission locale" rows=8 cols=120 >
                             </textarea>
                       </div>    
                             

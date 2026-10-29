@@ -550,7 +550,7 @@ export class GestionUtilisateursComponent implements OnInit {
           }  
 
           if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.utilisateursForm.controls['selectedMotPasse'].value))) {                
-                  alert( "Le nouveau mot de passe doit posséder au moins spécial. ");
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère spécial. ");
                   return;
           }  
     
@@ -847,7 +847,7 @@ export class GestionUtilisateursComponent implements OnInit {
          }  
 
          if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.utilisateursForm.controls['selectedMotPasse'].value))) {                
-                  alert( "Le nouveau mot de passe doit posséder au moins spécial. ");
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère spécial. ");
                   return;
          }  
 
@@ -1514,7 +1514,7 @@ export class GestionUtilisateursComponent implements OnInit {
  
          }
          else {
-                   this.errormsg = " Aucun 'Partenaire/Contrat' ne correspond";
+                   this.errormsg = " Aucun'Marraine ou Parrain' ne correspond";
                    this.onAnnuler();
          } 
      }); 

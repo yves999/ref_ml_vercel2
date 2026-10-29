@@ -811,7 +811,7 @@ export class PartenairesComponent implements OnInit {
          }     
 
     
-        alert ("La fiche 'Partenaire/Contrat' est modifiée.")
+        alert ("La fiche 'Marraine ou Parrain/Mission locale' est modifiée.")
 
         const bouton = document.getElementById('onAfficherSelect');
 
@@ -1420,7 +1420,7 @@ onExcel() {
           const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
           const EXCEL_EXTENSION = '.xlsx';
 
-          let excelFileName: string = "FichierPartenaires";
+          let excelFileName: string = "FichierMissionsLocales";
 
           usagers.getColumn("A").width = 60;
           usagers.getColumn("B").width = 60;

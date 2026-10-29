@@ -50,8 +50,8 @@
 
                 <td width= '80' align = "right" > <img  id="image3" src="assets/image3.png" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
-                <td  width='100' align = "left"> <h1>&nbsp;&nbsp;&nbsp;&nbsp;Gestion du contenu des fiches 'Partenaire/Contrat'</h1>
-                    <hr   width="300px">
+                <td  width='800' align = "left"> <h1 style = 'color: #0000FF'>&nbsp;&nbsp;&nbsp;&nbsp;Gestion du contenu des fiches 'Marraines ou Parrains/Missions locales'</h1>
+                    <hr   width="600px">
                 </td>
                 
                 <td width= '200' >
@@ -86,7 +86,7 @@
 
       <div class=text-center>
 
-               <label >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<B>Choisir un Partenaire</B> </label>
+               <label >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<B>Choisir une Marraine ou un Parrain</B> </label>
 
                 &nbsp;
 
@@ -103,7 +103,7 @@
       <BR>
 
       <div class=text-center>
-            <label><B>Choisir une fiche 'Partenaire/Contrat'</B></label>
+            <label><B>Choisir une fiche 'Mission locale'</B></label>
 
              &nbsp;
 
@@ -123,11 +123,11 @@
 
      <div class=text-center>   
 
-        <label><B>Saisir une fiche 'Partenaire/Contrat'</B></label>
+        <label><B>Saisir une fiche 'Marraine ou Parrain/Mission locale'</B></label>
     
         &nbsp;
     
-        <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche 'Partenaire/Contrat'" >    
+        <input type="text"  size="40" class="form-control" formControlName="selectedFiche" placeholder="Saisir une fiche'Marraine ou Parrain'" >    
     
         <button *ngIf="statutBackendData[0].statut === 2"
              type="submit"  class="bouton2" (click)="onRecherche()" >Recherche</button>        
@@ -143,7 +143,7 @@
               <tr>
                   <td width= '300' >&nbsp;</td>
                   <!-- <td width= '60' > <img id="image3" src="assets/image3.png" ></td> -->
-                  <td  width='460' style = "color: blue"> <h2><U>Description d'une fiche 'Partenaire/Contrat'</U></h2></td>
+                  <td  width='660' style = "color: blue"> <h2><U>Description d'une fiche 'Marraine ou Parrain/Mission locale'</U></h2></td>
               </tr>
         </table>      
 
@@ -156,32 +156,32 @@
       <table  border = 0 width= '1600'>
           <tr>
               <td width= '400' >&nbsp;</td>
-              <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Partenaire (*)</B></label></td>
-              <td  width='200'>  <input type="text" size="100" formControlName="selectedFamille" placeholder="Partenaire (*)" ></td>
+              <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Marraine ou Parrain (*)</B></label></td>
+              <td  width='200'>  <input type="text" size="100" formControlName="selectedFamille" placeholder="Marraine ou Parrain (*)" ></td>
           </tr>
           <tr>
               <td width= '400' >&nbsp;</td>
           </tr>
           <tr>
               <td width= '400' >&nbsp;</td>
-              <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Intitulé du contrat de service (*)</B></label></td>
-              <td  width='200'>  <input type="text" size="100" formControlName="selectedIndicateur" placeholder="Intitulé du contrat de service (*)" ></td>
+              <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Intitulé d'une Mission locale (*)</B></label></td>
+              <td  width='200'>  <input type="text" size="100" formControlName="selectedIndicateur" placeholder="Intitulé d'une Mission locale (*)" ></td>
           </tr>
           <tr>
             <td width= '400' >&nbsp;</td>
           </tr>
           <tr>         
             <td width= '400' > <img align = "right" id="image4" src="assets/image4.png">&nbsp;</td>          
-            <td  width='200'> <label ><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation du partenaire</B></label></td>
-            <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationPartenaire"   placeholder="Présentation du partenaire"> </textarea></td>
+            <td  width='200'> <label ><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation de la Marraine ou du Parrain</B></label></td>
+            <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationPartenaire"   placeholder="Présentation de la Marraine ou du Parrain"> </textarea></td>
           </tr>
           <tr>
             <td width= '400' >&nbsp;</td>
           </tr>          
           <tr>
             <td width= '400' >&nbsp;</td>
-            <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation du contrat de service</B></label></td>
-            <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationContrat"   placeholder="Présentation du contrat de service"> </textarea></td>
+            <td  width='200'> <label><B>&nbsp;&nbsp;&nbsp;&nbsp;Présentation de la Mission locale</B></label></td>
+            <td  width='200'>  <textarea rows = 4 cols= 90.4  formControlName="selectedPresentationContrat"   placeholder="Présentation de la Mission locale"> </textarea></td>
           </tr>    
           <tr>
             <td  width='200'>  <input type="hidden" size="100" formControlName="selectedContraintes" placeholder="Contraintes" ></td>

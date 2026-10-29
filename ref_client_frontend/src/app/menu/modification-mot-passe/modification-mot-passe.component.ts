@@ -171,7 +171,7 @@ export class ModificationMotPasseComponent implements OnInit {
           }  
 
           if  (!/[!@#$%^&*(),.?":{}|<>]/.test((this.modificationMotPasseForm.controls['selectedNouveauMotPasse'].value))) {                
-                  alert( "Le nouveau mot de passe doit posséder au moins spécial. ");
+                  alert( "Le nouveau mot de passe doit posséder au moins un caractère spécial. ");
                   return;
           }  
 

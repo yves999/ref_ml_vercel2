@@ -149,10 +149,10 @@ export class DeclarerContratsComponent implements OnInit {
                 timeStyle: 'short'
               });    
               
-              console.log ("Gestion du contenu des fiches 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+              console.log ("Gestion du contenu des fiches'Marraine ou Parrain': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
             
-               this.service.remplissageJournalLog("Gestion du contenu des fiches 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Gestion du contenu des fiches'Marraine ou Parrain': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('remplissageJournalLog: ' , res);                        
                })  // remplissageJournalLog             
@@ -243,9 +243,9 @@ export class DeclarerContratsComponent implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
              });                   
-               console.log ("Recherche d'une fiche 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Recherche d'une fiche'Marraine ou Parrain': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Recherche d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe ((res: any) => {
+               this.service.remplissageJournalLog("Recherche d'une fiche'Marraine ou Parrain': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                 })  //remplissageHistoriquePage   
 
@@ -322,7 +322,7 @@ export class DeclarerContratsComponent implements OnInit {
 
         }
         else {
-                  this.errormsg = "Aucune fiche 'Partenaire/Contrat' ne correspond";
+                  this.errormsg = "Aucune fiche'Marraine ou Parrain' ne correspond";
                   this.onAnnuler();
         }
     });
@@ -343,9 +343,9 @@ export class DeclarerContratsComponent implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Duplication d'une fiche 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Duplication d'une fiche'Marraine ou Parrain': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Duplication d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Duplication d'une fiche'Marraine ou Parrain': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
@@ -437,7 +437,7 @@ export class DeclarerContratsComponent implements OnInit {
         this.indicateurBackendData = res.data;
         if (res.data[0].Compteur === 0 ) {
               this.service.duplicaData_Indicateur(this.indicateurForm.value).subscribe((res: ResultAllIndicateur) => {                   
-                    this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + "_dup" + " est  créée"
+                    this.successmsg = "La fiche 'Marraine ou Parrain/Mission locale'  " + indicateurCible_2 + "_dup" + " est  créée"
                     this.onAnnuler();
               });
 
@@ -488,7 +488,7 @@ export class DeclarerContratsComponent implements OnInit {
                })    
         }
         else {             
-               this.errormsg = " La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + "_dup" + " ne peut pas être créée parce qu'elle existe déjà !";
+               this.errormsg = " La fiche 'Marraine ou Parrain/Mission locale'  " + indicateurCible_2 + "_dup" + " ne peut pas être créée parce qu'elle existe déjà !";
                this.onAnnuler();
              }
     });
@@ -508,10 +508,10 @@ export class DeclarerContratsComponent implements OnInit {
                 timeStyle: 'short'
               });                   
                
-               console.log ("Restauration d'une fiche 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Restauration d'une fiche'Marraine ou Parrain': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
 
-               this.service.remplissageJournalLog("Restauration d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Restauration d'une fiche'Marraine ou Parrain': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
@@ -591,7 +591,7 @@ export class DeclarerContratsComponent implements OnInit {
     this.indicateurForm.controls['selectedIndicateur'].setValue(this.Chaine_T);
 
     if  (this.indicateurForm.controls['selectedFamille'].value != "z_Archives") {
-      alert( " Le bouton sélectionné n'est pas actif parce que le 'Partenaire/Contrat' sélectionné ne se trouve pas dans le répertoire 'z_Archives'")
+      alert( " Le bouton sélectionné n'est pas actif parce que le'Marraine ou Parrain' sélectionné ne se trouve pas dans le répertoire 'z_Archives'")
     }
 
     
@@ -637,9 +637,9 @@ export class DeclarerContratsComponent implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Suppression d'une fiche 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Suppression d'une fiche'Marraine ou Parrain': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Suppression d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Suppression d'une fiche'Marraine ou Parrain': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  // remplissageJournalLog    
@@ -717,9 +717,9 @@ export class DeclarerContratsComponent implements OnInit {
 
         if ( (this.indicateurForm.controls['familleSelect'].value === 'z_Archives') || (this.indicateurForm.controls['selectedFamille'].value === 'z_Archives' )) {
 
-          if (confirm("Confirmez-vous la suppression de la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "?")) {
+          if (confirm("Confirmez-vous la suppression de la fiche 'Marraine ou Parrain/Mission locale' " + indicateurCible_2 + " " + "?")) {
           
-            if (confirm("Attention, la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
+            if (confirm("Attention, La fiche 'Marraine ou Parrain/Mission locale' " + indicateurCible_2 + " " + "va être supprimée définitivement. Désirez-vous poursuivre l'opération ? ")) {
                 this.service.getIndicateursId(indicateurCible).subscribe((res: any) => {
 
                     this.indicateurBackendData = res.data;                  
@@ -735,7 +735,16 @@ export class DeclarerContratsComponent implements OnInit {
                       this.service.deleteData_IndicateurSuiviActions(idCible).subscribe((res: any) => {});
                       this.service.deleteData_IndicateurSyntheseServices(idCible).subscribe((res: any) => {});
 
-                      this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  supprimée."
+                      this.service.deleteIndicateur(idCible).subscribe((res: any) => {});
+                      this.service.deleteIndicateursPj(idCible).subscribe((res: any) => {});                      
+                      this.service.deleteData_IndicateurContactsPartenaires(idCible).subscribe((res: any) => {});
+                      this.service.deleteData_IndicateurContactsDsiDg(idCible).subscribe((res: any) => {});
+                      this.service.deleteData_IndicateurSuivi(idCible).subscribe((res: any) => {});
+                      this.service.deleteData_IndicateurContratSigneClient(idCible).subscribe((res: any) => {});
+                      this.service.deleteData_IndicateurSuiviActions(idCible).subscribe((res: any) => {});
+                      this.service.deleteData_IndicateurSyntheseServices(idCible).subscribe((res: any) => {});
+
+                      this.successmsg = "La fiche 'Marraine ou Parrain/Mission locale'  " + indicateurCible_2 + " est  supprimée."
 
                       this.onAnnuler();                  
                   
@@ -746,12 +755,12 @@ export class DeclarerContratsComponent implements OnInit {
     }
     else {
 
-        if (confirm("Confirmez-vous la suppression de la fiche 'Partenaire/Contrat' " + indicateurCible_2 + " " + "?")) {
+        if (confirm("Confirmez-vous la suppression de la fiche 'Marraine ou Parrain/Mission locale' " + indicateurCible_2 + " " + "?")) {
             this.service.deleteData_Indicateur_2(this.indicateurForm.value,indicateurCible).subscribe((res: ResultAllIndicateur) => {
-            this.successmsg = "'Partenaire/Contrat' supprimé, le 'Partenaire/Contrat' '" + indicateurCible_2 + "' a été inséré dans le répertoire 'z_Archives'"
+            this.successmsg = "Fiche 'Marraine ou Parrain/Mission locale' supprimée, la fiche 'Marraine ou Parrain' " + indicateurCible_2 + " a été insérée dans le répertoire 'z_Archives'"
             this.onAnnuler();
           });
-          alert( " 'Partenaire/Contrat' supprimé, le 'Partenaire/Contrat' '" + indicateurCible_2 + "' a été inséré dans le répertoire 'z_Archives'")
+          alert( "Fiche 'Marraine ou Parrain/Mission locale' supprimée, la fiche 'Marraine ou Parrain' " + indicateurCible_2 + " a été insérée dans le répertoire 'z_Archives'")
         }
 
     }
@@ -772,9 +781,9 @@ export class DeclarerContratsComponent implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Modification d'une fiche 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Modification d'une fiche'Marraine ou Parrain': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Modification d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Modification d'une fiche'Marraine ou Parrain': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
@@ -851,12 +860,12 @@ export class DeclarerContratsComponent implements OnInit {
 
                           if (res.data[0].Compteur === 0 ) {
                                 this.service.updateDataIndicateur(this.indicateurForm.value,this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
-                                  this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  modifiée"
+                                  this.successmsg = "La fiche 'Marraine ou Parrain/Mission locale'  " + indicateurCible_2 + " est  modifiée"
                                     this.onAnnuler();
                                 });
                           }
                           else {
-                              this.errormsg = " La fiche 'Partenaire/Contrat'   " + indicateurCible_2 + "  ne peut pas être enregistrée parce qu'elle existe déjà !";
+                              this.errormsg = " La fiche 'Marraine ou Parrain/Mission locale'   " + indicateurCible_2 + "  ne peut pas être enregistrée parce qu'elle existe déjà !";
                               this.onAnnuler();
                           }
 
@@ -866,7 +875,7 @@ export class DeclarerContratsComponent implements OnInit {
               {            
 
                   this.service.updateDataIndicateur(this.indicateurForm.value,f).subscribe((res: ResultAllIndicateur) => {
-                    this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  modifiée"
+                    this.successmsg = "La fiche 'Marraine ou Parrain/Mission locale'  " + indicateurCible_2 + " est  modifiée"
                     this.onAnnuler();
                   });
 
@@ -876,7 +885,7 @@ export class DeclarerContratsComponent implements OnInit {
         else
         {
                 this.service.updateDataIndicateur(this.indicateurForm.value,this.Chaine_T).subscribe((res: ResultAllIndicateur) => {
-                        this.successmsg = "La fiche 'Partenaire/Contrat'  " + indicateurCible_2 + " est  modifiée"
+                        this.successmsg = "La fiche 'Marraine ou Parrain/Mission locale'  " + indicateurCible_2 + " est  modifiée"
                         this.onAnnuler();
                 });
         }
@@ -901,11 +910,11 @@ export class DeclarerContratsComponent implements OnInit {
                 timeStyle: 'short'
               });    
 
-               console.log ("Création d'une fiche 'Partenaire/Contrat': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Création d'une fiche'Marraine ou Parrain': ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
               //  remplissageJournalLog
 
-               this.service.remplissageJournalLog("Création d'une fiche 'Partenaire/Contrat': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Création d'une fiche'Marraine ou Parrain': " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  // remplissageJournalLog   
@@ -969,14 +978,14 @@ export class DeclarerContratsComponent implements OnInit {
     this.service.compteurIndicateurCreate(this.indicateurForm.controls['selectedIndicateur'].value).subscribe((res: ResultAllIndicateur) => {
       this.indicateurBackendData = res.data;
       if (res.data[0].Compteur === 0 ) {
-            this.successmsg = "La fiche 'Partenaire/Contrat'  " + Chaine_selectedIndicateur + " est  créée"
+            this.successmsg = "La fiche 'Marraine ou Parrain/Mission locale'  " + Chaine_selectedIndicateur + " est  créée"
             this.service.createDataIndicateur(this.indicateurForm.value).subscribe((res: ResultAllIndicateur) => {
                 this.onAnnuler();
             })
             this.onAnnuler();
       }
       else {
-             this.errormsg = " La fiche 'Partenaire/Contrat'  " + Chaine_selectedIndicateur + " ne peut pas être créée parce qu'elle existe déjà !";
+             this.errormsg = " La fiche 'Marraine ou Parrain/Mission locale'  " + Chaine_selectedIndicateur + " ne peut pas être créée parce qu'elle existe déjà !";
              this.onAnnuler();
       }
 
@@ -985,7 +994,7 @@ export class DeclarerContratsComponent implements OnInit {
 
 
   // onAnnuler()
-  // permet de mettre à blanc toutes les rubriques du formulaire des fiches 'Partenaire/Contrat'
+  // permet de mettre à blanc toutes les rubriques du formulaire des fiches'Marraine ou Parrain'
 
   onAnnuler():void {
 
@@ -997,9 +1006,9 @@ export class DeclarerContratsComponent implements OnInit {
                 dateStyle: 'short',
                 timeStyle: 'short'
               });                   
-               console.log ("Annuler Gestion du contenu des fiches 'Partenaire/Contrat' : ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
+               console.log ("Annuler Gestion du contenu des fiches'Marraine ou Parrain' : ",  this.nom + ' ' + this.prenom + ' ' +   dateFr );                   
 
-               this.service.remplissageJournalLog("Annuler Gestion du contenu des fiches 'Partenaire/Contrat' : " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
+               this.service.remplissageJournalLog("Annuler Gestion du contenu des fiches'Marraine ou Parrain' : " +  this.nom + ' ' + this.prenom + ' ' +   dateFr ).subscribe
                   ((res: any) => {
                   // console.log ('resRemplissageHistoriquePage: ' , res);                        
                })  //remplissageHistoriquePage                
@@ -1019,7 +1028,7 @@ export class DeclarerContratsComponent implements OnInit {
   } // onAnnuler()
 
 // onExcel()
-// permet de créer un fichier 'Excel' contenant toutes les fiches 'Partenaire/Contrat' avec leurs rubriques correspondantes
+// permet de créer un fichier 'Excel' contenant toutes les fiches'Marraine ou Parrain' avec leurs rubriques correspondantes
   
  onExcel():void {
 
@@ -1052,7 +1061,7 @@ export class DeclarerContratsComponent implements OnInit {
               const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
               const EXCEL_EXTENSION = '.xlsx';
 
-              let excelFileName: string = "FichierPartenaires";
+              let excelFileName: string = "FichierMissionsLocales";
 
               usagers.getColumn("A").width = 60;
               usagers.getColumn("B").width = 60;

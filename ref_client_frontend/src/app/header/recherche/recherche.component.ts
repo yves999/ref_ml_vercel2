@@ -158,9 +158,9 @@ export class RechercheComponent implements OnInit {
           this.editPositionArbo = localStorage.getItem('positionArbo'); 
           this.editPositionOng = localStorage.getItem('positionOng'); 
 
-          // console.log ('editPositionArb_recherche: ', this.editPositionArbo);
+          console.log ('editPositionArb_recherche: ', this.editPositionArbo);
 
-          // console.log ('editPositionOng_recherche: ', this.editPositionOng);
+          console.log ('editPositionOng_recherche: ', this.editPositionOng);
 
           //  location.reload()
 
