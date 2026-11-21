@@ -11,12 +11,12 @@
   "build": "tsc",
   "start": "node dist/index.js",
   "dev": "nodemon src/index.ts",
+  "test:tidb": "ts-node src/testTidb.ts",
   "test": "jest",
   "test:unit": "jest unit",
   "test:int": "jest int",
   "test:coverage": "jest --coverage"
 },
-
 
 
 

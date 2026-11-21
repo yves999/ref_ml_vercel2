@@ -61,7 +61,10 @@ const app: Express = express();
 // const FRONTEND_ADDRESS: string | undefined = process.env.FRONTEND_ADDRESS;
 // const FRONTEND_PORT: string | undefined = process.env.FRONTEND_PORT;
 
+// const BACKEND_PORT = process.env.PORT || process.env.BACKEND_PORT || 8000;
+
 const BACKEND_PORT = process.env.PORT || process.env.BACKEND_PORT || 8000;
+
 const FRONTEND_ADDRESS: string | undefined = process.env.FRONTEND_ADDRESS;
 const FRONTEND_PORT: string | undefined = process.env.FRONTEND_PORT;
 
@@ -122,7 +125,21 @@ app.use('/backend/journal-log', journallogRoutes );
 
 
 
-app.listen(BACKEND_PORT, () => {
-  console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
-  );
-});
+if (!process.env.VERCEL) {
+  app.listen(BACKEND_PORT, () => {
+    console.log(
+      `[server]: ref_client_backend is running on port ${BACKEND_PORT}`
+    );
+  });
+}
+
+export default app;
+
+
+
+
+// app.listen(BACKEND_PORT, () => {
+//   console.log(`[server]: ref_client_backend is running on port ${BACKEND_PORT}`
+//   );
+// });
+

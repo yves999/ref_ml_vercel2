@@ -1,7 +1,7 @@
 import express, { Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from 'mysql2';
 import { blob } from 'stream/consumers';
-import { database } from '../databaseConnection';
+import { database } from '../database';
 import {Blob} from 'buffer';
 import {File} from '@web-std/file';
 

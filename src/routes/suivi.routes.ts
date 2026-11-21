@@ -1,7 +1,7 @@
 import { CreatedSuiviOutput } from '@sharedModels/suivi.models';
 import express, { Request, Response, Router } from 'express';
 import { QueryError, RowDataPacket } from 'mysql2';
-import { database } from '../databaseConnection';
+import { database } from '../database';
 
 let router: Router = express.Router({ mergeParams: true });
 
