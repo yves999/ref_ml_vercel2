@@ -3,15 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "build": "ng build",
-    "prod": "ng serve",
-    "qualif": "ng serve",
     "dev": "ng serve",
     "ng": "ng",
     "start": "ng serve",
     "test": "ng test",
-    "watch": "ng build --watch --configuration development --ssl true",
-    "build:prod": "ng build --configuration production --build-optimizer",
-    "build:qualif": "ng build --configuration qualification --build-optimizer"
+    "watch": "ng build --watch --configuration development --ssl true"
+   
   },
   "private": true,
   "dependencies": {

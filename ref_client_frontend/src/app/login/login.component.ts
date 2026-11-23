@@ -87,13 +87,13 @@ export class LoginComponent implements OnInit {
 
               // console.log('getDataFromURL ');
 
-              this.getDataFromURL();
+              // this.getDataFromURL();
 
               // console.log('getDataAndHeadersFromURL() ');
 
-              this.getDataAndHeadersFromURL();
+              // this.getDataAndHeadersFromURL();
 
-              this.getDataAndHeadersFromURLProd();
+              // this.getDataAndHeadersFromURLProd();
 
   }
 

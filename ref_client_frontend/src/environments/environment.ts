@@ -3,13 +3,11 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false,
-  qualification: false,
+  
   development: true,
   backendConfiguration: {
     "HOST": "localhost",
-    // "HOST": "partenaires-habilitations.beta.francetravail.fr",
-    // "PORT": 8000
+    
     "PORT": 80
   }
 };
