@@ -13,14 +13,31 @@ export class ReferentielApiService {
 
   baseURL: string;
 
-  constructor(private http: HttpClient) {
 
-    let BACKEND_PORT = environment.backendConfiguration.PORT;
-    let BACKEND_HOST = environment.backendConfiguration.HOST;
+constructor(private http: HttpClient) {
 
-    this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+  const BACKEND_PORT = environment.backendConfiguration.PORT;
+  const BACKEND_HOST = environment.backendConfiguration.HOST;
 
-  }
+  this.baseURL = environment.production
+    ? ''
+    : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+  console.log('[API] Backend URL:', this.baseURL || '(domaine courant)');
+
+}
+
+
+
+
+  // constructor(private http: HttpClient) {
+
+  //   let BACKEND_PORT = environment.backendConfiguration.PORT;
+  //   let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+  //   this.baseURL = environment.production ? "" : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+  // }
 
   getArborescenceData(): Observable<Famille[]> {
     // console.log('get arborescence data');
