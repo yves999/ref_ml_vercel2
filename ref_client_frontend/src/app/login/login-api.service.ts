@@ -29,15 +29,35 @@ export class LoginApiService {
     let BACKEND_HOST = environment.backendConfiguration.HOST;
 
 
-    this.baseURL = environment.production
-      ? ''
-      : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+    console.log ("Nadal: " );
+
+     console.log ("BACKEND_PORT: " + BACKEND_PORT );
+
+     console.log ("BACKEND_HOST: " + BACKEND_HOST );
+
+      console.log ("environment.production_login-api.service: " + environment.production );
+
+
+      console.log ("environment.development_login-api.service : " + environment.development);
+
+
+    this.baseURL = "";
+
+      //  this.baseURL = environment.production
+      // ? ''
+      // : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+
+
+      console.log ("this.baseURL: " + this.baseURL );
 
       // this.baseURL = environment.production
       //   ? 'https://refmlvercel.vercel.app'
       //   : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
     // this.baseURL = environment.production ? "" : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+      // this.baseURL = `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
   }
 

@@ -59,6 +59,10 @@ export class LoginComponent implements OnInit {
   showPassword: boolean = false;
 
   constructor(private service: LoginApiService,private router:Router,private http: HttpClient )  {
+
+
+
+       console.log ("Nadal2: " );
     
        this.loginInformation = {
            identifiant: '',     
