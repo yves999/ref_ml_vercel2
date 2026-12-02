@@ -25,9 +25,11 @@ export class LoginApiService {
 
   constructor(private http: HttpClient) {
 
-    let BACKEND_PORT = environment.backendConfiguration.PORT;
-    let BACKEND_HOST = environment.backendConfiguration.HOST;
+    let BACKEND_PORT = 443;
+    let BACKEND_HOST = 'refmlvercel.vercel.app';
 
+    // let BACKEND_PORT = environment.backendConfiguration.PORT;
+    // let BACKEND_HOST = environment.backendConfiguration.HOST;
 
     console.log ("Nadal: " );
 
