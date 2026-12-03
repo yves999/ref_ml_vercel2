@@ -71,8 +71,32 @@ const FRONTEND_PORT: string | undefined = process.env.FRONTEND_PORT;
 
 
 // Authorize the frontend to send requests to the backend
-app.use(cors({ origin: `http://${FRONTEND_ADDRESS}:${FRONTEND_PORT}` }));
+
+// app.use(cors({ origin: `http://${FRONTEND_ADDRESS}:${FRONTEND_PORT}` }));
+
+
+// app.use(cors({
+//   origin: process.env.VERCEL
+//     ? true
+//     : `http://${FRONTEND_ADDRESS}:${FRONTEND_PORT}`
+// }));
+
+
+// Configuration CORS
+if (process.env.VERCEL) {
+  app.use(cors());
+} else {
+  app.use(cors({
+    origin: `http://${FRONTEND_ADDRESS}:${FRONTEND_PORT}`
+  }));
+}
+
+
+
+
+
 // Parse application/x-www-form-urlencoded
+
 app.use(bodyParser.urlencoded({ extended: false }));
 // Parse application/json
 app.use(bodyParser.json());

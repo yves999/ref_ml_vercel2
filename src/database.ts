@@ -1,22 +1,26 @@
+
+
 import dotenv from 'dotenv';
 import { Connection } from 'mysql2';
 
 dotenv.config();
 
-const isProduction = process.env.NODE_ENV === 'production';
+const provider = process.env.DB_PROVIDER || 'mysql';
 
 let database: Connection;
 
-if (isProduction) {
+if (provider === 'tidb') {
   const { tidb } = require('./tidbConnection');
   database = tidb;
 
   console.log('[DATABASE] Using TiDB Cloud');
-} else {
+} else if (provider === 'mysql') {
   const { database: localDatabase } = require('./databaseConnection');
   database = localDatabase;
 
   console.log('[DATABASE] Using local MySQL');
+} else {
+  throw new Error(`[DATABASE] Unknown DB_PROVIDER: ${provider}`);
 }
 
 export { database };
@@ -35,33 +39,49 @@ export { database };
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // import dotenv from 'dotenv';
-// import { database } from './databaseConnection';
-// import { tidb } from './tidbConnection';
+// import { Connection } from 'mysql2';
 
 // dotenv.config();
 
 // const isProduction = process.env.NODE_ENV === 'production';
 
-// export const db = isProduction ? tidb : database;
+// let database: Connection;
 
-// console.log(
-//   `[DATABASE] Environment: ${isProduction ? 'TiDB Cloud' : 'MySQL local'}`
-// );
+// if (isProduction) {
+//   const { tidb } = require('./tidbConnection');
+//   database = tidb;
+
+//   console.log('[DATABASE] Using TiDB Cloud');
+// } else {
+//   const { database: localDatabase } = require('./databaseConnection');
+//   database = localDatabase;
+
+//   console.log('[DATABASE] Using local MySQL');
+// }
+
+// export { database };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
