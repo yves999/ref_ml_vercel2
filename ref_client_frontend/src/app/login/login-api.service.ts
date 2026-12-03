@@ -39,6 +39,12 @@ export class LoginApiService {
 
     // this.baseURL = environment.production ? "" : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
+
+    this.baseURL =  'https://refmlvercel.vercel2.app';
+
+            console.log ('this.baseURL: ' + this.baseURL);
+
+
   }
 
   // checkUtilisateurExistance (ancienne version)
