@@ -53,43 +53,47 @@ router.get('/utilisateurExists', async (request: Request, response: Response) =>
 
   console.info(`[get]: identifiant ${identifiant}`);
 
-  const query = `
-    SELECT COUNT(*) AS utilisateursCount
-    FROM Utilisateurs
-    WHERE identifiant = ?
-    AND motDePasse = ?
-  `;
+   console.log(`[get]: identifiant ${identifiant}`);
 
-  try {
-    database.query(
-      query,
-      [identifiant, motDePasse],
-      (error: QueryError | null, result: RowDataPacket[]) => {
+  // const query = `
+  //   SELECT COUNT(*) AS utilisateursCount
+  //   FROM Utilisateurs
+  //   WHERE identifiant = ?
+  //   AND motDePasse = ?
+  // `;
 
-        if (error) {
-          console.error('[database] erreur TiDB:', error);
-          return response.status(500).json({
-            message: 'Erreur lors de la consultation de la base de données'
-          });
-        }
+  // try {
+  //   database.query(
+  //     query,
+  //     [identifiant, motDePasse],
+  //     (error: QueryError | null, result: RowDataPacket[]) => {
 
-        const utilisateurExists =
-          Number(result[0].utilisateursCount) === 1;
+  //       if (error) {
+  //         console.error('[database] erreur TiDB:', error);
+  //         return response.status(500).json({
+  //           message: 'Erreur lors de la consultation de la base de données'
+  //         });
+  //       }
 
-        return response.status(200).json({
-          message: 'Vérification effectuée',
-          data: utilisateurExists
-        });
-      }
-    );
+  //       const utilisateurExists =
+  //         Number(result[0].utilisateursCount) === 1;
 
-  } catch (error) {
-    console.error('[backend] erreur:', error);
+  //       return response.status(200).json({
+  //         message: 'Vérification effectuée',
+  //         data: utilisateurExists
+  //       });
+  //     }
+  //   );
 
-    return response.status(500).json({
-      message: 'Erreur interne du serveur'
-    });
-  }
+  // } catch (error) {
+  //   console.error('[backend] erreur:', error);
+
+  //   return response.status(500).json({
+  //     message: 'Erreur interne du serveur'
+  //   });
+  // }
+
+
 });
 
 
