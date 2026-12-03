@@ -1,34 +1,64 @@
 
 
-
 import dotenv from 'dotenv';
-import mysql, { Connection } from 'mysql2';
-
+import mysql from 'mysql2';
 
 dotenv.config();
 
 // Database configuration
-const databaseConnection: Connection = mysql.createConnection({
+const database = mysql.createPool({
+
+  host: process.env.TIDB_HOST,
+  user: process.env.TIDB_USER,
+  password: process.env.TIDB_PASSWORD,
+  database: process.env.TIDB_DATABASE,
+
+  port: Number(process.env.TIDB_PORT || 4000),
+
+  connectTimeout: 40000,
+
+  // Secure connection required by TiDB Cloud
+  ssl: {},
+
+  waitForConnections: true,
+  connectionLimit: 5,
+  queueLimit: 0
+
+});
+
+console.log('[database]: TiDB connection pool initialized');
+
+export { database };
 
 
-  host: process.env.DATABASE_HOST,
-  user: process.env.DATABASE_USER,
-  password: process.env.DATABASE_PASSWORD,
-  database: process.env.DATABASE_DEV_NAME,
-  port: +process.env.DATABASE_PORT!,
-  connectTimeout:40000
+// import dotenv from 'dotenv';
+// import mysql, { Connection } from 'mysql2';
+
+
+// dotenv.config();
+
+// // Database configuration
+// const databaseConnection: Connection = mysql.createConnection({
+
+
+//   host: process.env.DATABASE_HOST,
+//   user: process.env.DATABASE_USER,
+//   password: process.env.DATABASE_PASSWORD,
+//   database: process.env.DATABASE_DEV_NAME,
+//   port: +process.env.DATABASE_PORT!,
+//   connectTimeout:40000
   
 
   
-})
+// })
 
-// Database connection
-databaseConnection.connect(error => {
-  if (error) { console.log(`[database]: connection error: ${error}`); }
-  else {console.log('[database]: connection succeeded')}
-})
+// // Database connection
+// databaseConnection.connect(error => {
+//   if (error) { console.log(`[database]: connection error: ${error}`); }
+//   else {console.log('[database]: connection succeeded')}
+// })
 
-export { databaseConnection as database }
+// export { databaseConnection as database }
 
 
 

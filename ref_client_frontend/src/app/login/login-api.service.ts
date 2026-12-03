@@ -25,25 +25,66 @@ export class LoginApiService {
 
   constructor(private http: HttpClient) {
 
-    let BACKEND_PORT = environment.backendConfiguration.PORT;
-    let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    console.log ("Nadal: " );
 
 
-    this.baseURL = environment.production
-      ? ''
-      : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+      // let BACKEND_PORT = environment.backendConfiguration.PORT;
+    // let BACKEND_HOST = environment.backendConfiguration.HOST;
+
+    
+
+    //  console.log ("BACKEND_PORT: " + BACKEND_PORT );
+
+    //  console.log ("BACKEND_HOST: " + BACKEND_HOST );
+
+    //   console.log ("environment.production_login-api.service: " + environment.production );
+
+
+      // console.log ("environment.development_login-api.service : " + environment.development
+
+
+      
+    // this.baseURL = "";
+
+      //  this.baseURL = environment.production
+      // ? ''
+      // : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
+
+
+      // this.baseURL = `http://localhost:443`;
+
+    //  this.baseURL = `http://localhost`;
+
+    //  this.baseURL = `https://refmlvercel2.vercel.app:443`;
+
+      // console.log ("this.baseURL: " + this.baseURL );
 
       // this.baseURL = environment.production
-      //   ? 'https://refmlvercel.vercel.app'
+      //   ? 'https://refmlvercel2.vercel.app'
       //   : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
     // this.baseURL = environment.production ? "" : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
 
-    this.baseURL =  'https://refmlvercel.vercel2.app';
+    // let BACKEND_PORT = 443;
+    // let BACKEND_HOST = 'refmlvercel2.vercel.app';
 
-            console.log ('this.baseURL: ' + this.baseURL);
+      // this.baseURL = `https://${BACKEND_HOST}:${BACKEND_PORT}`;
 
+      //  let BACKEND_HOST = `localhost`;
+
+
+      // this.baseURL = `http://${BACKEND_HOST}`;
+
+
+        let BACKEND_HOST = 'refmlvercel2.vercel.app';
+
+
+       this.baseURL = `https://${BACKEND_HOST}`;
+
+
+       console.log ("this.baseURL: " + this.baseURL );
 
   }
 

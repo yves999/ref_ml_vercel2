@@ -13,36 +13,87 @@ let router: Router = express.Router({ mergeParams: true });
 
 // checkUtilisateurExistance
 
-router.get('/utilisateurExists', (request: Request, response: Response) => {
+// router.get('/utilisateurExists', (request: Request, response: Response) => {
 
-  // TODO: Add type
-  let identifiant = request.query['identifiant'];
-  let motDePasse = request.query['motDePasse'];
+//   // TODO: Add type
+//   let identifiant = request.query['identifiant'];
+//   let motDePasse = request.query['motDePasse'];
+
+//   console.info(`[get]: identifiant ${identifiant}`);
+
+//   let query = `
+//     SELECT COUNT(*) AS utilisateursCount
+//     FROM
+//       Utilisateurs WHERE Utilisateurs.identifiant = '${identifiant}'
+//         AND
+//       Utilisateurs.motDePasse = '${motDePasse}'
+//   `;
+
+//   console.log( 'query: ',query )
+
+//   database.query(query, (error: QueryError, result: RowDataPacket) => {
+//     if (error) {
+//       console.error(`[database]: on getting identifiant  ${identifiant} error: ${error}`);
+//     }
+
+//     let utilisateurExists = result[0]['utilisateursCount'] === 1;
+
+//     response.send({
+//       message: `contact-partenaire ${result} created`,
+//       data: utilisateurExists
+//     })
+//   });
+// });
+
+
+router.get('/utilisateurExists', async (request: Request, response: Response) => {
+
+  const identifiant = String(request.query['identifiant'] ?? '');
+  const motDePasse = String(request.query['motDePasse'] ?? '');
 
   console.info(`[get]: identifiant ${identifiant}`);
 
-  let query = `
-    SELECT COUNT(*) AS utilisateursCount
-    FROM
-      Utilisateurs WHERE Utilisateurs.identifiant = '${identifiant}'
-        AND
-      Utilisateurs.motDePasse = '${motDePasse}'
-  `;
+   console.log(`[get]: identifiant ${identifiant}`);
 
-  console.log( 'query: ',query )
+  // const query = `
+  //   SELECT COUNT(*) AS utilisateursCount
+  //   FROM Utilisateurs
+  //   WHERE identifiant = ?
+  //   AND motDePasse = ?
+  // `;
 
-  database.query(query, (error: QueryError, result: RowDataPacket) => {
-    if (error) {
-      console.error(`[database]: on getting identifiant  ${identifiant} error: ${error}`);
-    }
+  // try {
+  //   database.query(
+  //     query,
+  //     [identifiant, motDePasse],
+  //     (error: QueryError | null, result: RowDataPacket[]) => {
 
-    let utilisateurExists = result[0]['utilisateursCount'] === 1;
+  //       if (error) {
+  //         console.error('[database] erreur TiDB:', error);
+  //         return response.status(500).json({
+  //           message: 'Erreur lors de la consultation de la base de données'
+  //         });
+  //       }
 
-    response.send({
-      message: `contact-partenaire ${result} created`,
-      data: utilisateurExists
-    })
-  });
+  //       const utilisateurExists =
+  //         Number(result[0].utilisateursCount) === 1;
+
+  //       return response.status(200).json({
+  //         message: 'Vérification effectuée',
+  //         data: utilisateurExists
+  //       });
+  //     }
+  //   );
+
+  // } catch (error) {
+  //   console.error('[backend] erreur:', error);
+
+  //   return response.status(500).json({
+  //     message: 'Erreur interne du serveur'
+  //   });
+  // }
+
+
 });
 
 
