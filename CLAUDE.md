@@ -16,7 +16,7 @@ The root `package.json` only holds a few stray deps; install and run each subpro
 
 Backend (`cd ref_client_backend`):
 - `npm run dev` — nodemon on `src/index.ts`
-- `npm run build` → `dist/`, `npm start` runs `dist/index.js`
+- `npm run compile` → `dist/`, `npm start` runs `dist/index.js`. Do **not** rename this back to `build`: on Vercel, a `build` script makes the Express preset deploy the `tsc` output from `dist/` at the function root while `node_modules` stays under `ref_client_backend/`, so every request crashes with `Cannot find module 'body-parser'`. Without it, Vercel compiles `src/index.ts` itself.
 - `npm run test:tidb` — standalone TiDB connectivity check (`src/testTidb.ts`)
 - The `test`/`test:unit`/`test:int` scripts reference Jest, but Jest is not installed and no backend tests exist. `.eslintrc.js` references plugins that aren't installed either, so lint is effectively unconfigured.
 
