@@ -53,45 +53,34 @@ router.get('/utilisateurExists', async (request: Request, response: Response) =>
 
   console.info(`[get]: identifiant ${identifiant}`);
 
-   console.log(`[get]: identifiant ${identifiant}`);
+  const query = `
+    SELECT COUNT(*) AS utilisateursCount
+    FROM Utilisateurs
+    WHERE identifiant = ?
+    AND motDePasse = ?
+  `;
 
-  // const query = `
-  //   SELECT COUNT(*) AS utilisateursCount
-  //   FROM Utilisateurs
-  //   WHERE identifiant = ?
-  //   AND motDePasse = ?
-  // `;
+  database.query(
+    query,
+    [identifiant, motDePasse],
+    (error: QueryError | null, result: RowDataPacket[]) => {
 
-  // try {
-  //   database.query(
-  //     query,
-  //     [identifiant, motDePasse],
-  //     (error: QueryError | null, result: RowDataPacket[]) => {
+      if (error) {
+        console.error('[database] erreur TiDB:', error);
+        return response.status(500).json({
+          message: 'Erreur lors de la consultation de la base de données'
+        });
+      }
 
-  //       if (error) {
-  //         console.error('[database] erreur TiDB:', error);
-  //         return response.status(500).json({
-  //           message: 'Erreur lors de la consultation de la base de données'
-  //         });
-  //       }
+      const utilisateurExists =
+        Number(result[0].utilisateursCount) === 1;
 
-  //       const utilisateurExists =
-  //         Number(result[0].utilisateursCount) === 1;
-
-  //       return response.status(200).json({
-  //         message: 'Vérification effectuée',
-  //         data: utilisateurExists
-  //       });
-  //     }
-  //   );
-
-  // } catch (error) {
-  //   console.error('[backend] erreur:', error);
-
-  //   return response.status(500).json({
-  //     message: 'Erreur interne du serveur'
-  //   });
-  // }
+      return response.status(200).json({
+        message: 'Vérification effectuée',
+        data: utilisateurExists
+      });
+    }
+  );
 
 
 });

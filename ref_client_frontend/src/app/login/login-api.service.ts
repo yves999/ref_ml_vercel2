@@ -78,10 +78,10 @@ export class LoginApiService {
       // this.baseURL = `http://${BACKEND_HOST}`;
 
 
-        let BACKEND_HOST = 'refmlvercel2.vercel.app';
+    const BACKEND_HOST = environment.backendConfiguration.HOST;
+    const BACKEND_PORT = environment.backendConfiguration.PORT;
 
-
-       this.baseURL = `https://${BACKEND_HOST}`;
+    this.baseURL = environment.production ? "" : `http://${BACKEND_HOST}:${BACKEND_PORT}`;
 
 
        console.log ("this.baseURL: " + this.baseURL );
