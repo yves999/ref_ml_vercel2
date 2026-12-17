@@ -22,7 +22,7 @@ Backend (`cd ref_client_backend`):
 
 Frontend (`cd ref_client_frontend`):
 - `npm start` / `ng serve` — dev server on http://localhost:4200 (development config)
-- `npm run build` — `ng build` (production config by default, swaps in `environment.prod.ts`)
+- `npm run build` — `ng build`, production config by default (`defaultConfiguration` in `angular.json`), which swaps in `environment.prod.ts`. Vercel runs this; without the production config the deployed app calls `http://localhost:80`.
 - `ng test` — Karma/Jasmine; single spec: `ng test --include src/app/login/login.component.spec.ts`. The `*.spec.ts` files are mostly CLI-generated stubs.
 
 ## Architecture
